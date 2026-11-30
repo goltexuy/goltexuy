@@ -9,7 +9,7 @@ import {
   formatUYU,
   formatUYUShort,
   getInstallmentUYU,
-} from '@/lib/catalog';
+} from '@/src/lib/catalog';
 import { useStore } from '@/context/StoreContext';
 import { JerseyImage } from './JerseyImage';
 
@@ -44,11 +44,11 @@ export function ProductCard({
       size: selectedSize,
       customization: product.playerPreset
         ? {
-            dorsalEnabled: true,
-            playerName: product.playerPreset.name,
-            playerNumber: product.playerPreset.number,
-            copaPatch: false,
-          }
+          dorsalEnabled: true,
+          playerName: product.playerPreset.name,
+          playerNumber: product.playerPreset.number,
+          copaPatch: false,
+        }
         : undefined,
       openDrawer: true,
     });
@@ -98,9 +98,8 @@ export function ProductCard({
               type="button"
               onClick={() => toggleFavorite(product.id)}
               title="Guardar en favoritos"
-              className={`w-9 h-9 rounded-full bg-pitch-deep/70 flex items-center justify-center transition-colors shrink-0 ${
-                isFav ? 'text-sale-badge' : 'text-text-muted hover:text-sale-badge'
-              }`}
+              className={`w-9 h-9 rounded-full bg-pitch-deep/70 flex items-center justify-center transition-colors shrink-0 ${isFav ? 'text-sale-badge' : 'text-text-muted hover:text-sale-badge'
+                }`}
             >
               <Heart className={`w-4 h-4 ${isFav ? 'fill-sale-badge' : ''}`} />
             </button>
@@ -131,11 +130,10 @@ export function ProductCard({
                     key={sz}
                     type="button"
                     onClick={() => setSelectedSize(sz)}
-                    className={`px-2.5 py-1 rounded text-[11px] font-bold transition-colors ${
-                      selectedSize === sz
+                    className={`px-2.5 py-1 rounded text-[11px] font-bold transition-colors ${selectedSize === sz
                         ? 'bg-primary-container text-pitch-deep'
                         : 'bg-surface-container text-text-secondary hover:text-text-primary'
-                    }`}
+                      }`}
                   >
                     {sz}
                   </button>
@@ -189,9 +187,8 @@ export function ProductCard({
             onClick={() => toggleFavorite(product.id)}
             title="Guardar en favoritos"
             aria-label={`Favorito ${product.shortName}`}
-            className={`absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-pitch-deep/75 hover:bg-pitch-deep flex items-center justify-center transition-colors z-10 ${
-              isFav ? 'text-sale-badge' : 'text-text-muted hover:text-sale-badge'
-            }`}
+            className={`absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-pitch-deep/75 hover:bg-pitch-deep flex items-center justify-center transition-colors z-10 ${isFav ? 'text-sale-badge' : 'text-text-muted hover:text-sale-badge'
+              }`}
           >
             <Heart className={`w-4 h-4 ${isFav ? 'fill-sale-badge' : ''}`} />
           </button>
@@ -217,11 +214,10 @@ export function ProductCard({
                 key={sz}
                 type="button"
                 onClick={() => setSelectedSize(sz)}
-                className={`text-[11px] font-bold cursor-pointer px-1 transition-colors ${
-                  selectedSize === sz
+                className={`text-[11px] font-bold cursor-pointer px-1 transition-colors ${selectedSize === sz
                     ? 'text-primary-container underline'
                     : 'text-text-primary hover:text-primary-container'
-                }`}
+                  }`}
               >
                 {sz}
               </button>
@@ -233,9 +229,8 @@ export function ProductCard({
         <div className="p-4 flex flex-col flex-1 justify-between gap-3 bg-pitch-card">
           <div>
             <span
-              className={`text-[11px] uppercase font-bold tracking-wider block ${
-                product.badge?.variant === 'gold' ? 'text-gold-edition' : 'text-primary-container'
-              }`}
+              className={`text-[11px] uppercase font-bold tracking-wider block ${product.badge?.variant === 'gold' ? 'text-gold-edition' : 'text-primary-container'
+                }`}
             >
               {product.leagueLabel}
             </span>
@@ -248,9 +243,8 @@ export function ProductCard({
               {[1, 2, 3, 4, 5].map((n) => (
                 <Star
                   key={n}
-                  className={`w-3.5 h-3.5 ${
-                    n <= Math.round(product.rating) ? 'fill-gold-edition' : 'opacity-40'
-                  }`}
+                  className={`w-3.5 h-3.5 ${n <= Math.round(product.rating) ? 'fill-gold-edition' : 'opacity-40'
+                    }`}
                 />
               ))}
               <span className="text-[11px] text-text-muted ml-1 tabular-nums">
@@ -315,9 +309,8 @@ export function ProductCard({
           onClick={() => toggleFavorite(product.id)}
           title="Favoritos"
           aria-label={`Favorito ${product.shortName}`}
-          className={`absolute top-2.5 right-2.5 z-10 w-8 h-8 rounded-full bg-pitch-deep/75 flex items-center justify-center backdrop-blur-md transition-colors ${
-            isFav ? 'text-sale-badge' : 'text-text-secondary hover:text-sale-badge'
-          }`}
+          className={`absolute top-2.5 right-2.5 z-10 w-8 h-8 rounded-full bg-pitch-deep/75 flex items-center justify-center backdrop-blur-md transition-colors ${isFav ? 'text-sale-badge' : 'text-text-secondary hover:text-sale-badge'
+            }`}
         >
           <Heart className={`w-4 h-4 ${isFav ? 'fill-sale-badge' : ''}`} />
         </button>
@@ -339,9 +332,8 @@ export function ProductCard({
       <div className="p-4 flex flex-col flex-1 justify-between">
         <div>
           <p
-            className={`text-[11px] font-bold uppercase tracking-[0.06em] mb-1 ${
-              product.badge?.variant === 'gold' ? 'text-gold-edition' : 'text-text-secondary'
-            }`}
+            className={`text-[11px] font-bold uppercase tracking-[0.06em] mb-1 ${product.badge?.variant === 'gold' ? 'text-gold-edition' : 'text-text-secondary'
+              }`}
           >
             {product.leagueLabel}
           </p>
@@ -381,13 +373,12 @@ export function ProductCard({
                   type="button"
                   disabled={!available}
                   onClick={() => setSelectedSize(sz)}
-                  className={`flex-1 py-1 rounded text-[11px] transition-colors ${
-                    active
+                  className={`flex-1 py-1 rounded text-[11px] transition-colors ${active
                       ? 'bg-primary-container text-pitch-deep font-bold'
                       : available
                         ? 'bg-surface-container text-text-secondary hover:bg-primary-container hover:text-pitch-deep font-semibold'
                         : 'bg-surface-container/40 text-text-muted/40 cursor-not-allowed'
-                  }`}
+                    }`}
                 >
                   {sz}
                 </button>

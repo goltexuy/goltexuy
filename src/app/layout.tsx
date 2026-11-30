@@ -3,10 +3,10 @@ import React, { Suspense } from 'react';
 import { Barlow_Condensed, Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { StoreProvider } from '@/context/StoreContext';
-import { Header } from '@/components/Header';
-import { Footer } from '@/components/Footer';
-import { CartDrawer } from '@/components/CartDrawer';
-import { StoreModals } from '@/components/StoreModals';
+import { Header } from '@/src/components/Header';
+import { Footer } from '@/src/components/Footer';
+import { CartDrawer } from '@/src/components/CartDrawer';
+import { StoreModals } from '@/src/components/StoreModals';
 
 const barlowCondensed = Barlow_Condensed({
   subsets: ['latin'],

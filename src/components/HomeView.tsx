@@ -26,7 +26,7 @@ import {
   PRODUCTS,
   HOME_REVIEWS,
   formatUYU,
-} from '@/lib/catalog';
+} from '@/src/lib/catalog';
 import { useStore } from '@/context/StoreContext';
 import { ProductCard } from './ProductCard';
 import { JerseyImage } from './JerseyImage';
@@ -302,9 +302,8 @@ export function HomeView() {
                 <div className="absolute inset-0 bg-gradient-to-t from-pitch-deep via-pitch-deep/65 to-transparent" />
                 <div className="relative z-10 flex flex-col">
                   <span
-                    className={`text-[11px] uppercase mb-1 font-bold ${
-                      cat.goldKicker ? 'text-gold-edition' : 'text-primary-container'
-                    }`}
+                    className={`text-[11px] uppercase mb-1 font-bold ${cat.goldKicker ? 'text-gold-edition' : 'text-primary-container'
+                      }`}
                   >
                     {cat.kicker}
                   </span>
@@ -343,11 +342,10 @@ export function HomeView() {
                     key={tab.id}
                     type="button"
                     onClick={() => setActiveTab(tab.id)}
-                    className={`px-4 py-2 rounded text-[12px] uppercase tracking-wider whitespace-nowrap shrink-0 transition-colors ${
-                      active
+                    className={`px-4 py-2 rounded text-[12px] uppercase tracking-wider whitespace-nowrap shrink-0 transition-colors ${active
                         ? 'bg-primary-container text-pitch-deep font-bold shadow-sm'
                         : 'bg-surface-container text-text-secondary hover:text-text-primary hover:bg-surface-container-high font-semibold'
-                    }`}
+                      }`}
                   >
                     {tab.label}
                   </button>
@@ -597,11 +595,10 @@ export function HomeView() {
                   className="relative w-full aspect-[4/3] bg-surface-container-low overflow-hidden block"
                 >
                   <span
-                    className={`absolute top-3 left-3 z-10 px-2.5 py-1 rounded text-[10px] font-bold uppercase shadow ${
-                      relic.badgeVariant === 'gold'
+                    className={`absolute top-3 left-3 z-10 px-2.5 py-1 rounded text-[10px] font-bold uppercase shadow ${relic.badgeVariant === 'gold'
                         ? 'bg-gold-edition text-pitch-deep'
                         : 'bg-primary-container text-pitch-deep'
-                    }`}
+                      }`}
                   >
                     {relic.badge}
                   </span>
@@ -616,11 +613,10 @@ export function HomeView() {
                 <div className="p-6 flex flex-col flex-1 justify-between">
                   <div>
                     <span
-                      className={`text-[11px] font-bold uppercase ${
-                        relic.badgeVariant === 'gold'
+                      className={`text-[11px] font-bold uppercase ${relic.badgeVariant === 'gold'
                           ? 'text-gold-edition'
                           : 'text-primary-container'
-                      }`}
+                        }`}
                     >
                       {relic.kicker}
                     </span>

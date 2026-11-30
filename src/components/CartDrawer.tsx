@@ -27,7 +27,7 @@ import {
   getCustomizationExtra,
   FREE_SHIPPING_THRESHOLD,
 } from '@/context/StoreContext';
-import { PRODUCTS, formatUYUShort, getInstallmentUYU } from '@/lib/catalog';
+import { PRODUCTS, formatUYUShort, getInstallmentUYU } from '@/src/lib/catalog';
 import { JerseyImage } from './JerseyImage';
 
 const CROSS_SELL_IDS = ['medias-oficiales-auf-2024', 'short-uruguay-2024'];
@@ -214,11 +214,10 @@ export function CartDrawer() {
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                           />
                           <span
-                            className={`absolute top-1 left-1 px-1.5 py-0.5 rounded text-[9px] font-bold uppercase ${
-                              item.badgeVariant === 'gold'
+                            className={`absolute top-1 left-1 px-1.5 py-0.5 rounded text-[9px] font-bold uppercase ${item.badgeVariant === 'gold'
                                 ? 'bg-gold-edition/90 text-pitch-deep'
                                 : 'bg-surface-container-lowest/85 text-primary-container'
-                            }`}
+                              }`}
                           >
                             {item.badgeLabel}
                           </span>
@@ -260,7 +259,7 @@ export function CartDrawer() {
                                 <span>{item.version}</span>
                               </div>
                               {item.customization &&
-                              (item.customization.dorsalEnabled || item.customization.copaPatch) ? (
+                                (item.customization.dorsalEnabled || item.customization.copaPatch) ? (
                                 <div className="inline-flex items-center gap-1 bg-surface-container-low px-2 py-1 rounded text-primary-container text-[11px]">
                                   <span>
                                     Estampado:{' '}

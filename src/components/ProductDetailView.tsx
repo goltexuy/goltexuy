@@ -36,7 +36,7 @@ import {
   ReviewItem,
   formatUYU,
   getInstallmentUYU,
-} from '@/lib/catalog';
+} from '@/src/lib/catalog';
 import { useStore, DORSAL_PRICE, PATCH_PRICE } from '@/context/StoreContext';
 import { JerseyImage } from './JerseyImage';
 
@@ -129,11 +129,11 @@ export function ProductDetailView({ product }: { product: Product }) {
       customization:
         dorsalEnabled || copaPatch
           ? {
-              dorsalEnabled,
-              playerName: customName.trim().toUpperCase() || 'VALVERDE',
-              playerNumber: customNumber.trim() || '15',
-              copaPatch,
-            }
+            dorsalEnabled,
+            playerName: customName.trim().toUpperCase() || 'VALVERDE',
+            playerNumber: customNumber.trim() || '15',
+            copaPatch,
+          }
           : undefined,
       quantity,
       openDrawer: !goToCheckout,
@@ -235,11 +235,10 @@ export function ProductDetailView({ product }: { product: Product }) {
                   type="button"
                   onClick={() => setIsZoomed((z) => !z)}
                   title={isZoomed ? 'Alejar imagen' : 'Ampliar imagen de tela'}
-                  className={`w-10 h-10 rounded-full flex items-center justify-center shadow-lg transition-all ${
-                    isZoomed
+                  className={`w-10 h-10 rounded-full flex items-center justify-center shadow-lg transition-all ${isZoomed
                       ? 'bg-primary-container text-pitch-deep'
                       : 'bg-pitch-card/90 text-text-primary hover:text-primary-container hover:bg-surface-container-high'
-                  }`}
+                    }`}
                 >
                   <ZoomIn className="w-5 h-5" />
                 </button>
@@ -247,9 +246,8 @@ export function ProductDetailView({ product }: { product: Product }) {
                   type="button"
                   onClick={() => toggleFavorite(product.id)}
                   title="Guardar en favoritos"
-                  className={`w-10 h-10 rounded-full bg-pitch-card/90 hover:bg-surface-container-high transition-all flex items-center justify-center shadow-lg ${
-                    isFav ? 'text-sale-badge' : 'text-text-primary hover:text-sale-badge'
-                  }`}
+                  className={`w-10 h-10 rounded-full bg-pitch-card/90 hover:bg-surface-container-high transition-all flex items-center justify-center shadow-lg ${isFav ? 'text-sale-badge' : 'text-text-primary hover:text-sale-badge'
+                    }`}
                 >
                   <Heart className={`w-5 h-5 ${isFav ? 'fill-sale-badge' : ''}`} />
                 </button>
@@ -264,9 +262,8 @@ export function ProductDetailView({ product }: { product: Product }) {
                   src={gallery[activeImageIdx]?.url ?? product.image}
                   alt={gallery[activeImageIdx]?.caption ?? product.name}
                   fallbackTitle={product.shortName}
-                  className={`w-full h-full object-contain drop-shadow-[0_20px_35px_rgba(56,182,255,0.18)] transition-transform duration-500 ease-out ${
-                    isZoomed ? 'scale-150 cursor-zoom-out' : 'group-hover:scale-105'
-                  }`}
+                  className={`w-full h-full object-contain drop-shadow-[0_20px_35px_rgba(56,182,255,0.18)] transition-transform duration-500 ease-out ${isZoomed ? 'scale-150 cursor-zoom-out' : 'group-hover:scale-105'
+                    }`}
                 />
               </div>
 
@@ -294,11 +291,10 @@ export function ProductDetailView({ product }: { product: Product }) {
                         setActiveImageIdx(idx);
                         setIsZoomed(false);
                       }}
-                      className={`group relative aspect-square rounded-lg bg-surface-container-low overflow-hidden p-2 transition-all ${
-                        active
+                      className={`group relative aspect-square rounded-lg bg-surface-container-low overflow-hidden p-2 transition-all ${active
                           ? 'ring-2 ring-primary-container opacity-100'
                           : 'opacity-70 hover:opacity-100'
-                      }`}
+                        }`}
                     >
                       <JerseyImage
                         src={item.url}
@@ -307,9 +303,8 @@ export function ProductDetailView({ product }: { product: Product }) {
                         className="w-full h-full object-contain group-hover:scale-110 transition-transform"
                       />
                       <span
-                        className={`absolute bottom-1 inset-x-1 text-center text-[9px] font-bold uppercase bg-pitch-deep/85 py-0.5 rounded truncate ${
-                          active ? 'text-primary' : 'text-text-secondary'
-                        }`}
+                        className={`absolute bottom-1 inset-x-1 text-center text-[9px] font-bold uppercase bg-pitch-deep/85 py-0.5 rounded truncate ${active ? 'text-primary' : 'text-text-secondary'
+                          }`}
                       >
                         {item.label}
                       </span>
@@ -431,11 +426,10 @@ export function ProductDetailView({ product }: { product: Product }) {
                     <button
                       type="button"
                       onClick={() => setSelectedVersion('Match Pro')}
-                      className={`p-3 rounded-lg text-left transition-all ${
-                        selectedVersion === 'Match Pro'
+                      className={`p-3 rounded-lg text-left transition-all ${selectedVersion === 'Match Pro'
                           ? 'ring-1 ring-border-active bg-pitch-card-hover opacity-100'
                           : 'bg-surface-container opacity-75 hover:opacity-100'
-                      }`}
+                        }`}
                     >
                       <div className="flex items-center justify-between mb-1">
                         <span className="font-display text-[19px] uppercase text-text-primary font-semibold">
@@ -453,11 +447,10 @@ export function ProductDetailView({ product }: { product: Product }) {
                     <button
                       type="button"
                       onClick={() => setSelectedVersion('Fan Edition')}
-                      className={`p-3 rounded-lg text-left transition-all ${
-                        selectedVersion === 'Fan Edition'
+                      className={`p-3 rounded-lg text-left transition-all ${selectedVersion === 'Fan Edition'
                           ? 'ring-1 ring-border-active bg-pitch-card-hover opacity-100'
                           : 'bg-surface-container opacity-75 hover:opacity-100'
-                      }`}
+                        }`}
                     >
                       <div className="flex items-center justify-between mb-1">
                         <span className="font-display text-[19px] uppercase text-text-primary font-semibold">
@@ -506,13 +499,12 @@ export function ProductDetailView({ product }: { product: Product }) {
                         type="button"
                         disabled={!available}
                         onClick={() => setSelectedSize(sz)}
-                        className={`py-3 rounded font-display text-[19px] uppercase transition-all relative overflow-hidden ${
-                          active
+                        className={`py-3 rounded font-display text-[19px] uppercase transition-all relative overflow-hidden ${active
                             ? 'bg-primary-container text-on-primary-container font-bold shadow-md ring-1 ring-primary-container'
                             : available
                               ? 'bg-surface-container hover:bg-surface-container-high text-text-primary font-semibold'
                               : 'bg-surface-container/40 text-text-muted/40 cursor-not-allowed'
-                        }`}
+                          }`}
                       >
                         <span>{sz}</span>
                         {sz === 'XXL' && available && (
@@ -575,13 +567,12 @@ export function ProductDetailView({ product }: { product: Product }) {
                             setCustomNumber(preset.number);
                             setDorsalEnabled(true);
                           }}
-                          className={`px-2.5 py-1 rounded text-[11px] font-bold transition-all ${
-                            dorsalEnabled &&
-                            customName === preset.name &&
-                            customNumber === preset.number
+                          className={`px-2.5 py-1 rounded text-[11px] font-bold transition-all ${dorsalEnabled &&
+                              customName === preset.name &&
+                              customNumber === preset.number
                               ? 'bg-primary-container text-pitch-deep'
                               : 'bg-surface-container-low hover:bg-surface-container-high text-text-primary'
-                          }`}
+                            }`}
                         >
                           {preset.label}
                         </button>
@@ -795,9 +786,8 @@ export function ProductDetailView({ product }: { product: Product }) {
                 >
                   <span>Tecnología y Detalles de Fabricación</span>
                   <ChevronDown
-                    className={`w-5 h-5 transition-transform duration-200 ${
-                      openAccordion === 'tech' ? 'rotate-180' : ''
-                    }`}
+                    className={`w-5 h-5 transition-transform duration-200 ${openAccordion === 'tech' ? 'rotate-180' : ''
+                      }`}
                   />
                 </button>
                 {openAccordion === 'tech' && (
@@ -817,9 +807,8 @@ export function ProductDetailView({ product }: { product: Product }) {
                 >
                   <span>Guía de Cuidados de la Prenda</span>
                   <ChevronDown
-                    className={`w-5 h-5 transition-transform duration-200 ${
-                      openAccordion === 'care' ? 'rotate-180' : ''
-                    }`}
+                    className={`w-5 h-5 transition-transform duration-200 ${openAccordion === 'care' ? 'rotate-180' : ''
+                      }`}
                   />
                 </button>
                 {openAccordion === 'care' && (
@@ -846,9 +835,8 @@ export function ProductDetailView({ product }: { product: Product }) {
                 >
                   <span>Garantía y Política de Cambios en Uruguay</span>
                   <ChevronDown
-                    className={`w-5 h-5 transition-transform duration-200 ${
-                      openAccordion === 'policy' ? 'rotate-180' : ''
-                    }`}
+                    className={`w-5 h-5 transition-transform duration-200 ${openAccordion === 'policy' ? 'rotate-180' : ''
+                      }`}
                   />
                 </button>
                 {openAccordion === 'policy' && (
@@ -1073,9 +1061,8 @@ export function ProductDetailView({ product }: { product: Product }) {
                     return (
                       <tr key={row.s} className={isSelected ? 'bg-primary/10' : ''}>
                         <td
-                          className={`p-3 font-bold ${
-                            isSelected ? 'text-primary' : 'text-text-primary'
-                          }`}
+                          className={`p-3 font-bold ${isSelected ? 'text-primary' : 'text-text-primary'
+                            }`}
                         >
                           {row.s} {isSelected ? '(Seleccionado)' : ''}
                         </td>

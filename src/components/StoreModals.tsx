@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { AnimatePresence, motion } from 'motion/react';
 import { X, Heart, ShoppingBag, User, CheckCircle2, Trash2, MapPin, Package } from 'lucide-react';
 import { useStore } from '@/context/StoreContext';
-import { PRODUCTS, formatUYU } from '@/lib/catalog';
+import { PRODUCTS, formatUYU } from '@/src/lib/catalog';
 import { JerseyImage } from './JerseyImage';
 
 export function StoreModals() {

@@ -38,7 +38,7 @@ import {
   URUGUAY_DEPARTMENTS,
   formatUYUShort,
   getInstallmentUYU,
-} from '@/lib/catalog';
+} from '@/src/lib/catalog';
 import {
   useStore,
   SHIPPING_METHODS,
@@ -286,18 +286,16 @@ export function CheckoutView() {
                     type="button"
                     disabled={!canClick}
                     onClick={() => canClick && setStep(st.num)}
-                    className={`flex items-center gap-1.5 transition-colors ${
-                      isActive || isDone ? 'text-primary-container' : 'text-text-muted'
-                    } ${canClick ? 'cursor-pointer' : 'cursor-default'}`}
+                    className={`flex items-center gap-1.5 transition-colors ${isActive || isDone ? 'text-primary-container' : 'text-text-muted'
+                      } ${canClick ? 'cursor-pointer' : 'cursor-default'}`}
                   >
                     <div
-                      className={`w-7 h-7 rounded-full flex items-center justify-center font-display text-[17px] font-bold transition-colors ${
-                        isActive
+                      className={`w-7 h-7 rounded-full flex items-center justify-center font-display text-[17px] font-bold transition-colors ${isActive
                           ? 'bg-primary-container text-on-primary-container'
                           : isDone
                             ? 'bg-primary-container/25 text-primary-container'
                             : 'bg-surface-container text-text-muted'
-                      }`}
+                        }`}
                     >
                       {isDone ? <CheckCircle2 className="w-4 h-4" /> : st.num}
                     </div>
@@ -307,9 +305,8 @@ export function CheckoutView() {
                   </button>
                   {idx < stepsList.length - 1 && (
                     <span
-                      className={`w-5 sm:w-6 h-[2px] ${
-                        step > st.num ? 'bg-primary-container/60' : 'bg-surface-container'
-                      }`}
+                      className={`w-5 sm:w-6 h-[2px] ${step > st.num ? 'bg-primary-container/60' : 'bg-surface-container'
+                        }`}
                     />
                   )}
                 </React.Fragment>
@@ -521,11 +518,10 @@ export function CheckoutView() {
                                   <div className="flex items-start justify-between gap-2">
                                     <div>
                                       <span
-                                        className={`text-[11px] font-bold uppercase tracking-wider block ${
-                                          item.badgeVariant === 'gold'
+                                        className={`text-[11px] font-bold uppercase tracking-wider block ${item.badgeVariant === 'gold'
                                             ? 'text-gold-edition'
                                             : 'text-primary-container'
-                                        }`}
+                                          }`}
                                       >
                                         {item.clubLabel}
                                       </span>
@@ -793,11 +789,10 @@ export function CheckoutView() {
                         return (
                           <label
                             key={mId}
-                            className={`flex items-center justify-between p-4 rounded-lg cursor-pointer transition-colors border ${
-                              active
+                            className={`flex items-center justify-between p-4 rounded-lg cursor-pointer transition-colors border ${active
                                 ? 'bg-surface-container border-primary-container/60'
                                 : 'bg-surface-container-low hover:bg-surface-container border-transparent'
-                            }`}
+                              }`}
                           >
                             <div className="flex items-center gap-3">
                               <input
@@ -814,11 +809,10 @@ export function CheckoutView() {
                                   </span>
                                   {method.badge && (
                                     <span
-                                      className={`px-2 py-0.5 text-[10px] font-bold rounded uppercase ${
-                                        mId === 'pickup'
+                                      className={`px-2 py-0.5 text-[10px] font-bold rounded uppercase ${mId === 'pickup'
                                           ? 'bg-gold-edition/20 text-gold-edition'
                                           : 'bg-primary-container/20 text-primary-container'
-                                      }`}
+                                        }`}
                                     >
                                       {method.badge}
                                     </span>
@@ -1091,11 +1085,10 @@ export function CheckoutView() {
                   <div className="space-y-3">
                     {/* Mercado Pago */}
                     <label
-                      className={`block p-4 rounded-xl border cursor-pointer transition-colors ${
-                        paymentMethod === 'mercadopago'
+                      className={`block p-4 rounded-xl border cursor-pointer transition-colors ${paymentMethod === 'mercadopago'
                           ? 'bg-surface-container border-[#009EE3]'
                           : 'bg-surface-container-low border-border-subtle/50 hover:bg-surface-container'
-                      }`}
+                        }`}
                     >
                       <div className="flex items-center justify-between gap-3">
                         <div className="flex items-center gap-3">
@@ -1126,11 +1119,10 @@ export function CheckoutView() {
 
                     {/* Tarjeta Directa OCA / VISA / Master */}
                     <label
-                      className={`block p-4 rounded-xl border cursor-pointer transition-colors ${
-                        paymentMethod === 'tarjeta'
+                      className={`block p-4 rounded-xl border cursor-pointer transition-colors ${paymentMethod === 'tarjeta'
                           ? 'bg-surface-container border-primary-container'
                           : 'bg-surface-container-low border-border-subtle/50 hover:bg-surface-container'
-                      }`}
+                        }`}
                     >
                       <div className="flex items-center justify-between gap-3">
                         <div className="flex items-center gap-3">
@@ -1222,11 +1214,10 @@ export function CheckoutView() {
 
                     {/* Abitab / RedPagos */}
                     <label
-                      className={`block p-4 rounded-xl border cursor-pointer transition-colors ${
-                        paymentMethod === 'efectivo'
+                      className={`block p-4 rounded-xl border cursor-pointer transition-colors ${paymentMethod === 'efectivo'
                           ? 'bg-surface-container border-primary-container'
                           : 'bg-surface-container-low border-border-subtle/50 hover:bg-surface-container'
-                      }`}
+                        }`}
                     >
                       <div className="flex items-center justify-between gap-3">
                         <div className="flex items-center gap-3">

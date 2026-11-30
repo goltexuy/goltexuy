@@ -35,7 +35,7 @@ import {
   EditionType,
   JerseySize,
   formatUYUShort,
-} from '@/lib/catalog';
+} from '@/src/lib/catalog';
 import { useStore } from '@/context/StoreContext';
 import { ProductCard } from './ProductCard';
 
@@ -297,11 +297,10 @@ export function CatalogView() {
                   key={tag.label}
                   type="button"
                   onClick={() => setSearchQuery(tag.query)}
-                  className={`px-2.5 py-1 rounded text-[11px] font-bold transition-colors ${
-                    searchQuery.toLowerCase() === tag.query.toLowerCase()
+                  className={`px-2.5 py-1 rounded text-[11px] font-bold transition-colors ${searchQuery.toLowerCase() === tag.query.toLowerCase()
                       ? 'bg-primary-container text-pitch-deep'
                       : 'bg-surface-container hover:bg-pitch-card-hover text-text-secondary hover:text-text-primary'
-                  }`}
+                    }`}
                 >
                   {tag.label}
                 </button>
@@ -419,11 +418,10 @@ export function CatalogView() {
                 onClick={() => setViewMode('grid')}
                 title="Vista Cuadrícula"
                 aria-label="Vista cuadrícula"
-                className={`p-1.5 rounded transition-colors ${
-                  viewMode === 'grid'
+                className={`p-1.5 rounded transition-colors ${viewMode === 'grid'
                     ? 'bg-primary-container text-on-primary-container shadow'
                     : 'text-text-muted hover:text-text-primary'
-                }`}
+                  }`}
               >
                 <LayoutGrid className="w-4 h-4" />
               </button>
@@ -432,11 +430,10 @@ export function CatalogView() {
                 onClick={() => setViewMode('list')}
                 title="Vista Lista"
                 aria-label="Vista lista"
-                className={`p-1.5 rounded transition-colors ${
-                  viewMode === 'list'
+                className={`p-1.5 rounded transition-colors ${viewMode === 'list'
                     ? 'bg-primary-container text-on-primary-container shadow'
                     : 'text-text-muted hover:text-text-primary'
-                }`}
+                  }`}
               >
                 <List className="w-4 h-4" />
               </button>
@@ -475,11 +472,10 @@ export function CatalogView() {
                   return (
                     <label
                       key={comp.id}
-                      className={`flex items-center justify-between p-1.5 rounded cursor-pointer transition-colors ${
-                        checked
+                      className={`flex items-center justify-between p-1.5 rounded cursor-pointer transition-colors ${checked
                           ? 'bg-surface-container-high/70 text-text-primary'
                           : 'text-text-secondary hover:bg-surface-container hover:text-text-primary'
-                      }`}
+                        }`}
                     >
                       <span className="flex items-center gap-2">
                         <input
@@ -605,13 +601,11 @@ export function CatalogView() {
                       key={sz}
                       type="button"
                       onClick={() => setSelectedSize(active ? null : sz)}
-                      className={`py-2 rounded font-display text-[16px] font-bold transition-all ${
-                        sz === 'Kids' ? 'col-span-2 text-[13px] uppercase' : ''
-                      } ${
-                        active
+                      className={`py-2 rounded font-display text-[16px] font-bold transition-all ${sz === 'Kids' ? 'col-span-2 text-[13px] uppercase' : ''
+                        } ${active
                           ? 'bg-primary-container text-on-primary-container shadow-md'
                           : 'bg-surface-container-lowest text-text-secondary hover:text-text-primary'
-                      }`}
+                        }`}
                     >
                       {sz === 'Kids' ? 'Niños / Kids' : sz}
                     </button>

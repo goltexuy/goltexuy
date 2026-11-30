@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { CheckoutView } from '@/components/CheckoutView';
+import { CheckoutView } from '@/src/components/CheckoutView';
 
 export const metadata: Metadata = {
   title: 'Carrito de Compras y Checkout | Goltex.uy',
