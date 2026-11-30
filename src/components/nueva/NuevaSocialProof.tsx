@@ -7,7 +7,7 @@ import { HOME_REVIEWS, Product } from '@/lib/catalog';
 import { useStore } from '@/context/StoreContext';
 import { GoltexLogo } from '@/components/GoltexLogo';
 import { NuevaProductCard } from './NuevaProductCard';
-import { NuevaJerseyImage } from './NuevaJerseyImage';
+import { JerseyImage } from '@/components/JerseyImage';
 
 interface NuevaSocialProofProps {
   retroShowcase: Product[];
@@ -150,7 +150,7 @@ export function NuevaSocialProof({
                   </div>
                   <div className="flex items-center gap-3 pt-4 border-t border-border-subtle/40">
                     <div className="w-10 h-10 rounded-full bg-surface-container-high overflow-hidden shrink-0">
-                      <NuevaJerseyImage
+                      <JerseyImage
                         src={rev.avatar || ''}
                         alt={rev.author}
                         fallbackTitle={rev.author}

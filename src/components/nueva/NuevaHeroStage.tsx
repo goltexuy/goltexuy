@@ -16,29 +16,9 @@ import {
 } from 'lucide-react';
 import { Product, formatUYU } from '@/lib/catalog';
 import { useStore } from '@/context/StoreContext';
-import { NuevaJerseyImage } from './NuevaJerseyImage';
+import { JerseyImage } from '@/components/JerseyImage';
 
 const EASE_CURVE = [0.22, 1, 0.36, 1] as const;
-
-const FEATURED_TEAMS_RIBBON = [
-  'Uruguay',
-  'Peñarol',
-  'Nacional',
-  'Real Madrid',
-  'Liverpool',
-  'Inter Miami',
-  'Barcelona',
-  'Manchester United',
-  'Arsenal',
-  'Argentina',
-  'Brasil',
-  'Alemania',
-  'Italia',
-  'Portugal',
-  'España',
-  'Colombia',
-  'Boca',
-] as const;
 
 interface NuevaHeroStageProps {
   showcaseProducts: Product[];
@@ -183,7 +163,7 @@ export function NuevaHeroStage({
                       onClick={() => recordRecentlyViewed(activeHeroProduct.id)}
                       className="w-full h-full flex items-center justify-center"
                     >
-                      <NuevaJerseyImage
+                      <JerseyImage
                         src={activeHeroProduct.image}
                         alt={activeHeroProduct.name}
                         fallbackTitle={activeHeroProduct.shortName}
@@ -280,22 +260,6 @@ export function NuevaHeroStage({
               </div>
             </motion.div>
           )}
-        </div>
-
-        {/* Team & Selection Ribbon */}
-        <div
-          aria-label="Equipos y selecciones disponibles"
-          className="mt-10 pt-5 border-t border-border-subtle/40 flex items-center gap-2 overflow-x-auto no-scrollbar"
-        >
-          {FEATURED_TEAMS_RIBBON.map((team) => (
-            <Link
-              key={team}
-              href={`/catalogo?q=${encodeURIComponent(team)}`}
-              className="px-3 py-1.5 rounded-lg bg-surface-container-low border border-border-subtle/50 text-[12px] font-medium text-text-secondary hover:text-primary-container hover:border-primary-container/50 whitespace-nowrap shrink-0 transition-colors"
-            >
-              {team}
-            </Link>
-          ))}
         </div>
       </div>
     </section>

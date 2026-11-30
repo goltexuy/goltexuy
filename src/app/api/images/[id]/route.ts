@@ -1,35 +1,29 @@
 import { NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma";
+import { getPublicProductImage } from "@/lib/admin-products";
+import { PLACEHOLDER_IMAGE_SRC } from "@/lib/image-utils";
 
 export async function GET(
   request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
   const { id } = await params;
-  const image = await prisma.productImage.findUnique({
-    where: { id },
-    select: {
-      data: true,
-      mimeType: true,
-      url: true,
-    },
-  });
+  const result = await getPublicProductImage(id);
 
-  if (image?.data) {
-    return new NextResponse(Buffer.from(image.data), {
+  if (result.kind === "binary") {
+    return new NextResponse(Buffer.from(result.data), {
       headers: {
-        "Content-Type": image.mimeType || "image/webp",
+        "Content-Type": result.mimeType,
         "Cache-Control": "public, max-age=31536000, immutable",
       },
     });
   }
 
-  if (image?.url && /^https?:\/\//i.test(image.url)) {
-    return NextResponse.redirect(image.url, 307);
+  if (result.kind === "redirect") {
+    return NextResponse.redirect(result.url, 307);
   }
 
   return NextResponse.redirect(
-    new URL("/images/jersey-placeholder.svg", request.url),
+    new URL(PLACEHOLDER_IMAGE_SRC, request.url),
     307
   );
 }

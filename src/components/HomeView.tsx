@@ -3,8 +3,10 @@
 import React, { useMemo } from 'react';
 import { MotionConfig } from 'motion/react';
 import { Product } from '@/lib/catalog';
+import { isPlaceholderImage } from '@/lib/image-utils';
 import { useStore } from '@/context/StoreContext';
 import { NuevaHeroStage } from './nueva/NuevaHeroStage';
+import { NuevaTeamsTicker } from './nueva/NuevaTeamsTicker';
 import { NuevaCategoryBento } from './nueva/NuevaCategoryBento';
 import { NuevaFeaturedCatalog } from './nueva/NuevaFeaturedCatalog';
 import { NuevaVersionComparison } from './nueva/NuevaVersionComparison';
@@ -26,8 +28,8 @@ export function HomeView({ products: productsProp }: { products?: Product[] } = 
     () =>
       [...products]
         .sort((a, b) => {
-          const aHasImg = a.image !== '/images/jersey-placeholder.svg' ? 1 : 0;
-          const bHasImg = b.image !== '/images/jersey-placeholder.svg' ? 1 : 0;
+          const aHasImg = !isPlaceholderImage(a.image) ? 1 : 0;
+          const bHasImg = !isPlaceholderImage(b.image) ? 1 : 0;
           return bHasImg - aHasImg;
         })
         .slice(0, 8),
@@ -72,6 +74,7 @@ export function HomeView({ products: productsProp }: { products?: Product[] } = 
           totalCount={products.length}
           immediateCount={immediateCount}
         />
+        <NuevaTeamsTicker products={products} />
         <NuevaCategoryBento />
         <NuevaFeaturedCatalog
           products={products}

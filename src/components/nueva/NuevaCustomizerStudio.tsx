@@ -6,7 +6,7 @@ import { motion } from 'motion/react';
 import { Paintbrush, ShoppingBag } from 'lucide-react';
 import { Product } from '@/lib/catalog';
 import { useStore } from '@/context/StoreContext';
-import { NuevaJerseyImage } from './NuevaJerseyImage';
+import { JerseyImage } from '@/components/JerseyImage';
 
 const CUSTOM_PRESETS = [
   { name: 'SUAREZ', number: '9' },
@@ -141,7 +141,7 @@ export function NuevaCustomizerStudio({
             <div className="flex justify-center min-w-0">
               <div className="w-full max-w-md p-5 rounded-[26px] bg-pitch-deep border border-border-subtle/60 shadow-2xl flex flex-col">
                 <div className="relative w-full aspect-[4/4.6] rounded-xl bg-surface-container overflow-hidden flex flex-col items-center justify-center text-center p-4">
-                  <NuevaJerseyImage
+                  <JerseyImage
                     src={BACK_PREVIEW_IMAGE}
                     alt="Espalda camiseta Uruguay para personalizar"
                     fallbackTitle="Uruguay Espalda"

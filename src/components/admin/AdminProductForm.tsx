@@ -21,18 +21,9 @@ import type {
   AdminProductDTO,
   AdminProductImageInput,
 } from '@/lib/admin-products';
+import { slugifyText as slugify } from '@/lib/text-utils';
 
 const ALL_SIZES = ['S', 'M', 'L', 'XL', 'XXL', '3XL', 'Kids'] as const;
-
-function slugify(value: string): string {
-  return value
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
-}
 
 interface AdminProductFormProps {
   mode: 'create' | 'edit';

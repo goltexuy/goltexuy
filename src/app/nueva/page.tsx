@@ -1,10 +1,5 @@
-import React from 'react';
-import { NuevaHomeView } from '@/components/nueva/NuevaHomeView';
-import { getActiveProducts } from '@/lib/products';
+import { redirect } from 'next/navigation';
 
-export const dynamic = 'force-dynamic';
-
-export default async function NuevaPage() {
-  const products = await getActiveProducts();
-  return <NuevaHomeView products={products} />;
+export default function NuevaPage() {
+  redirect('/');
 }

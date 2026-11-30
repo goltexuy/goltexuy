@@ -31,7 +31,7 @@ export function Header() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const router = useRouter();
-  const { totalItemCount, favorites, setIsCartOpen, setIsFavoritesOpen, setIsAccountOpen } =
+  const { isHydrated, totalItemCount, favorites, setIsCartOpen, setIsFavoritesOpen, setIsAccountOpen } =
     useStore();
   const [searchValue, setSearchValue] = useState('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -137,7 +137,7 @@ export function Header() {
           >
             <Heart className="w-[22px] h-[22px] transition-transform group-hover:scale-110" />
             <span className="absolute -top-0.5 -right-0.5 bg-surface-container text-primary-container text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center tabular-nums shadow-sm">
-              {favorites.length}
+              {isHydrated ? favorites.length : 0}
             </span>
           </button>
 
@@ -150,7 +150,7 @@ export function Header() {
           >
             <ShoppingBag className="w-[22px] h-[22px] transition-transform group-hover:scale-110" />
             <span className="absolute -top-0.5 -right-0.5 bg-primary-container text-on-primary-container text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center tabular-nums shadow-md">
-              {totalItemCount}
+              {isHydrated ? totalItemCount : 0}
             </span>
           </button>
 

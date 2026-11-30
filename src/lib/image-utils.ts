@@ -1,3 +1,9 @@
+export const PLACEHOLDER_IMAGE_SRC = '/images/jersey-placeholder.svg';
+
+export function isPlaceholderImage(src: string): boolean {
+  return !src || !src.trim() || src.trim() === PLACEHOLDER_IMAGE_SRC;
+}
+
 const CONFIGURED_IMAGE_HOSTS = new Set([
   'picsum.photos',
   'lh3.googleusercontent.com',

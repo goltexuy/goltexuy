@@ -1,5 +1,9 @@
+import { revalidatePath } from "next/cache";
 import { Prisma } from "@/generated/prisma/client";
 import { prisma } from "@/lib/prisma";
+import { slugifyText } from "@/lib/text-utils";
+
+export { slugifyText };
 
 export interface AdminProductImageDTO {
   id: string;
@@ -200,16 +204,6 @@ function serializeAdminProduct(row: SelectedAdminProduct): AdminProductDTO {
       createdAt: img.createdAt.toISOString(),
     })),
   };
-}
-
-export function slugifyText(value: string): string {
-  return value
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
 }
 
 function normalizeProductInput(input: AdminProductInput) {
@@ -495,4 +489,136 @@ export function getAdminErrorResponse(err: unknown): {
   }
   console.error("Admin API error:", err);
   return { message: "Error interno del servidor.", status: 500 };
+}
+
+const MAX_IMAGE_FILE_SIZE_BYTES = 4 * 1024 * 1024; // 4 MB
+
+/** Revalidates all storefront and admin routes affected by catalog mutations. */
+export function revalidateCatalogPaths(slug?: string | null): void {
+  revalidatePath("/", "layout");
+  revalidatePath("/");
+  revalidatePath("/catalogo");
+  revalidatePath("/admin");
+  if (slug) revalidatePath(`/producto/${slug}`);
+}
+
+/** Validates, persists, and sets cover invariants for an uploaded product image. */
+export async function uploadAdminProductImage(params: {
+  productUid: string;
+  fileName: string;
+  mimeType: string;
+  sizeBytes: number;
+  buffer: Buffer;
+  isCover?: boolean;
+}): Promise<AdminProductImageDTO> {
+  if (!params.mimeType.startsWith("image/")) {
+    throw new AdminValidationError("El archivo debe ser una imagen válida.", 400);
+  }
+  if (params.sizeBytes > MAX_IMAGE_FILE_SIZE_BYTES) {
+    throw new AdminValidationError("La imagen no puede superar los 4 MB.", 400);
+  }
+  if (!params.productUid.trim()) {
+    throw new AdminValidationError(
+      "Se requiere productUid para asociar la imagen.",
+      400
+    );
+  }
+
+  const created = await prisma.$transaction(
+    async (tx) => {
+      const existingCount = await tx.productImage.count({
+        where: { productId: params.productUid },
+      });
+
+      const shouldBeCover = Boolean(params.isCover) || existingCount === 0;
+      if (shouldBeCover) {
+        await tx.productImage.updateMany({
+          where: { productId: params.productUid },
+          data: { isCover: false },
+        });
+      }
+
+      const tempUrl = `/api/images/pending-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+      const img = await tx.productImage.create({
+        data: {
+          productId: params.productUid,
+          url: tempUrl,
+          fileName: params.fileName,
+          mimeType: params.mimeType,
+          sizeBytes: params.sizeBytes,
+          data: new Uint8Array(params.buffer),
+          position: existingCount,
+          isCover: shouldBeCover,
+        },
+        select: { id: true },
+      });
+
+      const finalUrl = `/api/images/${img.id}?v=${params.sizeBytes}`;
+      const updatedImg = await tx.productImage.update({
+        where: { id: img.id },
+        data: { url: finalUrl },
+        select: {
+          id: true,
+          productId: true,
+          url: true,
+          fileName: true,
+          mimeType: true,
+          sizeBytes: true,
+          position: true,
+          isCover: true,
+          createdAt: true,
+        },
+      });
+
+      if (shouldBeCover) {
+        await tx.product.update({
+          where: { uid: params.productUid },
+          data: { image_link: finalUrl },
+        });
+      }
+
+      return updatedImg;
+    },
+    { maxWait: 15_000, timeout: 30_000 }
+  );
+
+  revalidateCatalogPaths();
+
+  return {
+    ...created,
+    createdAt: created.createdAt.toISOString(),
+  };
+}
+
+export type PublicProductImageResult =
+  | { kind: "binary"; data: Uint8Array; mimeType: string }
+  | { kind: "redirect"; url: string }
+  | { kind: "placeholder" };
+
+/** Resolves a stored product image by ID into binary data, external URL, or placeholder. */
+export async function getPublicProductImage(
+  id: string
+): Promise<PublicProductImageResult> {
+  const image = await prisma.productImage.findUnique({
+    where: { id },
+    select: {
+      data: true,
+      mimeType: true,
+      url: true,
+    },
+  });
+
+  if (image?.data) {
+    return {
+      kind: "binary",
+      data: image.data,
+      mimeType: image.mimeType || "image/webp",
+    };
+  }
+
+  if (image?.url && /^https?:\/\//i.test(image.url)) {
+    return { kind: "redirect", url: image.url };
+  }
+
+  return { kind: "placeholder" };
 }

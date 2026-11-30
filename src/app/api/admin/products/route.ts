@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
-import { revalidatePath } from "next/cache";
 import {
   createAdminProduct,
   getAdminErrorResponse,
   getAdminProducts,
+  revalidateCatalogPaths,
 } from "@/lib/admin-products";
 
 export async function GET() {
@@ -20,12 +20,7 @@ export async function POST(request: Request) {
   try {
     const body = await request.json();
     const product = await createAdminProduct(body);
-
-    revalidatePath("/", "layout");
-    revalidatePath("/");
-    revalidatePath("/catalogo");
-    revalidatePath("/admin");
-    if (product.slug) revalidatePath(`/producto/${product.slug}`);
+    revalidateCatalogPaths(product.slug);
 
     return NextResponse.json({ product }, { status: 201 });
   } catch (err) {

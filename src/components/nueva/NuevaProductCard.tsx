@@ -10,7 +10,7 @@ import {
   formatUYU,
 } from '@/lib/catalog';
 import { useStore } from '@/context/StoreContext';
-import { NuevaJerseyImage } from './NuevaJerseyImage';
+import { JerseyImage } from '@/components/JerseyImage';
 
 interface NuevaProductCardProps {
   product: Product;
@@ -110,7 +110,7 @@ export function NuevaProductCard({ product }: NuevaProductCardProps) {
           onClick={() => recordRecentlyViewed(product.id)}
           className="w-full h-full flex items-center justify-center"
         >
-          <NuevaJerseyImage
+          <JerseyImage
             src={product.image}
             alt={product.shortName}
             fallbackTitle={product.shortName}

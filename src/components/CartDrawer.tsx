@@ -27,6 +27,7 @@ import {
   FREE_SHIPPING_THRESHOLD,
 } from '@/context/StoreContext';
 import { formatUYUShort } from '@/lib/catalog';
+import { isPlaceholderImage } from '@/lib/image-utils';
 import { JerseyImage } from './JerseyImage';
 
 export function CartDrawer() {
@@ -60,7 +61,7 @@ export function CartDrawer() {
 
   const cartProductIds = new Set(cartItems.map((item) => item.productId));
   const crossSellProducts = products
-    .filter((p) => !cartProductIds.has(p.id) && p.image !== '/images/jersey-placeholder.svg')
+    .filter((p) => !cartProductIds.has(p.id) && !isPlaceholderImage(p.image))
     .slice(0, 2);
 
   const goToCheckout = () => {

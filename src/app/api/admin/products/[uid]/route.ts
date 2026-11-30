@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
-import { revalidatePath } from "next/cache";
 import {
   deleteAdminProduct,
   getAdminErrorResponse,
   getAdminProductByUid,
+  revalidateCatalogPaths,
   updateAdminProduct,
 } from "@/lib/admin-products";
 
@@ -35,12 +35,7 @@ export async function PATCH(
     const { uid } = await params;
     const body = await request.json();
     const product = await updateAdminProduct(uid, body);
-
-    revalidatePath("/", "layout");
-    revalidatePath("/");
-    revalidatePath("/catalogo");
-    revalidatePath("/admin");
-    if (product.slug) revalidatePath(`/producto/${product.slug}`);
+    revalidateCatalogPaths(product.slug);
 
     return NextResponse.json({ product });
   } catch (err) {
@@ -56,12 +51,7 @@ export async function DELETE(
   try {
     const { uid } = await params;
     const deleted = await deleteAdminProduct(uid);
-
-    revalidatePath("/", "layout");
-    revalidatePath("/");
-    revalidatePath("/catalogo");
-    revalidatePath("/admin");
-    if (deleted.slug) revalidatePath(`/producto/${deleted.slug}`);
+    revalidateCatalogPaths(deleted.slug);
 
     return NextResponse.json({ ok: true });
   } catch (err) {

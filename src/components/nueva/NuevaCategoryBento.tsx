@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { motion } from 'motion/react';
 import { ChevronRight } from 'lucide-react';
 import { CATEGORY_BENTO } from '@/lib/catalog';
-import { NuevaJerseyImage } from './NuevaJerseyImage';
+import { JerseyImage } from '@/components/JerseyImage';
 
 const EASE_CURVE = [0.22, 1, 0.36, 1] as const;
 
@@ -44,7 +44,7 @@ export function NuevaCategoryBento() {
                   }`}
                 >
                   <div className="absolute inset-0 overflow-hidden">
-                    <NuevaJerseyImage
+                    <JerseyImage
                       src={cat.image}
                       alt=""
                       fallbackTitle={cat.title}

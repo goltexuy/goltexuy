@@ -1,85 +1,30 @@
 'use client';
 
-import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
-import { JerseySize, Product } from '@/lib/catalog';
-
-export interface CartCustomization {
-  dorsalEnabled: boolean;
-  playerName: string;
-  playerNumber: string;
-  copaPatch: boolean;
-}
-
-export interface CartItem {
-  cartItemId: string;
-  productId: string;
-  slug: string;
-  name: string;
-  clubLabel: string;
-  badgeLabel: string;
-  badgeVariant: 'celeste' | 'gold' | 'sale' | 'dark';
-  image: string;
-  version: 'Match Pro' | 'Fan Edition' | 'Retro Histórica' | 'Oficial';
-  size: JerseySize;
-  unitBasePrice: number;
-  originalPrice?: number;
-  customization?: CartCustomization;
-  quantity: number;
-}
-
-export type ShippingMethodId = 'dac' | 'pickup' | 'correo';
-
-export const SHIPPING_METHODS: Record<
+import React, { createContext, useContext, useEffect, useState, useCallback, useMemo } from 'react';
+import { Product } from '@/lib/catalog';
+import {
+  AddToCartPayload,
+  CartCustomization,
+  CartItem,
+  DORSAL_PRICE,
+  FREE_SHIPPING_THRESHOLD,
+  PATCH_PRICE,
+  SHIPPING_METHODS,
   ShippingMethodId,
-  { id: ShippingMethodId; label: string; badge?: string; description: string; price: number }
-> = {
-  dac: {
-    id: 'dac',
-    label: 'Envío por Agencia (DAC / Mirtrans)',
-    badge: '19 Deptos',
-    description:
-      'Despachos a Montevideo e Interior con número de seguimiento y comprobante apenas sale el paquete.',
-    price: 220,
-  },
-  pickup: {
-    id: 'pickup',
-    label: 'Montevideo — Entrega / Retiro o Cadetería a coordinar',
-    badge: 'Montevideo',
-    description:
-      'Coordinamos retiro o envío por cadetería/agencia en Montevideo tras confirmar stock por WhatsApp.',
-    price: 0,
-  },
-  correo: {
-    id: 'correo',
-    label: 'Correo Uruguayo (Interior 19 departamentos)',
-    description:
-      'Despacho a todo el país con código de seguimiento y comprobante compartido por WhatsApp.',
-    price: 190,
-  },
+  addOrMergeCartItem,
+  calculateCartSummary,
+  getCustomizationExtra,
+  updateCartItemQuantity,
+} from '@/lib/cart';
+
+export type { CartCustomization, CartItem, ShippingMethodId };
+export {
+  SHIPPING_METHODS,
+  FREE_SHIPPING_THRESHOLD,
+  DORSAL_PRICE,
+  PATCH_PRICE,
+  getCustomizationExtra,
 };
-
-export const FREE_SHIPPING_THRESHOLD = 8290;
-export const DORSAL_PRICE = 450;
-export const PATCH_PRICE = 250;
-
-const INITIAL_CART: CartItem[] = [];
-
-const INITIAL_FAVORITES: string[] = [];
-
-export function getCustomizationExtra(c?: CartCustomization): number {
-  if (!c) return 0;
-  return (c.dorsalEnabled ? DORSAL_PRICE : 0) + (c.copaPatch ? PATCH_PRICE : 0);
-}
-
-interface AddToCartPayload {
-  productId: string;
-  size: JerseySize;
-  version?: 'Match Pro' | 'Fan Edition' | 'Retro Histórica' | 'Oficial';
-  unitBasePrice?: number;
-  customization?: CartCustomization;
-  quantity?: number;
-  openDrawer?: boolean;
-}
 
 interface StoreContextValue {
   products: Product[];
@@ -95,6 +40,7 @@ interface StoreContextValue {
   department: string;
   locality: string;
   toastMessage: string | null;
+  isHydrated: boolean;
   totalItemCount: number;
   productsSubtotal: number;
   customizationTotal: number;
@@ -135,9 +81,9 @@ export function StoreProvider({
   initialProducts?: Product[];
 }) {
   const products = initialProducts;
-  const [cartItems, setCartItems] = useState<CartItem[]>(INITIAL_CART);
+  const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [savedItems, setSavedItems] = useState<CartItem[]>([]);
-  const [favorites, setFavorites] = useState<string[]>(INITIAL_FAVORITES);
+  const [favorites, setFavorites] = useState<string[]>([]);
   const [recentlyViewed, setRecentlyViewed] = useState<string[]>([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isFavoritesOpen, setIsFavoritesOpen] = useState(false);
@@ -244,51 +190,15 @@ export function StoreProvider({
       const product = products.find((p) => p.id === productId || p.slug === productId);
       if (!product) return;
 
-      const resolvedVersion =
-        version ??
-        (product.edition === 'Retro Histórica'
-          ? 'Retro Histórica'
-          : product.edition === 'Match Pro'
-            ? 'Match Pro'
-            : product.edition === 'Fan Edition'
-              ? 'Fan Edition'
-              : 'Oficial');
-
-      const resolvedPrice = unitBasePrice ?? product.priceUYU;
-      const customKey = customization
-        ? `${customization.dorsalEnabled ? `${customization.playerName}-${customization.playerNumber}` : 'nodorsal'}-${customization.copaPatch ? 'patch' : 'nopatch'}`
-        : 'plain';
-      const cartItemId = `${product.id}__${size}__${resolvedVersion}__${customKey}`;
-
-      setCartItems((prev) => {
-        const existing = prev.find((item) => item.cartItemId === cartItemId);
-        if (existing) {
-          return prev.map((item) =>
-            item.cartItemId === cartItemId
-              ? { ...item, quantity: Math.min(10, item.quantity + quantity) }
-              : item
-          );
-        }
-        return [
-          ...prev,
-          {
-            cartItemId,
-            productId: product.id,
-            slug: product.slug,
-            name: product.shortName,
-            clubLabel: `${product.club} • ${product.edition === 'Retro Histórica' ? 'Leyendas' : 'Oficial'}`,
-            badgeLabel: product.badge?.text ?? resolvedVersion,
-            badgeVariant: product.badge?.variant ?? 'celeste',
-            image: product.image,
-            version: resolvedVersion,
-            size,
-            unitBasePrice: resolvedPrice,
-            originalPrice: product.originalPriceUYU,
-            customization,
-            quantity,
-          },
-        ];
-      });
+      setCartItems((prev) =>
+        addOrMergeCartItem(prev, product, {
+          size,
+          version,
+          unitBasePrice,
+          customization,
+          quantity,
+        })
+      );
 
       showToast(`${product.shortName} (Talle ${size}) agregada al carrito`);
       if (openDrawer) setIsCartOpen(true);
@@ -297,15 +207,7 @@ export function StoreProvider({
   );
 
   const updateQuantity = useCallback((cartItemId: string, delta: number) => {
-    setCartItems((prev) =>
-      prev
-        .map((item) =>
-          item.cartItemId === cartItemId
-            ? { ...item, quantity: Math.max(0, Math.min(10, item.quantity + delta)) }
-            : item
-        )
-        .filter((item) => item.quantity > 0)
-    );
+    setCartItems((prev) => updateCartItemQuantity(prev, cartItemId, delta));
   }, []);
 
   const removeCartItem = useCallback(
@@ -313,7 +215,7 @@ export function StoreProvider({
       setCartItems((prev) => prev.filter((item) => item.cartItemId !== cartItemId));
       showToast('Prenda eliminada del carrito');
     },
-    [products, showToast]
+    [showToast]
   );
 
   const saveForLater = useCallback(
@@ -329,7 +231,7 @@ export function StoreProvider({
       });
       showToast('Guardado para después');
     },
-    [products, showToast]
+    [showToast]
   );
 
   const moveSavedToCart = useCallback(
@@ -345,7 +247,7 @@ export function StoreProvider({
       });
       showToast('Movido de nuevo al carrito');
     },
-    [products, showToast]
+    [showToast]
   );
 
   const updateCartItemCustomization = useCallback(
@@ -355,7 +257,7 @@ export function StoreProvider({
       );
       showToast('Estampado actualizado');
     },
-    [products, showToast]
+    [showToast]
   );
 
   const clearCart = useCallback(() => {
@@ -372,7 +274,7 @@ export function StoreProvider({
         return next;
       });
     },
-    [products, showToast]
+    [showToast]
   );
 
   const recordRecentlyViewed = useCallback((productId: string) => {
@@ -398,24 +300,18 @@ export function StoreProvider({
     showToast('Historial de vistos recientemente borrado');
   }, [showToast]);
 
-  const totalItemCount = cartItems.reduce((acc, item) => acc + item.quantity, 0);
-  const productsSubtotal = cartItems.reduce(
-    (acc, item) => acc + item.unitBasePrice * item.quantity,
-    0
+  const {
+    totalItemCount,
+    productsSubtotal,
+    customizationTotal,
+    shippingCost,
+    grandTotal,
+    remainingForFreeShipping,
+    freeShippingProgress,
+  } = useMemo(
+    () => calculateCartSummary(cartItems, shippingMethod),
+    [cartItems, shippingMethod]
   );
-  const customizationTotal = cartItems.reduce(
-    (acc, item) => acc + getCustomizationExtra(item.customization) * item.quantity,
-    0
-  );
-  const subtotalWithCustom = productsSubtotal + customizationTotal;
-  const remainingForFreeShipping = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotalWithCustom);
-  const freeShippingProgress = Math.min(
-    100,
-    Math.round((subtotalWithCustom / FREE_SHIPPING_THRESHOLD) * 100)
-  );
-  const rawShipping =
-    cartItems.length === 0 ? 0 : remainingForFreeShipping === 0 ? 0 : SHIPPING_METHODS[shippingMethod].price;
-  const grandTotal = Math.max(0, subtotalWithCustom + rawShipping);
 
   return (
     <StoreContext.Provider
@@ -433,10 +329,11 @@ export function StoreProvider({
         department,
         locality,
         toastMessage,
+        isHydrated: hydrated,
         totalItemCount,
         productsSubtotal,
         customizationTotal,
-        shippingCost: rawShipping,
+        shippingCost,
         grandTotal,
         remainingForFreeShipping,
         freeShippingProgress,

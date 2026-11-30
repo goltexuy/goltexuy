@@ -7,6 +7,7 @@ import type {
   ProductGalleryItem,
 } from "@/lib/catalog";
 import { prisma } from "@/lib/prisma";
+import { PLACEHOLDER_IMAGE_SRC } from "@/lib/image-utils";
 
 const VALID_SIZES = new Set<JerseySize>([
   "S",
@@ -20,7 +21,7 @@ const VALID_SIZES = new Set<JerseySize>([
 
 const DEFAULT_SIZES: JerseySize[] = ["M", "L", "XL"];
 const DEFAULT_FALLBACK_PRICE_UYU = 2200;
-const DEFAULT_FALLBACK_IMAGE = "/images/jersey-placeholder.svg";
+const DEFAULT_FALLBACK_IMAGE = PLACEHOLDER_IMAGE_SRC;
 
 const URUGUAY_CLUB_KEYWORDS = [
   "peñarol",
