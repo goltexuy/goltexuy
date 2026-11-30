@@ -26,14 +26,14 @@ export function NuevaJerseyImage({
   if (failed || !src) {
     return (
       <div
-        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#0f1f33] via-[#081423] to-[#030f1d] text-center p-4 ${className}`}
+        className={`flex flex-col items-center justify-center bg-gradient-to-br from-pitch-card via-surface-container-low to-pitch-deep text-center p-4 ${className}`}
         role="img"
         aria-label={alt}
       >
         <div className="w-14 h-14 rounded-full bg-primary-container/15 border border-primary-container/30 flex items-center justify-center mb-2">
           <Shield className="w-7 h-7 text-primary-container" />
         </div>
-        <span className="font-display text-sm uppercase tracking-wider text-text-primary line-clamp-2">
+        <span className="font-display text-sm text-text-primary line-clamp-2">
           {fallbackTitle || alt}
         </span>
       </div>
