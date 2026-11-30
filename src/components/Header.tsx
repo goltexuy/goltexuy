@@ -64,7 +64,7 @@ export function Header() {
         <div className="max-w-[1360px] mx-auto flex items-center justify-center gap-2 font-sans text-[11px] font-bold tracking-[0.08em] text-primary uppercase">
           <Truck className="w-3.5 h-3.5 text-primary-container shrink-0" />
           <span className="truncate">
-            Envíos a todo Uruguay • 3 cuotas sin interés • Camisetas oficiales y retro
+            Transferencia, Mercado Pago y Efectivo • Envíos a los 19 departamentos • Confirmación por WhatsApp
           </span>
           <BadgeCheck className="w-3.5 h-3.5 text-primary-container shrink-0" />
         </div>

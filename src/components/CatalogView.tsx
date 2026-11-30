@@ -267,9 +267,9 @@ function CatalogViewInner({
               </div>
               <div className="px-4 py-1.5 bg-pitch-card rounded text-center">
                 <div className="font-display text-[22px] font-bold text-gold-edition tabular-nums">
-                  3 CUOTAS
+                  19 DEPTOS
                 </div>
-                <div className="text-[10px] font-bold text-text-muted uppercase">Sin Interés</div>
+                <div className="text-[10px] font-bold text-text-secondary uppercase">Todo el país</div>
               </div>
               <div className="px-4 py-1.5 bg-pitch-card rounded text-center">
                 <div className="font-display text-[22px] font-bold text-primary tabular-nums">
@@ -870,9 +870,9 @@ function CatalogViewInner({
             <div className="bg-pitch-card p-4 rounded-lg flex flex-col items-center justify-center text-center gap-1 hover:bg-surface-container-high transition-colors">
               <Truck className="w-7 h-7 text-primary-container" />
               <span className="font-display text-[19px] uppercase text-text-primary font-semibold">
-                DAC Agencia
+                DAC &amp; Mirtrans
               </span>
-              <span className="text-[11px] text-text-muted">Entrega 24/48hs Interior</span>
+              <span className="text-[11px] text-text-secondary">Interior 19 departamentos</span>
             </div>
 
             <div className="bg-pitch-card p-4 rounded-lg flex flex-col items-center justify-center text-center gap-1 hover:bg-surface-container-high transition-colors">
@@ -880,23 +880,23 @@ function CatalogViewInner({
               <span className="font-display text-[19px] uppercase text-text-primary font-semibold">
                 Correo Uruguayo
               </span>
-              <span className="text-[11px] text-text-muted">A domicilio en todo el país</span>
+              <span className="text-[11px] text-text-secondary">Seguimiento al despachar</span>
             </div>
 
             <div className="bg-pitch-card p-4 rounded-lg flex flex-col items-center justify-center text-center gap-1 hover:bg-surface-container-high transition-colors">
               <Store className="w-7 h-7 text-gold-edition" />
               <span className="font-display text-[19px] uppercase text-text-primary font-semibold">
-                Abitab
+                Montevideo
               </span>
-              <span className="text-[11px] text-text-muted">Giro y cobranza local</span>
+              <span className="text-[11px] text-text-secondary">Retiro o cadetería a coordinar</span>
             </div>
 
             <div className="bg-pitch-card p-4 rounded-lg flex flex-col items-center justify-center text-center gap-1 hover:bg-surface-container-high transition-colors">
-              <Wallet className="w-7 h-7 text-sale-badge" />
+              <CreditCard className="w-7 h-7 text-primary" />
               <span className="font-display text-[19px] uppercase text-text-primary font-semibold">
-                Redpagos
+                Transferencia
               </span>
-              <span className="text-[11px] text-text-muted">Efectivo en sucursales</span>
+              <span className="text-[11px] text-text-secondary">Bancaria tras confirmar stock</span>
             </div>
 
             <div className="bg-pitch-card p-4 rounded-lg flex flex-col items-center justify-center text-center gap-1 hover:bg-surface-container-high transition-colors">
@@ -904,15 +904,15 @@ function CatalogViewInner({
               <span className="font-display text-[19px] uppercase text-text-primary font-semibold">
                 Mercado Pago
               </span>
-              <span className="text-[11px] text-text-muted">Hasta 12 cuotas protegidas</span>
+              <span className="text-[11px] text-text-secondary">Link coordinado por WhatsApp</span>
             </div>
 
             <div className="bg-pitch-card p-4 rounded-lg flex flex-col items-center justify-center text-center gap-1 hover:bg-surface-container-high transition-colors">
-              <CreditCard className="w-7 h-7 text-primary" />
+              <Wallet className="w-7 h-7 text-gold-edition" />
               <span className="font-display text-[19px] uppercase text-text-primary font-semibold">
-                OCA &amp; Bancos
+                Efectivo
               </span>
-              <span className="text-[11px] text-text-muted">3 a 6 pagos sin recargo</span>
+              <span className="text-[11px] text-text-secondary">A coordinar según entrega</span>
             </div>
           </div>
         </div>

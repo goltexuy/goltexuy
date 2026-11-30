@@ -6,7 +6,14 @@ import { Truck, CreditCard, ShieldCheck, MessageCircle } from 'lucide-react';
 import { useStore } from '@/context/StoreContext';
 import { GoltexLogo } from './GoltexLogo';
 
-const PAYMENT_BADGES = ['Mercado Pago', 'OCA', 'VISA', 'Mastercard', 'Abitab', 'RedPagos'];
+const PAYMENT_BADGES = [
+  'Transferencia bancaria',
+  'Mercado Pago',
+  'Efectivo a coordinar',
+  'DAC',
+  'Mirtrans',
+  'Correo Uruguayo',
+];
 
 export function Footer() {
   const { showToast } = useStore();
@@ -22,10 +29,10 @@ export function Footer() {
             </div>
             <div>
               <h4 className="font-display text-[20px] uppercase text-text-primary font-semibold leading-tight">
-                Envíos en Uruguay
+                Montevideo e Interior
               </h4>
               <p className="text-[13px] text-text-secondary leading-snug">
-                Despachos diarios por DAC y Mirtrans a Montevideo y todo el interior.
+                Retiro o cadetería en Montevideo; envíos a los 19 departamentos por DAC, Mirtrans y Correo Uruguayo.
               </p>
             </div>
           </div>
@@ -36,10 +43,10 @@ export function Footer() {
             </div>
             <div>
               <h4 className="font-display text-[20px] uppercase text-text-primary font-semibold leading-tight">
-                Pagos Seguros
+                Medios de Pago Flexibles
               </h4>
               <p className="text-[13px] text-text-secondary leading-snug">
-                Hasta 12 cuotas con Mercado Pago, tarjetas locales, Abitab y RedPagos.
+                Transferencia bancaria, Mercado Pago o Efectivo (a coordinar según entrega).
               </p>
             </div>
           </div>
@@ -50,10 +57,10 @@ export function Footer() {
             </div>
             <div>
               <h4 className="font-display text-[20px] uppercase text-text-primary font-semibold leading-tight">
-                Garantía Goltex
+                Confirmación por WhatsApp
               </h4>
               <p className="text-[13px] text-text-secondary leading-snug">
-                Indumentaria deportiva garantizada con cambio de talle simple y rápido.
+                Primero confirmamos stock, talle y promociones vigentes; luego coordinamos el pago y envío.
               </p>
             </div>
           </div>
@@ -196,10 +203,10 @@ export function Footer() {
 
         <div>
           <h5 className="font-display text-[20px] uppercase text-text-primary font-semibold mb-4">
-            Medios de Pago en Uruguay
+            Medios de Pago y Agencias
           </h5>
           <p className="text-[13px] text-text-secondary mb-3">
-            Operamos con pasarelas de pago cifradas para todo el territorio uruguayo.
+            Primero confirmamos stock y talle por WhatsApp; luego coordinamos el pago y el despacho con seguimiento.
           </p>
           <div className="flex flex-wrap gap-1.5 mb-4">
             {PAYMENT_BADGES.map((badge) => (

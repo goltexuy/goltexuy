@@ -12,7 +12,6 @@ import {
   Minus,
   Plus,
   PlusCircle,
-  Ticket,
   Gift,
   Info,
   Lock,
@@ -27,7 +26,7 @@ import {
   getCustomizationExtra,
   FREE_SHIPPING_THRESHOLD,
 } from '@/context/StoreContext';
-import { formatUYUShort, getInstallmentUYU } from '@/lib/catalog';
+import { formatUYUShort } from '@/lib/catalog';
 import { JerseyImage } from './JerseyImage';
 
 export function CartDrawer() {
@@ -41,18 +40,12 @@ export function CartDrawer() {
     productsSubtotal,
     customizationTotal,
     shippingCost,
-    discountAmount,
     grandTotal,
     remainingForFreeShipping,
     freeShippingProgress,
     updateQuantity,
     removeCartItem,
     addToCart,
-    couponCode,
-    setCouponCode,
-    appliedCoupon,
-    applyCoupon,
-    removeCoupon,
     isGiftWrap,
     setIsGiftWrap,
   } = useStore();
@@ -308,10 +301,7 @@ export function CartDrawer() {
                             <div className="text-right">
                               <div className="font-display text-[22px] leading-none text-primary-container font-bold tabular-nums">
                                 {formatUYUShort(lineTotal)}{' '}
-                                <span className="text-[11px] font-sans text-text-muted">UYU</span>
-                              </div>
-                              <div className="text-[11px] text-text-secondary tabular-nums mt-0.5">
-                                3x {formatUYUShort(getInstallmentUYU(lineTotal))} s/interés
+                                <span className="text-[11px] font-sans text-text-secondary">UYU</span>
                               </div>
                             </div>
                           </div>
@@ -380,43 +370,8 @@ export function CartDrawer() {
                 </div>
               </div>
 
-              {/* Coupon & Gift Option */}
+              {/* Gift Option */}
               <div className="space-y-3">
-                <form
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    applyCoupon();
-                  }}
-                  className="flex gap-2"
-                >
-                  <div className="relative flex-1">
-                    <input
-                      type="text"
-                      value={couponCode}
-                      onChange={(e) => setCouponCode(e.target.value)}
-                      placeholder="Código de descuento (ej. GOLTEX10)"
-                      className="w-full bg-surface-container-low text-text-primary placeholder:text-text-muted text-[13px] px-3 py-2 rounded-lg pl-9 focus:outline-none focus:ring-1 focus:ring-primary-container uppercase"
-                    />
-                    <Ticket className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-text-muted" />
-                  </div>
-                  {appliedCoupon ? (
-                    <button
-                      type="button"
-                      onClick={removeCoupon}
-                      className="px-3.5 py-2 rounded-lg bg-surface-container-highest hover:bg-sale-badge/20 hover:text-sale-badge text-text-primary text-[11px] font-bold uppercase tracking-wider transition-colors"
-                    >
-                      Quitar
-                    </button>
-                  ) : (
-                    <button
-                      type="submit"
-                      className="px-4 py-2 rounded-lg bg-surface-container-highest hover:bg-surface-container-high text-text-primary text-[11px] font-bold uppercase tracking-wider transition-colors"
-                    >
-                      Aplicar
-                    </button>
-                  )}
-                </form>
-
                 <label className="flex items-start gap-2.5 cursor-pointer bg-surface-container/60 p-3 rounded-lg hover:bg-surface-container transition-colors">
                   <input
                     type="checkbox"
@@ -472,14 +427,6 @@ export function CartDrawer() {
                       : `${formatUYUShort(shippingCost)} UYU`}
                   </span>
                 </div>
-                {discountAmount > 0 && (
-                  <div className="flex justify-between text-primary-container">
-                    <span>Cupón ({appliedCoupon})</span>
-                    <span className="font-semibold tabular-nums">
-                      -{formatUYUShort(discountAmount)} UYU
-                    </span>
-                  </div>
-                )}
 
                 <div className="pt-2 flex items-baseline justify-between border-t border-border-subtle/40">
                   <div>
@@ -495,9 +442,8 @@ export function CartDrawer() {
                       {formatUYUShort(grandTotal)}{' '}
                       <span className="text-[18px] text-text-primary">UYU</span>
                     </div>
-                    <div className="text-[11px] text-text-secondary mt-0.5 tabular-nums">
-                      o <strong>3 cuotas de {formatUYUShort(getInstallmentUYU(grandTotal))}</strong>{' '}
-                      sin interés
+                    <div className="text-[11px] text-text-secondary mt-0.5">
+                      Transferencia, Mercado Pago o Efectivo
                     </div>
                   </div>
                 </div>
@@ -535,8 +481,8 @@ export function CartDrawer() {
                     <RefreshCw className="w-3 h-3 text-primary-container" /> 30 Días para Cambios
                   </span>
                 </div>
-                <div className="flex flex-wrap items-center justify-center gap-1 opacity-85">
-                  {['DAC', 'MIRTRANS', 'MERCADO PAGO', 'OCA', 'VISA', 'MASTERCARD', 'ABITAB', 'REDPAGOS'].map(
+                <div className="flex flex-wrap items-center justify-center gap-1 opacity-90">
+                  {['TRANSFERENCIA', 'MERCADO PAGO', 'EFECTIVO', 'DAC', 'MIRTRANS', 'CORREO URUGUAYO'].map(
                     (b) => (
                       <span
                         key={b}

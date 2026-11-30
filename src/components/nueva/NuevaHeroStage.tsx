@@ -100,7 +100,7 @@ export function NuevaHeroStage({ showcaseProducts }: NuevaHeroStageProps) {
               <div className="flex items-center gap-2.5 p-3 rounded-xl bg-surface-container-low border border-border-subtle/50">
                 <Truck className="w-4 h-4 text-primary-container shrink-0" aria-hidden="true" />
                 <span className="text-[12px] font-medium text-text-secondary leading-tight">
-                  Envíos 24–48hs a todo Uruguay
+                  Montevideo e Interior (19 deptos)
                 </span>
               </div>
               <div className="flex items-center gap-2.5 p-3 rounded-xl bg-surface-container-low border border-border-subtle/50">
@@ -112,13 +112,13 @@ export function NuevaHeroStage({ showcaseProducts }: NuevaHeroStageProps) {
               <div className="flex items-center gap-2.5 p-3 rounded-xl bg-surface-container-low border border-border-subtle/50">
                 <BadgeCheck className="w-4 h-4 text-primary-container shrink-0" aria-hidden="true" />
                 <span className="text-[12px] font-medium text-text-secondary leading-tight">
-                  3 cuotas sin interés
+                  Transferencia, Mercado Pago o Efectivo
                 </span>
               </div>
               <div className="flex items-center gap-2.5 p-3 rounded-xl bg-surface-container-low border border-border-subtle/50">
                 <RefreshCw className="w-4 h-4 text-primary-container shrink-0" aria-hidden="true" />
                 <span className="text-[12px] font-medium text-text-secondary leading-tight">
-                  Cambios gratis por 30 días
+                  Confirmación de stock por WhatsApp
                 </span>
               </div>
             </div>

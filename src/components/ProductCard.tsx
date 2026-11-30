@@ -8,7 +8,6 @@ import {
   JerseySize,
   formatUYU,
   formatUYUShort,
-  getInstallmentUYU,
 } from '@/lib/catalog';
 import { useStore } from '@/context/StoreContext';
 import { JerseyImage } from './JerseyImage';
@@ -151,9 +150,9 @@ export function ProductCard({
                   </span>
                 )}
               </div>
-              <p className="text-[12px] text-text-secondary flex items-center gap-1 tabular-nums">
+              <p className="text-[12px] text-text-secondary flex items-center gap-1">
                 <CreditCard className="w-3.5 h-3.5 text-primary-container" aria-hidden="true" />
-                3 cuotas de {formatUYUShort(getInstallmentUYU(product.priceUYU))} sin interés
+                Transferencia, Mercado Pago o Efectivo · Stock por WhatsApp
               </p>
             </div>
 
@@ -309,9 +308,9 @@ export function ProductCard({
                   </span>
                 )}
               </div>
-              <p className="text-[12px] text-text-secondary flex items-center gap-1 mt-0.5 tabular-nums">
+              <p className="text-[12px] text-text-secondary flex items-center gap-1 mt-0.5">
                 <CreditCard className="w-3.5 h-3.5 text-primary-container" aria-hidden="true" />
-                3 cuotas de {formatUYUShort(getInstallmentUYU(product.priceUYU))} sin interés
+                Transferencia, Mercado Pago o Efectivo
               </p>
             </div>
 
@@ -444,11 +443,8 @@ export function ProductCard({
                 </span>
               )}
             </div>
-            <p className="text-[12px] text-text-secondary tabular-nums">
-              3 cuotas sin interés de{' '}
-              <strong className="text-text-primary font-semibold">
-                {formatUYU(getInstallmentUYU(product.priceUYU))}
-              </strong>
+            <p className="text-[12px] text-text-secondary">
+              Transferencia, Mercado Pago o Efectivo · Stock por WhatsApp
             </p>
           </div>
 

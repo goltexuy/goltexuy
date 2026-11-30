@@ -409,14 +409,11 @@ export function ProductDetailView({
               <div className="flex items-start gap-2.5 text-text-secondary text-[13px] bg-surface-container-lowest/60 p-3 rounded-lg">
                 <CreditCard className="w-5 h-5 text-primary-container shrink-0 mt-0.5" />
                 <div>
-                  <p className="text-text-primary font-medium tabular-nums">
-                    Hasta{' '}
-                    <span className="text-primary font-bold">
-                      3 cuotas sin recargo de $ {getInstallmentUYU(totalPrice).toLocaleString('es-UY')}
-                    </span>
+                  <p className="text-text-primary font-medium">
+                    Transferencia bancaria, Mercado Pago o Efectivo (a coordinar)
                   </p>
-                  <p className="text-text-muted text-[12px]">
-                    Con OCA, VISA, Mastercard, Cabal o cuotas vía Mercado Pago.
+                  <p className="text-text-secondary text-[12px]">
+                    Primero confirmamos stock, talle y promociones vigentes por WhatsApp; recién después coordinamos el pago.
                   </p>
                 </div>
               </div>
@@ -718,7 +715,7 @@ export function ProductDetailView({
                   className="w-full bg-surface-container hover:bg-surface-container-high text-primary py-3 px-4 rounded-lg font-display text-[19px] uppercase tracking-wider font-bold flex items-center justify-center gap-2 transition-all"
                 >
                   <Zap className="w-5 h-5" />
-                  <span>COMPRAR AHORA CON MERCADO PAGO</span>
+                  <span>COMPRAR Y COORDINAR POR WHATSAPP</span>
                 </button>
               </div>
             </form>
@@ -752,10 +749,10 @@ export function ProductDetailView({
                       Destino: {shippingComputedDept}
                     </p>
                     <p className="text-primary font-bold">
-                      ¡Envío Express DAC disponible ($220 UYU o gratis superando $8.290)!
+                      Envíos a {shippingComputedDept} por DAC, Mirtrans o Correo Uruguayo (o cadetería/retiro en Montevideo).
                     </p>
-                    <p className="text-text-muted text-[12px]">
-                      Despacho en el día por DAC / Mirtrans con código de rastreo por WhatsApp.
+                    <p className="text-text-secondary text-[12px]">
+                      Compartimos el número de seguimiento / comprobante por WhatsApp apenas sale el paquete.
                     </p>
                   </div>
                 ) : (

@@ -8,7 +8,6 @@ import {
   Product,
   JerseySize,
   formatUYU,
-  getInstallmentUYU,
 } from '@/lib/catalog';
 import { useStore } from '@/context/StoreContext';
 import { NuevaJerseyImage } from './NuevaJerseyImage';
@@ -160,11 +159,8 @@ export function NuevaProductCard({ product }: NuevaProductCardProps) {
                 </span>
               )}
             </div>
-            <p className="text-[12px] text-text-secondary tabular-nums">
-              3 cuotas sin interés de{' '}
-              <strong className="text-text-primary font-semibold">
-                {formatUYU(getInstallmentUYU(product.priceUYU))}
-              </strong>
+            <p className="text-[12px] text-text-secondary">
+              Transferencia, Mercado Pago o Efectivo · Stock por WhatsApp
             </p>
           </div>
 

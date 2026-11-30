@@ -18,7 +18,7 @@ export function NuevaSocialProof({
   retroShowcase,
   recentlyViewedProducts,
 }: NuevaSocialProofProps) {
-  const { applyCoupon, clearRecentlyViewed } = useStore();
+  const { clearRecentlyViewed } = useStore();
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [newsletterSent, setNewsletterSent] = useState(false);
 
@@ -26,7 +26,6 @@ export function NuevaSocialProof({
     e.preventDefault();
     if (!newsletterEmail.trim()) return;
     setNewsletterSent(true);
-    applyCoupon('GOLTEX10');
   };
 
   return (
@@ -184,7 +183,7 @@ export function NuevaSocialProof({
               Sumate al Club Goltex
             </h2>
             <p className="text-[16px] text-text-secondary max-w-xl mb-7 leading-relaxed text-pretty">
-              Suscribite y recibí un 10% OFF en tu primera compra, lanzamientos retro y sorteos mensuales.
+              Suscribite para enterarte antes de nuevos ingresos, lanzamientos retro y promociones vigentes.
             </p>
 
             <form
@@ -207,7 +206,7 @@ export function NuevaSocialProof({
                 type="submit"
                 className="min-h-12 px-7 py-3 bg-primary-container text-pitch-deep font-display text-[19px] font-bold rounded-xl hover:bg-surface-tint transition-colors shrink-0"
               >
-                Quiero mi 10% OFF
+                Sumarme al Club
               </button>
             </form>
 
@@ -217,7 +216,7 @@ export function NuevaSocialProof({
                 aria-live="polite"
                 className="text-primary text-[13px] font-semibold mt-4 bg-primary-container/10 border border-primary-container/30 px-4 py-2 rounded-xl"
               >
-                Cupón <strong>GOLTEX10</strong> activado en tu bolsa (-$500 UYU).
+                ¡Listo! Ya sos parte del Club Goltex. Consultá promociones vigentes por WhatsApp.
               </div>
             )}
           </div>

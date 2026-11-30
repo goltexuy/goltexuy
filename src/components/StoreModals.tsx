@@ -190,7 +190,7 @@ export function StoreModals() {
                       Club Goltex • Mi Cuenta
                     </h3>
                     <p className="text-[12px] text-primary-container font-semibold mt-0.5">
-                      Beneficio Hincha VIP Activo (GOLTEX10)
+                      Atención preferencial y promos por WhatsApp
                     </p>
                   </div>
                 </div>
@@ -246,7 +246,7 @@ export function StoreModals() {
                 <Package className="w-5 h-5 text-gold-edition shrink-0" />
                 <div className="text-[12px]">
                   <p className="text-text-primary font-semibold">Último envío DAC #UY-84920</p>
-                  <p className="text-text-muted">Entregado en Montevideo • 10% OFF disponible</p>
+                  <p className="text-text-secondary">Entregado en Montevideo • Promos vigentes por WhatsApp</p>
                 </div>
               </div>
 

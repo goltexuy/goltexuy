@@ -744,7 +744,7 @@ export const HOME_REVIEWS: ReviewItem[] = [
     dateLabel: 'Compra verificada',
     title: 'Atención y financiación en cuotas',
     comment:
-      'Atención por WhatsApp de 10 puntos, me sacaron todas las dudas antes de pagar por Mercado Pago con OCA. La camiseta de Nacional titular es una joya. Repetiré seguro.',
+      'Atención por WhatsApp de 10 puntos, confirmaron el stock al toque y coordinamos el pago por Mercado Pago. La camiseta de Nacional titular es una joya. Repetiré seguro.',
     avatar:
       'https://lh3.googleusercontent.com/aida-public/AB6AXuBdfur8GW8fFgjVXYjZh6gq4V6qreoJdcvhWadKkDfFleRDuokWSTjRLNqLYmtwVZ4CAAJz71o5byGwb2dphfVMMEv-uMglwSJGdu07GhQwomwNm3kgneLcjMVAuUkpkenwXw0zEF6BZGLg2rAhNRyIOyvbLGH3B8U45mH2yjiKX4IJhriLatX3aK39aJZ4YquUH0FVZnG7ZEDEGZIp83js4FU-npeaiofQNgkL5g',
   },
@@ -769,7 +769,7 @@ export const PRODUCT_REVIEWS: ReviewItem[] = [
     dateLabel: 'Hace 1 semana',
     title: '"Retiré en Pocitos sin esperas"',
     comment:
-      'Compré online con tarjeta OCA en 3 cuotas y pasé por el pick up en Pocitos esa misma tarde. El escudo en relieve 3D con las 4 estrellas doradas es 100% auténtico. Muy recomendable la atención de Goltex.',
+      'Confirmé talle por WhatsApp, aboné por transferencia bancaria y coordinamos el retiro en Montevideo esa misma tarde. El escudo en relieve 3D con las 4 estrellas doradas es 100% auténtico.',
   },
   {
     id: 'prev-3',
@@ -779,7 +779,7 @@ export const PRODUCT_REVIEWS: ReviewItem[] = [
     dateLabel: 'Hace 2 semanas',
     title: '"Manto sagrado para alentar"',
     comment:
-      'Tenía dudas con el talle por ser corte Match Pro atleta, pero la guía de centímetros que tienen es exacta. En L me quedó perfecta. Pagado en cuotas sin interés por Mercado Pago. 10 puntos.',
+      'Tenía dudas con el talle por ser corte Match Pro atleta, pero me asesoraron por WhatsApp y en L me quedó perfecta. Me pasaron el seguimiento de DAC apenas salió el paquete. 10 puntos.',
   },
 ];
 

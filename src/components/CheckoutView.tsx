@@ -16,7 +16,6 @@ import {
   ArrowRight,
   ShoppingBag,
   Truck,
-  Tag,
   Receipt,
   HelpCircle,
   CheckCircle2,
@@ -36,8 +35,13 @@ import {
 import {
   URUGUAY_DEPARTMENTS,
   formatUYUShort,
-  getInstallmentUYU,
 } from '@/lib/catalog';
+import {
+  PAYMENT_METHODS,
+  PaymentMethodId,
+  WHATSAPP_FLOW_NOTE,
+  buildWhatsAppOrderUrl,
+} from '@/lib/commerce';
 import {
   useStore,
   SHIPPING_METHODS,
@@ -51,7 +55,6 @@ import {
 import { JerseyImage } from './JerseyImage';
 
 type CheckoutStep = 1 | 2 | 3 | 4;
-type PaymentMethodId = 'mercadopago' | 'tarjeta' | 'efectivo';
 
 const UPSELL_IDS = [
   'short-uruguay-2024',
@@ -64,8 +67,6 @@ export function CheckoutView() {
     products,
     cartItems,
     savedItems,
-    couponCode,
-    appliedCoupon,
     shippingMethod,
     department,
     locality,
@@ -73,13 +74,9 @@ export function CheckoutView() {
     productsSubtotal,
     customizationTotal,
     shippingCost,
-    discountAmount,
     grandTotal,
     remainingForFreeShipping,
     freeShippingProgress,
-    setCouponCode,
-    applyCoupon,
-    removeCoupon,
     setShippingMethod,
     setDepartment,
     setLocality,
@@ -111,12 +108,8 @@ export function CheckoutView() {
   const [docCi, setDocCi] = useState('4.582.910-3');
   const [orderNotes, setOrderNotes] = useState('');
 
-  // Step 3: Payment form state
-  const [paymentMethod, setPaymentMethod] = useState<PaymentMethodId>('mercadopago');
-  const [installments, setInstallments] = useState<1 | 3 | 6 | 12>(3);
-  const [cardNumber, setCardNumber] = useState('4532 •••• •••• 8841');
-  const [cardExpiry, setCardExpiry] = useState('08/28');
-  const [cardCvv, setCardCvv] = useState('312');
+  // Step 3: Payment coordination state
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethodId>('transferencia');
 
   // Step 4: Confirmed order snapshot
   const [confirmedOrder, setConfirmedOrder] = useState<{
@@ -128,6 +121,7 @@ export function CheckoutView() {
     methodLabel: string;
     buyerName: string;
     buyerEmail: string;
+    whatsappUrl: string;
   } | null>(null);
 
   // Stock countdown timer
@@ -189,12 +183,24 @@ export function CheckoutView() {
       return;
     }
     const randomCode = `GLTX-2025-${Math.floor(1000 + Math.random() * 9000)}`;
-    const paymentLabel =
-      paymentMethod === 'mercadopago'
-        ? `Mercado Pago (${installments} cuota${installments > 1 ? 's' : ''})`
-        : paymentMethod === 'tarjeta'
-          ? `Tarjeta OCA / VISA / Master (${installments} cuota${installments > 1 ? 's' : ''})`
-          : 'Abitab / RedPagos en Efectivo';
+    const paymentLabel = PAYMENT_METHODS[paymentMethod].label;
+    const methodLabel = SHIPPING_METHODS[shippingMethod].label;
+    const itemsSummary = cartItems.map((item) => {
+      const customText = item.customization?.dorsalEnabled
+        ? ` (Dorsal: ${item.customization.playerName} #${item.customization.playerNumber})`
+        : '';
+      return `${item.quantity}x ${item.name} - Talle ${item.size}${customText}`;
+    });
+    const whatsappUrl = buildWhatsAppOrderUrl({
+      orderCode: randomCode,
+      buyerName: fullName,
+      departmentName: selectedDeptObj.name,
+      locality,
+      shippingLabel: methodLabel,
+      paymentLabel,
+      itemsSummary,
+      totalUYU: grandTotal,
+    });
 
     setConfirmedOrder({
       orderCode: randomCode,
@@ -202,9 +208,10 @@ export function CheckoutView() {
       itemsCount: totalItemCount,
       paymentLabel,
       deptName: selectedDeptObj.name,
-      methodLabel: SHIPPING_METHODS[shippingMethod].label,
+      methodLabel,
       buyerName: fullName,
       buyerEmail: email,
+      whatsappUrl,
     });
     clearCart();
     setStep(4);
@@ -217,8 +224,8 @@ export function CheckoutView() {
       return;
     }
     setPaymentMethod('mercadopago');
-    setStep(3);
-    showToast('Checkout Express Mercado Pago listo');
+    setStep(2);
+    showToast('Completá tus datos de envío para coordinar por WhatsApp');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -334,11 +341,10 @@ export function CheckoutView() {
                 Orden Verificada • Goltex.uy
               </span>
               <h2 className="font-display text-[36px] uppercase text-text-primary leading-none font-bold">
-                ¡Gracias por tu compra, {confirmedOrder.buyerName.split(' ')[0]}!
+                ¡Solicitud lista, {confirmedOrder.buyerName.split(' ')[0]}!
               </h2>
-              <p className="text-[14px] text-text-secondary max-w-md">
-                Enviamos el comprobante y el código de seguimiento DAC / Mirtrans a{' '}
-                <strong className="text-text-primary">{confirmedOrder.buyerEmail}</strong>.
+              <p className="text-[14px] text-text-secondary max-w-md text-pretty">
+                Ahora confirmamos stock, talle y promociones vigentes por WhatsApp; recién después coordinamos el pago y compartimos el número de seguimiento apenas salga tu paquete.
               </p>
             </div>
 
@@ -374,16 +380,25 @@ export function CheckoutView() {
             </div>
 
             <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+              <a
+                href={confirmedOrder.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="min-h-12 px-6 py-3 rounded-xl bg-primary-container hover:bg-surface-tint text-pitch-deep font-display text-[20px] uppercase font-bold tracking-wider transition-colors flex items-center gap-2 shadow-lg"
+              >
+                <MessageCircle className="w-5 h-5" aria-hidden="true" />
+                Confirmar Stock y Pagar por WhatsApp
+              </a>
               <Link
                 href="/catalogo"
-                className="px-6 py-3 rounded bg-primary-container hover:bg-surface-tint text-pitch-deep font-display text-[20px] uppercase font-bold tracking-wider transition-colors flex items-center gap-2"
+                className="min-h-12 px-6 py-3 rounded-xl bg-surface-container hover:bg-surface-container-high text-text-primary font-display text-[20px] uppercase font-bold tracking-wider transition-colors flex items-center gap-2"
               >
-                <ShoppingBag className="w-5 h-5" />
-                Seguir Explorando el Catálogo
+                <ShoppingBag className="w-5 h-5" aria-hidden="true" />
+                Seguir Explorando
               </Link>
               <Link
                 href="/"
-                className="px-6 py-3 rounded bg-surface-container hover:bg-surface-container-high text-text-primary font-display text-[20px] uppercase font-bold tracking-wider transition-colors"
+                className="min-h-12 px-6 py-3 rounded-xl bg-transparent border border-border-subtle hover:bg-surface-container text-text-primary font-display text-[20px] uppercase font-bold tracking-wider transition-colors"
               >
                 Volver al Inicio
               </Link>
@@ -1067,180 +1082,86 @@ export function CheckoutView() {
                   <div className="flex items-center justify-between border-b border-border-subtle/50 pb-4">
                     <div>
                       <span className="text-[11px] font-bold text-primary-container uppercase tracking-wider block">
-                        Paso 3 de 4 • Cifrado SSL Uruguay
+                        Paso 3 de 4 • Coordinación de Pago
                       </span>
                       <h2 className="font-display text-[28px] uppercase text-text-primary font-bold">
-                        Elegí tu Medio de Pago
+                        Elegí tu Medio de Pago Preferido
                       </h2>
                     </div>
                     <button
                       type="button"
                       onClick={() => setStep(2)}
-                      className="text-[12px] font-bold uppercase text-text-secondary hover:text-primary-container flex items-center gap-1"
+                      className="min-h-10 text-[12px] font-bold uppercase text-text-secondary hover:text-primary-container flex items-center gap-1"
                     >
                       <ChevronLeft className="w-4 h-4" />
                       Editar Envío
                     </button>
                   </div>
 
+                  <div className="p-4 rounded-xl bg-primary-container/10 border border-primary-container/30 flex items-start gap-3">
+                    <MessageCircle className="w-5 h-5 text-primary-container shrink-0 mt-0.5" aria-hidden="true" />
+                    <p className="text-[13px] text-text-primary leading-relaxed text-pretty">
+                      {WHATSAPP_FLOW_NOTE}
+                    </p>
+                  </div>
+
                   <div className="space-y-3">
-                    {/* Mercado Pago */}
-                    <label
-                      className={`block p-4 rounded-xl border cursor-pointer transition-colors ${paymentMethod === 'mercadopago'
-                          ? 'bg-surface-container border-[#009EE3]'
-                          : 'bg-surface-container-low border-border-subtle/50 hover:bg-surface-container'
-                        }`}
-                    >
-                      <div className="flex items-center justify-between gap-3">
-                        <div className="flex items-center gap-3">
-                          <input
-                            type="radio"
-                            name="payment-method"
-                            checked={paymentMethod === 'mercadopago'}
-                            onChange={() => setPaymentMethod('mercadopago')}
-                            className="accent-[#009EE3] w-4 h-4"
-                          />
-                          <div>
-                            <div className="flex items-center gap-2">
-                              <span className="font-display text-[20px] uppercase text-text-primary font-bold">
-                                Mercado Pago Uruguay
-                              </span>
-                              <span className="px-2 py-0.5 rounded bg-[#009EE3]/20 text-[#009EE3] text-[10px] font-bold uppercase">
-                                Hasta 12 Cuotas
-                              </span>
+                    {(['transferencia', 'mercadopago', 'efectivo'] as PaymentMethodId[]).map(
+                      (methodId) => {
+                        const method = PAYMENT_METHODS[methodId];
+                        const isSelected = paymentMethod === methodId;
+                        const Icon =
+                          methodId === 'transferencia'
+                            ? CreditCard
+                            : methodId === 'mercadopago'
+                              ? Zap
+                              : ShieldCheck;
+
+                        return (
+                          <label
+                            key={methodId}
+                            className={`block p-4 rounded-xl border cursor-pointer transition-colors ${
+                              isSelected
+                                ? 'bg-surface-container border-primary-container'
+                                : 'bg-surface-container-low border-border-subtle/50 hover:bg-surface-container'
+                            }`}
+                          >
+                            <div className="flex items-center justify-between gap-3">
+                              <div className="flex items-center gap-3">
+                                <input
+                                  type="radio"
+                                  name="payment-method"
+                                  checked={isSelected}
+                                  onChange={() => setPaymentMethod(methodId)}
+                                  className="accent-[#38b6ff] w-4 h-4"
+                                />
+                                <div>
+                                  <div className="flex flex-wrap items-center gap-2">
+                                    <span className="font-display text-[20px] uppercase text-text-primary font-bold">
+                                      {method.label}
+                                    </span>
+                                    {method.badge && (
+                                      <span className="px-2 py-0.5 rounded bg-primary-container/20 text-primary-container text-[10px] font-bold uppercase">
+                                        {method.badge}
+                                      </span>
+                                    )}
+                                  </div>
+                                  <p className="text-[13px] text-text-secondary">
+                                    {method.description}
+                                  </p>
+                                  {methodId === 'efectivo' && department !== 'montevideo' && (
+                                    <p className="text-[12px] text-gold-edition mt-1 font-medium">
+                                      Para Interior ({selectedDeptObj.name}), el pago en efectivo se coordina previamente según la modalidad de entrega.
+                                    </p>
+                                  )}
+                                </div>
+                              </div>
+                              <Icon className="w-6 h-6 text-primary-container shrink-0" aria-hidden="true" />
                             </div>
-                            <p className="text-[13px] text-text-secondary">
-                              Pagá con dinero en cuenta o cualquier tarjeta con protección al comprador.
-                            </p>
-                          </div>
-                        </div>
-                        <Zap className="w-6 h-6 text-[#009EE3] shrink-0" />
-                      </div>
-                    </label>
-
-                    {/* Tarjeta Directa OCA / VISA / Master */}
-                    <label
-                      className={`block p-4 rounded-xl border cursor-pointer transition-colors ${paymentMethod === 'tarjeta'
-                          ? 'bg-surface-container border-primary-container'
-                          : 'bg-surface-container-low border-border-subtle/50 hover:bg-surface-container'
-                        }`}
-                    >
-                      <div className="flex items-center justify-between gap-3">
-                        <div className="flex items-center gap-3">
-                          <input
-                            type="radio"
-                            name="payment-method"
-                            checked={paymentMethod === 'tarjeta'}
-                            onChange={() => setPaymentMethod('tarjeta')}
-                            className="accent-[#38b6ff] w-4 h-4"
-                          />
-                          <div>
-                            <div className="flex items-center gap-2">
-                              <span className="font-display text-[20px] uppercase text-text-primary font-bold">
-                                Tarjeta de Crédito o Débito (OCA / VISA / Master)
-                              </span>
-                              <span className="px-2 py-0.5 rounded bg-gold-edition/20 text-gold-edition text-[10px] font-bold uppercase">
-                                3 Cuotas Sin Recargo
-                              </span>
-                            </div>
-                            <p className="text-[13px] text-text-secondary">
-                              3 cuotas fijas de {formatUYUShort(getInstallmentUYU(grandTotal))} UYU sin interés.
-                            </p>
-                          </div>
-                        </div>
-                        <CreditCard className="w-6 h-6 text-primary-container shrink-0" />
-                      </div>
-
-                      {paymentMethod === 'tarjeta' && (
-                        <div className="mt-4 pt-4 border-t border-border-subtle/50 grid grid-cols-1 sm:grid-cols-3 gap-3">
-                          <div className="sm:col-span-3">
-                            <label className="block text-[11px] font-bold text-text-secondary uppercase mb-1">
-                              Número de Tarjeta
-                            </label>
-                            <input
-                              type="text"
-                              value={cardNumber}
-                              onChange={(e) => setCardNumber(e.target.value)}
-                              className="w-full bg-surface-container-lowest text-text-primary font-mono text-[13px] px-3 py-2 rounded border border-border-subtle"
-                            />
-                          </div>
-                          <div>
-                            <label className="block text-[11px] font-bold text-text-secondary uppercase mb-1">
-                              Vencimiento
-                            </label>
-                            <input
-                              type="text"
-                              value={cardExpiry}
-                              onChange={(e) => setCardExpiry(e.target.value)}
-                              className="w-full bg-surface-container-lowest text-text-primary font-mono text-[13px] px-3 py-2 rounded border border-border-subtle"
-                            />
-                          </div>
-                          <div>
-                            <label className="block text-[11px] font-bold text-text-secondary uppercase mb-1">
-                              CVV
-                            </label>
-                            <input
-                              type="text"
-                              value={cardCvv}
-                              onChange={(e) => setCardCvv(e.target.value)}
-                              className="w-full bg-surface-container-lowest text-text-primary font-mono text-[13px] px-3 py-2 rounded border border-border-subtle"
-                            />
-                          </div>
-                          <div>
-                            <label className="block text-[11px] font-bold text-text-secondary uppercase mb-1">
-                              Cuotas
-                            </label>
-                            <select
-                              value={installments}
-                              onChange={(e) =>
-                                setInstallments(Number(e.target.value) as 1 | 3 | 6 | 12)
-                              }
-                              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded border border-border-subtle"
-                            >
-                              <option value={1}>1 pago ({formatUYUShort(grandTotal)})</option>
-                              <option value={3}>
-                                3 cuotas sin interés ({formatUYUShort(getInstallmentUYU(grandTotal, 3))})
-                              </option>
-                              <option value={6}>
-                                6 cuotas ({formatUYUShort(getInstallmentUYU(grandTotal, 6))})
-                              </option>
-                              <option value={12}>
-                                12 cuotas ({formatUYUShort(getInstallmentUYU(grandTotal, 12))})
-                              </option>
-                            </select>
-                          </div>
-                        </div>
-                      )}
-                    </label>
-
-                    {/* Abitab / RedPagos */}
-                    <label
-                      className={`block p-4 rounded-xl border cursor-pointer transition-colors ${paymentMethod === 'efectivo'
-                          ? 'bg-surface-container border-primary-container'
-                          : 'bg-surface-container-low border-border-subtle/50 hover:bg-surface-container'
-                        }`}
-                    >
-                      <div className="flex items-center justify-between gap-3">
-                        <div className="flex items-center gap-3">
-                          <input
-                            type="radio"
-                            name="payment-method"
-                            checked={paymentMethod === 'efectivo'}
-                            onChange={() => setPaymentMethod('efectivo')}
-                            className="accent-[#38b6ff] w-4 h-4"
-                          />
-                          <div>
-                            <span className="font-display text-[20px] uppercase text-text-primary font-bold block">
-                              Abitab / RedPagos en Efectivo
-                            </span>
-                            <p className="text-[13px] text-text-secondary">
-                              Generamos un talón de pago válido por 48 hs en cualquier sucursal del país.
-                            </p>
-                          </div>
-                        </div>
-                        <ShieldCheck className="w-6 h-6 text-gold-edition shrink-0" />
-                      </div>
-                    </label>
+                          </label>
+                        );
+                      }
+                    )}
                   </div>
 
                   <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
@@ -1307,18 +1228,6 @@ export function CheckoutView() {
                       {shippingCost === 0 ? '¡GRATIS!' : `${formatUYUShort(shippingCost)} UYU`}
                     </span>
                   </div>
-
-                  {appliedCoupon && discountAmount > 0 && (
-                    <div className="flex items-center justify-between text-primary-container">
-                      <span className="flex items-center gap-1">
-                        <Tag className="w-4 h-4" />
-                        Cupón Promocional ({appliedCoupon})
-                      </span>
-                      <span className="font-bold tabular-nums">
-                        -{formatUYUShort(discountAmount)} UYU
-                      </span>
-                    </div>
-                  )}
                 </div>
 
                 {/* Total Calculation Display */}
@@ -1342,55 +1251,13 @@ export function CheckoutView() {
                     </div>
                   </div>
 
-                  {/* Installment Highlighting */}
-                  <div className="bg-surface-container-lowest p-3 rounded-lg flex items-center gap-3">
-                    <CreditCard className="w-5 h-5 text-gold-edition shrink-0" />
-                    <p className="text-[11px] text-on-surface leading-snug">
-                      Hasta <strong className="text-gold-edition">12 cuotas</strong> con Mercado Pago o{' '}
-                      <strong className="text-text-primary">
-                        3 cuotas fijas de {formatUYUShort(getInstallmentUYU(grandTotal))} UYU sin recargo
-                      </strong>{' '}
-                      con OCA, VISA o Master.
+                  {/* WhatsApp & Payment Coordination Highlight */}
+                  <div className="bg-surface-container-lowest p-3 rounded-lg flex items-start gap-3">
+                    <MessageCircle className="w-5 h-5 text-primary-container shrink-0 mt-0.5" aria-hidden="true" />
+                    <p className="text-[12px] text-on-surface leading-snug">
+                      Confirmamos <strong className="text-primary-container">stock y talle por WhatsApp</strong> antes de coordinar el pago (Transferencia bancaria, Mercado Pago o Efectivo). También consultás promociones vigentes por ese medio.
                     </p>
                   </div>
-                </div>
-
-                {/* Coupon Input Form */}
-                <div className="space-y-1.5 pt-1">
-                  <label className="block text-[11px] font-bold text-text-secondary uppercase tracking-wider">
-                    Código de Descuento / Hincha VIP
-                  </label>
-                  <div className="flex gap-2">
-                    <input
-                      type="text"
-                      value={couponCode}
-                      onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
-                      placeholder="GOLTEX10"
-                      className="flex-1 bg-surface-container text-text-primary font-display text-[17px] uppercase px-3 py-1.5 rounded focus:outline-none focus:ring-1 focus:ring-primary-container"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => applyCoupon(couponCode)}
-                      className="bg-surface-container-high hover:bg-surface-container-highest text-primary-container text-[11px] font-bold uppercase px-4 rounded transition-colors"
-                    >
-                      Aplicar
-                    </button>
-                  </div>
-                  {appliedCoupon && (
-                    <div className="flex items-center justify-between text-[11px] text-primary-container pt-1">
-                      <span className="flex items-center gap-1">
-                        <CheckCircle2 className="w-3.5 h-3.5" />
-                        Cupón {appliedCoupon} aplicado (-{formatUYUShort(discountAmount)} UYU)
-                      </span>
-                      <button
-                        type="button"
-                        onClick={removeCoupon}
-                        className="text-text-muted hover:text-sale-badge uppercase text-[10px] font-bold"
-                      >
-                        Quitar
-                      </button>
-                    </div>
-                  )}
                 </div>
 
                 {/* Primary CTAs */}
@@ -1414,8 +1281,8 @@ export function CheckoutView() {
                       onClick={handleOneClickMercadoPago}
                       className="w-full bg-[#009EE3]/15 hover:bg-[#009EE3]/25 disabled:opacity-40 text-text-primary font-display text-[19px] uppercase font-semibold py-2.5 rounded transition-colors flex items-center justify-center gap-2"
                     >
-                      <Zap className="w-5 h-5 text-[#009EE3]" />
-                      Pagar con Mercado Pago en 1 Clic
+                      <Zap className="w-5 h-5 text-[#009EE3]" aria-hidden="true" />
+                      Coordinar con Mercado Pago por WhatsApp
                     </button>
                   </div>
                 )}
@@ -1430,15 +1297,15 @@ export function CheckoutView() {
                 {/* Trust Badges & Local Uruguayan Guarantees */}
                 <div className="pt-4 space-y-2.5 border-t border-surface-container-highest/60 text-[12px] text-text-secondary">
                   <div className="flex items-center gap-2.5">
-                    <Lock className="w-4 h-4 text-primary-container shrink-0" />
+                    <Lock className="w-4 h-4 text-primary-container shrink-0" aria-hidden="true" />
                     <p>
-                      <strong className="text-text-primary">Pago 100% Cifrado:</strong> Protocolo SSL bancario seguro uruguayo.
+                      <strong className="text-text-primary">Pago Coordinado:</strong> Transferencia bancaria, Mercado Pago o Efectivo tras confirmar stock.
                     </p>
                   </div>
                   <div className="flex items-center gap-2.5">
-                    <Truck className="w-4 h-4 text-primary-container shrink-0" />
+                    <Truck className="w-4 h-4 text-primary-container shrink-0" aria-hidden="true" />
                     <p>
-                      <strong className="text-text-primary">Despacho DAC / Mirtrans:</strong> Rastreo en tiempo real a los 19 departamentos.
+                      <strong className="text-text-primary">19 Departamentos:</strong> Montevideo (cadetería/retiro) e Interior por DAC, Mirtrans o Correo Uruguayo con seguimiento.
                     </p>
                   </div>
                   <div className="flex items-center gap-2.5">
@@ -1466,7 +1333,7 @@ export function CheckoutView() {
 
                 {/* Accepted Payment Methods */}
                 <div className="pt-1 flex flex-wrap items-center justify-center gap-1.5 text-text-muted">
-                  {['VISA', 'Mastercard', 'OCA', 'MercadoPago', 'Abitab', 'RedPagos'].map((pm) => (
+                  {['Transferencia', 'Mercado Pago', 'Efectivo', 'DAC', 'Mirtrans', 'Correo Uy'].map((pm) => (
                     <span
                       key={pm}
                       className="px-2 py-0.5 rounded bg-surface-container text-[10px] font-bold uppercase tracking-wider"

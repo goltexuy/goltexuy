@@ -35,22 +35,25 @@ export const SHIPPING_METHODS: Record<
 > = {
   dac: {
     id: 'dac',
-    label: 'Envío Express DAC a Domicilio',
-    badge: 'Más Rápido',
-    description: 'Despacho en 24 a 48 hs hábiles con seguimiento online en vivo.',
+    label: 'Envío por Agencia (DAC / Mirtrans)',
+    badge: '19 Deptos',
+    description:
+      'Despachos a Montevideo e Interior con número de seguimiento y comprobante apenas sale el paquete.',
     price: 220,
   },
   pickup: {
     id: 'pickup',
-    label: 'Retiro Gratis en Pick-Up Pocitos (Montevideo)',
-    badge: '¡Hoy Mismo!',
-    description: 'Av. Brasil y 26 de Marzo • Lunes a Sábados de 14:00 a 19:30 hs.',
+    label: 'Montevideo — Entrega / Retiro o Cadetería a coordinar',
+    badge: 'Montevideo',
+    description:
+      'Coordinamos retiro o envío por cadetería/agencia en Montevideo tras confirmar stock por WhatsApp.',
     price: 0,
   },
   correo: {
     id: 'correo',
-    label: 'Agencia Central / Correo Uruguayo Interior',
-    description: 'Retiro en la sucursal de tu ciudad o departamento (48-72 hs hábiles).',
+    label: 'Correo Uruguayo (Interior 19 departamentos)',
+    description:
+      'Despacho a todo el país con código de seguimiento y comprobante compartido por WhatsApp.',
     price: 190,
   },
 };
@@ -87,8 +90,6 @@ interface StoreContextValue {
   isCartOpen: boolean;
   isFavoritesOpen: boolean;
   isAccountOpen: boolean;
-  couponCode: string;
-  appliedCoupon: string | null;
   isGiftWrap: boolean;
   shippingMethod: ShippingMethodId;
   department: string;
@@ -98,16 +99,12 @@ interface StoreContextValue {
   productsSubtotal: number;
   customizationTotal: number;
   shippingCost: number;
-  discountAmount: number;
   grandTotal: number;
   remainingForFreeShipping: number;
   freeShippingProgress: number;
   setIsCartOpen: (open: boolean) => void;
   setIsFavoritesOpen: (open: boolean) => void;
   setIsAccountOpen: (open: boolean) => void;
-  setCouponCode: (code: string) => void;
-  applyCoupon: (code?: string) => boolean;
-  removeCoupon: () => void;
   setIsGiftWrap: (val: boolean) => void;
   setShippingMethod: (method: ShippingMethodId) => void;
   setDepartment: (dept: string) => void;
@@ -145,8 +142,6 @@ export function StoreProvider({
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isFavoritesOpen, setIsFavoritesOpen] = useState(false);
   const [isAccountOpen, setIsAccountOpen] = useState(false);
-  const [couponCode, setCouponCode] = useState('GOLTEX10');
-  const [appliedCoupon, setAppliedCoupon] = useState<string | null>('GOLTEX10');
   const [isGiftWrap, setIsGiftWrap] = useState(true);
   const [shippingMethod, setShippingMethod] = useState<ShippingMethodId>('dac');
   const [department, setDepartment] = useState('montevideo');
@@ -167,9 +162,6 @@ export function StoreProvider({
           if (Array.isArray(parsed.favorites)) setFavorites(parsed.favorites);
           if (Array.isArray(parsed.recentlyViewed)) {
             setRecentlyViewed(parsed.recentlyViewed.filter((id: unknown) => typeof id === 'string'));
-          }
-          if (typeof parsed.appliedCoupon === 'string' || parsed.appliedCoupon === null) {
-            setAppliedCoupon(parsed.appliedCoupon);
           }
           if (typeof parsed.isGiftWrap === 'boolean') setIsGiftWrap(parsed.isGiftWrap);
           if (parsed.shippingMethod && SHIPPING_METHODS[parsed.shippingMethod as ShippingMethodId]) {
@@ -207,7 +199,6 @@ export function StoreProvider({
           savedItems,
           favorites,
           recentlyViewed,
-          appliedCoupon,
           isGiftWrap,
           shippingMethod,
           department,
@@ -224,7 +215,6 @@ export function StoreProvider({
     savedItems,
     favorites,
     recentlyViewed,
-    appliedCoupon,
     isGiftWrap,
     shippingMethod,
     department,
@@ -408,28 +398,6 @@ export function StoreProvider({
     showToast('Historial de vistos recientemente borrado');
   }, [showToast]);
 
-  const applyCoupon = useCallback(
-    (code?: string) => {
-      const normalized = (code ?? couponCode).trim().toUpperCase();
-      if (!normalized) return false;
-      if (normalized === 'GOLTEX10' || normalized === 'CELESTE10' || normalized === 'HINCHA') {
-        setAppliedCoupon(normalized);
-        setCouponCode(normalized);
-        showToast(`Cupón ${normalized} aplicado (-$500 UYU)`);
-        return true;
-      }
-      showToast('Cupón no válido. Probá con GOLTEX10');
-      return false;
-    },
-    [couponCode, showToast]
-  );
-
-  const removeCoupon = useCallback(() => {
-    setAppliedCoupon(null);
-    setCouponCode('');
-    showToast('Cupón quitado');
-  }, [showToast]);
-
   const totalItemCount = cartItems.reduce((acc, item) => acc + item.quantity, 0);
   const productsSubtotal = cartItems.reduce(
     (acc, item) => acc + item.unitBasePrice * item.quantity,
@@ -447,9 +415,7 @@ export function StoreProvider({
   );
   const rawShipping =
     cartItems.length === 0 ? 0 : remainingForFreeShipping === 0 ? 0 : SHIPPING_METHODS[shippingMethod].price;
-  const discountAmount =
-    cartItems.length > 0 && appliedCoupon ? Math.min(500, subtotalWithCustom) : 0;
-  const grandTotal = Math.max(0, subtotalWithCustom + rawShipping - discountAmount);
+  const grandTotal = Math.max(0, subtotalWithCustom + rawShipping);
 
   return (
     <StoreContext.Provider
@@ -462,8 +428,6 @@ export function StoreProvider({
         isCartOpen,
         isFavoritesOpen,
         isAccountOpen,
-        couponCode,
-        appliedCoupon,
         isGiftWrap,
         shippingMethod,
         department,
@@ -473,16 +437,12 @@ export function StoreProvider({
         productsSubtotal,
         customizationTotal,
         shippingCost: rawShipping,
-        discountAmount,
         grandTotal,
         remainingForFreeShipping,
         freeShippingProgress,
         setIsCartOpen,
         setIsFavoritesOpen,
         setIsAccountOpen,
-        setCouponCode,
-        applyCoupon,
-        removeCoupon,
         setIsGiftWrap,
         setShippingMethod,
         setDepartment,
