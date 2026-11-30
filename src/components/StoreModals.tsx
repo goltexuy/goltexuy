@@ -3,10 +3,11 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'motion/react';
-import { X, Heart, ShoppingBag, User, CheckCircle2, Trash2, MapPin, Package } from 'lucide-react';
+import { X, Heart, ShoppingBag, CheckCircle2, Trash2, MapPin, Package } from 'lucide-react';
 import { useStore } from '@/context/StoreContext';
 import { formatUYU } from '@/lib/catalog';
 import { JerseyImage } from './JerseyImage';
+import { GoltexLogo } from './GoltexLogo';
 
 export function StoreModals() {
   const {
@@ -178,9 +179,12 @@ export function StoreModals() {
             >
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-primary-container text-pitch-deep flex items-center justify-center">
-                    <User className="w-5 h-5" />
-                  </div>
+                  <GoltexLogo
+                    variant="circular"
+                    surface="dark"
+                    sizes="44px"
+                    className="w-11 h-11 ring-2 ring-primary-container/30"
+                  />
                   <div>
                     <h3 className="font-display text-[24px] uppercase text-text-primary font-bold leading-none">
                       Club Goltex • Mi Cuenta

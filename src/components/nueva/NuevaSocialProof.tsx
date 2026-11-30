@@ -2,9 +2,10 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Gift, History, Star, Trash2 } from 'lucide-react';
+import { ArrowRight, History, Star, Trash2 } from 'lucide-react';
 import { HOME_REVIEWS, Product } from '@/lib/catalog';
 import { useStore } from '@/context/StoreContext';
+import { GoltexLogo } from '@/components/GoltexLogo';
 import { NuevaProductCard } from './NuevaProductCard';
 import { NuevaJerseyImage } from './NuevaJerseyImage';
 
@@ -173,9 +174,12 @@ export function NuevaSocialProof({
           </div>
 
           <div className="p-8 sm:p-12 rounded-[28px] bg-surface-container border border-border-subtle/70 text-center flex flex-col items-center">
-            <div className="w-12 h-12 rounded-full bg-surface-container-high text-primary-container flex items-center justify-center mb-4">
-              <Gift className="w-6 h-6" aria-hidden="true" />
-            </div>
+            <GoltexLogo
+              variant="circular"
+              surface="dark"
+              sizes="56px"
+              className="w-14 h-14 mb-4 ring-2 ring-primary-container/30 shadow-lg"
+            />
             <h2 className="font-display text-[40px] sm:text-[52px] font-extrabold text-text-primary leading-none mb-3 text-balance">
               Sumate al Club Goltex
             </h2>

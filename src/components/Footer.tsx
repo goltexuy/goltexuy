@@ -4,6 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { Truck, CreditCard, ShieldCheck, MessageCircle } from 'lucide-react';
 import { useStore } from '@/context/StoreContext';
+import { GoltexLogo } from './GoltexLogo';
 
 const PAYMENT_BADGES = ['Mercado Pago', 'OCA', 'VISA', 'Mastercard', 'Abitab', 'RedPagos'];
 
@@ -62,17 +63,14 @@ export function Footer() {
       {/* Main Footer Grid */}
       <div className="max-w-[1360px] mx-auto px-5 py-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
         <div className="space-y-4">
-          <div className="flex items-center gap-2">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/logo-goltex.png"
-              alt="Goltex.uy"
-              className="h-9 w-9 rounded-full object-contain shrink-0"
+          <Link href="/" className="inline-flex items-center" aria-label="Goltex.uy — Inicio">
+            <GoltexLogo
+              variant="horizontal"
+              surface="dark"
+              sizes="180px"
+              className="h-10 w-auto"
             />
-            <span className="font-display text-[24px] font-semibold tracking-wider text-text-primary uppercase">
-              GOLTEX<span className="text-primary-container">.UY</span>
-            </span>
-          </div>
+          </Link>
           <p className="text-[13px] text-text-secondary leading-relaxed">
             La tienda online definitiva de camisetas de fútbol en Uruguay. Indumentaria oficial,
             reliquias clásicas, mantos celestes y personalización profesional con dorsales

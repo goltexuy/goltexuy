@@ -14,6 +14,7 @@ import {
   X,
 } from 'lucide-react';
 import { useStore } from '@/context/StoreContext';
+import { GoltexLogo } from './GoltexLogo';
 
 const NAV_ITEMS = [
   { label: 'Inicio', href: '/', matchKey: 'inicio' },
@@ -83,17 +84,23 @@ export function Header() {
           </button>
           <Link
             href="/"
-            className="group flex items-center gap-2.5 transition-transform duration-200 hover:scale-[1.02] whitespace-nowrap shrink-0"
+            aria-label="Goltex.uy — Inicio"
+            className="group flex items-center transition-transform duration-200 hover:scale-[1.02] whitespace-nowrap shrink-0"
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/logo-goltex.png"
-              alt="Goltex.uy"
-              className="h-11 w-11 sm:h-12 sm:w-12 rounded-full object-contain shrink-0 ring-2 ring-primary-container/30 shadow-[0_0_12px_rgba(56,182,255,0.3)] group-hover:shadow-[0_0_20px_rgba(56,182,255,0.5)] transition-all"
+            <GoltexLogo
+              variant="circular"
+              surface="dark"
+              priority
+              sizes="40px"
+              className="sm:hidden h-10 w-10 ring-2 ring-primary-container/30 shadow-[0_0_12px_rgba(56,182,255,0.28)]"
             />
-            <span className="font-display text-[28px] sm:text-[32px] leading-none font-bold tracking-wider text-text-primary uppercase transition-colors group-hover:text-primary-container">
-              GOLTEX<span className="text-primary-container">.UY</span>
-            </span>
+            <GoltexLogo
+              variant="horizontal"
+              surface="dark"
+              priority
+              sizes="(max-width: 1024px) 150px, 180px"
+              className="hidden sm:block h-10 lg:h-11 w-auto"
+            />
           </Link>
         </div>
 

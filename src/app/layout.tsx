@@ -32,6 +32,10 @@ export const metadata: Metadata = {
   title: 'Goltex.uy — Tienda Oficial de Camisetas de Fútbol en Uruguay',
   description:
     'Camisetas oficiales de La Celeste, clubes uruguayos (Peñarol, Nacional), ediciones retro históricas y potencias de Europa con estampado oficial y envíos a los 19 departamentos.',
+  icons: {
+    icon: '/logos/01_Circular/circular_celeste_blanco.webp',
+    apple: '/logos/01_Circular/circular_celeste_blanco.webp',
+  },
   openGraph: {
     title: 'Goltex.uy — Tienda Oficial de Camisetas de Fútbol en Uruguay',
     description:

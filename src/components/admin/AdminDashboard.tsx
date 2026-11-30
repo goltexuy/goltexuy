@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import type { AdminProductDTO } from '@/lib/admin-products';
 import { formatUYUShort } from '@/lib/catalog';
+import { GoltexLogo } from '@/components/GoltexLogo';
 
 const CATEGORY_LABELS: Record<string, string> = {
   todas: 'Todas las categorías',
@@ -130,13 +131,21 @@ export function AdminDashboard({
     <div className="max-w-[1360px] mx-auto px-5 py-8 space-y-6">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border-subtle pb-6">
-        <div>
-          <p className="text-[11px] uppercase tracking-[0.2em] text-primary-container font-bold">
-            Panel de Administración • Prisma PostgreSQL
-          </p>
-          <h1 className="font-display text-3xl sm:text-4xl font-bold uppercase tracking-tight text-text-primary mt-1">
-            Gestión de Productos
-          </h1>
+        <div className="flex items-center gap-3.5">
+          <GoltexLogo
+            variant="circular"
+            surface="dark"
+            sizes="48px"
+            className="w-12 h-12 ring-2 ring-primary-container/30"
+          />
+          <div>
+            <p className="text-[11px] uppercase tracking-[0.2em] text-primary-container font-bold">
+              Panel de Administración • Prisma PostgreSQL
+            </p>
+            <h1 className="font-display text-3xl sm:text-4xl font-bold uppercase tracking-tight text-text-primary mt-1">
+              Gestión de Productos
+            </h1>
+          </div>
         </div>
         <div className="flex items-center gap-3">
           <Link
