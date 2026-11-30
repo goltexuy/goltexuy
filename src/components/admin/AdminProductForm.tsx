@@ -47,6 +47,8 @@ export function AdminProductForm({
   const [title, setTitle] = useState(initialProduct?.title ?? '');
   const [id, setId] = useState(initialProduct?.id ?? '');
   const [slug, setSlug] = useState(initialProduct?.slug ?? '');
+  const [skuTouched, setSkuTouched] = useState(mode === 'edit');
+  const [slugTouched, setSlugTouched] = useState(mode === 'edit');
   const [active, setActive] = useState(initialProduct?.active ?? true);
   const [availability, setAvailability] = useState(
     initialProduct?.availability ?? 'in stock'
@@ -167,12 +169,40 @@ export function AdminProductForm({
     setSize([...ordered, ...extras].join(', '));
   };
 
+  const buildIdentifiers = (rawTitle: string) => {
+    const source =
+      rawTitle.trim() ||
+      [team, season, playerNumber].map((v) => v.trim()).filter(Boolean).join(' ');
+    if (!source) return null;
+
+    const withoutPrefix = source.replace(/^camiseta\s+/i, '').trim() || source;
+    const generatedSlug = slugify(withoutPrefix).slice(0, 160);
+    if (!generatedSlug) return null;
+
+    const generatedSku = `CAM-${generatedSlug.toUpperCase()}`.slice(0, 100);
+    return { generatedSlug, generatedSku };
+  };
+
+  const handleTitleChange = (value: string) => {
+    setTitle(value);
+    if (mode !== 'create') return;
+    const generated = buildIdentifiers(value);
+    if (!generated) return;
+    if (!slugTouched) setSlug(generated.generatedSlug);
+    if (!skuTouched) setId(generated.generatedSku);
+  };
+
   const handleAutoIdentifiers = () => {
-    const generatedSlug = slugify(title);
-    if (generatedSlug && !slug) setSlug(generatedSlug);
-    if (generatedSlug && !id) {
-      setId(`CAM-${generatedSlug.toUpperCase()}`);
+    const generated = buildIdentifiers(title);
+    if (!generated) {
+      setErrorMsg('Ingresa un título o equipo para autogenerar el SKU y el Slug.');
+      return;
     }
+    setErrorMsg(null);
+    setSlug(generated.generatedSlug);
+    setId(generated.generatedSku);
+    setSlugTouched(false);
+    setSkuTouched(false);
   };
 
   const handleAddImageUrl = () => {
@@ -450,7 +480,7 @@ export function AdminProductForm({
               type="text"
               required
               value={title}
-              onChange={(e) => setTitle(e.target.value)}
+              onChange={(e) => handleTitleChange(e.target.value)}
               placeholder="Ej. Camiseta Uruguay 2026 Valverde #15"
               className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus:outline-none focus:ring-1 focus:ring-primary-container"
             />
@@ -464,7 +494,10 @@ export function AdminProductForm({
               type="text"
               required
               value={id}
-              onChange={(e) => setId(e.target.value)}
+              onChange={(e) => {
+                setId(e.target.value);
+                setSkuTouched(true);
+              }}
               placeholder="CAM-URUGUAY-2026-VALVERDE-15"
               className="w-full bg-surface-container-lowest text-text-primary font-mono text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus:outline-none focus:ring-1 focus:ring-primary-container"
             />
@@ -478,7 +511,10 @@ export function AdminProductForm({
               type="text"
               required
               value={slug}
-              onChange={(e) => setSlug(e.target.value)}
+              onChange={(e) => {
+                setSlug(e.target.value);
+                setSlugTouched(true);
+              }}
               placeholder="uruguay-2026-valverde-15"
               className="w-full bg-surface-container-lowest text-text-primary font-mono text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus:outline-none focus:ring-1 focus:ring-primary-container"
             />
