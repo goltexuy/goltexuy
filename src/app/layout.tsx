@@ -6,6 +6,9 @@ import { StoreProvider } from '@/context/StoreContext';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { StoreOverlays } from '@/components/StoreOverlays';
+import { getActiveProducts } from '@/lib/products';
+
+export const dynamic = 'force-dynamic';
 
 const barlowCondensed = Barlow_Condensed({
   subsets: ['latin'],
@@ -43,7 +46,9 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const products = await getActiveProducts();
+
   return (
     <html
       lang="es"
@@ -53,7 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         className="bg-background font-sans text-on-surface antialiased min-h-screen flex flex-col"
         suppressHydrationWarning
       >
-        <StoreProvider>
+        <StoreProvider initialProducts={products}>
           <Suspense fallback={<div className="h-32 bg-pitch-deep" />}>
             <Header />
           </Suspense>

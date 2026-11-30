@@ -34,7 +34,6 @@ import {
   Sparkles,
 } from 'lucide-react';
 import {
-  PRODUCTS,
   URUGUAY_DEPARTMENTS,
   formatUYUShort,
   getInstallmentUYU,
@@ -62,6 +61,7 @@ const UPSELL_IDS = [
 
 export function CheckoutView() {
   const {
+    products,
     cartItems,
     savedItems,
     couponCode,
@@ -142,9 +142,10 @@ export function CheckoutView() {
   const secs = secondsLeft % 60;
   const formattedTimer = `${mins < 10 ? '0' : ''}${mins}:${secs < 10 ? '0' : ''}${secs}`;
 
-  const upsellProducts = UPSELL_IDS.map((id) => PRODUCTS.find((p) => p.id === id)).filter(
-    (p): p is NonNullable<typeof p> => Boolean(p)
-  );
+  const cartProductIds = new Set(cartItems.map((item) => item.productId));
+  const upsellProducts = products
+    .filter((p) => !cartProductIds.has(p.id) && p.image !== '/images/jersey-placeholder.svg')
+    .slice(0, 3);
 
   const selectedDeptObj =
     URUGUAY_DEPARTMENTS.find((d) => d.id === department) ?? URUGUAY_DEPARTMENTS[0];

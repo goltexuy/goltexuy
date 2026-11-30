@@ -30,7 +30,7 @@ import {
   ArrowLeftRight,
 } from 'lucide-react';
 import {
-  PRODUCTS,
+  Product,
   CompetitionId,
   EditionType,
   JerseySize,
@@ -84,9 +84,10 @@ const EDITION_OPTIONS: { id: EditionType; label: string }[] = [
 
 const SIZE_OPTIONS: JerseySize[] = ['S', 'M', 'L', 'XL', 'XXL', '3XL', 'Kids'];
 
-export function CatalogView() {
+export function CatalogView({ products: productsProp }: { products?: Product[] } = {}) {
   const searchParams = useSearchParams();
-  const { showToast } = useStore();
+  const { products: storeProducts, showToast } = useStore();
+  const products = productsProp ?? storeProducts;
 
   const initialQuery = searchParams.get('q') ?? '';
   const initialComp = searchParams.get('comp') as CompetitionId | null;
@@ -149,7 +150,7 @@ export function CatalogView() {
 
   const filteredProducts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    const list = PRODUCTS.filter((p) => {
+    const list = products.filter((p) => {
       if (q) {
         const haystack =
           `${p.name} ${p.shortName} ${p.club} ${p.leagueLabel} ${p.description} ${p.edition} ${p.playerPreset?.name ?? ''}`.toLowerCase();
@@ -178,6 +179,7 @@ export function CatalogView() {
     }
     return sorted;
   }, [
+    products,
     searchQuery,
     selectedComps,
     selectedClubs,
@@ -201,7 +203,17 @@ export function CatalogView() {
   const firstRow = visibleProducts.slice(0, 6);
   const secondRow = visibleProducts.slice(6);
 
-  const filteredClubOptions = CLUB_OPTIONS.filter((c) =>
+  const dynamicClubOptions = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const p of products) {
+      if (p.club) counts.set(p.club, (counts.get(p.club) ?? 0) + 1);
+    }
+    return [...counts.entries()]
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .map(([club]) => club);
+  }, [products]);
+
+  const filteredClubOptions = dynamicClubOptions.filter((c) =>
     c.toLowerCase().includes(clubSearch.trim().toLowerCase())
   );
 
@@ -468,7 +480,7 @@ export function CatalogView() {
               <div className="space-y-1 text-[13px]">
                 {COMPETITION_OPTIONS.map((comp) => {
                   const checked = selectedComps.includes(comp.id);
-                  const count = PRODUCTS.filter((p) => p.competition === comp.id).length;
+                  const count = products.filter((p) => p.competition === comp.id).length;
                   return (
                     <label
                       key={comp.id}
@@ -513,7 +525,7 @@ export function CatalogView() {
               <div className="max-h-44 overflow-y-auto space-y-1 text-[13px] no-scrollbar">
                 {filteredClubOptions.map((club) => {
                   const checked = selectedClubs.includes(club);
-                  const count = PRODUCTS.filter((p) => p.club === club).length;
+                  const count = products.filter((p) => p.club === club).length;
                   return (
                     <label
                       key={club}
@@ -788,7 +800,7 @@ export function CatalogView() {
                     </button>
                     <button
                       type="button"
-                      onClick={() => setVisibleLimit(PRODUCTS.length)}
+                      onClick={() => setVisibleLimit(products.length)}
                       aria-label="Página siguiente"
                       className="w-9 h-9 rounded bg-surface-container text-text-secondary hover:text-text-primary flex items-center justify-center transition-colors"
                     >

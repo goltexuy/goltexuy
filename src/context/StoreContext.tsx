@@ -1,7 +1,7 @@
 'use client';
 
 import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
-import { JerseySize, PRODUCTS } from '@/lib/catalog';
+import { JerseySize, Product } from '@/lib/catalog';
 
 export interface CartCustomization {
   dorsalEnabled: boolean;
@@ -59,47 +59,9 @@ export const FREE_SHIPPING_THRESHOLD = 8290;
 export const DORSAL_PRICE = 450;
 export const PATCH_PRICE = 250;
 
-const INITIAL_CART: CartItem[] = [
-  {
-    cartItemId: 'uruguay-titular-2024__L__Match Pro__VALVERDE-15-patch',
-    productId: 'uruguay-titular-2024',
-    slug: 'uruguay-titular-2024',
-    name: 'Titular 2024/25 Match Pro',
-    clubLabel: 'Selección Uruguaya • AUF',
-    badgeLabel: 'Match Pro',
-    badgeVariant: 'celeste',
-    image:
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuBSfuGE94kQce2Lq4uAkByTGYzxwK0HhbLEKj0j9KxVBQ3RUe68vk3Vy6xtsXOlYgZifnZtHShdJP3cIOK77uOAXrFAa7573qZrS32LlVVHppxsU39R-d6XphxBmR_70gR-No2LkdChIXx0t2U0jOpQNsvNTT6wSSVMUtctgrxNglCCAtu4dFNqevewz8yZf4i6uostj1yS8mS69ZuPpUcjRPOtTSAXfs8YzUlIUw',
-    version: 'Match Pro',
-    size: 'L',
-    unitBasePrice: 3490,
-    originalPrice: 3990,
-    customization: {
-      dorsalEnabled: true,
-      playerName: 'VALVERDE',
-      playerNumber: '15',
-      copaPatch: true,
-    },
-    quantity: 1,
-  },
-  {
-    cartItemId: 'penarol-aniversario-1891__M__Retro Histórica__plain',
-    productId: 'penarol-aniversario-1891',
-    slug: 'penarol-aniversario-1891',
-    name: 'Retro Aniversario 1891',
-    clubLabel: 'C.A. Peñarol • Leyendas',
-    badgeLabel: 'Retro 1891',
-    badgeVariant: 'gold',
-    image:
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuCVunpeXfAdo-0H3yj5pFK-Lwt-c9Fh7m0OkyIYL9rzHQI9ojxDRljvLbK-s7DXzXnNJXhHYI0LS35dnRiP0qJpG_xEhfBrrUrle_xHflzvXLIccMH8bhVRVpUocKZbGESa9D68RaLEiib1yY34CsoMpEB8K3GarxXKkdjveoT6kLcYYKu-QKhTgEpoAAs8fRNbbCXg6ldmp-Yz3Eeg-nbChRdRak3J7Lp07e9aMA',
-    version: 'Retro Histórica',
-    size: 'M',
-    unitBasePrice: 3590,
-    quantity: 1,
-  },
-];
+const INITIAL_CART: CartItem[] = [];
 
-const INITIAL_FAVORITES = ['uruguay-titular-2024', 'retro-uruguay-2010-forlan'];
+const INITIAL_FAVORITES: string[] = [];
 
 export function getCustomizationExtra(c?: CartCustomization): number {
   if (!c) return 0;
@@ -117,6 +79,7 @@ interface AddToCartPayload {
 }
 
 interface StoreContextValue {
+  products: Product[];
   cartItems: CartItem[];
   savedItems: CartItem[];
   favorites: string[];
@@ -167,7 +130,14 @@ const StoreContext = createContext<StoreContextValue | null>(null);
 const STORAGE_KEY = 'goltex_uy_store_v1';
 const RECENTLY_VIEWED_KEY = 'goltex_uy_recently_viewed_v1';
 
-export function StoreProvider({ children }: { children: React.ReactNode }) {
+export function StoreProvider({
+  children,
+  initialProducts = [],
+}: {
+  children: React.ReactNode;
+  initialProducts?: Product[];
+}) {
+  const products = initialProducts;
   const [cartItems, setCartItems] = useState<CartItem[]>(INITIAL_CART);
   const [savedItems, setSavedItems] = useState<CartItem[]>([]);
   const [favorites, setFavorites] = useState<string[]>(INITIAL_FAVORITES);
@@ -281,7 +251,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       quantity = 1,
       openDrawer = true,
     }: AddToCartPayload) => {
-      const product = PRODUCTS.find((p) => p.id === productId);
+      const product = products.find((p) => p.id === productId || p.slug === productId);
       if (!product) return;
 
       const resolvedVersion =
@@ -333,7 +303,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       showToast(`${product.shortName} (Talle ${size}) agregada al carrito`);
       if (openDrawer) setIsCartOpen(true);
     },
-    [showToast]
+    [products, showToast]
   );
 
   const updateQuantity = useCallback((cartItemId: string, delta: number) => {
@@ -353,7 +323,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       setCartItems((prev) => prev.filter((item) => item.cartItemId !== cartItemId));
       showToast('Prenda eliminada del carrito');
     },
-    [showToast]
+    [products, showToast]
   );
 
   const saveForLater = useCallback(
@@ -369,7 +339,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       });
       showToast('Guardado para después');
     },
-    [showToast]
+    [products, showToast]
   );
 
   const moveSavedToCart = useCallback(
@@ -385,7 +355,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       });
       showToast('Movido de nuevo al carrito');
     },
-    [showToast]
+    [products, showToast]
   );
 
   const updateCartItemCustomization = useCallback(
@@ -395,7 +365,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       );
       showToast('Estampado actualizado');
     },
-    [showToast]
+    [products, showToast]
   );
 
   const clearCart = useCallback(() => {
@@ -412,11 +382,11 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         return next;
       });
     },
-    [showToast]
+    [products, showToast]
   );
 
   const recordRecentlyViewed = useCallback((productId: string) => {
-    if (!PRODUCTS.some((p) => p.id === productId)) return;
+    if (!products.some((p) => p.id === productId || p.slug === productId)) return;
     setRecentlyViewed((prev) => {
       const next = [productId, ...prev.filter((id) => id !== productId)].slice(0, 8);
       try {
@@ -426,7 +396,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       }
       return next;
     });
-  }, []);
+  }, [products]);
 
   const clearRecentlyViewed = useCallback(() => {
     setRecentlyViewed([]);
@@ -484,6 +454,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   return (
     <StoreContext.Provider
       value={{
+        products,
         cartItems,
         savedItems,
         favorites,

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" rx="24" fill="#111827"/>
+  <path d="M140 96L104 120L76 168L112 188L130 156V304H270V156L288 188L324 168L296 120L260 96C245 114 224 124 200 124C176 124 155 114 140 96Z" stroke="#38BDF8" stroke-width="8" stroke-linejoin="round" fill="#1E293B"/>
+  <text x="200" y="232" text-anchor="middle" fill="#94A3B8" font-family="sans-serif" font-size="18" font-weight="bold">GOLTEX.UY</text>
+</svg>

@@ -27,14 +27,13 @@ import {
   getCustomizationExtra,
   FREE_SHIPPING_THRESHOLD,
 } from '@/context/StoreContext';
-import { PRODUCTS, formatUYUShort, getInstallmentUYU } from '@/lib/catalog';
+import { formatUYUShort, getInstallmentUYU } from '@/lib/catalog';
 import { JerseyImage } from './JerseyImage';
-
-const CROSS_SELL_IDS = ['medias-oficiales-auf-2024', 'short-uruguay-2024'];
 
 export function CartDrawer() {
   const router = useRouter();
   const {
+    products,
     cartItems,
     isCartOpen,
     setIsCartOpen,
@@ -66,7 +65,10 @@ export function CartDrawer() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [isCartOpen, setIsCartOpen]);
 
-  const crossSellProducts = PRODUCTS.filter((p) => CROSS_SELL_IDS.includes(p.id));
+  const cartProductIds = new Set(cartItems.map((item) => item.productId));
+  const crossSellProducts = products
+    .filter((p) => !cartProductIds.has(p.id) && p.image !== '/images/jersey-placeholder.svg')
+    .slice(0, 2);
 
   const goToCheckout = () => {
     setIsCartOpen(false);

@@ -1,6 +1,9 @@
 import React, { Suspense } from 'react';
-import { getProductBySlug } from '@/lib/catalog';
+import { notFound } from 'next/navigation';
+import { getActiveProducts, getProductBySlugFromDB } from '@/lib/products';
 import { ProductDetailView } from '@/components/ProductDetailView';
+
+export const dynamic = 'force-dynamic';
 
 export default async function ProductDetailPage({
   params,
@@ -8,7 +11,14 @@ export default async function ProductDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const [product, products] = await Promise.all([
+    getProductBySlugFromDB(slug),
+    getActiveProducts(),
+  ]);
+
+  if (!product) {
+    notFound();
+  }
 
   return (
     <Suspense
@@ -18,7 +28,7 @@ export default async function ProductDetailPage({
         </div>
       }
     >
-      <ProductDetailView product={product} />
+      <ProductDetailView product={product} products={products} />
     </Suspense>
   );
 }

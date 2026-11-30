@@ -23,8 +23,8 @@ import {
 } from 'lucide-react';
 import {
   CATEGORY_BENTO,
-  PRODUCTS,
   HOME_REVIEWS,
+  Product,
   formatUYU,
 } from '@/lib/catalog';
 import { useStore } from '@/context/StoreContext';
@@ -88,28 +88,36 @@ const RETRO_RELICS = [
   },
 ];
 
-export function HomeView() {
+export function HomeView({ products: productsProp }: { products?: Product[] } = {}) {
   const {
+    products: storeProducts,
     addToCart,
     applyCoupon,
     recentlyViewed,
     recordRecentlyViewed,
     clearRecentlyViewed,
   } = useStore();
+  const products = productsProp ?? storeProducts;
   const [activeTab, setActiveTab] = useState<HomeFilterTab>('todos');
   const [customName, setCustomName] = useState('SUAREZ');
   const [customNumber, setCustomNumber] = useState('9');
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [newsletterSent, setNewsletterSent] = useState(false);
 
-  const featuredProducts = PRODUCTS.filter((p) => FEATURED_HOME_IDS.includes(p.id));
+  const featuredProducts = [...products]
+    .sort((a, b) => {
+      const aHasImg = a.image !== '/images/jersey-placeholder.svg' ? 1 : 0;
+      const bHasImg = b.image !== '/images/jersey-placeholder.svg' ? 1 : 0;
+      return bHasImg - aHasImg;
+    })
+    .slice(0, 8);
   const visibleProducts =
     activeTab === 'todos'
       ? featuredProducts
-      : PRODUCTS.filter((p) => p.categoryTab === activeTab).slice(0, 8);
+      : products.filter((p) => p.categoryTab === activeTab).slice(0, 8);
 
   const recentlyViewedProducts = recentlyViewed
-    .map((id) => PRODUCTS.find((p) => p.id === id))
+    .map((id) => products.find((p) => p.id === id))
     .filter((p): p is NonNullable<typeof p> => Boolean(p))
     .slice(0, 4);
 
@@ -367,7 +375,7 @@ export function HomeView() {
               href="/catalogo"
               className="inline-flex items-center gap-2 px-7 py-3 rounded-lg bg-surface-container hover:bg-surface-container-high text-primary-container font-display text-[20px] uppercase tracking-wider font-bold transition-colors"
             >
-              <span>Ver Catálogo Completo ({PRODUCTS.length} modelos)</span>
+              <span>Ver Catálogo Completo ({products.length} modelos)</span>
               <ArrowRight className="w-5 h-5" />
             </Link>
           </div>

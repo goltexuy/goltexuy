@@ -5,11 +5,12 @@ import Link from 'next/link';
 import { AnimatePresence, motion } from 'motion/react';
 import { X, Heart, ShoppingBag, User, CheckCircle2, Trash2, MapPin, Package } from 'lucide-react';
 import { useStore } from '@/context/StoreContext';
-import { PRODUCTS, formatUYU } from '@/lib/catalog';
+import { formatUYU } from '@/lib/catalog';
 import { JerseyImage } from './JerseyImage';
 
 export function StoreModals() {
   const {
+    products,
     favorites,
     toggleFavorite,
     addToCart,
@@ -24,7 +25,7 @@ export function StoreModals() {
   const [accountEmail, setAccountEmail] = useState('goltexuy@gmail.com');
   const [accountDept, setAccountDept] = useState('Montevideo • Pocitos');
 
-  const favProducts = PRODUCTS.filter((p) => favorites.includes(p.id));
+  const favProducts = products.filter((p) => favorites.includes(p.id));
 
   return (
     <>

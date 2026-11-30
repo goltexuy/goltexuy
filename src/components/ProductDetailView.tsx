@@ -29,7 +29,6 @@ import {
 } from 'lucide-react';
 import {
   Product,
-  PRODUCTS,
   PLAYER_PRESETS,
   PRODUCT_REVIEWS,
   JerseySize,
@@ -40,17 +39,24 @@ import {
 import { useStore, DORSAL_PRICE, PATCH_PRICE } from '@/context/StoreContext';
 import { JerseyImage } from './JerseyImage';
 
-const RELATED_IDS = [
-  'short-uruguay-2024',
-  'medias-oficiales-auf-2024',
-  'uruguay-alternativa-2024',
-  'campera-salida-auf-2024',
-];
-
-export function ProductDetailView({ product }: { product: Product }) {
+export function ProductDetailView({
+  product,
+  products: productsProp,
+}: {
+  product: Product;
+  products?: Product[];
+}) {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { favorites, toggleFavorite, addToCart, recordRecentlyViewed, showToast } = useStore();
+  const {
+    products: storeProducts,
+    favorites,
+    toggleFavorite,
+    addToCart,
+    recordRecentlyViewed,
+    showToast,
+  } = useStore();
+  const products = productsProp ?? storeProducts;
 
   const urlName = searchParams.get('name');
   const urlNumber = searchParams.get('number');
@@ -118,7 +124,14 @@ export function ProductDetailView({ product }: { product: Product }) {
     ? Math.max(0, product.originalPriceUYU - baseUnitPrice)
     : 500;
 
-  const relatedProducts = PRODUCTS.filter((p) => RELATED_IDS.includes(p.id));
+  const relatedProducts = products
+    .filter((p) => p.id !== product.id)
+    .sort((a, b) => {
+      const aScore = (a.club === product.club ? 2 : 0) + (a.competition === product.competition ? 1 : 0);
+      const bScore = (b.club === product.club ? 2 : 0) + (b.competition === product.competition ? 1 : 0);
+      return bScore - aScore;
+    })
+    .slice(0, 4);
 
   const handleAddToCart = (goToCheckout = false) => {
     addToCart({

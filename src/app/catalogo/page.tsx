@@ -1,7 +1,12 @@
 import React, { Suspense } from 'react';
 import { CatalogView } from '@/components/CatalogView';
+import { getActiveProducts } from '@/lib/products';
 
-export default function CatalogoPage() {
+export const dynamic = 'force-dynamic';
+
+export default async function CatalogoPage() {
+  const products = await getActiveProducts();
+
   return (
     <Suspense
       fallback={
@@ -10,7 +15,7 @@ export default function CatalogoPage() {
         </div>
       }
     >
-      <CatalogView />
+      <CatalogView products={products} />
     </Suspense>
   );
 }
