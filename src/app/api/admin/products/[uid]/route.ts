@@ -1,37 +1,11 @@
 import { NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
-import { Prisma } from "@/generated/prisma/client";
 import {
-  AdminValidationError,
   deleteAdminProduct,
+  getAdminErrorResponse,
   getAdminProductByUid,
   updateAdminProduct,
 } from "@/lib/admin-products";
-
-function mapPrismaError(err: unknown): NextResponse {
-  if (err instanceof AdminValidationError) {
-    return NextResponse.json({ error: err.message }, { status: err.status });
-  }
-  if (err instanceof Prisma.PrismaClientKnownRequestError) {
-    if (err.code === "P2002") {
-      return NextResponse.json(
-        { error: "Ya existe otro producto con ese SKU (id) o slug." },
-        { status: 409 }
-      );
-    }
-    if (err.code === "P2025") {
-      return NextResponse.json(
-        { error: "Producto no encontrado." },
-        { status: 404 }
-      );
-    }
-  }
-  console.error("Admin product [uid] API error:", err);
-  return NextResponse.json(
-    { error: "Error interno del servidor." },
-    { status: 500 }
-  );
-}
 
 export async function GET(
   _request: Request,
@@ -48,7 +22,8 @@ export async function GET(
     }
     return NextResponse.json({ product });
   } catch (err) {
-    return mapPrismaError(err);
+    const { message, status } = getAdminErrorResponse(err);
+    return NextResponse.json({ error: message }, { status });
   }
 }
 
@@ -69,7 +44,8 @@ export async function PATCH(
 
     return NextResponse.json({ product });
   } catch (err) {
-    return mapPrismaError(err);
+    const { message, status } = getAdminErrorResponse(err);
+    return NextResponse.json({ error: message }, { status });
   }
 }
 
@@ -89,6 +65,7 @@ export async function DELETE(
 
     return NextResponse.json({ ok: true });
   } catch (err) {
-    return mapPrismaError(err);
+    const { message, status } = getAdminErrorResponse(err);
+    return NextResponse.json({ error: message }, { status });
   }
 }

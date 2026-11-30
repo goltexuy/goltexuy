@@ -1,0 +1,1136 @@
+'use client';
+
+import React, { useState } from 'react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import {
+  ArrowLeft,
+  Save,
+  Upload,
+  Plus,
+  Trash2,
+  Star,
+  ArrowUp,
+  ArrowDown,
+  ChevronDown,
+  ExternalLink,
+  Wand2,
+} from 'lucide-react';
+import type {
+  AdminProductDTO,
+  AdminProductImageInput,
+} from '@/lib/admin-products';
+
+const ALL_SIZES = ['S', 'M', 'L', 'XL', 'XXL', '3XL', 'Kids'] as const;
+
+function slugify(value: string): string {
+  return value
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+interface AdminProductFormProps {
+  mode: 'create' | 'edit';
+  initialProduct?: AdminProductDTO;
+}
+
+export function AdminProductForm({
+  mode,
+  initialProduct,
+}: AdminProductFormProps) {
+  const router = useRouter();
+
+  const [title, setTitle] = useState(initialProduct?.title ?? '');
+  const [id, setId] = useState(initialProduct?.id ?? '');
+  const [slug, setSlug] = useState(initialProduct?.slug ?? '');
+  const [active, setActive] = useState(initialProduct?.active ?? true);
+  const [availability, setAvailability] = useState(
+    initialProduct?.availability ?? 'in stock'
+  );
+  const [condition, setCondition] = useState(
+    initialProduct?.condition ?? 'new'
+  );
+  const [deliveryMode, setDeliveryMode] = useState(
+    initialProduct?.delivery_mode ?? 'entrega_inmediata'
+  );
+
+  const [priceUyu, setPriceUyu] = useState(
+    initialProduct?.price_uyu !== null && initialProduct?.price_uyu !== undefined
+      ? String(initialProduct.price_uyu)
+      : ''
+  );
+  const [price, setPrice] = useState(initialProduct?.price ?? '');
+  const [salePrice, setSalePrice] = useState(initialProduct?.sale_price ?? '');
+  const [salePriceDate, setSalePriceDate] = useState(
+    initialProduct?.sale_price_effective_date ?? ''
+  );
+  const [qtyFb, setQtyFb] = useState(
+    initialProduct?.quantity_to_sell_on_facebook ?? ''
+  );
+
+  const [category, setCategory] = useState(initialProduct?.category ?? 'clubes');
+  const [team, setTeam] = useState(initialProduct?.team ?? '');
+  const [season, setSeason] = useState(initialProduct?.season ?? '');
+  const [brand, setBrand] = useState(initialProduct?.brand ?? '');
+  const [playerNumber, setPlayerNumber] = useState(
+    initialProduct?.player_number ?? ''
+  );
+  const [kitVersion, setKitVersion] = useState(
+    initialProduct?.kit_version ?? 'Jugador'
+  );
+  const [style, setStyle] = useState(initialProduct?.style ?? 'Titular');
+  const [sport, setSport] = useState(initialProduct?.sport ?? 'futbol');
+  const [size, setSize] = useState(initialProduct?.size ?? 'M, L, XL');
+  const [color, setColor] = useState(initialProduct?.color ?? '');
+  const [gender, setGender] = useState(initialProduct?.gender ?? 'unisex');
+  const [ageGroup, setAgeGroup] = useState(initialProduct?.age_group ?? 'adult');
+  const [material, setMaterial] = useState(
+    initialProduct?.material ?? 'Poliéster deportivo'
+  );
+  const [pattern, setPattern] = useState(initialProduct?.pattern ?? '');
+
+  const [description, setDescription] = useState(
+    initialProduct?.description ?? ''
+  );
+  const [tagsText, setTagsText] = useState(
+    (initialProduct?.product_tags ?? []).join(', ')
+  );
+
+  const [imageLink, setImageLink] = useState(initialProduct?.image_link ?? '');
+  const [images, setImages] = useState<AdminProductImageInput[]>(
+    initialProduct?.images.map((img) => ({
+      id: img.id,
+      url: img.url,
+      fileName: img.fileName,
+      mimeType: img.mimeType,
+      sizeBytes: img.sizeBytes,
+      position: img.position,
+      isCover: img.isCover,
+    })) ?? []
+  );
+  const [newImageUrl, setNewImageUrl] = useState('');
+  const [newImageFileName, setNewImageFileName] = useState('');
+
+  // Advanced / feed fields
+  const [showAdvanced, setShowAdvanced] = useState(false);
+  const [itemGroupId, setItemGroupId] = useState(
+    initialProduct?.item_group_id ?? ''
+  );
+  const [link, setLink] = useState(initialProduct?.link ?? '');
+  const [sourceRef, setSourceRef] = useState(initialProduct?.source_ref ?? '');
+  const [googleCategory, setGoogleCategory] = useState(
+    initialProduct?.google_product_category ??
+      'Apparel & Accessories > Clothing > Activewear'
+  );
+  const [fbCategory, setFbCategory] = useState(
+    initialProduct?.fb_product_category ??
+      'Sports & Outdoors > Team Sports > Soccer'
+  );
+  const [shipping, setShipping] = useState(initialProduct?.shipping ?? '');
+  const [shippingWeight, setShippingWeight] = useState(
+    initialProduct?.shipping_weight ?? '250 g'
+  );
+  const [offerDisclaimer, setOfferDisclaimer] = useState(
+    initialProduct?.offer_disclaimer ?? ''
+  );
+  const [offerDisclaimerUrl, setOfferDisclaimerUrl] = useState(
+    initialProduct?.offer_disclaimer_url ?? ''
+  );
+  const [videoUrl, setVideoUrl] = useState(initialProduct?.video_url ?? '');
+  const [videoTag, setVideoTag] = useState(initialProduct?.video_tag ?? '');
+  const [gtin, setGtin] = useState(initialProduct?.gtin ?? '');
+
+  const [saving, setSaving] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [successMsg, setSuccessMsg] = useState<string | null>(null);
+
+  const selectedSizeSet = new Set(
+    size
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean)
+  );
+
+  const toggleSizeChip = (sz: string) => {
+    const next = new Set(selectedSizeSet);
+    if (next.has(sz)) next.delete(sz);
+    else next.add(sz);
+    const ordered = ALL_SIZES.filter((s) => next.has(s));
+    const extras = [...next].filter(
+      (s) => !ALL_SIZES.includes(s as (typeof ALL_SIZES)[number])
+    );
+    setSize([...ordered, ...extras].join(', '));
+  };
+
+  const handleAutoIdentifiers = () => {
+    const generatedSlug = slugify(title);
+    if (generatedSlug && !slug) setSlug(generatedSlug);
+    if (generatedSlug && !id) {
+      setId(`CAM-${generatedSlug.toUpperCase()}`);
+    }
+  };
+
+  const handleAddImageUrl = () => {
+    const cleanUrl = newImageUrl.trim();
+    if (!cleanUrl) return;
+    const nextIdx = images.length;
+    const next: AdminProductImageInput = {
+      url: cleanUrl,
+      fileName: newImageFileName.trim() || cleanUrl.split('/').pop() || 'imagen',
+      position: nextIdx,
+      isCover: images.length === 0,
+    };
+    setImages((prev) => [...prev, next]);
+    if (images.length === 0 && !imageLink.trim()) {
+      setImageLink(cleanUrl);
+    }
+    setNewImageUrl('');
+    setNewImageFileName('');
+  };
+
+  const handleSetCover = (idx: number) => {
+    setImages((prev) =>
+      prev.map((img, i) => ({
+        ...img,
+        isCover: i === idx,
+      }))
+    );
+    const chosen = images[idx];
+    if (chosen) setImageLink(chosen.url);
+  };
+
+  const handleMoveImage = (idx: number, dir: -1 | 1) => {
+    const target = idx + dir;
+    if (target < 0 || target >= images.length) return;
+    setImages((prev) => {
+      const copy = [...prev];
+      const [moved] = copy.splice(idx, 1);
+      copy.splice(target, 0, moved);
+      return copy.map((img, i) => ({ ...img, position: i }));
+    });
+  };
+
+  const handleRemoveImage = (idx: number) => {
+    setImages((prev) => {
+      const filtered = prev.filter((_, i) => i !== idx);
+      if (filtered.length > 0 && !filtered.some((img) => img.isCover)) {
+        filtered[0] = { ...filtered[0], isCover: true };
+      }
+      return filtered.map((img, i) => ({ ...img, position: i }));
+    });
+  };
+
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    if (mode !== 'edit' || !initialProduct?.uid) {
+      setErrorMsg(
+        'Primero guarda el producto para poder subir archivos binarios a PostgreSQL, o agrega una imagen por URL.'
+      );
+      return;
+    }
+
+    setUploading(true);
+    setErrorMsg(null);
+    try {
+      const fd = new FormData();
+      fd.append('file', file);
+      fd.append('productUid', initialProduct.uid);
+      fd.append('isCover', String(images.length === 0));
+
+      const res = await fetch('/api/admin/images', {
+        method: 'POST',
+        body: fd,
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        throw new Error(json.error || 'Error al subir la imagen.');
+      }
+
+      const uploaded = json.image as AdminProductImageInput;
+      setImages((prev) => [...prev, uploaded]);
+      if (uploaded.isCover || !imageLink.trim()) {
+        setImageLink(uploaded.url);
+      }
+      setSuccessMsg('Imagen subida y guardada en PostgreSQL.');
+    } catch (err) {
+      setErrorMsg(
+        err instanceof Error ? err.message : 'Error al subir la imagen.'
+      );
+    } finally {
+      setUploading(false);
+      e.target.value = '';
+    }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSaving(true);
+    setErrorMsg(null);
+    setSuccessMsg(null);
+
+    const parsedPriceUyu =
+      priceUyu.trim() === '' ? null : Number.parseInt(priceUyu.trim(), 10);
+
+    const payload = {
+      id: id.trim(),
+      slug: slug.trim() || slugify(title),
+      title: title.trim(),
+      description,
+      availability,
+      condition,
+      price:
+        price.trim() ||
+        (parsedPriceUyu && parsedPriceUyu > 0 ? `${parsedPriceUyu} UYU` : ''),
+      price_uyu: Number.isFinite(parsedPriceUyu) ? parsedPriceUyu : null,
+      link,
+      image_link: imageLink,
+      brand,
+      team,
+      season,
+      player_number: playerNumber,
+      category,
+      sport,
+      kit_version: kitVersion,
+      delivery_mode: deliveryMode,
+      active,
+      source_ref: sourceRef,
+      google_product_category: googleCategory,
+      fb_product_category: fbCategory,
+      quantity_to_sell_on_facebook: qtyFb,
+      sale_price: salePrice,
+      sale_price_effective_date: salePriceDate,
+      item_group_id: itemGroupId,
+      gender,
+      color,
+      size,
+      age_group: ageGroup,
+      material,
+      pattern,
+      shipping,
+      shipping_weight: shippingWeight,
+      offer_disclaimer: offerDisclaimer,
+      offer_disclaimer_url: offerDisclaimerUrl,
+      video_url: videoUrl,
+      video_tag: videoTag,
+      gtin,
+      product_tags: tagsText
+        .split(',')
+        .map((t) => t.trim())
+        .filter(Boolean),
+      style,
+      images,
+    };
+
+    try {
+      const endpoint =
+        mode === 'create'
+          ? '/api/admin/products'
+          : `/api/admin/products/${initialProduct?.uid}`;
+      const method = mode === 'create' ? 'POST' : 'PATCH';
+
+      const res = await fetch(endpoint, {
+        method,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        throw new Error(json.error || 'No se pudo guardar el producto.');
+      }
+
+      if (mode === 'create') {
+        router.push(`/admin/productos/${json.product.uid}`);
+        router.refresh();
+      } else {
+        setSuccessMsg('Cambios guardados correctamente en PostgreSQL.');
+        router.refresh();
+      }
+    } catch (err) {
+      setErrorMsg(
+        err instanceof Error ? err.message : 'Error al guardar producto.'
+      );
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return (
+    <form
+      onSubmit={handleSubmit}
+      className="max-w-[1100px] mx-auto px-5 py-8 space-y-6"
+    >
+      {/* Top Bar */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border-subtle pb-5">
+        <div className="space-y-1">
+          <Link
+            href="/admin"
+            className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-text-secondary hover:text-primary-container transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            Volver al listado de productos
+          </Link>
+          <h1 className="font-display text-3xl font-bold uppercase tracking-tight text-text-primary">
+            {mode === 'create'
+              ? 'Nuevo Producto en Prisma'
+              : `Editar: ${initialProduct?.title}`}
+          </h1>
+          {mode === 'edit' && initialProduct && (
+            <p className="text-[12px] text-text-muted font-mono">
+              uid: {initialProduct.uid}
+            </p>
+          )}
+        </div>
+
+        <div className="flex items-center gap-3">
+          {mode === 'edit' && slug && (
+            <Link
+              href={`/producto/${slug}`}
+              target="_blank"
+              className="px-4 py-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-text-secondary hover:text-text-primary text-[13px] font-semibold inline-flex items-center gap-2"
+            >
+              <ExternalLink className="w-4 h-4" />
+              Ver en tienda
+            </Link>
+          )}
+          <button
+            type="submit"
+            disabled={saving}
+            className="px-6 py-2.5 rounded-lg bg-primary-container hover:bg-primary text-on-primary-container text-[13px] font-bold uppercase tracking-wider inline-flex items-center gap-2 shadow disabled:opacity-50"
+          >
+            <Save className="w-4 h-4" />
+            {saving
+              ? 'Guardando...'
+              : mode === 'create'
+                ? 'Crear Producto'
+                : 'Guardar Cambios'}
+          </button>
+        </div>
+      </div>
+
+      {errorMsg && (
+        <div className="px-4 py-3 rounded-xl bg-rose-950/60 border border-rose-500/40 text-rose-200 text-[13px] font-medium">
+          {errorMsg}
+        </div>
+      )}
+      {successMsg && (
+        <div className="px-4 py-3 rounded-xl bg-emerald-950/60 border border-emerald-500/40 text-emerald-200 text-[13px] font-medium">
+          {successMsg}
+        </div>
+      )}
+
+      {/* Section 1: Identificación y Estado */}
+      <section className="bg-pitch-card border border-border-subtle rounded-xl p-5 space-y-4">
+        <div className="flex items-center justify-between">
+          <h2 className="font-display text-xl font-bold uppercase text-text-primary">
+            1. Identificación y Estado
+          </h2>
+          <button
+            type="button"
+            onClick={handleAutoIdentifiers}
+            className="text-[12px] font-semibold text-primary-container hover:underline inline-flex items-center gap-1"
+          >
+            <Wand2 className="w-3.5 h-3.5" />
+            Autogenerar SKU y Slug
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="md:col-span-2">
+            <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+              Título (`title`) *
+            </label>
+            <input
+              type="text"
+              required
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              placeholder="Ej. Camiseta Uruguay 2026 Valverde #15"
+              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus:outline-none focus:ring-1 focus:ring-primary-container"
+            />
+          </div>
+
+          <div>
+            <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+              SKU / ID (`id`) *
+            </label>
+            <input
+              type="text"
+              required
+              value={id}
+              onChange={(e) => setId(e.target.value)}
+              placeholder="CAM-URUGUAY-2026-VALVERDE-15"
+              className="w-full bg-surface-container-lowest text-text-primary font-mono text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus:outline-none focus:ring-1 focus:ring-primary-container"
+            />
+          </div>
+
+          <div>
+            <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+              Slug URL (`slug`) *
+            </label>
+            <input
+              type="text"
+              required
+              value={slug}
+              onChange={(e) => setSlug(e.target.value)}
+              placeholder="uruguay-2026-valverde-15"
+              className="w-full bg-surface-container-lowest text-text-primary font-mono text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus:outline-none focus:ring-1 focus:ring-primary-container"
+            />
+          </div>
+
+          <div>
+            <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+              Disponibilidad (`availability`)
+            </label>
+            <select
+              value={availability}
+              onChange={(e) => setAvailability(e.target.value)}
+              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle"
+            >
+              <option value="in stock">in stock</option>
+              <option value="out of stock">out of stock</option>
+              <option value="preorder">preorder</option>
+            </select>
+          </div>
+
+          <div>
+            <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+              Modo de entrega (`delivery_mode`)
+            </label>
+            <select
+              value={deliveryMode}
+              onChange={(e) => setDeliveryMode(e.target.value)}
+              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle"
+            >
+              <option value="entrega_inmediata">entrega_inmediata</option>
+              <option value="pendiente_verificacion">pendiente_verificacion</option>
+              <option value="por_encargo">por_encargo</option>
+            </select>
+          </div>
+
+          <div className="flex items-center gap-3 pt-2">
+            <input
+              id="active-toggle"
+              type="checkbox"
+              checked={active}
+              onChange={(e) => setActive(e.target.checked)}
+              className="w-4 h-4 accent-primary-container"
+            />
+            <label
+              htmlFor="active-toggle"
+              className="text-[13px] font-semibold text-text-primary cursor-pointer"
+            >
+              Producto activo (visible en la tienda)
+            </label>
+          </div>
+        </div>
+      </section>
+
+      {/* Section 2: Precios */}
+      <section className="bg-pitch-card border border-border-subtle rounded-xl p-5 space-y-4">
+        <h2 className="font-display text-xl font-bold uppercase text-text-primary">
+          2. Precios
+        </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+              Precio numérico (`price_uyu`)
+            </label>
+            <input
+              type="number"
+              min={0}
+              value={priceUyu}
+              onChange={(e) => setPriceUyu(e.target.value)}
+              placeholder="2300"
+              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle"
+            />
+          </div>
+          <div>
+            <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+              Texto precio (`price`)
+            </label>
+            <input
+              type="text"
+              value={price}
+              onChange={(e) => setPrice(e.target.value)}
+              placeholder="2300 UYU"
+              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle"
+            />
+          </div>
+          <div>
+            <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+              Precio oferta (`sale_price`)
+            </label>
+            <input
+              type="text"
+              value={salePrice}
+              onChange={(e) => setSalePrice(e.target.value)}
+              placeholder="1990 UYU"
+              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Section 3: Datos de Camiseta y Catálogo */}
+      <section className="bg-pitch-card border border-border-subtle rounded-xl p-5 space-y-4">
+        <h2 className="font-display text-xl font-bold uppercase text-text-primary">
+          3. Datos de Camiseta y Atributos
+        </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div>
+            <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+              Categoría (`category`)
+            </label>
+            <select
+              value={category}
+              onChange={(e) => setCategory(e.target.value)}
+              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle"
+            >
+              <option value="clubes">clubes</option>
+              <option value="actuales">actuales</option>
+              <option value="retros">retros</option>
+              <option value="uruguay">uruguay</option>
+            </select>
+          </div>
+          <div>
+            <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+              Equipo / Selección (`team`)
+            </label>
+            <input
+              type="text"
+              value={team}
+              onChange={(e) => setTeam(e.target.value)}
+              placeholder="Uruguay, Peñarol, Real Madrid..."
+              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle"
+            />
+          </div>
+          <div>
+            <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+              Temporada (`season`)
+            </label>
+            <input
+              type="text"
+              value={season}
+              onChange={(e) => setSeason(e.target.value)}
+              placeholder="2026, 1993/1995..."
+              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle"
+            />
+          </div>
+          <div>
+            <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+              Marca (`brand`)
+            </label>
+            <input
+              type="text"
+              value={brand}
+              onChange={(e) => setBrand(e.target.value)}
+              placeholder="Adidas, Nike, Puma, Umbro..."
+              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle"
+            />
+          </div>
+          <div>
+            <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+              Dorsal / Jugador (`player_number`)
+            </label>
+            <input
+              type="text"
+              value={playerNumber}
+              onChange={(e) => setPlayerNumber(e.target.value)}
+              placeholder="Valverde #15"
+              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle"
+            />
+          </div>
+          <div>
+            <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+              Versión (`kit_version`)
+            </label>
+            <select
+              value={kitVersion}
+              onChange={(e) => setKitVersion(e.target.value)}
+              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle"
+            >
+              <option value="Jugador">Jugador</option>
+              <option value="Fan">Fan</option>
+              <option value="Retro">Retro</option>
+              <option value="A confirmar">A confirmar</option>
+            </select>
+          </div>
+          <div>
+            <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+              Estilo (`style`)
+            </label>
+            <input
+              type="text"
+              value={style}
+              onChange={(e) => setStyle(e.target.value)}
+              placeholder="Titular, Alternativa, Retro, Golero..."
+              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle"
+            />
+          </div>
+          <div>
+            <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+              Color (`color`)
+            </label>
+            <input
+              type="text"
+              value={color}
+              onChange={(e) => setColor(e.target.value)}
+              placeholder="Celeste, Negra, Blanca..."
+              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle"
+            />
+          </div>
+          <div>
+            <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+              Material (`material`)
+            </label>
+            <input
+              type="text"
+              value={material}
+              onChange={(e) => setMaterial(e.target.value)}
+              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle"
+            />
+          </div>
+        </div>
+
+        {/* Sizes */}
+        <div className="space-y-2 pt-2">
+          <label className="block text-[12px] font-semibold text-text-secondary">
+            Talles disponibles (`size`)
+          </label>
+          <div className="flex flex-wrap gap-2">
+            {ALL_SIZES.map((sz) => {
+              const activeChip = selectedSizeSet.has(sz);
+              return (
+                <button
+                  key={sz}
+                  type="button"
+                  onClick={() => toggleSizeChip(sz)}
+                  className={`px-3 py-1.5 rounded-lg text-[12px] font-bold border transition-colors ${
+                    activeChip
+                      ? 'bg-primary-container text-on-primary-container border-primary-container'
+                      : 'bg-surface-container-lowest text-text-secondary border-border-subtle hover:text-text-primary'
+                  }`}
+                >
+                  {sz}
+                </button>
+              );
+            })}
+          </div>
+          <input
+            type="text"
+            value={size}
+            onChange={(e) => setSize(e.target.value)}
+            placeholder="M, L, XL"
+            className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2 rounded-lg border border-border-subtle"
+          />
+        </div>
+
+        {/* Description & Tags */}
+        <div className="grid grid-cols-1 gap-4 pt-2">
+          <div>
+            <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+              Descripción (`description`)
+            </label>
+            <textarea
+              rows={3}
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
+              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle"
+            />
+          </div>
+          <div>
+            <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+              Etiquetas (`product_tags`, separadas por coma)
+            </label>
+            <input
+              type="text"
+              value={tagsText}
+              onChange={(e) => setTagsText(e.target.value)}
+              placeholder="camiseta futbol, uruguay, 2026, entrega inmediata"
+              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Section 4: Imágenes */}
+      <section className="bg-pitch-card border border-border-subtle rounded-xl p-5 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <h2 className="font-display text-xl font-bold uppercase text-text-primary">
+            4. Imágenes (`ProductImage` e `image_link`)
+          </h2>
+          {mode === 'edit' && (
+            <label className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-primary-container text-[12px] font-bold cursor-pointer">
+              <Upload className="w-4 h-4" />
+              {uploading ? 'Subiendo...' : 'Subir archivo a PostgreSQL'}
+              <input
+                type="file"
+                accept="image/*"
+                disabled={uploading}
+                onChange={handleFileUpload}
+                className="hidden"
+              />
+            </label>
+          )}
+        </div>
+
+        <div>
+          <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+            Imagen principal (`image_link`)
+          </label>
+          <input
+            type="text"
+            value={imageLink}
+            onChange={(e) => setImageLink(e.target.value)}
+            placeholder="/api/images/... o https://..."
+            className="w-full bg-surface-container-lowest text-text-primary font-mono text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle"
+          />
+        </div>
+
+        {/* Add image by URL */}
+        <div className="grid grid-cols-1 sm:grid-cols-[1fr_200px_auto] gap-2.5 items-end">
+          <div>
+            <label className="block text-[11px] font-semibold text-text-muted mb-1">
+              Agregar imagen por URL
+            </label>
+            <input
+              type="text"
+              value={newImageUrl}
+              onChange={(e) => setNewImageUrl(e.target.value)}
+              placeholder="https://... o /db-uploads/..."
+              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle"
+            />
+          </div>
+          <div>
+            <label className="block text-[11px] font-semibold text-text-muted mb-1">
+              Nombre archivo
+            </label>
+            <input
+              type="text"
+              value={newImageFileName}
+              onChange={(e) => setNewImageFileName(e.target.value)}
+              placeholder="frente.webp"
+              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle"
+            />
+          </div>
+          <button
+            type="button"
+            onClick={handleAddImageUrl}
+            className="px-4 py-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-text-primary text-[13px] font-semibold inline-flex items-center gap-1.5"
+          >
+            <Plus className="w-4 h-4" />
+            Agregar
+          </button>
+        </div>
+
+        {/* Image List */}
+        {images.length > 0 ? (
+          <div className="space-y-2">
+            {images.map((img, idx) => (
+              <div
+                key={`${img.id ?? 'new'}-${idx}`}
+                className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-xl bg-surface-container-lowest border border-border-subtle"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <img
+                    src={img.url}
+                    alt={img.fileName || 'Preview'}
+                    className="w-12 h-12 rounded-lg object-cover bg-pitch-card border border-border-subtle shrink-0"
+                  />
+                  <div className="min-w-0">
+                    <p className="text-[13px] font-semibold text-text-primary truncate">
+                      {img.fileName || `Imagen #${idx + 1}`}
+                    </p>
+                    <p className="text-[11px] text-text-muted font-mono truncate max-w-[420px]">
+                      {img.url}
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => handleSetCover(idx)}
+                    className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold inline-flex items-center gap-1 ${
+                      img.isCover
+                        ? 'bg-amber-500/20 text-amber-300'
+                        : 'bg-surface-container text-text-secondary hover:text-text-primary'
+                    }`}
+                  >
+                    <Star className="w-3.5 h-3.5" />
+                    {img.isCover ? 'Portada' : 'Hacer portada'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleMoveImage(idx, -1)}
+                    disabled={idx === 0}
+                    className="p-1.5 rounded-lg bg-surface-container text-text-secondary hover:text-text-primary disabled:opacity-30"
+                  >
+                    <ArrowUp className="w-3.5 h-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleMoveImage(idx, 1)}
+                    disabled={idx === images.length - 1}
+                    className="p-1.5 rounded-lg bg-surface-container text-text-secondary hover:text-text-primary disabled:opacity-30"
+                  >
+                    <ArrowDown className="w-3.5 h-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleRemoveImage(idx)}
+                    className="p-1.5 rounded-lg bg-surface-container text-rose-400 hover:bg-rose-600 hover:text-white"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <p className="text-[12px] text-text-muted">
+            Este producto todavía no tiene registros en `ProductImage`.
+          </p>
+        )}
+      </section>
+
+      {/* Section 5: Campos avanzados de feed / SEO */}
+      <section className="bg-pitch-card border border-border-subtle rounded-xl p-5">
+        <button
+          type="button"
+          onClick={() => setShowAdvanced((v) => !v)}
+          className="w-full flex items-center justify-between text-left"
+        >
+          <span className="font-display text-xl font-bold uppercase text-text-primary">
+            5. Campos Avanzados (Feed Meta / Google / Envío)
+          </span>
+          <ChevronDown
+            className={`w-5 h-5 text-text-muted transition-transform ${
+              showAdvanced ? 'rotate-180' : ''
+            }`}
+          />
+        </button>
+
+        {showAdvanced && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 mt-4 border-t border-border-subtle">
+            <div>
+              <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+                Grupo (`item_group_id`)
+              </label>
+              <input
+                type="text"
+                value={itemGroupId}
+                onChange={(e) => setItemGroupId(e.target.value)}
+                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle"
+              />
+            </div>
+            <div>
+              <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+                Peso envío (`shipping_weight`)
+              </label>
+              <input
+                type="text"
+                value={shippingWeight}
+                onChange={(e) => setShippingWeight(e.target.value)}
+                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle"
+              />
+            </div>
+            <div>
+              <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+                Deporte (`sport`)
+              </label>
+              <input
+                type="text"
+                value={sport}
+                onChange={(e) => setSport(e.target.value)}
+                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle"
+              />
+            </div>
+            <div>
+              <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+                Condición (`condition`)
+              </label>
+              <input
+                type="text"
+                value={condition}
+                onChange={(e) => setCondition(e.target.value)}
+                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle"
+              />
+            </div>
+            <div>
+              <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+                Género (`gender`)
+              </label>
+              <input
+                type="text"
+                value={gender}
+                onChange={(e) => setGender(e.target.value)}
+                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle"
+              />
+            </div>
+            <div>
+              <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+                Grupo edad (`age_group`)
+              </label>
+              <input
+                type="text"
+                value={ageGroup}
+                onChange={(e) => setAgeGroup(e.target.value)}
+                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle"
+              />
+            </div>
+            <div>
+              <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+                Google Product Category
+              </label>
+              <input
+                type="text"
+                value={googleCategory}
+                onChange={(e) => setGoogleCategory(e.target.value)}
+                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle"
+              />
+            </div>
+            <div>
+              <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+                FB Product Category
+              </label>
+              <input
+                type="text"
+                value={fbCategory}
+                onChange={(e) => setFbCategory(e.target.value)}
+                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle"
+              />
+            </div>
+            <div>
+              <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+                Cantidad FB (`quantity_to_sell_on_facebook`)
+              </label>
+              <input
+                type="text"
+                value={qtyFb}
+                onChange={(e) => setQtyFb(e.target.value)}
+                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle"
+              />
+            </div>
+            <div>
+              <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+                Referencia origen (`source_ref`)
+              </label>
+              <input
+                type="text"
+                value={sourceRef}
+                onChange={(e) => setSourceRef(e.target.value)}
+                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle"
+              />
+            </div>
+            <div>
+              <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+                Link externo (`link`)
+              </label>
+              <input
+                type="text"
+                value={link}
+                onChange={(e) => setLink(e.target.value)}
+                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle"
+              />
+            </div>
+            <div>
+              <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+                GTIN (`gtin`)
+              </label>
+              <input
+                type="text"
+                value={gtin}
+                onChange={(e) => setGtin(e.target.value)}
+                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle"
+              />
+            </div>
+            <div>
+              <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+                Patrón (`pattern`)
+              </label>
+              <input
+                type="text"
+                value={pattern}
+                onChange={(e) => setPattern(e.target.value)}
+                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle"
+              />
+            </div>
+            <div>
+              <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+                Envío (`shipping`)
+              </label>
+              <input
+                type="text"
+                value={shipping}
+                onChange={(e) => setShipping(e.target.value)}
+                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle"
+              />
+            </div>
+            <div>
+              <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+                Fecha oferta (`sale_price_effective_date`)
+              </label>
+              <input
+                type="text"
+                value={salePriceDate}
+                onChange={(e) => setSalePriceDate(e.target.value)}
+                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle"
+              />
+            </div>
+            <div>
+              <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+                Video URL (`video_url`)
+              </label>
+              <input
+                type="text"
+                value={videoUrl}
+                onChange={(e) => setVideoUrl(e.target.value)}
+                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle"
+              />
+            </div>
+            <div>
+              <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+                Video Tag (`video_tag`)
+              </label>
+              <input
+                type="text"
+                value={videoTag}
+                onChange={(e) => setVideoTag(e.target.value)}
+                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle"
+              />
+            </div>
+            <div>
+              <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+                Offer Disclaimer (`offer_disclaimer`)
+              </label>
+              <input
+                type="text"
+                value={offerDisclaimer}
+                onChange={(e) => setOfferDisclaimer(e.target.value)}
+                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle"
+              />
+            </div>
+            <div className="sm:col-span-2">
+              <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+                Offer Disclaimer URL (`offer_disclaimer_url`)
+              </label>
+              <input
+                type="text"
+                value={offerDisclaimerUrl}
+                onChange={(e) => setOfferDisclaimerUrl(e.target.value)}
+                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle"
+              />
+            </div>
+          </div>
+        )}
+      </section>
+    </form>
+  );
+}

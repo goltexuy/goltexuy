@@ -343,28 +343,25 @@ export async function createAdminProduct(
   const coverUrl = images.find((img) => img.isCover)?.url;
   const resolvedImageLink = data.image_link || coverUrl || "";
 
-  const created = await prisma.$transaction(async (tx) => {
-    const product = await tx.product.create({
-      data: {
-        ...data,
-        image_link: resolvedImageLink,
-        images:
-          images.length > 0
-            ? {
-                create: images.map((img) => ({
-                  url: img.url,
-                  fileName: img.fileName ?? "",
-                  mimeType: img.mimeType ?? "",
-                  sizeBytes: img.sizeBytes ?? null,
-                  position: img.position ?? 0,
-                  isCover: Boolean(img.isCover),
-                })),
-              }
-            : undefined,
-      },
-      select: adminProductSelect,
-    });
-    return product;
+  const created = await prisma.product.create({
+    data: {
+      ...data,
+      image_link: resolvedImageLink,
+      images:
+        images.length > 0
+          ? {
+              create: images.map((img) => ({
+                url: img.url,
+                fileName: img.fileName ?? "",
+                mimeType: img.mimeType ?? "",
+                sizeBytes: img.sizeBytes ?? null,
+                position: img.position ?? 0,
+                isCover: Boolean(img.isCover),
+              })),
+            }
+          : undefined,
+    },
+    select: adminProductSelect,
   });
 
   return serializeAdminProduct(created);
@@ -459,7 +456,7 @@ export async function updateAdminProduct(
       },
       select: adminProductSelect,
     });
-  });
+  }, { maxWait: 15_000, timeout: 30_000 });
 
   return serializeAdminProduct(updated);
 }
@@ -470,4 +467,32 @@ export async function deleteAdminProduct(uid: string): Promise<{ slug: string | 
     select: { slug: true },
   });
   return deleted;
+}
+
+export function getAdminErrorResponse(err: unknown): {
+  message: string;
+  status: number;
+} {
+  if (err instanceof AdminValidationError) {
+    return { message: err.message, status: err.status };
+  }
+  const code =
+    typeof err === "object" && err !== null && "code" in err
+      ? String((err as { code?: unknown }).code)
+      : null;
+
+  if (code === "P2002") {
+    return {
+      message: "Ya existe un producto con ese SKU (id) o slug.",
+      status: 409,
+    };
+  }
+  if (code === "P2025") {
+    return {
+      message: "Producto no encontrado.",
+      status: 404,
+    };
+  }
+  console.error("Admin API error:", err);
+  return { message: "Error interno del servidor.", status: 500 };
 }

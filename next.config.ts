@@ -8,6 +8,18 @@ const nextConfig: NextConfig = {
   turbopack: {},
   // Allow access to remote image placeholder.
   images: {
+    dangerouslyAllowSVG: true,
+    localPatterns: [
+      {
+        pathname: '/api/images/**',
+      },
+      {
+        pathname: '/db-uploads/**',
+      },
+      {
+        pathname: '/images/**',
+      },
+    ],
     remotePatterns: [
       {
         protocol: 'https',

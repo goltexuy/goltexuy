@@ -104,7 +104,7 @@ export async function POST(request: Request) {
       }
 
       return updatedImg;
-    });
+    }, { maxWait: 15_000, timeout: 30_000 });
 
     revalidatePath("/", "layout");
     revalidatePath("/admin");

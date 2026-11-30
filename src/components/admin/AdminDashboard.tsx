@@ -1,0 +1,449 @@
+'use client';
+
+import React, { useMemo, useState } from 'react';
+import Link from 'next/link';
+import {
+  Plus,
+  Search,
+  Pencil,
+  Trash2,
+  ExternalLink,
+  CheckCircle2,
+  XCircle,
+  Package,
+  ImageOff,
+  Tag,
+  AlertTriangle,
+} from 'lucide-react';
+import type { AdminProductDTO } from '@/lib/admin-products';
+import { formatUYUShort } from '@/lib/catalog';
+
+const CATEGORY_LABELS: Record<string, string> = {
+  todas: 'Todas las categorías',
+  clubes: 'Clubes',
+  actuales: 'Actuales',
+  retros: 'Retros',
+  uruguay: 'Uruguay',
+};
+
+export function AdminDashboard({
+  initialProducts,
+}: {
+  initialProducts: AdminProductDTO[];
+}) {
+  const [products, setProducts] = useState<AdminProductDTO[]>(initialProducts);
+  const [search, setSearch] = useState('');
+  const [categoryFilter, setCategoryFilter] = useState('todas');
+  const [statusFilter, setStatusFilter] = useState<'all' | 'active' | 'inactive'>('all');
+  const [busyUid, setBusyUid] = useState<string | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<AdminProductDTO | null>(null);
+  const [feedback, setFeedback] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
+
+  const stats = useMemo(() => {
+    const active = products.filter((p) => p.active).length;
+    const noPrice = products.filter((p) => !p.price_uyu || p.price_uyu <= 0).length;
+    const noImage = products.filter(
+      (p) => p.images.length === 0 && !p.image_link.trim()
+    ).length;
+    return {
+      total: products.length,
+      active,
+      inactive: products.length - active,
+      noPrice,
+      noImage,
+    };
+  }, [products]);
+
+  const filtered = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return products.filter((p) => {
+      if (categoryFilter !== 'todas' && p.category !== categoryFilter) return false;
+      if (statusFilter === 'active' && !p.active) return false;
+      if (statusFilter === 'inactive' && p.active) return false;
+      if (q) {
+        const hay = `${p.title} ${p.id} ${p.slug} ${p.team} ${p.brand} ${p.season}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }, [products, search, categoryFilter, statusFilter]);
+
+  const handleToggleActive = async (product: AdminProductDTO) => {
+    setBusyUid(product.uid);
+    setFeedback(null);
+    try {
+      const res = await fetch(`/api/admin/products/${product.uid}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ active: !product.active }),
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        throw new Error(json.error || 'No se pudo actualizar el estado.');
+      }
+      setProducts((prev) =>
+        prev.map((item) => (item.uid === product.uid ? json.product : item))
+      );
+      setFeedback({
+        type: 'ok',
+        text: `${product.title} ahora está ${json.product.active ? 'activo' : 'inactivo'}.`,
+      });
+    } catch (err) {
+      setFeedback({
+        type: 'err',
+        text: err instanceof Error ? err.message : 'Error al actualizar.',
+      });
+    } finally {
+      setBusyUid(null);
+    }
+  };
+
+  const handleConfirmDelete = async () => {
+    if (!deleteTarget) return;
+    setBusyUid(deleteTarget.uid);
+    setFeedback(null);
+    try {
+      const res = await fetch(`/api/admin/products/${deleteTarget.uid}`, {
+        method: 'DELETE',
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        throw new Error(json.error || 'No se pudo eliminar el producto.');
+      }
+      setProducts((prev) => prev.filter((item) => item.uid !== deleteTarget.uid));
+      setFeedback({
+        type: 'ok',
+        text: `Producto "${deleteTarget.title}" eliminado de PostgreSQL.`,
+      });
+      setDeleteTarget(null);
+    } catch (err) {
+      setFeedback({
+        type: 'err',
+        text: err instanceof Error ? err.message : 'Error al eliminar.',
+      });
+    } finally {
+      setBusyUid(null);
+    }
+  };
+
+  return (
+    <div className="max-w-[1360px] mx-auto px-5 py-8 space-y-6">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border-subtle pb-6">
+        <div>
+          <p className="text-[11px] uppercase tracking-[0.2em] text-primary-container font-bold">
+            Panel de Administración • Prisma PostgreSQL
+          </p>
+          <h1 className="font-display text-3xl sm:text-4xl font-bold uppercase tracking-tight text-text-primary mt-1">
+            Gestión de Productos
+          </h1>
+        </div>
+        <div className="flex items-center gap-3">
+          <Link
+            href="/catalogo"
+            className="px-4 py-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-text-secondary hover:text-text-primary text-[13px] font-semibold transition-colors inline-flex items-center gap-2"
+          >
+            <ExternalLink className="w-4 h-4" />
+            Ver Tienda
+          </Link>
+          <Link
+            href="/admin/productos/nuevo"
+            className="px-5 py-2.5 rounded-lg bg-primary-container hover:bg-primary text-on-primary-container text-[13px] font-bold uppercase tracking-wider transition-colors inline-flex items-center gap-2 shadow"
+          >
+            <Plus className="w-4 h-4" />
+            Nuevo Producto
+          </Link>
+        </div>
+      </div>
+
+      {/* KPIs */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="bg-pitch-card border border-border-subtle rounded-xl p-4">
+          <div className="flex items-center justify-between text-text-muted text-[12px] font-medium">
+            <span>Total en DB</span>
+            <Package className="w-4 h-4 text-primary-container" />
+          </div>
+          <p className="font-display text-3xl font-bold text-text-primary mt-1 tabular-nums">
+            {stats.total}
+          </p>
+          <p className="text-[12px] text-text-secondary mt-0.5">
+            {stats.active} activos • {stats.inactive} inactivos
+          </p>
+        </div>
+        <div className="bg-pitch-card border border-border-subtle rounded-xl p-4">
+          <div className="flex items-center justify-between text-text-muted text-[12px] font-medium">
+            <span>Activos en Tienda</span>
+            <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+          </div>
+          <p className="font-display text-3xl font-bold text-emerald-400 mt-1 tabular-nums">
+            {stats.active}
+          </p>
+          <p className="text-[12px] text-text-secondary mt-0.5">Visibles en catálogo</p>
+        </div>
+        <div className="bg-pitch-card border border-border-subtle rounded-xl p-4">
+          <div className="flex items-center justify-between text-text-muted text-[12px] font-medium">
+            <span>Sin Precio UYU</span>
+            <Tag className="w-4 h-4 text-amber-400" />
+          </div>
+          <p className="font-display text-3xl font-bold text-amber-400 mt-1 tabular-nums">
+            {stats.noPrice}
+          </p>
+          <p className="text-[12px] text-text-secondary mt-0.5">Usan fallback en tienda</p>
+        </div>
+        <div className="bg-pitch-card border border-border-subtle rounded-xl p-4">
+          <div className="flex items-center justify-between text-text-muted text-[12px] font-medium">
+            <span>Sin Imagen</span>
+            <ImageOff className="w-4 h-4 text-rose-400" />
+          </div>
+          <p className="font-display text-3xl font-bold text-rose-400 mt-1 tabular-nums">
+            {stats.noImage}
+          </p>
+          <p className="text-[12px] text-text-secondary mt-0.5">Usan placeholder SVG</p>
+        </div>
+      </div>
+
+      {/* Feedback banner */}
+      {feedback && (
+        <div
+          className={`px-4 py-3 rounded-xl border text-[13px] font-medium flex items-center justify-between ${
+            feedback.type === 'ok'
+              ? 'bg-emerald-950/50 border-emerald-500/40 text-emerald-200'
+              : 'bg-rose-950/50 border-rose-500/40 text-rose-200'
+          }`}
+        >
+          <span>{feedback.text}</span>
+          <button
+            type="button"
+            onClick={() => setFeedback(null)}
+            className="text-xs underline opacity-80 hover:opacity-100"
+          >
+            Cerrar
+          </button>
+        </div>
+      )}
+
+      {/* Search & Filters */}
+      <div className="bg-pitch-card border border-border-subtle rounded-xl p-4 flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+        <div className="relative flex-1">
+          <Search className="w-4 h-4 text-text-muted absolute left-3 top-1/2 -translate-y-1/2" />
+          <input
+            type="text"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Buscar por título, SKU, slug, equipo o marca..."
+            className="w-full bg-surface-container-lowest text-text-primary placeholder:text-text-muted text-[13px] pl-9 pr-4 py-2.5 rounded-lg border border-border-subtle focus:outline-none focus:ring-1 focus:ring-primary-container"
+          />
+        </div>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <select
+            value={categoryFilter}
+            onChange={(e) => setCategoryFilter(e.target.value)}
+            className="bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2.5 rounded-lg border border-border-subtle focus:outline-none focus:ring-1 focus:ring-primary-container"
+          >
+            {Object.entries(CATEGORY_LABELS).map(([val, label]) => (
+              <option key={val} value={val}>
+                {label}
+              </option>
+            ))}
+          </select>
+          <select
+            value={statusFilter}
+            onChange={(e) =>
+              setStatusFilter(e.target.value as 'all' | 'active' | 'inactive')
+            }
+            className="bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2.5 rounded-lg border border-border-subtle focus:outline-none focus:ring-1 focus:ring-primary-container"
+          >
+            <option value="all">Todos los estados</option>
+            <option value="active">Solo activos</option>
+            <option value="inactive">Solo inactivos</option>
+          </select>
+          <span className="text-[12px] text-text-muted px-2 tabular-nums">
+            {filtered.length} resultados
+          </span>
+        </div>
+      </div>
+
+      {/* Table */}
+      <div className="bg-pitch-card border border-border-subtle rounded-xl overflow-hidden">
+        <div className="overflow-x-auto">
+          <table className="w-full text-left border-collapse">
+            <thead>
+              <tr className="border-b border-border-subtle bg-surface-container-lowest/70 text-[11px] uppercase tracking-wider text-text-muted">
+                <th className="py-3 px-4">Producto</th>
+                <th className="py-3 px-4">Categoría / Equipo</th>
+                <th className="py-3 px-4">Precio UYU</th>
+                <th className="py-3 px-4">Talles</th>
+                <th className="py-3 px-4">Estado</th>
+                <th className="py-3 px-4 text-right">Acciones</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-border-subtle/60 text-[13px]">
+              {filtered.map((product) => {
+                const thumb =
+                  product.images[0]?.url ||
+                  product.image_link ||
+                  '/images/jersey-placeholder.svg';
+                const isBusy = busyUid === product.uid;
+
+                return (
+                  <tr
+                    key={product.uid}
+                    className="hover:bg-surface-container/40 transition-colors"
+                  >
+                    <td className="py-3 px-4">
+                      <div className="flex items-center gap-3 min-w-[260px]">
+                        <img
+                          src={thumb}
+                          alt={product.title}
+                          className="w-12 h-12 rounded-lg object-cover bg-surface-container-lowest border border-border-subtle shrink-0"
+                        />
+                        <div className="min-w-0">
+                          <Link
+                            href={`/admin/productos/${product.uid}`}
+                            className="font-semibold text-text-primary hover:text-primary-container transition-colors block truncate max-w-[280px]"
+                          >
+                            {product.title}
+                          </Link>
+                          <p className="text-[11px] text-text-muted font-mono truncate max-w-[280px]">
+                            {product.id} • /{product.slug}
+                          </p>
+                        </div>
+                      </div>
+                    </td>
+                    <td className="py-3 px-4">
+                      <span className="inline-flex items-center px-2 py-0.5 rounded bg-surface-container text-[11px] font-semibold uppercase text-text-secondary">
+                        {product.category || 'sin cat.'}
+                      </span>
+                      <p className="text-[12px] text-text-primary mt-1">
+                        {product.team || '—'}{' '}
+                        {product.season ? (
+                          <span className="text-text-muted">({product.season})</span>
+                        ) : null}
+                      </p>
+                    </td>
+                    <td className="py-3 px-4 tabular-nums">
+                      {product.price_uyu ? (
+                        <span className="font-bold text-text-primary">
+                          {formatUYUShort(product.price_uyu)}
+                        </span>
+                      ) : (
+                        <span className="text-amber-400 text-[12px] font-medium">
+                          Sin precio
+                        </span>
+                      )}
+                    </td>
+                    <td className="py-3 px-4 text-[12px] text-text-secondary">
+                      {product.size || <span className="text-text-muted">—</span>}
+                    </td>
+                    <td className="py-3 px-4">
+                      <button
+                        type="button"
+                        disabled={isBusy}
+                        onClick={() => handleToggleActive(product)}
+                        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold transition-colors ${
+                          product.active
+                            ? 'bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25'
+                            : 'bg-zinc-700/40 text-zinc-400 hover:bg-zinc-700/60'
+                        }`}
+                      >
+                        {product.active ? (
+                          <>
+                            <CheckCircle2 className="w-3.5 h-3.5" /> Activo
+                          </>
+                        ) : (
+                          <>
+                            <XCircle className="w-3.5 h-3.5" /> Inactivo
+                          </>
+                        )}
+                      </button>
+                    </td>
+                    <td className="py-3 px-4 text-right">
+                      <div className="inline-flex items-center gap-1.5">
+                        <Link
+                          href={`/admin/productos/${product.uid}`}
+                          className="p-2 rounded-lg bg-surface-container hover:bg-primary-container hover:text-on-primary-container text-text-secondary transition-colors"
+                          title="Editar producto"
+                        >
+                          <Pencil className="w-4 h-4" />
+                        </Link>
+                        <Link
+                          href={`/producto/${product.slug}`}
+                          target="_blank"
+                          className="p-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-text-secondary hover:text-text-primary transition-colors"
+                          title="Ver en tienda"
+                        >
+                          <ExternalLink className="w-4 h-4" />
+                        </Link>
+                        <button
+                          type="button"
+                          disabled={isBusy}
+                          onClick={() => setDeleteTarget(product)}
+                          className="p-2 rounded-lg bg-surface-container hover:bg-rose-600 text-text-secondary hover:text-white transition-colors"
+                          title="Eliminar producto"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                );
+              })}
+
+              {filtered.length === 0 && (
+                <tr>
+                  <td colSpan={6} className="py-12 text-center text-text-muted">
+                    No se encontraron productos con los filtros actuales.
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      {/* Delete confirmation modal */}
+      {deleteTarget && (
+        <div
+          className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4"
+          role="dialog"
+          aria-modal="true"
+        >
+          <div className="bg-pitch-card border border-border-subtle rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+            <div className="flex items-start gap-3">
+              <div className="p-2.5 rounded-xl bg-rose-500/15 text-rose-400">
+                <AlertTriangle className="w-5 h-5" />
+              </div>
+              <div>
+                <h2 className="font-display text-xl font-bold text-text-primary uppercase">
+                  Eliminar producto
+                </h2>
+                <p className="text-[13px] text-text-secondary mt-1">
+                  ¿Estás seguro de eliminar{' '}
+                  <strong className="text-text-primary">{deleteTarget.title}</strong>?
+                  Esta acción eliminará el registro y sus imágenes asociadas en PostgreSQL.
+                </p>
+              </div>
+            </div>
+            <div className="flex justify-end gap-2.5 pt-2">
+              <button
+                type="button"
+                onClick={() => setDeleteTarget(null)}
+                className="px-4 py-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-text-secondary text-[13px] font-semibold"
+              >
+                Cancelar
+              </button>
+              <button
+                type="button"
+                disabled={busyUid === deleteTarget.uid}
+                onClick={handleConfirmDelete}
+                className="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-[13px] font-bold disabled:opacity-50"
+              >
+                {busyUid === deleteTarget.uid ? 'Eliminando...' : 'Sí, eliminar'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

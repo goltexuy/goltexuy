@@ -40,6 +40,8 @@ export function JerseyImage({
     );
   }
 
+  const isLocalApiOrSvg = src.startsWith('/api/images/') || src.endsWith('.svg');
+
   return (
     <Image
       src={src}
@@ -48,6 +50,7 @@ export function JerseyImage({
       height={800}
       sizes={sizes}
       priority={priority}
+      unoptimized={isLocalApiOrSvg}
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
       className={className}
