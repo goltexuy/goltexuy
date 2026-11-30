@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Image from 'next/image';
 import { Shield } from 'lucide-react';
 
 interface JerseyImageProps {
@@ -8,9 +9,18 @@ interface JerseyImageProps {
   alt: string;
   className?: string;
   fallbackTitle?: string;
+  priority?: boolean;
+  sizes?: string;
 }
 
-export function JerseyImage({ src, alt, className = '', fallbackTitle }: JerseyImageProps) {
+export function JerseyImage({
+  src,
+  alt,
+  className = '',
+  fallbackTitle,
+  priority = false,
+  sizes = '(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw',
+}: JerseyImageProps) {
   const [failed, setFailed] = useState(false);
 
   if (failed || !src) {
@@ -31,10 +41,13 @@ export function JerseyImage({ src, alt, className = '', fallbackTitle }: JerseyI
   }
 
   return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
+    <Image
       src={src}
       alt={alt}
+      width={800}
+      height={800}
+      sizes={sizes}
+      priority={priority}
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
       className={className}

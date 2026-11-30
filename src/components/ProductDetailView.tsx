@@ -36,7 +36,7 @@ import {
   ReviewItem,
   formatUYU,
   getInstallmentUYU,
-} from '@/src/lib/catalog';
+} from '@/lib/catalog';
 import { useStore, DORSAL_PRICE, PATCH_PRICE } from '@/context/StoreContext';
 import { JerseyImage } from './JerseyImage';
 

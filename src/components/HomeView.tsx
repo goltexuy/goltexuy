@@ -26,7 +26,7 @@ import {
   PRODUCTS,
   HOME_REVIEWS,
   formatUYU,
-} from '@/src/lib/catalog';
+} from '@/lib/catalog';
 import { useStore } from '@/context/StoreContext';
 import { ProductCard } from './ProductCard';
 import { JerseyImage } from './JerseyImage';
@@ -210,6 +210,8 @@ export function HomeView() {
                     src="https://lh3.googleusercontent.com/aida-public/AB6AXuBewWoIKZi1rBbH1hvvrdIcFuJL8Ys4HBUReFic4TXCVZU6jMBqSo1t8_FWOCsvX0g6nScIGMV-sXPFNIcKS0h9XjniVUyYEIR5N4Q12a2EboKE8Lcah7TCSKdDM4dxgNAod6xekDVqiHSQ5nMl2qklm8neI81fkazVZ06uAYvDiVCBjbp1XPyrw8OIo14v2JFYEum8QPImpeGQ92uGbz7DQKqpXYu9uWf_3x4g2w"
                     alt="Camiseta Oficial Uruguay Titular 2024 Match Pro"
                     fallbackTitle="Uruguay Titular Match Pro"
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 50vw"
                     className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                   />
                 </Link>

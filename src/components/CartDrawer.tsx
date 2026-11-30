@@ -27,7 +27,7 @@ import {
   getCustomizationExtra,
   FREE_SHIPPING_THRESHOLD,
 } from '@/context/StoreContext';
-import { PRODUCTS, formatUYUShort, getInstallmentUYU } from '@/src/lib/catalog';
+import { PRODUCTS, formatUYUShort, getInstallmentUYU } from '@/lib/catalog';
 import { JerseyImage } from './JerseyImage';
 
 const CROSS_SELL_IDS = ['medias-oficiales-auf-2024', 'short-uruguay-2024'];

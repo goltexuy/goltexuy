@@ -1,5 +1,5 @@
 import React, { Suspense } from 'react';
-import { CatalogView } from '@/src/components/CatalogView';
+import { CatalogView } from '@/components/CatalogView';
 
 export default function CatalogoPage() {
   return (

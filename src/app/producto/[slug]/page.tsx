@@ -1,6 +1,6 @@
 import React, { Suspense } from 'react';
-import { getProductBySlug } from '@/src/lib/catalog';
-import { ProductDetailView } from '@/src/components/ProductDetailView';
+import { getProductBySlug } from '@/lib/catalog';
+import { ProductDetailView } from '@/components/ProductDetailView';
 
 export default async function ProductDetailPage({
   params,

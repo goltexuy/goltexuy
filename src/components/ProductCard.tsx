@@ -9,7 +9,7 @@ import {
   formatUYU,
   formatUYUShort,
   getInstallmentUYU,
-} from '@/src/lib/catalog';
+} from '@/lib/catalog';
 import { useStore } from '@/context/StoreContext';
 import { JerseyImage } from './JerseyImage';
 

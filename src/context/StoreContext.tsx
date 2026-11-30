@@ -1,7 +1,7 @@
 'use client';
 
 import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
-import { JerseySize, PRODUCTS } from '@/src/lib/catalog';
+import { JerseySize, PRODUCTS } from '@/lib/catalog';
 
 export interface CartCustomization {
   dorsalEnabled: boolean;

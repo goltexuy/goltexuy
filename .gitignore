@@ -1,7 +1,61 @@
+# Dependencies & Package Managers
 node_modules/
+.pnpm-store/
+
+# Next.js & Build Outputs
 .next/
+out/
+build/
+dist/
 coverage/
-.DS_Store
-*.log
-.env*
+*.tsbuildinfo
+
+# Environment Variables & Secrets
+.env
+.env.*
 !.env.example
+!.env.template
+.secrets/
+secrets/
+*.secret
+*.secrets
+
+# Keys, Certificates & Cloud Credentials
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+*.der
+*.jks
+*.keystore
+*credentials*.json
+*service-account*.json
+*serviceAccount*.json
+google-services.json
+GoogleService-Info.plist
+
+# Cloud / Deploy / Local CLI State
+.vercel/
+.firebase/
+firebase-debug.log*
+firestore-debug.log*
+ui-debug.log*
+
+# Local AI / MCP / IDE Configs (may contain tokens or API keys)
+mcp_config.json
+.gemini/
+*.local.json
+.vscode/*.json
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# OS & Logs
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*

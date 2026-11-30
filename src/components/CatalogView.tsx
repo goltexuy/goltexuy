@@ -35,7 +35,7 @@ import {
   EditionType,
   JerseySize,
   formatUYUShort,
-} from '@/src/lib/catalog';
+} from '@/lib/catalog';
 import { useStore } from '@/context/StoreContext';
 import { ProductCard } from './ProductCard';
 

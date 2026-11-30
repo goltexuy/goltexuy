@@ -38,7 +38,7 @@ import {
   URUGUAY_DEPARTMENTS,
   formatUYUShort,
   getInstallmentUYU,
-} from '@/src/lib/catalog';
+} from '@/lib/catalog';
 import {
   useStore,
   SHIPPING_METHODS,
