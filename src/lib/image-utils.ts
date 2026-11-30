@@ -1,0 +1,40 @@
+const CONFIGURED_IMAGE_HOSTS = new Set([
+  'picsum.photos',
+  'lh3.googleusercontent.com',
+]);
+
+export function classifyImageSrc(src: string): {
+  valid: boolean;
+  unoptimized: boolean;
+} {
+  if (!src || !src.trim()) return { valid: false, unoptimized: false };
+  const trimmed = src.trim();
+  const pathWithoutQuery = trimmed.split('?')[0].toLowerCase();
+  const isSvg = pathWithoutQuery.endsWith('.svg');
+
+  if (trimmed.startsWith('/')) {
+    return {
+      valid: true,
+      unoptimized:
+        trimmed.startsWith('/api/images/') || isSvg,
+    };
+  }
+
+  if (trimmed.startsWith('data:')) {
+    return { valid: true, unoptimized: true };
+  }
+
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+      return { valid: false, unoptimized: false };
+    }
+    const isConfiguredHost = CONFIGURED_IMAGE_HOSTS.has(parsed.hostname);
+    return {
+      valid: true,
+      unoptimized: !isConfiguredHost || isSvg,
+    };
+  } catch {
+    return { valid: false, unoptimized: false };
+  }
+}

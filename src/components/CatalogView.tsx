@@ -56,15 +56,6 @@ const COMPETITION_OPTIONS: { id: CompetitionId; label: string }[] = [
   { id: 'conjuntos', label: 'Conjuntos, Shorts & Medias' },
 ];
 
-const CLUB_OPTIONS = [
-  'Selección Uruguaya',
-  'C.A. Peñarol',
-  'C. Nacional de Football',
-  'Real Madrid C.F.',
-  'Liverpool FC',
-  'Inter Miami',
-];
-
 const TRENDING_TAGS = [
   { label: 'Selección Uruguaya', query: 'Uruguay' },
   { label: 'Peñarol 1891', query: 'Peñarol' },
@@ -89,8 +80,36 @@ export function CatalogView({ products: productsProp }: { products?: Product[] }
   const { products: storeProducts, showToast } = useStore();
   const products = productsProp ?? storeProducts;
 
+  const searchKey = searchParams.toString();
   const initialQuery = searchParams.get('q') ?? '';
   const initialComp = searchParams.get('comp') as CompetitionId | null;
+
+  return (
+    <CatalogViewInner
+      key={searchKey}
+      products={products}
+      initialQuery={initialQuery}
+      initialComp={initialComp}
+      showToast={showToast}
+    />
+  );
+}
+
+function CatalogViewInner({
+  products,
+  initialQuery,
+  initialComp,
+  showToast,
+}: {
+  products: Product[];
+  initialQuery: string;
+  initialComp: CompetitionId | null;
+  showToast: (msg: string) => void;
+}) {
+  const maxCatalogPrice = useMemo(
+    () => Math.max(4500, ...products.map((p) => p.priceUYU)),
+    [products]
+  );
 
   const [searchQuery, setSearchQuery] = useState(initialQuery);
   const [selectedComps, setSelectedComps] = useState<CompetitionId[]>(
@@ -98,26 +117,14 @@ export function CatalogView({ products: productsProp }: { products?: Product[] }
   );
   const [clubSearch, setClubSearch] = useState('');
   const [selectedClubs, setSelectedClubs] = useState<string[]>([]);
-  const [maxPriceDraft, setMaxPriceDraft] = useState(4500);
-  const [appliedMaxPrice, setAppliedMaxPrice] = useState(4500);
+  const [maxPriceDraft, setMaxPriceDraft] = useState(maxCatalogPrice);
+  const [appliedMaxPrice, setAppliedMaxPrice] = useState(maxCatalogPrice);
   const [selectedSize, setSelectedSize] = useState<JerseySize | null>(null);
   const [selectedEditions, setSelectedEditions] = useState<EditionType[]>([]);
   const [onlyImmediate, setOnlyImmediate] = useState(false);
   const [sortBy, setSortBy] = useState<SortOption>('popular');
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [visibleLimit, setVisibleLimit] = useState(9);
-
-  // Sync URL query params if user navigates via header links
-  const searchKey = searchParams.toString();
-  const [prevSearchKey, setPrevSearchKey] = useState(searchKey);
-  if (searchKey !== prevSearchKey) {
-    setPrevSearchKey(searchKey);
-    const q = searchParams.get('q') ?? '';
-    const comp = searchParams.get('comp') as CompetitionId | null;
-    setSearchQuery(q);
-    setSelectedComps(comp ? [comp] : []);
-    setVisibleLimit(9);
-  }
 
   const toggleComp = (id: CompetitionId) => {
     setSelectedComps((prev) =>
@@ -141,8 +148,8 @@ export function CatalogView({ products: productsProp }: { products?: Product[] }
     setSearchQuery('');
     setSelectedComps([]);
     setSelectedClubs([]);
-    setMaxPriceDraft(4500);
-    setAppliedMaxPrice(4500);
+    setMaxPriceDraft(maxCatalogPrice);
+    setAppliedMaxPrice(maxCatalogPrice);
     setSelectedSize(null);
     setSelectedEditions([]);
     setOnlyImmediate(false);
@@ -241,11 +248,11 @@ export function CatalogView({ products: productsProp }: { products?: Product[] }
               <span className="inline-block px-2.5 py-0.5 rounded bg-surface-container-high text-primary-container text-[11px] font-bold uppercase mb-1.5">
                 Manto Sagrado • Stock Oficial 2024 / 2025
               </span>
-              <h1 className="font-display text-[40px] sm:text-[48px] font-bold uppercase text-text-primary tracking-tight leading-none">
+              <h1 className="font-display text-[40px] sm:text-[48px] font-bold uppercase text-text-primary tracking-tight leading-none text-balance">
                 CATÁLOGO DE CAMISETAS OFICIALES &amp; RETRO
               </h1>
-              <p className="text-[15px] text-text-secondary mt-1.5">
-                Más de 180 modelos disponibles con envío inmediato a todo el país (Montevideo &amp;
+              <p className="text-[15px] text-text-secondary mt-1.5 text-pretty tabular-nums">
+                {products.length} modelos disponibles con envío inmediato a todo el país (Montevideo &amp;
                 19 departamentos).
               </p>
             </div>
@@ -279,21 +286,26 @@ export function CatalogView({ products: productsProp }: { products?: Product[] }
               onSubmit={(e) => e.preventDefault()}
               className="relative flex items-center w-full"
             >
-              <Search className="w-5 h-5 absolute left-4 text-text-muted" />
+              <label htmlFor="catalog-search-input" className="sr-only">
+                Buscar en el catálogo por equipo, jugador, dorsal, año o selección
+              </label>
+              <Search className="w-5 h-5 absolute left-4 text-text-secondary pointer-events-none" aria-hidden="true" />
               <input
+                id="catalog-search-input"
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Buscar por equipo, jugador, dorsal, año o selección (ej. Forlán 2010, Peñarol 1891, Valverde)..."
-                className="w-full bg-surface-container-lowest text-text-primary placeholder:text-text-muted text-[14px] pl-12 pr-28 py-3.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-container"
+                className="w-full min-h-12 bg-surface-container-lowest text-text-primary placeholder:text-text-secondary/80 text-[14px] pl-12 pr-28 py-3.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-container"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
-                  className="absolute right-3 px-3 py-1.5 rounded bg-surface-container-high hover:bg-surface-container-highest text-text-secondary hover:text-text-primary text-[11px] font-bold transition-all flex items-center gap-1"
+                  aria-label="Limpiar búsqueda"
+                  className="absolute right-2 min-h-10 px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-text-secondary hover:text-text-primary text-[11px] font-bold transition-colors flex items-center gap-1"
                 >
-                  <X className="w-3.5 h-3.5" />
+                  <X className="w-3.5 h-3.5" aria-hidden="true" />
                   <span className="hidden sm:inline">Limpiar</span>
                 </button>
               )}
@@ -301,15 +313,15 @@ export function CatalogView({ products: productsProp }: { products?: Product[] }
 
             {/* Quick Trending Searches */}
             <div className="flex flex-wrap items-center gap-2 mt-3 pt-1">
-              <span className="text-[11px] font-bold uppercase text-text-muted flex items-center gap-1">
-                <Flame className="w-3.5 h-3.5 text-primary-container" /> Búsquedas top:
+              <span className="text-[11px] font-bold uppercase text-text-secondary flex items-center gap-1">
+                <Flame className="w-3.5 h-3.5 text-primary-container" aria-hidden="true" /> Búsquedas top:
               </span>
               {TRENDING_TAGS.map((tag) => (
                 <button
                   key={tag.label}
                   type="button"
                   onClick={() => setSearchQuery(tag.query)}
-                  className={`px-2.5 py-1 rounded text-[11px] font-bold transition-colors ${searchQuery.toLowerCase() === tag.query.toLowerCase()
+                  className={`min-h-10 px-3 py-1.5 rounded-lg text-[11px] font-bold transition-colors ${searchQuery.toLowerCase() === tag.query.toLowerCase()
                       ? 'bg-primary-container text-pitch-deep'
                       : 'bg-surface-container hover:bg-pitch-card-hover text-text-secondary hover:text-text-primary'
                     }`}
@@ -424,30 +436,32 @@ export function CatalogView({ products: productsProp }: { products?: Product[] }
               </select>
             </div>
 
-            <div className="flex items-center bg-surface-container-lowest p-0.5 rounded">
+            <div className="flex items-center bg-surface-container-lowest p-1 rounded-lg gap-1">
               <button
                 type="button"
                 onClick={() => setViewMode('grid')}
                 title="Vista Cuadrícula"
                 aria-label="Vista cuadrícula"
-                className={`p-1.5 rounded transition-colors ${viewMode === 'grid'
+                aria-pressed={viewMode === 'grid'}
+                className={`w-10 h-10 rounded flex items-center justify-center transition-colors ${viewMode === 'grid'
                     ? 'bg-primary-container text-on-primary-container shadow'
-                    : 'text-text-muted hover:text-text-primary'
+                    : 'text-text-secondary hover:text-text-primary'
                   }`}
               >
-                <LayoutGrid className="w-4 h-4" />
+                <LayoutGrid className="w-4 h-4" aria-hidden="true" />
               </button>
               <button
                 type="button"
                 onClick={() => setViewMode('list')}
                 title="Vista Lista"
                 aria-label="Vista lista"
-                className={`p-1.5 rounded transition-colors ${viewMode === 'list'
+                aria-pressed={viewMode === 'list'}
+                className={`w-10 h-10 rounded flex items-center justify-center transition-colors ${viewMode === 'list'
                     ? 'bg-primary-container text-on-primary-container shadow'
-                    : 'text-text-muted hover:text-text-primary'
+                    : 'text-text-secondary hover:text-text-primary'
                   }`}
               >
-                <List className="w-4 h-4" />
+                <List className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
           </div>
@@ -561,7 +575,7 @@ export function CatalogView({ products: productsProp }: { products?: Product[] }
                 <input
                   type="range"
                   min={690}
-                  max={4500}
+                  max={maxCatalogPrice}
                   step={100}
                   value={maxPriceDraft}
                   onChange={(e) => setMaxPriceDraft(Number(e.target.value))}

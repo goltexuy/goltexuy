@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import { Shield } from 'lucide-react';
+import { classifyImageSrc } from '@/lib/image-utils';
 
 interface NuevaJerseyImageProps {
   src: string;
@@ -12,45 +13,6 @@ interface NuevaJerseyImageProps {
   priority?: boolean;
   sizes?: string;
   compact?: boolean;
-}
-
-const CONFIGURED_IMAGE_HOSTS = new Set([
-  'picsum.photos',
-  'lh3.googleusercontent.com',
-]);
-
-function classifyImageSrc(src: string): {
-  valid: boolean;
-  unoptimized: boolean;
-} {
-  if (!src) return { valid: false, unoptimized: false };
-  const pathWithoutQuery = src.split('?')[0].toLowerCase();
-  const isSvg = pathWithoutQuery.endsWith('.svg');
-
-  if (src.startsWith('/')) {
-    return {
-      valid: true,
-      unoptimized: src.startsWith('/api/images/') || isSvg,
-    };
-  }
-
-  if (src.startsWith('data:')) {
-    return { valid: true, unoptimized: true };
-  }
-
-  try {
-    const parsed = new URL(src);
-    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
-      return { valid: false, unoptimized: false };
-    }
-    const isConfiguredHost = CONFIGURED_IMAGE_HOSTS.has(parsed.hostname);
-    return {
-      valid: true,
-      unoptimized: !isConfiguredHost || isSvg,
-    };
-  } catch {
-    return { valid: false, unoptimized: false };
-  }
 }
 
 export function NuevaJerseyImage({

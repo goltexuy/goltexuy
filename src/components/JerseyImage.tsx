@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import { Shield } from 'lucide-react';
+import { classifyImageSrc } from '@/lib/image-utils';
 
 interface JerseyImageProps {
   src: string;
@@ -11,6 +12,7 @@ interface JerseyImageProps {
   fallbackTitle?: string;
   priority?: boolean;
   sizes?: string;
+  compact?: boolean;
 }
 
 export function JerseyImage({
@@ -20,27 +22,41 @@ export function JerseyImage({
   fallbackTitle,
   priority = false,
   sizes = '(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw',
+  compact = false,
 }: JerseyImageProps) {
-  const [failed, setFailed] = useState(false);
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const { valid, unoptimized } = classifyImageSrc(src);
+  const failed = !valid || failedSrc === src;
+  const isDecorative = alt === '';
 
-  if (failed || !src) {
+  if (failed) {
     return (
       <div
-        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#0f1f33] via-[#081423] to-[#030f1d] text-center p-4 ${className}`}
-        role="img"
-        aria-label={alt}
+        className={`flex flex-col items-center justify-center bg-gradient-to-br from-pitch-card via-surface-container-low to-pitch-deep text-center ${
+          compact ? 'p-1.5' : 'p-4'
+        } outline-1 -outline-offset-1 outline-white/10 ${className}`}
+        {...(isDecorative
+          ? { 'aria-hidden': true }
+          : { role: 'img', 'aria-label': alt })}
       >
-        <div className="w-14 h-14 rounded-full bg-primary-container/15 border border-primary-container/30 flex items-center justify-center mb-2">
-          <Shield className="w-7 h-7 text-primary-container" />
+        <div
+          className={`rounded-full bg-primary-container/15 border border-primary-container/30 flex items-center justify-center ${
+            compact ? 'w-6 h-6' : 'w-14 h-14 mb-2'
+          }`}
+        >
+          <Shield
+            className={`text-primary-container ${compact ? 'w-3.5 h-3.5' : 'w-7 h-7'}`}
+            aria-hidden="true"
+          />
         </div>
-        <span className="font-display text-sm uppercase tracking-wider text-text-primary line-clamp-2">
-          {fallbackTitle || alt}
-        </span>
+        {!compact && (
+          <span className="font-display text-sm text-text-primary line-clamp-2 text-balance">
+            {fallbackTitle || alt}
+          </span>
+        )}
       </div>
     );
   }
-
-  const isLocalApiOrSvg = src.startsWith('/api/images/') || src.endsWith('.svg');
 
   return (
     <Image
@@ -50,10 +66,10 @@ export function JerseyImage({
       height={800}
       sizes={sizes}
       priority={priority}
-      unoptimized={isLocalApiOrSvg}
+      unoptimized={unoptimized}
       referrerPolicy="no-referrer"
-      onError={() => setFailed(true)}
-      className={className}
+      onError={() => setFailedSrc(src)}
+      className={`outline-1 -outline-offset-1 outline-white/10 ${className}`}
     />
   );
 }
