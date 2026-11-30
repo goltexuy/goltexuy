@@ -1,0 +1,270 @@
+'use client';
+
+import React, { useState } from 'react';
+import Link from 'next/link';
+import { AnimatePresence, motion } from 'motion/react';
+import { X, Heart, ShoppingBag, User, CheckCircle2, Trash2, MapPin, Package } from 'lucide-react';
+import { useStore } from '@/context/StoreContext';
+import { PRODUCTS, formatUYU } from '@/lib/catalog';
+import { JerseyImage } from './JerseyImage';
+
+export function StoreModals() {
+  const {
+    favorites,
+    toggleFavorite,
+    addToCart,
+    isFavoritesOpen,
+    setIsFavoritesOpen,
+    isAccountOpen,
+    setIsAccountOpen,
+    toastMessage,
+  } = useStore();
+
+  const [accountName, setAccountName] = useState('Martín Silveira');
+  const [accountEmail, setAccountEmail] = useState('goltexuy@gmail.com');
+  const [accountDept, setAccountDept] = useState('Montevideo • Pocitos');
+
+  const favProducts = PRODUCTS.filter((p) => favorites.includes(p.id));
+
+  return (
+    <>
+      {/* Global Toast Notification */}
+      <AnimatePresence>
+        {toastMessage && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 12 }}
+            transition={{ duration: 0.18 }}
+            className="fixed bottom-5 right-5 z-[60] max-w-sm bg-pitch-card border border-primary-container/50 text-text-primary px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5"
+          >
+            <CheckCircle2 className="w-5 h-5 text-primary-container shrink-0" />
+            <span className="text-[13px] font-medium">{toastMessage}</span>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Favorites Modal */}
+      <AnimatePresence>
+        {isFavoritesOpen && (
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center p-4"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Tus Favoritos"
+          >
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setIsFavoritesOpen(false)}
+              className="fixed inset-0 bg-pitch-deep/85 backdrop-blur-md"
+            />
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.96 }}
+              transition={{ duration: 0.18 }}
+              className="relative z-10 w-full max-w-xl bg-pitch-card rounded-xl shadow-2xl border border-border-subtle p-6 space-y-4 max-h-[85vh] flex flex-col"
+            >
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <Heart className="w-5 h-5 text-sale-badge fill-sale-badge" />
+                  <h3 className="font-display text-[26px] uppercase text-text-primary font-bold">
+                    Tus Camisetas Favoritas ({favProducts.length})
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setIsFavoritesOpen(false)}
+                  className="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-text-secondary hover:text-text-primary"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              <div className="flex-1 overflow-y-auto space-y-3 no-scrollbar">
+                {favProducts.length === 0 ? (
+                  <p className="text-[14px] text-text-secondary py-8 text-center">
+                    Todavía no guardaste camisetas en favoritos. Tocá el corazón en cualquier prenda
+                    del catálogo.
+                  </p>
+                ) : (
+                  favProducts.map((p) => (
+                    <div
+                      key={p.id}
+                      className="flex items-center gap-4 bg-surface-container rounded-lg p-3"
+                    >
+                      <Link
+                        href={`/producto/${p.slug}`}
+                        onClick={() => setIsFavoritesOpen(false)}
+                        className="w-16 h-20 rounded bg-surface-container-lowest shrink-0 overflow-hidden"
+                      >
+                        <JerseyImage
+                          src={p.image}
+                          alt={p.shortName}
+                          fallbackTitle={p.shortName}
+                          className="w-full h-full object-contain"
+                        />
+                      </Link>
+                      <div className="flex-1 min-w-0">
+                        <p className="text-[11px] uppercase text-text-secondary font-semibold truncate">
+                          {p.leagueLabel}
+                        </p>
+                        <Link
+                          href={`/producto/${p.slug}`}
+                          onClick={() => setIsFavoritesOpen(false)}
+                          className="font-display text-[19px] uppercase text-text-primary hover:text-primary-container transition-colors block truncate"
+                        >
+                          {p.shortName}
+                        </Link>
+                        <p className="font-display text-[18px] text-primary-container font-bold tabular-nums">
+                          {formatUYU(p.priceUYU)}
+                        </p>
+                      </div>
+                      <div className="flex items-center gap-2 shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            addToCart({ productId: p.id, size: p.defaultSize, openDrawer: true });
+                            setIsFavoritesOpen(false);
+                          }}
+                          className="px-3 py-2 rounded bg-primary-container text-pitch-deep text-[11px] font-bold uppercase flex items-center gap-1 hover:bg-surface-tint transition-colors"
+                        >
+                          <ShoppingBag className="w-3.5 h-3.5" />
+                          <span>Agregar</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => toggleFavorite(p.id)}
+                          aria-label="Quitar de favoritos"
+                          className="p-2 rounded bg-surface-container-high text-text-muted hover:text-sale-badge transition-colors"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </div>
+                  ))
+                )}
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+
+      {/* Account Modal */}
+      <AnimatePresence>
+        {isAccountOpen && (
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center p-4"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mi Cuenta Goltex.uy"
+          >
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setIsAccountOpen(false)}
+              className="fixed inset-0 bg-pitch-deep/85 backdrop-blur-md"
+            />
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.96 }}
+              transition={{ duration: 0.18 }}
+              className="relative z-10 w-full max-w-md bg-pitch-card rounded-xl shadow-2xl border border-border-subtle p-6 space-y-5"
+            >
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-primary-container text-pitch-deep flex items-center justify-center">
+                    <User className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h3 className="font-display text-[24px] uppercase text-text-primary font-bold leading-none">
+                      Club Goltex • Mi Cuenta
+                    </h3>
+                    <p className="text-[12px] text-primary-container font-semibold mt-0.5">
+                      Beneficio Hincha VIP Activo (GOLTEX10)
+                    </p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setIsAccountOpen(false)}
+                  className="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-text-secondary hover:text-text-primary"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              <div className="space-y-3 text-[13px]">
+                <div>
+                  <label className="text-[11px] font-bold uppercase text-text-secondary block mb-1">
+                    Nombre completo
+                  </label>
+                  <input
+                    type="text"
+                    value={accountName}
+                    onChange={(e) => setAccountName(e.target.value)}
+                    className="w-full bg-surface-container-lowest text-text-primary px-3 py-2 rounded-lg focus:outline-none focus:ring-1 focus:ring-primary-container"
+                  />
+                </div>
+                <div>
+                  <label className="text-[11px] font-bold uppercase text-text-secondary block mb-1">
+                    Correo electrónico
+                  </label>
+                  <input
+                    type="email"
+                    value={accountEmail}
+                    onChange={(e) => setAccountEmail(e.target.value)}
+                    className="w-full bg-surface-container-lowest text-text-primary px-3 py-2 rounded-lg focus:outline-none focus:ring-1 focus:ring-primary-container"
+                  />
+                </div>
+                <div>
+                  <label className="text-[11px] font-bold uppercase text-text-secondary block mb-1">
+                    Dirección de envío habitual
+                  </label>
+                  <div className="relative">
+                    <input
+                      type="text"
+                      value={accountDept}
+                      onChange={(e) => setAccountDept(e.target.value)}
+                      className="w-full bg-surface-container-lowest text-text-primary pl-9 pr-3 py-2 rounded-lg focus:outline-none focus:ring-1 focus:ring-primary-container"
+                    />
+                    <MapPin className="w-4 h-4 text-primary-container absolute left-3 top-1/2 -translate-y-1/2" />
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-surface-container-low rounded-lg p-3 flex items-center gap-3">
+                <Package className="w-5 h-5 text-gold-edition shrink-0" />
+                <div className="text-[12px]">
+                  <p className="text-text-primary font-semibold">Último envío DAC #UY-84920</p>
+                  <p className="text-text-muted">Entregado en Montevideo • 10% OFF disponible</p>
+                </div>
+              </div>
+
+              <div className="flex gap-2">
+                <Link
+                  href="/checkout"
+                  onClick={() => setIsAccountOpen(false)}
+                  className="flex-1 py-2.5 rounded-lg bg-primary-container text-pitch-deep text-center font-display text-[18px] uppercase font-bold hover:bg-surface-tint transition-colors"
+                >
+                  Ir a Mi Carrito
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setIsAccountOpen(false)}
+                  className="px-4 py-2.5 rounded-lg bg-surface-container text-text-primary text-[12px] font-bold uppercase hover:bg-surface-container-high transition-colors"
+                >
+                  Guardar
+                </button>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+}

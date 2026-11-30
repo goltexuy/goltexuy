@@ -1,0 +1,927 @@
+<!DOCTYPE html><html class="dark" lang="es"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;1,700&amp;family=Geist:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"background":"#081423","pitch-card-hover":"#142842","secondary-fixed-dim":"#b5c8e5","inverse-on-surface":"#263141","surface-tint":"#8ccdff","on-secondary":"#1f3149","on-tertiary":"#003353","primary-fixed":"#cae6ff","sale-badge":"#FF385C","on-primary":"#00344f","on-secondary-fixed-variant":"#364860","surface-container-highest":"#2a3546","on-background":"#d7e3f8","surface-container-lowest":"#030f1d","tertiary-container":"#71b2ec","error-container":"#93000a","surface-bright":"#2e3a4a","outline-variant":"#3e4850","surface-container-high":"#1f2b3a","secondary-container":"#384a63","outline":"#88929c","text-primary":"#FFFFFF","on-error-container":"#ffdad6","on-surface":"#d7e3f8","on-tertiary-fixed":"#001d33","gold-edition":"#FBBF24","surface-container":"#152030","primary-container":"#38b6ff","surface-dim":"#081423","inverse-primary":"#006493","primary-fixed-dim":"#8ccdff","celeste-glow":"#38B6FF33","secondary":"#b5c8e5","tertiary-fixed":"#cee5ff","text-secondary":"#9BB2CB","pitch-deep":"#070E18","on-primary-container":"#004566","pitch-card":"#0F1F33","tertiary":"#99cdff","secondary-fixed":"#d3e4ff","error":"#ffb4ab","surface-container-low":"#101c2b","border-active":"#38B6FF","on-secondary-container":"#a7bad7","border-subtle":"#1E3550","on-secondary-fixed":"#071c33","tertiary-fixed-dim":"#96ccff","primary":"#90cfff","on-error":"#690005","inverse-surface":"#d7e3f8","on-tertiary-container":"#00446c","on-surface-variant":"#bec8d2","surface-variant":"#2a3546","text-muted":"#5F7894","on-primary-fixed":"#001e30","on-tertiary-fixed-variant":"#004a76","on-primary-fixed-variant":"#004b70","surface":"#081423"},borderRadius:{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},spacing:{"gutter-mobile":"0.75rem","space-xl":"2.5rem","space-lg":"1.5rem","space-sm":"0.5rem","space-xs":"0.25rem","space-md":"1rem","margin":"2rem","space-2xl":"4rem","margin-mobile":"1rem","gutter":"1.25rem"},fontFamily:{"price-card":["Barlow Condensed"],"body-md":["Geist"],"price-hero":["Barlow Condensed"],"label-md":["Geist"],"display-hero":["Barlow Condensed"],"label-sm":["Geist"],"headline-sm":["Barlow Condensed"],"label-lg":["Geist"],"body-sm":["Geist"],"headline-xl-mobile":["Barlow Condensed"],"display-hero-mobile":["Barlow Condensed"],"body-lg":["Geist"],"headline-xl":["Barlow Condensed"],"headline-md":["Barlow Condensed"],"headline-lg":["Barlow Condensed"]},fontSize:{"price-card":["22px",{"lineHeight":"26px","fontWeight":"700"}],"body-md":["15px",{"lineHeight":"24px","fontWeight":"400"}],"price-hero":["36px",{"lineHeight":"40px","fontWeight":"700"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.06em","fontWeight":"600"}],"display-hero":["72px",{"lineHeight":"76px","letterSpacing":"0.02em","fontWeight":"800"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.08em","fontWeight":"700"}],"headline-sm":["20px",{"lineHeight":"24px","letterSpacing":"0.02em","fontWeight":"600"}],"label-lg":["14px",{"lineHeight":"18px","letterSpacing":"0.04em","fontWeight":"600"}],"body-sm":["13px",{"lineHeight":"20px","fontWeight":"400"}],"headline-xl-mobile":["32px",{"lineHeight":"36px","letterSpacing":"0.03em","fontWeight":"700"}],"display-hero-mobile":["44px",{"lineHeight":"48px","letterSpacing":"0.02em","fontWeight":"800"}],"body-lg":["18px",{"lineHeight":"28px","fontWeight":"400"}],"headline-xl":["48px",{"lineHeight":"52px","letterSpacing":"0.03em","fontWeight":"700"}],"headline-md":["24px",{"lineHeight":"28px","letterSpacing":"0.02em","fontWeight":"600"}],"headline-lg":["32px",{"lineHeight":"36px","letterSpacing":"0.02em","fontWeight":"700"}]}}}}</script></head><body class="bg-background font-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 w-full z-50 bg-pitch-deep/95 backdrop-blur-md"><div class="w-full bg-surface-container-lowest px-gutter py-space-xs text-center"><div class="max-w-[1360px] mx-auto flex items-center justify-center gap-space-sm font-label-sm text-label-sm text-primary uppercase"><span class="material-symbols-outlined text-[15px]">local_shipping</span><span>Envíos a todo Uruguay • 3 cuotas sin interés • Camisetas oficiales y retro</span><span class="material-symbols-outlined text-[15px]">verified</span></div></div><div class="h-20 max-w-[1360px] mx-auto px-gutter flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md shrink-0"><a class="flex items-center gap-space-sm" data-path="goltex-uy-tienda-principal" href="#"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJBFq0H5AcVruE9tL9PJIuMgOQ-uxOZSj2RcKr6_HTxM7VCucvjOgXDrI1dWMjHaMcE1XOYxThdTQrAEFpc7PqQhKfk2gVkKYuO559flLVfUYKwlsn3MQWTM7XQaSpObHEtDwVk8yZ9sz-d1_L00UZfTQa9FngzbEg_tgXK3IoN_D3CyqKLN1crjIVyz_V3EPOTMAOqjRc9v7WN8QepfFHQ7J4FuPNbzTJNq1PRC9khIJzYpNApS0" alt="Goltex.uy" class="h-12 w-12 object-contain rounded-full ring-2 ring-primary-container/30 shadow-lg shadow-primary-container/20 transition-all duration-300 hover:scale-105 hover:ring-[#38b6ff]/60 hover:shadow-[0_0_20px_rgba(56,182,255,0.45)] cursor-pointer" style="width: 48px; height: 48px; min-width: 48px; min-height: 48px; filter: drop-shadow(rgba(56, 182, 255, 0.35) 0px 0px 8px);"><span class="font-headline-lg text-headline-lg tracking-wider text-text-primary uppercase">GOLTEX<span class="text-primary-container">.UY</span></span></a></div><div class="hidden md:flex flex-1 max-w-xl mx-space-md"><form action="#" class="relative w-full" data-path="catalogo-y-busqueda-de-camisetas" onsubmit="return false;"><input class="w-full bg-surface-container-low text-text-primary placeholder:text-text-muted font-body-sm text-body-sm px-space-md py-space-sm rounded-lg pl-10 focus:outline-none focus:ring-1 focus:ring-primary-container" placeholder="Buscar por club, selección, jugador, talle..." type="text"><a class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-muted text-[18px] hover:text-primary-container transition-colors" data-path="catalogo-y-busqueda-de-camisetas" href="#">search</a></form></div><div class="flex items-center gap-space-md shrink-0"><a class="group relative p-1.5 rounded-full text-on-surface-variant transition-all duration-200 hover:scale-105 hover:text-[#38b6ff] hover:bg-[#38b6ff]/10 hover:ring-1 hover:ring-[#38b6ff]/30" data-path="favoritos" href="#" title="Favoritos"><span class="material-symbols-outlined text-[24px] block transition-transform duration-200 group-hover:scale-110">favorite</span><span class="absolute -top-1 -right-1 bg-surface-container text-primary-container font-label-sm text-[10px] w-4 h-4 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">2</span></a><a class="group relative p-1.5 rounded-full text-on-surface-variant transition-all duration-200 hover:scale-105 hover:text-[#38b6ff] hover:bg-[#38b6ff]/10 hover:ring-1 hover:ring-[#38b6ff]/30" data-path="carrito" href="#" title="Carrito de compras"><span class="material-symbols-outlined text-[24px] block transition-transform duration-200 group-hover:scale-110">shopping_bag</span><span class="absolute -top-1 -right-1 bg-primary-container text-on-primary-container font-headline-sm text-label-sm font-bold w-5 h-5 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform shadow">3</span></a><a class="group hidden sm:flex items-center gap-space-xs text-on-surface-variant p-1.5 px-2 rounded-full transition-all duration-200 hover:scale-105 hover:text-[#38b6ff] hover:bg-[#38b6ff]/10 hover:ring-1 hover:ring-[#38b6ff]/30" data-path="mi-cuenta" href="#"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center transition-transform duration-200 group-hover:scale-110 shadow"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><span class="font-label-md text-label-md hidden lg:inline transition-colors duration-200 group-hover:text-text-primary">Mi Cuenta</span></a></div></div><div class="w-full bg-pitch-card px-gutter"><div class="max-w-[1360px] mx-auto"><nav class="flex items-center gap-space-sm overflow-x-auto py-space-xs" data-active-classes="bg-primary-container text-on-primary-container font-bold"><a class="group relative py-2 px-space-md font-label-md text-label-md uppercase text-on-surface-variant hover:text-white transition-colors duration-200 whitespace-nowrap inline-flex items-center" data-path="goltex-uy-tienda-principal" href="#"><span class="inline-block transition-transform duration-200 group-hover:-translate-y-0.5">Inicio</span><span class="absolute bottom-0 left-0 w-0 h-[2px] bg-[#38b6ff] transition-all duration-300 ease-out group-hover:w-full"></span></a><a class="group relative py-2 px-space-md font-label-md text-label-md uppercase text-white font-bold transition-colors duration-200 whitespace-nowrap inline-flex items-center" data-path="catalogo-y-busqueda-de-camisetas" href="#"><span class="inline-block transition-transform duration-200 group-hover:-translate-y-0.5 text-primary-container">Catálogo</span><span class="absolute bottom-0 left-0 w-full h-[2px] bg-[#38b6ff]"></span></a><a class="group relative py-2 px-space-md font-label-md text-label-md uppercase text-on-surface-variant hover:text-white transition-colors duration-200 whitespace-nowrap inline-flex items-center" data-path="camisetas-de-clubes" href="#"><span class="inline-block transition-transform duration-200 group-hover:-translate-y-0.5">Camisetas de Clubes</span><span class="absolute bottom-0 left-0 w-0 h-[2px] bg-[#38b6ff] transition-all duration-300 ease-out group-hover:w-full"></span></a><a class="group relative py-2 px-space-md font-label-md text-label-md uppercase text-on-surface-variant hover:text-white transition-colors duration-200 whitespace-nowrap inline-flex items-center" data-path="seleccion-uruguaya" href="#"><span class="inline-block transition-transform duration-200 group-hover:-translate-y-0.5">Selección Uruguaya</span><span class="absolute bottom-0 left-0 w-0 h-[2px] bg-[#38b6ff] transition-all duration-300 ease-out group-hover:w-full"></span></a><a class="group relative py-2 px-space-md font-label-md text-label-md uppercase text-on-surface-variant hover:text-white transition-colors duration-200 whitespace-nowrap inline-flex items-center" data-path="ediciones-retro" href="#"><span class="inline-block transition-transform duration-200 group-hover:-translate-y-0.5">Ediciones Retro</span><span class="absolute bottom-0 left-0 w-0 h-[2px] bg-[#38b6ff] transition-all duration-300 ease-out group-hover:w-full"></span></a><a class="group relative py-2 px-space-md font-label-md text-label-md uppercase text-on-surface-variant hover:text-white transition-colors duration-200 whitespace-nowrap inline-flex items-center" data-path="conjuntos-y-shorts" href="#"><span class="inline-block transition-transform duration-200 group-hover:-translate-y-0.5">Conjuntos &amp; Shorts</span><span class="absolute bottom-0 left-0 w-0 h-[2px] bg-[#38b6ff] transition-all duration-300 ease-out group-hover:w-full"></span></a><a class="group relative py-2 px-space-md font-label-md text-label-md uppercase text-on-surface-variant hover:text-white transition-colors duration-200 whitespace-nowrap inline-flex items-center" data-path="personalizadas" href="#"><span class="inline-block transition-transform duration-200 group-hover:-translate-y-0.5">Personalizadas</span><span class="absolute bottom-0 left-0 w-0 h-[2px] bg-[#38b6ff] transition-all duration-300 ease-out group-hover:w-full"></span></a><a class="group relative py-2 px-space-md font-label-md text-label-md uppercase text-on-surface-variant hover:text-white transition-colors duration-200 whitespace-nowrap inline-flex items-center" data-path="detalle-de-camiseta-oficial" href="#"><span class="inline-block transition-transform duration-200 group-hover:-translate-y-0.5">Destacada Oficial</span><span class="absolute bottom-0 left-0 w-0 h-[2px] bg-[#38b6ff] transition-all duration-300 ease-out group-hover:w-full"></span></a></nav></div></div></header><main class="w-full pt-32 bg-background min-h-screen"><div class="flex flex-col w-full">
+<!-- Top Dynamic Filter Banner & Breadcrumb Header -->
+<section class="w-full bg-surface-container-lowest px-gutter py-space-md">
+<div class="max-w-[1360px] mx-auto flex flex-col gap-space-sm">
+<!-- Breadcrumb -->
+<nav class="flex items-center gap-space-xs font-label-md text-label-md text-text-muted">
+<a class="hover:text-primary-container transition-colors flex items-center gap-1" href="#">
+<span class="material-symbols-outlined text-[16px]">home</span>
+<span>Inicio</span>
+</a>
+<span>/</span>
+<span class="text-primary-container">Catálogo de Camisetas</span>
+</nav>
+<!-- Headline Block with Asymmetric Graphic Flair -->
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-md pt-space-xs">
+<div>
+<div class="inline-flex items-center gap-space-xs px-space-sm py-0.5 rounded bg-surface-container-high text-primary-container font-label-sm text-label-sm uppercase mb-space-xs">
+<span class="material-symbols-outlined text-[14px]">sports_soccer</span>
+<span>Manto Sagrado • Stock Oficial 2024 / 2025</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl uppercase text-text-primary tracking-tight">
+            CATÁLOGO DE CAMISETAS OFICIALES &amp; RETRO
+          </h1>
+<p class="font-body-md text-body-md text-text-secondary mt-1 flex items-center gap-2">
+<span class="inline-block w-2.5 h-2.5 rounded-full bg-primary-container animate-pulse"></span>
+            Más de 180 modelos disponibles con envío inmediato a todo el país (Montevideo &amp; 19 departamentos).
+          </p>
+</div>
+<!-- Mini Stat Bar -->
+<div class="flex items-center gap-space-sm bg-surface-container-low p-space-sm rounded-lg self-start lg:self-auto">
+<div class="px-space-md py-space-xs bg-pitch-card rounded text-center">
+<div class="font-price-card text-price-card text-primary-container">100%</div>
+<div class="font-label-sm text-label-sm text-text-muted uppercase">Garantizadas</div>
+</div>
+<div class="px-space-md py-space-xs bg-pitch-card rounded text-center">
+<div class="font-price-card text-price-card text-gold-edition">3 CUOTAS</div>
+<div class="font-label-sm text-label-sm text-text-muted uppercase">Sin Interés</div>
+</div>
+<div class="px-space-md py-space-xs bg-pitch-card rounded text-center">
+<div class="font-price-card text-price-card text-primary">24 HS</div>
+<div class="font-label-sm text-label-sm text-text-muted uppercase">Despacho DAC</div>
+</div>
+</div>
+</div>
+<!-- Advanced Search Bar Section with Live Pills -->
+<div class="mt-space-sm bg-pitch-card p-space-md rounded-xl shadow-lg shadow-pitch-deep/40">
+<form class="relative flex items-center w-full" onsubmit="return false;">
+<span class="material-symbols-outlined absolute left-4 text-text-muted text-[22px]">search</span>
+<input class="w-full bg-surface-container-lowest text-text-primary placeholder:text-text-muted font-body-md text-body-md pl-12 pr-28 py-space-md rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-container" placeholder="Buscar por equipo, jugador, dorsal, año o selección (ej. Forlán 2010, Peñarol 1891, Bellingham)..." type="text" value="Selección Uruguaya">
+<button class="absolute right-3 px-space-md py-space-xs rounded bg-surface-container-high hover:bg-surface-container-highest text-text-secondary hover:text-text-primary text-label-sm font-label-sm transition-all flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[16px]">close</span>
+<span class="hidden sm:inline">Limpiar</span>
+</button>
+</form>
+<!-- Quick Trending Badges -->
+<div class="flex flex-wrap items-center gap-space-xs mt-space-sm pt-space-xs">
+<span class="font-label-sm text-label-sm uppercase text-text-muted flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">local_fire_department</span> Búsquedas top:
+          </span>
+<a class="px-space-sm py-1 rounded bg-surface-container hover:bg-pitch-card-hover font-label-sm text-label-sm text-primary-container transition-all" href="#">Selección Uruguaya</a>
+<a class="px-space-sm py-1 rounded bg-surface-container hover:bg-pitch-card-hover font-label-sm text-label-sm text-text-secondary hover:text-text-primary transition-all" href="#">Peñarol 1891</a>
+<a class="px-space-sm py-1 rounded bg-surface-container hover:bg-pitch-card-hover font-label-sm text-label-sm text-text-secondary hover:text-text-primary transition-all" href="#">Nacional 2024</a>
+<a class="px-space-sm py-1 rounded bg-surface-container hover:bg-pitch-card-hover font-label-sm text-label-sm text-text-secondary hover:text-text-primary transition-all" href="#">Real Madrid</a>
+<a class="px-space-sm py-1 rounded bg-surface-container hover:bg-pitch-card-hover font-label-sm text-label-sm text-gold-edition transition-all" href="#">Retro 2010 Forlán</a>
+<a class="px-space-sm py-1 rounded bg-surface-container hover:bg-pitch-card-hover font-label-sm text-label-sm text-text-secondary hover:text-text-primary transition-all" href="#">Messi 10 Rosa</a>
+<a class="px-space-sm py-1 rounded bg-surface-container hover:bg-pitch-card-hover font-label-sm text-label-sm text-text-secondary hover:text-text-primary transition-all" href="#">Darwin Suárez</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Filter Controls Toolbar -->
+<section class="w-full bg-pitch-deep sticky top-20 z-40 py-space-sm px-gutter shadow-md">
+<div class="max-w-[1360px] mx-auto flex flex-wrap items-center justify-between gap-space-md">
+<!-- Active Chips & Counter -->
+<div class="flex flex-wrap items-center gap-space-xs">
+<div class="font-headline-sm text-headline-sm uppercase text-text-primary mr-space-sm flex items-center gap-1.5">
+<span class="text-primary-container">124</span> camisetas encontradas
+        </div>
+<span class="inline-flex items-center gap-1 bg-surface-container-high text-primary-container px-space-sm py-1 rounded font-label-sm text-label-sm">
+          Selección Uruguaya
+          <button class="hover:text-text-primary"><span class="material-symbols-outlined text-[14px]">close</span></button>
+</span>
+<span class="inline-flex items-center gap-1 bg-surface-container-high text-primary-container px-space-sm py-1 rounded font-label-sm text-label-sm">
+          Talle L
+          <button class="hover:text-text-primary"><span class="material-symbols-outlined text-[14px]">close</span></button>
+</span>
+<span class="inline-flex items-center gap-1 bg-surface-container-high text-primary-container px-space-sm py-1 rounded font-label-sm text-label-sm">
+          Disponibilidad Inmediata
+          <button class="hover:text-text-primary"><span class="material-symbols-outlined text-[14px]">close</span></button>
+</span>
+<button class="font-label-sm text-label-sm text-sale-badge hover:underline uppercase ml-space-xs">
+          Limpiar todos
+        </button>
+</div>
+<!-- Sorting & View Modes -->
+<div class="flex items-center gap-space-md ml-auto">
+<div class="flex items-center gap-space-xs">
+<label class="font-label-sm text-label-sm uppercase text-text-muted hidden sm:inline" for="catalog-sort">Ordenar por:</label>
+<div class="relative">
+<select class="bg-pitch-card text-text-primary font-body-sm text-body-sm py-space-xs px-space-md pr-8 rounded focus:outline-none focus:ring-1 focus:ring-primary-container appearance-none cursor-pointer" id="catalog-sort">
+<option selected="">Más populares</option>
+<option>Precio: menor a mayor</option>
+<option>Precio: mayor a menor</option>
+<option>Novedades 2024/25</option>
+<option>Históricas Retro</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none text-text-muted text-[18px]">expand_more</span>
+</div>
+</div>
+<!-- View Mode Switch -->
+<div class="flex items-center bg-surface-container-lowest p-0.5 rounded">
+<button class="p-1.5 rounded bg-primary-container text-on-primary-container shadow" title="Vista Cuadrícula">
+<span class="material-symbols-outlined text-[20px] block">grid_view</span>
+</button>
+<button class="p-1.5 rounded text-text-muted hover:text-text-primary hover:bg-surface-container transition-all" title="Vista Lista">
+<span class="material-symbols-outlined text-[20px] block">view_list</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Main Body: Two-Column Catalog Area -->
+<section class="w-full max-w-[1360px] mx-auto px-gutter py-space-xl">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start">
+<!-- LEFT SIDEBAR: Comprehensive Football Jersey Filter Stack (~280-320px) -->
+<aside class="lg:col-span-3 flex flex-col gap-space-md">
+<!-- Filter Header Box -->
+<div class="bg-pitch-card rounded-lg p-space-md flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-[20px]">tune</span>
+<span class="font-headline-sm text-headline-sm uppercase text-text-primary">Filtros de Juego</span>
+</div>
+<span class="font-label-sm text-label-sm text-text-muted">3 activos</span>
+</div>
+<!-- 1. Categorías & Torneos -->
+<div class="bg-pitch-card rounded-lg p-space-md flex flex-col gap-space-sm">
+<h3 class="font-headline-sm text-headline-sm uppercase text-text-primary flex items-center justify-between">
+<span>Competiciones</span>
+<span class="material-symbols-outlined text-[18px] text-text-muted">trophy</span>
+</h3>
+<div class="space-y-1 font-body-sm text-body-sm">
+<label class="flex items-center justify-between p-space-xs rounded bg-surface-container-high/60 cursor-pointer text-text-primary">
+<span class="flex items-center gap-2">
+<input checked="" class="accent-primary-container w-4 h-4 rounded" type="checkbox">
+<span class="font-semibold text-primary">Selección Uruguaya</span>
+</span>
+<span class="font-label-sm text-label-sm text-primary-container bg-surface-container-lowest px-1.5 py-0.5 rounded">24</span>
+</label>
+<label class="flex items-center justify-between p-space-xs rounded hover:bg-surface-container cursor-pointer text-text-secondary hover:text-text-primary transition-colors">
+<span class="flex items-center gap-2">
+<input class="accent-primary-container w-4 h-4 rounded" type="checkbox">
+<span>Torneo AUF Clausura</span>
+</span>
+<span class="font-label-sm text-label-sm text-text-muted bg-surface-container-lowest px-1.5 py-0.5 rounded">36</span>
+</label>
+<label class="flex items-center justify-between p-space-xs rounded hover:bg-surface-container cursor-pointer text-text-secondary hover:text-text-primary transition-colors">
+<span class="flex items-center gap-2">
+<input class="accent-primary-container w-4 h-4 rounded" type="checkbox">
+<span>UEFA Champions League</span>
+</span>
+<span class="font-label-sm text-label-sm text-text-muted bg-surface-container-lowest px-1.5 py-0.5 rounded">42</span>
+</label>
+<label class="flex items-center justify-between p-space-xs rounded hover:bg-surface-container cursor-pointer text-text-secondary hover:text-text-primary transition-colors">
+<span class="flex items-center gap-2">
+<input class="accent-primary-container w-4 h-4 rounded" type="checkbox">
+<span>Conmebol Libertadores</span>
+</span>
+<span class="font-label-sm text-label-sm text-text-muted bg-surface-container-lowest px-1.5 py-0.5 rounded">18</span>
+</label>
+<label class="flex items-center justify-between p-space-xs rounded hover:bg-surface-container cursor-pointer text-text-secondary hover:text-text-primary transition-colors">
+<span class="flex items-center gap-2">
+<input class="accent-primary-container w-4 h-4 rounded" type="checkbox">
+<span>Ediciones Retro Clásicas</span>
+</span>
+<span class="font-label-sm text-label-sm text-text-muted bg-surface-container-lowest px-1.5 py-0.5 rounded">28</span>
+</label>
+</div>
+</div>
+<!-- 2. Clubes & Países con Mini-Buscador -->
+<div class="bg-pitch-card rounded-lg p-space-md flex flex-col gap-space-sm">
+<h3 class="font-headline-sm text-headline-sm uppercase text-text-primary flex items-center justify-between">
+<span>Clubes &amp; Países</span>
+<span class="material-symbols-outlined text-[18px] text-text-muted">shield</span>
+</h3>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest text-text-primary placeholder:text-text-muted text-body-sm font-body-sm px-space-sm py-1 rounded pl-8 focus:outline-none focus:ring-1 focus:ring-primary-container" placeholder="Filtrar club (ej. Peñarol)..." type="text">
+<span class="material-symbols-outlined absolute left-2 top-1/2 -translate-y-1/2 text-text-muted text-[16px]">filter_list</span>
+</div>
+<div class="max-h-44 overflow-y-auto space-y-1 font-body-sm text-body-sm pr-1">
+<label class="flex items-center justify-between p-1 rounded hover:bg-surface-container cursor-pointer text-text-secondary hover:text-text-primary">
+<span class="flex items-center gap-2"><input class="accent-primary-container" type="checkbox"><span>C.A. Peñarol</span></span>
+<span class="text-label-sm font-label-sm text-text-muted">16</span>
+</label>
+<label class="flex items-center justify-between p-1 rounded hover:bg-surface-container cursor-pointer text-text-secondary hover:text-text-primary">
+<span class="flex items-center gap-2"><input class="accent-primary-container" type="checkbox"><span>C. Nacional de Football</span></span>
+<span class="text-label-sm font-label-sm text-text-muted">15</span>
+</label>
+<label class="flex items-center justify-between p-1 rounded hover:bg-surface-container cursor-pointer text-text-secondary hover:text-text-primary">
+<span class="flex items-center gap-2"><input class="accent-primary-container" type="checkbox"><span>Defensor Sporting</span></span>
+<span class="text-label-sm font-label-sm text-text-muted">4</span>
+</label>
+<label class="flex items-center justify-between p-1 rounded hover:bg-surface-container cursor-pointer text-text-secondary hover:text-text-primary">
+<span class="flex items-center gap-2"><input class="accent-primary-container" type="checkbox"><span>Danubio F.C.</span></span>
+<span class="text-label-sm font-label-sm text-text-muted">3</span>
+</label>
+<label class="flex items-center justify-between p-1 rounded hover:bg-surface-container cursor-pointer text-text-secondary hover:text-text-primary">
+<span class="flex items-center gap-2"><input class="accent-primary-container" type="checkbox"><span>Real Madrid C.F.</span></span>
+<span class="text-label-sm font-label-sm text-text-muted">12</span>
+</label>
+<label class="flex items-center justify-between p-1 rounded hover:bg-surface-container cursor-pointer text-text-secondary hover:text-text-primary">
+<span class="flex items-center gap-2"><input class="accent-primary-container" type="checkbox"><span>FC Barcelona</span></span>
+<span class="text-label-sm font-label-sm text-text-muted">10</span>
+</label>
+<label class="flex items-center justify-between p-1 rounded hover:bg-surface-container cursor-pointer text-text-secondary hover:text-text-primary">
+<span class="flex items-center gap-2"><input class="accent-primary-container" type="checkbox"><span>Liverpool FC</span></span>
+<span class="text-label-sm font-label-sm text-text-muted">8</span>
+</label>
+<label class="flex items-center justify-between p-1 rounded hover:bg-surface-container cursor-pointer text-text-secondary hover:text-text-primary">
+<span class="flex items-center gap-2"><input class="accent-primary-container" type="checkbox"><span>Inter Miami</span></span>
+<span class="text-label-sm font-label-sm text-text-muted">5</span>
+</label>
+<label class="flex items-center justify-between p-1 rounded hover:bg-surface-container cursor-pointer text-text-secondary hover:text-text-primary">
+<span class="flex items-center gap-2"><input class="accent-primary-container" type="checkbox"><span>Boca Juniors</span></span>
+<span class="text-label-sm font-label-sm text-text-muted">6</span>
+</label>
+<label class="flex items-center justify-between p-1 rounded hover:bg-surface-container cursor-pointer text-text-secondary hover:text-text-primary">
+<span class="flex items-center gap-2"><input class="accent-primary-container" type="checkbox"><span>River Plate</span></span>
+<span class="text-label-sm font-label-sm text-text-muted">5</span>
+</label>
+</div>
+</div>
+<!-- 3. Rango de Precio ($ UYU) -->
+<div class="bg-pitch-card rounded-lg p-space-md flex flex-col gap-space-sm">
+<h3 class="font-headline-sm text-headline-sm uppercase text-text-primary flex items-center justify-between">
+<span>Rango de Precio</span>
+<span class="material-symbols-outlined text-[18px] text-text-muted">payments</span>
+</h3>
+<div class="flex items-center gap-2 text-label-sm font-label-sm text-primary-container">
+<span>$1.890 UYU</span>
+<div class="flex-1 h-1.5 bg-surface-container-high rounded-full relative">
+<div class="absolute left-0 w-3/4 h-full bg-primary-container rounded-full"></div>
+</div>
+<span>$4.500 UYU</span>
+</div>
+<div class="grid grid-cols-2 gap-2 mt-1">
+<div class="bg-surface-container-lowest px-2 py-1.5 rounded flex flex-col">
+<span class="font-label-sm text-[10px] text-text-muted uppercase">Mínimo</span>
+<span class="font-price-card text-body-md text-text-primary font-bold">$1.890</span>
+</div>
+<div class="bg-surface-container-lowest px-2 py-1.5 rounded flex flex-col">
+<span class="font-label-sm text-[10px] text-text-muted uppercase">Máximo</span>
+<span class="font-price-card text-body-md text-text-primary font-bold">$3.990</span>
+</div>
+</div>
+<button class="w-full py-1.5 mt-1 rounded bg-surface-container-high hover:bg-surface-container-highest text-primary-container font-label-sm text-label-sm uppercase font-bold transition-all">
+            Aplicar Precio
+          </button>
+</div>
+<!-- 4. Talles Disponibles (Squircle Athletic Selector) -->
+<div class="bg-pitch-card rounded-lg p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm uppercase text-text-primary">Talle de Hincha</h3>
+<a class="font-label-sm text-label-sm text-primary-container hover:underline" href="#">Guía de Medidas</a>
+</div>
+<div class="grid grid-cols-4 gap-1.5">
+<button class="py-2 rounded bg-surface-container-lowest text-text-secondary hover:text-text-primary font-headline-sm text-body-md font-bold transition-all">S</button>
+<button class="py-2 rounded bg-surface-container-lowest text-text-secondary hover:text-text-primary font-headline-sm text-body-md font-bold transition-all">M</button>
+<button class="py-2 rounded bg-primary-container text-on-primary-container font-headline-sm text-body-md font-bold shadow-md shadow-primary-container/20">L</button>
+<button class="py-2 rounded bg-surface-container-lowest text-text-secondary hover:text-text-primary font-headline-sm text-body-md font-bold transition-all">XL</button>
+<button class="py-2 rounded bg-surface-container-lowest text-text-secondary hover:text-text-primary font-headline-sm text-body-md font-bold transition-all">XXL</button>
+<button class="py-2 rounded bg-surface-container-lowest text-text-secondary hover:text-text-primary font-headline-sm text-body-md font-bold transition-all">3XL</button>
+<button class="col-span-2 py-2 rounded bg-surface-container-lowest text-text-secondary hover:text-text-primary font-label-sm text-label-sm font-bold uppercase transition-all">Niños / Kids</button>
+</div>
+</div>
+<!-- 5. Tipo de Edición & Dorsales -->
+<div class="bg-pitch-card rounded-lg p-space-md flex flex-col gap-space-sm">
+<h3 class="font-headline-sm text-headline-sm uppercase text-text-primary">Tipo de Edición</h3>
+<div class="space-y-1 font-body-sm text-body-sm">
+<label class="flex items-center gap-2 cursor-pointer text-text-secondary hover:text-text-primary">
+<input class="accent-primary-container" type="checkbox">
+<span>Jugador Match Pro (Ajuste Atlético)</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer text-text-secondary hover:text-text-primary">
+<input checked="" class="accent-primary-container" type="checkbox">
+<span>Hincha Fan Edition (Corte Cómodo)</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer text-text-secondary hover:text-text-primary">
+<input class="accent-primary-container" type="checkbox">
+<span>Retro Histórica de Época</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer text-text-secondary hover:text-text-primary">
+<input class="accent-primary-container" type="checkbox">
+<span>Manga Larga de Invierno</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer text-text-secondary hover:text-text-primary">
+<input class="accent-primary-container" type="checkbox">
+<span>Conjunto Completo (Camiseta + Short)</span>
+</label>
+</div>
+</div>
+<!-- 6. Disponibilidad & Retiro en el día -->
+<div class="bg-surface-container-lowest rounded-lg p-space-md flex flex-col gap-space-xs">
+<div class="font-label-sm text-label-sm uppercase text-primary-container font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">bolt</span> Despacho Rápido
+          </div>
+<label class="flex items-center gap-2 font-body-sm text-body-sm text-text-primary cursor-pointer mt-1">
+<input checked="" class="accent-primary-container" type="checkbox">
+<span>En stock para envío en 24hs (DAC)</span>
+</label>
+<label class="flex items-center gap-2 font-body-sm text-body-sm text-text-muted cursor-pointer">
+<input class="accent-primary-container" type="checkbox">
+<span>Pre-orden internacional (7-10 días)</span>
+</label>
+</div>
+<!-- Quick Help Card -->
+<div class="bg-surface-container-low p-space-md rounded-lg flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary-container text-[32px]">support_agent</span>
+<div>
+<div class="font-headline-sm text-headline-sm uppercase text-text-primary">¿Buscás una específica?</div>
+<p class="font-body-sm text-body-sm text-text-muted">Escribinos por WhatsApp y conseguimos el modelo que te falta.</p>
+</div>
+</div>
+</aside>
+<!-- RIGHT PRODUCT AREA: Modern 3-Column Athletic Kit Showcase -->
+<main class="lg:col-span-9 flex flex-col gap-space-xl">
+<!-- Products Grid: 3 columns on desktop, 2 on mobile -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-space-md">
+<!-- CARD 1: Uruguay Titular 2024 (Hero Item) -->
+<article class="bg-pitch-card rounded-lg overflow-hidden flex flex-col group transition-all duration-300 hover:shadow-xl hover:shadow-celeste-glow/20">
+<!-- Jersey Staging Media -->
+<div class="relative w-full aspect-[4/5] bg-gradient-to-b from-surface-container-high/40 to-pitch-card flex items-center justify-center p-space-md overflow-hidden">
+<div class="absolute top-2 left-2 flex flex-col gap-1 z-10">
+<span class="bg-primary-container text-on-primary-container font-label-sm text-label-sm px-2 py-0.5 rounded font-bold uppercase tracking-wider">OFICIAL AUF</span>
+<span class="bg-sale-badge text-text-primary font-label-sm text-label-sm px-2 py-0.5 rounded font-bold uppercase tracking-wider">-15% OFF</span>
+</div>
+<button class="absolute top-2 right-2 w-8 h-8 rounded-full bg-pitch-deep/70 hover:bg-pitch-deep text-text-muted hover:text-sale-badge flex items-center justify-center transition-colors z-10" title="Guardar en favoritos">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+<img alt="Camiseta Uruguay 2024 Titular" class="w-full h-full object-contain transform group-hover:scale-105 transition-transform duration-500" data-alt="Official light celestial blue Uruguay national soccer team jersey for 2024 Copa America on an athletic mannequin, featuring the four golden stars over the federation badge, sleek white trim on collar, moisture-wicking aerodynamic technical fabric texture against dark pitch stadium lights background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBofKzbzdS7RC5_oq83xOym8aGJcdY7ah0i-hB7lggzXDSXERcmCGUbNJ_CtUZ-qBPAZ5uzyCxLd3lmaTvx0E8VjINdXVVR35rL2sLr0XBpnNJl9aYFZCTwGJA6Y8X0c4S-DrWGlc_hmcNqzEPQRFuUdWsdIAQ6XF3jSHxMvv813DLBpB6AsWk__C1II2HHf1evNNGSS5D9asl63xxmVLFXFH_GFK3PM00ZHzbpQA">
+<!-- Quick Size Overlay On Hover -->
+<div class="absolute bottom-2 inset-x-2 bg-pitch-deep/90 backdrop-blur-sm p-space-xs rounded flex items-center justify-around opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+<span class="font-label-sm text-[10px] text-text-muted uppercase">Talles:</span>
+<span class="font-label-sm text-label-sm text-text-primary hover:text-primary-container cursor-pointer font-bold">S</span>
+<span class="font-label-sm text-label-sm text-text-primary hover:text-primary-container cursor-pointer font-bold">M</span>
+<span class="font-label-sm text-label-sm text-primary-container cursor-pointer font-bold underline">L</span>
+<span class="font-label-sm text-label-sm text-text-primary hover:text-primary-container cursor-pointer font-bold">XL</span>
+<span class="font-label-sm text-label-sm text-text-primary hover:text-primary-container cursor-pointer font-bold">XXL</span>
+</div>
+</div>
+<!-- Card Body -->
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-sm bg-pitch-card">
+<div>
+<span class="font-label-sm text-label-sm uppercase text-primary-container font-semibold">Selección Uruguaya • Copa América</span>
+<h2 class="font-headline-sm text-headline-sm uppercase text-text-primary leading-tight hover:text-primary-container transition-colors mt-0.5">
+<a href="#">Camiseta Selección Titular Celeste 2024/25</a>
+</h2>
+<div class="flex items-center gap-1.5 mt-1 text-gold-edition">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm text-text-muted ml-1">(48 reseñas)</span>
+</div>
+</div>
+<!-- Pricing & Payment Specs -->
+<div class="pt-space-xs">
+<div class="flex items-baseline gap-2">
+<span class="font-price-card text-price-card text-primary-container">$3.490 UYU</span>
+<span class="font-body-sm text-body-sm text-text-muted line-through">$4.100 UYU</span>
+</div>
+<p class="font-label-sm text-label-sm text-secondary flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[14px]">credit_card</span>
+                  3 cuotas de $1.163 sin interés
+                </p>
+</div>
+<!-- Action Bar -->
+<div class="flex items-center gap-2 pt-space-xs">
+<button class="flex-1 py-2 rounded bg-primary-container hover:bg-tertiary-container text-on-primary-container font-headline-sm text-headline-sm uppercase tracking-wide flex items-center justify-center gap-1.5 transition-colors shadow">
+<span class="material-symbols-outlined text-[18px]">shopping_bag</span>
+<span>Comprar</span>
+</button>
+<a class="p-2 rounded bg-surface-container-high hover:bg-surface-container-highest text-text-secondary hover:text-text-primary transition-colors" href="#" title="Ver Detalles Oficiales">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</a>
+</div>
+</div>
+</article>
+<!-- CARD 2: Peñarol 1891 Aniversario -->
+<article class="bg-pitch-card rounded-lg overflow-hidden flex flex-col group transition-all duration-300 hover:shadow-xl hover:shadow-celeste-glow/20">
+<div class="relative w-full aspect-[4/5] bg-gradient-to-b from-surface-container-high/40 to-pitch-card flex items-center justify-center p-space-md overflow-hidden">
+<div class="absolute top-2 left-2 flex flex-col gap-1 z-10">
+<span class="bg-gold-edition text-pitch-deep font-label-sm text-label-sm px-2 py-0.5 rounded font-bold uppercase tracking-wider">EDICIÓN LIMITADA</span>
+</div>
+<button class="absolute top-2 right-2 w-8 h-8 rounded-full bg-pitch-deep/70 hover:bg-pitch-deep text-text-muted hover:text-sale-badge flex items-center justify-center transition-colors z-10">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+<img alt="Camiseta Peñarol 1891" class="w-full h-full object-contain transform group-hover:scale-105 transition-transform duration-500" data-alt="Peñarol commemorative anniversary football jersey with historic black and yellow vertical stripes, gold embroidered crest details, subtle vintage fabric pattern on a dark dramatic studio setup with warm gold and celestial backlighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLkEVx_B9fz_6tBU7WS_zXofSpFCwnOo7Myc74U7X453PtPAI9YigI88hL_TYucfdLN7ec2w7PsNX0aEmfUPcdq4-h63Ftqwngm4zSzN-ZPRpxMKojzNpOvcMxuPU9gqomb7QrrtY4LBraze4g8CJ28IWz-TNFZSU_eu3HB1u2YNo3LOa7RpIKTnSepHWU1X1jxLjozlLmA8nhaI60DY6tzGw5txGE-HivGZswuA">
+<div class="absolute bottom-2 inset-x-2 bg-pitch-deep/90 backdrop-blur-sm p-space-xs rounded flex items-center justify-around opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+<span class="font-label-sm text-[10px] text-text-muted uppercase">Talles:</span>
+<span class="font-label-sm text-label-sm text-text-primary hover:text-primary-container cursor-pointer font-bold">M</span>
+<span class="font-label-sm text-label-sm text-text-primary hover:text-primary-container cursor-pointer font-bold">L</span>
+<span class="font-label-sm text-label-sm text-text-primary hover:text-primary-container cursor-pointer font-bold">XL</span>
+</div>
+</div>
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-sm bg-pitch-card">
+<div>
+<span class="font-label-sm text-label-sm uppercase text-text-secondary font-semibold">C.A. Peñarol • Manto Sagrado</span>
+<h2 class="font-headline-sm text-headline-sm uppercase text-text-primary leading-tight hover:text-primary-container transition-colors mt-0.5">
+<a href="#">Camiseta Peñarol Edición Aniversario 1891</a>
+</h2>
+<div class="flex items-center gap-1.5 mt-1 text-gold-edition">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star_half</span>
+<span class="font-label-sm text-label-sm text-text-muted ml-1">(31 reseñas)</span>
+</div>
+</div>
+<div class="pt-space-xs">
+<div class="flex items-baseline gap-2">
+<span class="font-price-card text-price-card text-primary-container">$3.590 UYU</span>
+</div>
+<p class="font-label-sm text-label-sm text-secondary flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[14px]">credit_card</span>
+                  3 cuotas de $1.196 sin interés
+                </p>
+</div>
+<div class="flex items-center gap-2 pt-space-xs">
+<button class="flex-1 py-2 rounded bg-primary-container hover:bg-tertiary-container text-on-primary-container font-headline-sm text-headline-sm uppercase tracking-wide flex items-center justify-center gap-1.5 transition-colors shadow">
+<span class="material-symbols-outlined text-[18px]">shopping_bag</span>
+<span>Comprar</span>
+</button>
+<a class="p-2 rounded bg-surface-container-high hover:bg-surface-container-highest text-text-secondary hover:text-text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</a>
+</div>
+</div>
+</article>
+<!-- CARD 3: Nacional 2024 Titular Clásica -->
+<article class="bg-pitch-card rounded-lg overflow-hidden flex flex-col group transition-all duration-300 hover:shadow-xl hover:shadow-celeste-glow/20">
+<div class="relative w-full aspect-[4/5] bg-gradient-to-b from-surface-container-high/40 to-pitch-card flex items-center justify-center p-space-md overflow-hidden">
+<div class="absolute top-2 left-2 flex flex-col gap-1 z-10">
+<span class="bg-surface-container-high text-text-primary font-label-sm text-label-sm px-2 py-0.5 rounded font-bold uppercase tracking-wider">OFICIAL AUF</span>
+</div>
+<button class="absolute top-2 right-2 w-8 h-8 rounded-full bg-pitch-deep/70 hover:bg-pitch-deep text-text-muted hover:text-sale-badge flex items-center justify-center transition-colors z-10">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+<img alt="Camiseta Nacional 2024" class="w-full h-full object-contain transform group-hover:scale-105 transition-transform duration-500" data-alt="Club Nacional de Football 2024 home soccer jersey in crisp pure white with bold red and blue sleeve cuffs, traditional tricolor pocket badge, breathable mesh structure on modern dark studio presentation with soft blue highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuJP1gDc0gr1IvvGmpBcEj1S2cBuXjooQGJrbGZMqUK0yTTx_1kYdiqp62mIjexGIi8h-OTRobb7NDi4Jgn77f6nApIkXOJ2tHZ6vVILaMuGD9r9Xct075Hp_-WD9FAjgk-JpkpQ_eHjfhrR_bDeNsaJq1er6x0MOZY2G3XPimUitFakOo0PXXSkC9F3f3nSxiwAIt0kwA1ynWjJppHx2YKNNB2r5nQbidyOfs4w">
+<div class="absolute bottom-2 inset-x-2 bg-pitch-deep/90 backdrop-blur-sm p-space-xs rounded flex items-center justify-around opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+<span class="font-label-sm text-[10px] text-text-muted uppercase">Talles:</span>
+<span class="font-label-sm text-label-sm text-text-primary hover:text-primary-container cursor-pointer font-bold">S</span>
+<span class="font-label-sm text-label-sm text-text-primary hover:text-primary-container cursor-pointer font-bold">M</span>
+<span class="font-label-sm text-label-sm text-text-primary hover:text-primary-container cursor-pointer font-bold">L</span>
+<span class="font-label-sm text-label-sm text-text-primary hover:text-primary-container cursor-pointer font-bold">XL</span>
+</div>
+</div>
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-sm bg-pitch-card">
+<div>
+<span class="font-label-sm text-label-sm uppercase text-text-secondary font-semibold">C. Nacional de Football • Torneo Clausura</span>
+<h2 class="font-headline-sm text-headline-sm uppercase text-text-primary leading-tight hover:text-primary-container transition-colors mt-0.5">
+<a href="#">Camiseta Nacional Titular Clásica 2024</a>
+</h2>
+<div class="flex items-center gap-1.5 mt-1 text-gold-edition">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]">star</span>
+<span class="font-label-sm text-label-sm text-text-muted ml-1">(26 reseñas)</span>
+</div>
+</div>
+<div class="pt-space-xs">
+<div class="flex items-baseline gap-2">
+<span class="font-price-card text-price-card text-primary-container">$3.390 UYU</span>
+</div>
+<p class="font-label-sm text-label-sm text-secondary flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[14px]">credit_card</span>
+                  3 cuotas de $1.130 sin interés
+                </p>
+</div>
+<div class="flex items-center gap-2 pt-space-xs">
+<button class="flex-1 py-2 rounded bg-primary-container hover:bg-tertiary-container text-on-primary-container font-headline-sm text-headline-sm uppercase tracking-wide flex items-center justify-center gap-1.5 transition-colors shadow">
+<span class="material-symbols-outlined text-[18px]">shopping_bag</span>
+<span>Comprar</span>
+</button>
+<a class="p-2 rounded bg-surface-container-high hover:bg-surface-container-highest text-text-secondary hover:text-text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</a>
+</div>
+</div>
+</article>
+<!-- CARD 4: Retro Uruguay Sudáfrica 2010 Forlán #10 (Vintage Classic) -->
+<article class="bg-pitch-card rounded-lg overflow-hidden flex flex-col group transition-all duration-300 hover:shadow-xl hover:shadow-celeste-glow/20">
+<div class="relative w-full aspect-[4/5] bg-gradient-to-b from-surface-container-high/40 to-pitch-card flex items-center justify-center p-space-md overflow-hidden">
+<div class="absolute top-2 left-2 flex flex-col gap-1 z-10">
+<span class="bg-primary text-pitch-deep font-label-sm text-label-sm px-2 py-0.5 rounded font-bold uppercase tracking-wider">VINTAGE 2010</span>
+<span class="bg-gold-edition text-pitch-deep font-label-sm text-label-sm px-2 py-0.5 rounded font-bold uppercase tracking-wider">BALÓN DE ORO</span>
+</div>
+<button class="absolute top-2 right-2 w-8 h-8 rounded-full bg-pitch-deep/70 hover:bg-pitch-deep text-text-muted hover:text-sale-badge flex items-center justify-center transition-colors z-10">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+<img alt="Camiseta Retro Uruguay Sudáfrica 2010" class="w-full h-full object-contain transform group-hover:scale-105 transition-transform duration-500" data-alt="Retro Uruguay 2010 World Cup South Africa kit with iconic sun emblem pattern watermark in sky blue, bold number 10 and FORLAN official golden font print on back, Puma cat logo, stadium atmospheric backlight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_-sS8V_N7ruGFV-PQ1mq_mQ7rSfIYdmDgDB205Q9ZZ9ZEX5OtIlJkEs_fVJG8pqW_7FHy-8Uv_RSQXZgDfP_PsdXBD049ojoUrR2lc2ewTF07MKqspgzVWpC0ZVAXPcibZZDgVuYXCwDFjHIZF8ue5qfzveH3OKNcgLLCcyzKM8cDXDk4BXlwTpZr9fHfTQ_MuOuqJ7bstmY_Pm9gjJxub8llHUHcuVMoJuttKQ">
+<div class="absolute bottom-2 inset-x-2 bg-pitch-deep/90 backdrop-blur-sm p-space-xs rounded flex items-center justify-around opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+<span class="font-label-sm text-[10px] text-text-muted uppercase">Talles:</span>
+<span class="font-label-sm text-label-sm text-text-primary hover:text-primary-container cursor-pointer font-bold">S</span>
+<span class="font-label-sm text-label-sm text-text-primary hover:text-primary-container cursor-pointer font-bold">M</span>
+<span class="font-label-sm text-label-sm text-text-primary hover:text-primary-container cursor-pointer font-bold">L</span>
+<span class="font-label-sm text-label-sm text-text-primary hover:text-primary-container cursor-pointer font-bold">XL</span>
+<span class="font-label-sm text-label-sm text-text-primary hover:text-primary-container cursor-pointer font-bold">XXL</span>
+</div>
+</div>
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-sm bg-pitch-card">
+<div>
+<span class="font-label-sm text-label-sm uppercase text-gold-edition font-semibold">Edición Histórica • Sudáfrica 2010</span>
+<h2 class="font-headline-sm text-headline-sm uppercase text-text-primary leading-tight hover:text-primary-container transition-colors mt-0.5">
+<a href="#">Retro Uruguay 2010 Forlán #10 Oficial</a>
+</h2>
+<div class="flex items-center gap-1.5 mt-1 text-gold-edition">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm text-text-muted ml-1">(52 reseñas)</span>
+</div>
+</div>
+<div class="pt-space-xs">
+<div class="flex items-baseline gap-2">
+<span class="font-price-card text-price-card text-primary-container">$3.290 UYU</span>
+<span class="font-body-sm text-body-sm text-text-muted line-through">$3.890 UYU</span>
+</div>
+<p class="font-label-sm text-label-sm text-secondary flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[14px]">credit_card</span>
+                  3 cuotas de $1.096 sin interés
+                </p>
+</div>
+<div class="flex items-center gap-2 pt-space-xs">
+<button class="flex-1 py-2 rounded bg-primary-container hover:bg-tertiary-container text-on-primary-container font-headline-sm text-headline-sm uppercase tracking-wide flex items-center justify-center gap-1.5 transition-colors shadow">
+<span class="material-symbols-outlined text-[18px]">shopping_bag</span>
+<span>Comprar</span>
+</button>
+<a class="p-2 rounded bg-surface-container-high hover:bg-surface-container-highest text-text-secondary hover:text-text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</a>
+</div>
+</div>
+</article>
+<!-- CARD 5: Real Madrid 2024/25 Titular Bellingham #5 -->
+<article class="bg-pitch-card rounded-lg overflow-hidden flex flex-col group transition-all duration-300 hover:shadow-xl hover:shadow-celeste-glow/20">
+<div class="relative w-full aspect-[4/5] bg-gradient-to-b from-surface-container-high/40 to-pitch-card flex items-center justify-center p-space-md overflow-hidden">
+<div class="absolute top-2 left-2 flex flex-col gap-1 z-10">
+<span class="bg-surface-container-highest text-primary-container font-label-sm text-label-sm px-2 py-0.5 rounded font-bold uppercase tracking-wider">CHAMPIONS LEAGUE</span>
+</div>
+<button class="absolute top-2 right-2 w-8 h-8 rounded-full bg-pitch-deep/70 hover:bg-pitch-deep text-text-muted hover:text-sale-badge flex items-center justify-center transition-colors z-10">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+<img alt="Camiseta Real Madrid Bellingham" class="w-full h-full object-contain transform group-hover:scale-105 transition-transform duration-500" data-alt="Real Madrid 2024/25 home jersey in pure white with houndstooth subtle fabric pattern and black details, printed with BELLINGHAM and number 5 on the back, modern high-end sports presentation on midnight pitch atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYRjlOJgeXsGwBYeIhNM0YQFtZ7BElsihjPW0zK-xNCvmfXr4RP8H993BNLKRy0EV8SRbv29Aakjy7SIVqBInL5aPi-6uwhvBD0xY33nSiTI9e4k7n3aOB3Yoc0OaNSEa5AZn0hIXXsuBUF01gJ7DEf5tpAF0Jv4IWtrY1OB5_OQJQcUKwl_c6CoGOngapAdkMcrR1JMh8YB7CkxwaqTL2dvOadnBNW_cNZcUCRw">
+<div class="absolute bottom-2 inset-x-2 bg-pitch-deep/90 backdrop-blur-sm p-space-xs rounded flex items-center justify-around opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+<span class="font-label-sm text-[10px] text-text-muted uppercase">Talles:</span>
+<span class="font-label-sm text-label-sm text-text-primary hover:text-primary-container cursor-pointer font-bold">S</span>
+<span class="font-label-sm text-label-sm text-text-primary hover:text-primary-container cursor-pointer font-bold">M</span>
+<span class="font-label-sm text-label-sm text-text-primary hover:text-primary-container cursor-pointer font-bold">L</span>
+<span class="font-label-sm text-label-sm text-text-primary hover:text-primary-container cursor-pointer font-bold">XL</span>
+</div>
+</div>
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-sm bg-pitch-card">
+<div>
+<span class="font-label-sm text-label-sm uppercase text-text-secondary font-semibold">Real Madrid C.F. • UCL 15</span>
+<h2 class="font-headline-sm text-headline-sm uppercase text-text-primary leading-tight hover:text-primary-container transition-colors mt-0.5">
+<a href="#">Camiseta Real Madrid Titular Bellingham #5</a>
+</h2>
+<div class="flex items-center gap-1.5 mt-1 text-gold-edition">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm text-text-muted ml-1">(19 reseñas)</span>
+</div>
+</div>
+<div class="pt-space-xs">
+<div class="flex items-baseline gap-2">
+<span class="font-price-card text-price-card text-primary-container">$3.690 UYU</span>
+</div>
+<p class="font-label-sm text-label-sm text-secondary flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[14px]">credit_card</span>
+                  3 cuotas de $1.230 sin interés
+                </p>
+</div>
+<div class="flex items-center gap-2 pt-space-xs">
+<button class="flex-1 py-2 rounded bg-primary-container hover:bg-tertiary-container text-on-primary-container font-headline-sm text-headline-sm uppercase tracking-wide flex items-center justify-center gap-1.5 transition-colors shadow">
+<span class="material-symbols-outlined text-[18px]">shopping_bag</span>
+<span>Comprar</span>
+</button>
+<a class="p-2 rounded bg-surface-container-high hover:bg-surface-container-highest text-text-secondary hover:text-text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</a>
+</div>
+</div>
+</article>
+<!-- CARD 6: Liverpool FC Darwin Núñez #9 -->
+<article class="bg-pitch-card rounded-lg overflow-hidden flex flex-col group transition-all duration-300 hover:shadow-xl hover:shadow-celeste-glow/20">
+<div class="relative w-full aspect-[4/5] bg-gradient-to-b from-surface-container-high/40 to-pitch-card flex items-center justify-center p-space-md overflow-hidden">
+<div class="absolute top-2 left-2 flex flex-col gap-1 z-10">
+<span class="bg-sale-badge text-text-primary font-label-sm text-label-sm px-2 py-0.5 rounded font-bold uppercase tracking-wider">GARRA CHARRÚA</span>
+</div>
+<button class="absolute top-2 right-2 w-8 h-8 rounded-full bg-pitch-deep/70 hover:bg-pitch-deep text-text-muted hover:text-sale-badge flex items-center justify-center transition-colors z-10">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+<img alt="Camiseta Liverpool Darwin Núñez" class="w-full h-full object-contain transform group-hover:scale-105 transition-transform duration-500" data-alt="Liverpool FC home red jersey 2024 with yellow pinstripe grid accents, DARWIN and squad number 9 printed on the jersey back, authentic Premier League arm patch, athletic fit on mannequin." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBd-BTOEjEZ5x0hTw_Se1FrFOSz6XhGpsPOEsW14n3cX-MEkH5WLYbvi9LQVxq9nrwEmIvOM2xQvqijOVuejZbHMF5MCidwZ7TXh5OPA0bTFgeyUZyilGMyZZZUhpPmXOuRD01MLi8Lvutm9B3orryKcgHTLfh8gAGzULdTNYtPc-uy6HAeH7aFedZ6_0N5oaqTDflho312a7xkgnDPTxOYow5JxAWUsINzkRl7TA">
+<div class="absolute bottom-2 inset-x-2 bg-pitch-deep/90 backdrop-blur-sm p-space-xs rounded flex items-center justify-around opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+<span class="font-label-sm text-[10px] text-text-muted uppercase">Talles:</span>
+<span class="font-label-sm text-label-sm text-text-primary hover:text-primary-container cursor-pointer font-bold">M</span>
+<span class="font-label-sm text-label-sm text-text-primary hover:text-primary-container cursor-pointer font-bold">L</span>
+<span class="font-label-sm text-label-sm text-text-primary hover:text-primary-container cursor-pointer font-bold">XL</span>
+<span class="font-label-sm text-label-sm text-text-primary hover:text-primary-container cursor-pointer font-bold">XXL</span>
+</div>
+</div>
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-sm bg-pitch-card">
+<div>
+<span class="font-label-sm text-label-sm uppercase text-text-secondary font-semibold">Premier League • Charrúas por el Mundo</span>
+<h2 class="font-headline-sm text-headline-sm uppercase text-text-primary leading-tight hover:text-primary-container transition-colors mt-0.5">
+<a href="#">Camiseta Liverpool FC Darwin Núñez #9</a>
+</h2>
+<div class="flex items-center gap-1.5 mt-1 text-gold-edition">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm text-text-muted ml-1">(44 reseñas)</span>
+</div>
+</div>
+<div class="pt-space-xs">
+<div class="flex items-baseline gap-2">
+<span class="font-price-card text-price-card text-primary-container">$3.590 UYU</span>
+</div>
+<p class="font-label-sm text-label-sm text-secondary flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[14px]">credit_card</span>
+                  3 cuotas de $1.196 sin interés
+                </p>
+</div>
+<div class="flex items-center gap-2 pt-space-xs">
+<button class="flex-1 py-2 rounded bg-primary-container hover:bg-tertiary-container text-on-primary-container font-headline-sm text-headline-sm uppercase tracking-wide flex items-center justify-center gap-1.5 transition-colors shadow">
+<span class="material-symbols-outlined text-[18px]">shopping_bag</span>
+<span>Comprar</span>
+</button>
+<a class="p-2 rounded bg-surface-container-high hover:bg-surface-container-highest text-text-secondary hover:text-text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</a>
+</div>
+</div>
+</article>
+</div>
+<!-- In-Catalog Promo Banner: Live Name & Number Customization -->
+<div class="w-full rounded-xl p-space-lg bg-gradient-to-r from-surface-container-low via-pitch-card to-surface-container-low shadow-xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-space-lg">
+<div class="relative z-10 max-w-xl">
+<div class="inline-flex items-center gap-1 text-gold-edition font-label-sm text-label-sm uppercase font-bold tracking-wider mb-space-xs">
+<span class="material-symbols-outlined text-[16px]">edit_note</span> Taller de Estampados Goltex
+            </div>
+<h3 class="font-headline-lg text-headline-lg uppercase text-text-primary leading-tight">
+              ¡Personalizá cualquier camiseta con tu nombre y número oficial por solo $450 UYU!
+            </h3>
+<p class="font-body-sm text-body-sm text-text-secondary mt-1">
+              Tipografía original de cada selección y club. Vinilos termosellados de alta resistencia deportiva, parches de campeón y estrellas históricas.
+            </p>
+</div>
+<div class="relative z-10 shrink-0 flex items-center gap-space-sm">
+<a class="px-space-lg py-space-sm rounded bg-primary-container hover:bg-tertiary-container text-on-primary-container font-headline-sm text-headline-sm uppercase tracking-wider font-bold transition-all shadow-lg flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-[20px]">brush</span>
+<span>Personalizar Manto</span>
+</a>
+</div>
+</div>
+<!-- Continued Catalog Grid: Row 2 (Messi, Maracaná 1950, etc.) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-space-md">
+<!-- CARD 7: Inter Miami Rosa Messi #10 -->
+<article class="bg-pitch-card rounded-lg overflow-hidden flex flex-col group transition-all duration-300 hover:shadow-xl hover:shadow-celeste-glow/20">
+<div class="relative w-full aspect-[4/5] bg-gradient-to-b from-surface-container-high/40 to-pitch-card flex items-center justify-center p-space-md overflow-hidden">
+<div class="absolute top-2 left-2 flex flex-col gap-1 z-10">
+<span class="bg-sale-badge text-text-primary font-label-sm text-label-sm px-2 py-0.5 rounded font-bold uppercase tracking-wider">TOP VENTAS</span>
+</div>
+<button class="absolute top-2 right-2 w-8 h-8 rounded-full bg-pitch-deep/70 hover:bg-pitch-deep text-text-muted hover:text-sale-badge flex items-center justify-center transition-colors z-10">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+<img alt="Camiseta Inter Miami Messi" class="w-full h-full object-contain transform group-hover:scale-105 transition-transform duration-500" data-alt="Inter Miami home soccer jersey in electric pastel pink with black sponsor and typography, MESSI and number 10 on the back, sleek MLS kit design shot in high contrast moody athletic stadium aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDP0q4ZwdpKY8Qc_jDtPWLjry5ib7gfnKOIyguqOmexm0QU6oQOnxTVe0c0tYUY26E04RdvuFSVgmPEGaHlS0GfbBvm1n045YkV0OHvMdHuNG4b9u1Dq1MPUIP2TdxVP8WWPbnyWF4fl5TL1zoSET8jIFtqAzi_BjCox7p2RhI5knyutIEQNTq5lwpws5s1iW3UO1HIUFBy46VSp1r34GshdMxIV0RzwKoXQnqpUQ">
+<div class="absolute bottom-2 inset-x-2 bg-pitch-deep/90 backdrop-blur-sm p-space-xs rounded flex items-center justify-around opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+<span class="font-label-sm text-[10px] text-text-muted uppercase">Talles:</span>
+<span class="font-label-sm text-label-sm text-text-primary hover:text-primary-container cursor-pointer font-bold">S</span>
+<span class="font-label-sm text-label-sm text-text-primary hover:text-primary-container cursor-pointer font-bold">M</span>
+<span class="font-label-sm text-label-sm text-text-primary hover:text-primary-container cursor-pointer font-bold">L</span>
+<span class="font-label-sm text-label-sm text-text-primary hover:text-primary-container cursor-pointer font-bold">XL</span>
+</div>
+</div>
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-sm bg-pitch-card">
+<div>
+<span class="font-label-sm text-label-sm uppercase text-text-secondary font-semibold">MLS • Edición Especial</span>
+<h2 class="font-headline-sm text-headline-sm uppercase text-text-primary leading-tight hover:text-primary-container transition-colors mt-0.5">
+<a href="#">Camiseta Inter Miami Rosa Messi #10</a>
+</h2>
+<div class="flex items-center gap-1.5 mt-1 text-gold-edition">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm text-text-muted ml-1">(67 reseñas)</span>
+</div>
+</div>
+<div class="pt-space-xs">
+<div class="flex items-baseline gap-2">
+<span class="font-price-card text-price-card text-primary-container">$3.490 UYU</span>
+</div>
+<p class="font-label-sm text-label-sm text-secondary flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[14px]">credit_card</span>
+                  3 cuotas de $1.163 sin interés
+                </p>
+</div>
+<div class="flex items-center gap-2 pt-space-xs">
+<button class="flex-1 py-2 rounded bg-primary-container hover:bg-tertiary-container text-on-primary-container font-headline-sm text-headline-sm uppercase tracking-wide flex items-center justify-center gap-1.5 transition-colors shadow">
+<span class="material-symbols-outlined text-[18px]">shopping_bag</span>
+<span>Comprar</span>
+</button>
+<a class="p-2 rounded bg-surface-container-high hover:bg-surface-container-highest text-text-secondary hover:text-text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</a>
+</div>
+</div>
+</article>
+<!-- CARD 8: Camiseta Retro Maracaná 1950 Tricampeón -->
+<article class="bg-pitch-card rounded-lg overflow-hidden flex flex-col group transition-all duration-300 hover:shadow-xl hover:shadow-celeste-glow/20">
+<div class="relative w-full aspect-[4/5] bg-gradient-to-b from-surface-container-high/40 to-pitch-card flex items-center justify-center p-space-md overflow-hidden">
+<div class="absolute top-2 left-2 flex flex-col gap-1 z-10">
+<span class="bg-gold-edition text-pitch-deep font-label-sm text-label-sm px-2 py-0.5 rounded font-bold uppercase tracking-wider">HISTORIA PURA</span>
+</div>
+<button class="absolute top-2 right-2 w-8 h-8 rounded-full bg-pitch-deep/70 hover:bg-pitch-deep text-text-muted hover:text-sale-badge flex items-center justify-center transition-colors z-10">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+<img alt="Camiseta Retro Maracaná 1950" class="w-full h-full object-contain transform group-hover:scale-105 transition-transform duration-500" data-alt="1950 Maracana Uruguay vintage world cup football jersey, pure sky blue heavy cotton fabric with classic buttoned lace collar, embroidered retro AUF crest, historic nostalgia lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAuS39aYtxlv2DIXH59CjQLWwJRrYD6CI61zHZEEpvSLnRqj973e8p13m1kMCmO8VWSxky5bVbbTUoUYrkLMypUj-QwbEXCid2_4wJ85dYabHvXK2goaLvew6CeAbogVVNI4tL-CtueV6IgVwqYSl4PpfkpdcUW3KOeevxrreZtvR36T8_mM1ljRD_CF37aZjrx0pO0IENfhVJlIixOEiL2CFQdSxsupvnfiOALdQ">
+<div class="absolute bottom-2 inset-x-2 bg-pitch-deep/90 backdrop-blur-sm p-space-xs rounded flex items-center justify-around opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+<span class="font-label-sm text-[10px] text-text-muted uppercase">Talles:</span>
+<span class="font-label-sm text-label-sm text-text-primary hover:text-primary-container cursor-pointer font-bold">M</span>
+<span class="font-label-sm text-label-sm text-text-primary hover:text-primary-container cursor-pointer font-bold">L</span>
+<span class="font-label-sm text-label-sm text-text-primary hover:text-primary-container cursor-pointer font-bold">XL</span>
+</div>
+</div>
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-sm bg-pitch-card">
+<div>
+<span class="font-label-sm text-label-sm uppercase text-gold-edition font-semibold">Reliquia Clásica • Campeón del Mundo</span>
+<h2 class="font-headline-sm text-headline-sm uppercase text-text-primary leading-tight hover:text-primary-container transition-colors mt-0.5">
+<a href="#">Camiseta Retro Maracaná 1950 Tricampeón</a>
+</h2>
+<div class="flex items-center gap-1.5 mt-1 text-gold-edition">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm text-text-muted ml-1">(39 reseñas)</span>
+</div>
+</div>
+<div class="pt-space-xs">
+<div class="flex items-baseline gap-2">
+<span class="font-price-card text-price-card text-primary-container">$2.990 UYU</span>
+<span class="font-body-sm text-body-sm text-text-muted line-through">$3.500 UYU</span>
+</div>
+<p class="font-label-sm text-label-sm text-secondary flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[14px]">credit_card</span>
+                  3 cuotas de $996 sin interés
+                </p>
+</div>
+<div class="flex items-center gap-2 pt-space-xs">
+<button class="flex-1 py-2 rounded bg-primary-container hover:bg-tertiary-container text-on-primary-container font-headline-sm text-headline-sm uppercase tracking-wide flex items-center justify-center gap-1.5 transition-colors shadow">
+<span class="material-symbols-outlined text-[18px]">shopping_bag</span>
+<span>Comprar</span>
+</button>
+<a class="p-2 rounded bg-surface-container-high hover:bg-surface-container-highest text-text-secondary hover:text-text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</a>
+</div>
+</div>
+</article>
+<!-- CARD 9: Uruguay Alternativa Blanca 2024 -->
+<article class="bg-pitch-card rounded-lg overflow-hidden flex flex-col group transition-all duration-300 hover:shadow-xl hover:shadow-celeste-glow/20">
+<div class="relative w-full aspect-[4/5] bg-gradient-to-b from-surface-container-high/40 to-pitch-card flex items-center justify-center p-space-md overflow-hidden">
+<div class="absolute top-2 left-2 flex flex-col gap-1 z-10">
+<span class="bg-primary-container text-on-primary-container font-label-sm text-label-sm px-2 py-0.5 rounded font-bold uppercase tracking-wider">OFICIAL AUF</span>
+</div>
+<button class="absolute top-2 right-2 w-8 h-8 rounded-full bg-pitch-deep/70 hover:bg-pitch-deep text-text-muted hover:text-sale-badge flex items-center justify-center transition-colors z-10">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+<img alt="Camiseta Uruguay Alternativa 2024" class="w-full h-full object-contain transform group-hover:scale-105 transition-transform duration-500" data-alt="Official 2024 Uruguay away national soccer kit in clean modern white with delicate celestial blue sleeve stripes and neck detail, four gold stars above the crest, high-performance athletic apparel studio photo." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEiIqEcdKsJ5Gg2R9nCRKaeKW9LVeFaGBdg4purpONpDCb4FsJm_1vyV5QiKSKStY2hbEbGwoYzlaXvs7dc9iPYranJF4iVspBvdiMl7HvP6rrFn6nwr_aE2CU6Hld-m2hnURWRFBYgWhLkFNZPXbw_ckSEI8DJN3pyOkBEymuAPObNIkKnLKsMvvbw4NkBl2ff3zK_0JqEnICMiBP-XdCu8QbameaQdnvwz2wiQ">
+<div class="absolute bottom-2 inset-x-2 bg-pitch-deep/90 backdrop-blur-sm p-space-xs rounded flex items-center justify-around opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+<span class="font-label-sm text-[10px] text-text-muted uppercase">Talles:</span>
+<span class="font-label-sm text-label-sm text-text-primary hover:text-primary-container cursor-pointer font-bold">S</span>
+<span class="font-label-sm text-label-sm text-text-primary hover:text-primary-container cursor-pointer font-bold">M</span>
+<span class="font-label-sm text-label-sm text-text-primary hover:text-primary-container cursor-pointer font-bold">L</span>
+<span class="font-label-sm text-label-sm text-text-primary hover:text-primary-container cursor-pointer font-bold">XL</span>
+</div>
+</div>
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-sm bg-pitch-card">
+<div>
+<span class="font-label-sm text-label-sm uppercase text-primary-container font-semibold">Selección Uruguaya • Visita</span>
+<h2 class="font-headline-sm text-headline-sm uppercase text-text-primary leading-tight hover:text-primary-container transition-colors mt-0.5">
+<a href="#">Camiseta Selección Alternativa Blanca 2024</a>
+</h2>
+<div class="flex items-center gap-1.5 mt-1 text-gold-edition">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]">star_half</span>
+<span class="font-label-sm text-label-sm text-text-muted ml-1">(22 reseñas)</span>
+</div>
+</div>
+<div class="pt-space-xs">
+<div class="flex items-baseline gap-2">
+<span class="font-price-card text-price-card text-primary-container">$3.490 UYU</span>
+</div>
+<p class="font-label-sm text-label-sm text-secondary flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[14px]">credit_card</span>
+                  3 cuotas de $1.163 sin interés
+                </p>
+</div>
+<div class="flex items-center gap-2 pt-space-xs">
+<button class="flex-1 py-2 rounded bg-primary-container hover:bg-tertiary-container text-on-primary-container font-headline-sm text-headline-sm uppercase tracking-wide flex items-center justify-center gap-1.5 transition-colors shadow">
+<span class="material-symbols-outlined text-[18px]">shopping_bag</span>
+<span>Comprar</span>
+</button>
+<a class="p-2 rounded bg-surface-container-high hover:bg-surface-container-highest text-text-secondary hover:text-text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</a>
+</div>
+</div>
+</article>
+</div>
+<!-- Pagination & Load More Actions -->
+<div class="flex flex-col sm:flex-row items-center justify-between gap-space-md pt-space-md bg-pitch-card p-space-md rounded-lg">
+<div class="font-label-md text-label-md text-text-muted">
+            Mostrando <span class="text-text-primary font-bold">1 - 9</span> de <span class="text-text-primary font-bold">124</span> camisetas
+          </div>
+<!-- Stylized Page Numbers -->
+<div class="flex items-center gap-1">
+<button class="w-9 h-9 rounded bg-surface-container text-text-muted hover:text-text-primary flex items-center justify-center transition-colors disabled:opacity-40" disabled="">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button class="w-9 h-9 rounded bg-primary-container text-on-primary-container font-headline-sm text-headline-sm font-bold shadow">1</button>
+<button class="w-9 h-9 rounded bg-surface-container hover:bg-surface-container-high text-text-secondary hover:text-text-primary font-headline-sm text-headline-sm font-bold transition-colors">2</button>
+<button class="w-9 h-9 rounded bg-surface-container hover:bg-surface-container-high text-text-secondary hover:text-text-primary font-headline-sm text-headline-sm font-bold transition-colors">3</button>
+<button class="w-9 h-9 rounded bg-surface-container hover:bg-surface-container-high text-text-secondary hover:text-text-primary font-headline-sm text-headline-sm font-bold transition-colors">4</button>
+<span class="px-1 text-text-muted">...</span>
+<button class="w-9 h-9 rounded bg-surface-container hover:bg-surface-container-high text-text-secondary hover:text-text-primary font-headline-sm text-headline-sm font-bold transition-colors">12</button>
+<button class="w-9 h-9 rounded bg-surface-container text-text-secondary hover:text-text-primary flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+<button class="w-full sm:w-auto px-space-lg py-2 rounded bg-surface-container-high hover:bg-surface-container-highest text-primary-container font-label-md text-label-md uppercase font-bold transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">sync</span>
+<span>Cargar más camisetas</span>
+</button>
+</div>
+</main>
+</div>
+</section>
+<!-- Local Guarantees & Payment Trust Bar (Uruguay Centric) -->
+<section class="w-full bg-surface-container-low py-space-xl px-gutter mt-space-xl">
+<div class="max-w-[1360px] mx-auto flex flex-col gap-space-lg">
+<div class="flex flex-col md:flex-row items-center justify-between gap-space-md">
+<div>
+<span class="font-label-sm text-label-sm uppercase text-primary-container font-bold tracking-wider">COMPROMISO GOLTEX URUGUAY</span>
+<h4 class="font-headline-lg text-headline-lg uppercase text-text-primary">
+            Llegamos a cada rincón del fútbol uruguayo
+          </h4>
+</div>
+<div class="flex items-center gap-space-md text-text-muted font-body-sm text-body-sm">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-primary-container text-[18px]">verified</span> Prendas 100% Controladas</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-primary-container text-[18px]">swap_horiz</span> Cambio Gratis en Montevideo</span>
+</div>
+</div>
+<!-- Trust Badges Grid -->
+<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-space-md items-center justify-center pt-space-xs">
+<!-- DAC -->
+<div class="bg-pitch-card p-space-md rounded-lg flex flex-col items-center justify-center text-center gap-1 group hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-primary-container text-[28px]">local_shipping</span>
+<span class="font-headline-sm text-headline-sm uppercase text-text-primary">DAC Agencia</span>
+<span class="font-label-sm text-[11px] text-text-muted">Entrega 24/48hs Interior</span>
+</div>
+<!-- Mirtrans / Correo -->
+<div class="bg-pitch-card p-space-md rounded-lg flex flex-col items-center justify-center text-center gap-1 group hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-primary-container text-[28px]">markunread_mailbox</span>
+<span class="font-headline-sm text-headline-sm uppercase text-text-primary">Correo Uruguayo</span>
+<span class="font-label-sm text-[11px] text-text-muted">A domicilio en todo el país</span>
+</div>
+<!-- Abitab -->
+<div class="bg-pitch-card p-space-md rounded-lg flex flex-col items-center justify-center text-center gap-1 group hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-gold-edition text-[28px]">storefront</span>
+<span class="font-headline-sm text-headline-sm uppercase text-text-primary">Abitab</span>
+<span class="font-label-sm text-[11px] text-text-muted">Giro y cobranza local</span>
+</div>
+<!-- Redpagos -->
+<div class="bg-pitch-card p-space-md rounded-lg flex flex-col items-center justify-center text-center gap-1 group hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-sale-badge text-[28px]">account_balance_wallet</span>
+<span class="font-headline-sm text-headline-sm uppercase text-text-primary">Redpagos</span>
+<span class="font-label-sm text-[11px] text-text-muted">Efectivo en sucursales</span>
+</div>
+<!-- Mercado Pago -->
+<div class="bg-pitch-card p-space-md rounded-lg flex flex-col items-center justify-center text-center gap-1 group hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-primary-container text-[28px]">lock</span>
+<span class="font-headline-sm text-headline-sm uppercase text-text-primary">Mercado Pago</span>
+<span class="font-label-sm text-[11px] text-text-muted">Hasta 12 cuotas protegidas</span>
+</div>
+<!-- Tarjetas Locales (OCA, Visa, Master) -->
+<div class="bg-pitch-card p-space-md rounded-lg flex flex-col items-center justify-center text-center gap-1 group hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-primary text-[28px]">credit_card</span>
+<span class="font-headline-sm text-headline-sm uppercase text-text-primary">OCA &amp; Bancos</span>
+<span class="font-label-sm text-[11px] text-text-muted">3 a 6 pagos sin recargo</span>
+</div>
+</div>
+</div>
+</section>
+</div></main><footer class="w-full bg-pitch-deep mt-space-2xl"><div class="w-full bg-surface-container-low py-space-lg px-gutter"><div class="max-w-[1360px] mx-auto grid grid-cols-1 md:grid-cols-3 gap-space-lg items-center"><div class="flex items-center gap-space-md"><div class="w-12 h-12 rounded bg-surface-container flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-primary-container text-[28px]">local_shipping</span></div><div><h4 class="font-headline-sm text-headline-sm uppercase text-text-primary">Envíos en Uruguay</h4><p class="font-body-sm text-body-sm text-text-secondary">Despachos diarios por DAC y Mirtrans a Montevideo y todo el interior.</p></div></div><div class="flex items-center gap-space-md"><div class="w-12 h-12 rounded bg-surface-container flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-primary-container text-[28px]">credit_card</span></div><div><h4 class="font-headline-sm text-headline-sm uppercase text-text-primary">Pagos Seguros</h4><p class="font-body-sm text-body-sm text-text-secondary">Hasta 12 cuotas con Mercado Pago, tarjetas locales, Abitab y RedPagos.</p></div></div><div class="flex items-center gap-space-md"><div class="w-12 h-12 rounded bg-surface-container flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-primary-container text-[28px]">verified_user</span></div><div><h4 class="font-headline-sm text-headline-sm uppercase text-text-primary">Garantía Goltex</h4><p class="font-body-sm text-body-sm text-text-secondary">Indumentaria deportiva garantizada con cambio de talle simple y rápido.</p></div></div></div></div><div class="max-w-[1360px] mx-auto px-gutter py-space-2xl grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-xl"><div class="space-y-space-md"><div class="flex items-center gap-space-xs"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCz6-8C9ySMWFsNVmAmOvfCnDvvUNKoPBKlTMruCxviBeTJlP647CzNGTztOpDQHAADVWW_zMR9gdjlI_d5LcLOTPe8_o9VqFxuhuHsK9JJx2e3ucGgn_cle44OKas03ADEa35NCmrxTWxy-EJbDFxoAvBHbdZoMiH0PUP0Tl44YuHr5JzaKRAjdCxXJfxD0K7E_zlNEeV9WcE3d2l79kVbftsa8bVr46LVfYNMUUZ9OTNkyTeCmy8" alt="Goltex.uy" class="h-10 w-10 object-contain rounded-full mr-space-sm"><span class="font-headline-md text-headline-md tracking-wider text-text-primary uppercase">GOLTEX<span class="text-primary-container">.UY</span></span></div><p class="font-body-sm text-body-sm text-text-secondary">La tienda online definitiva de camisetas de fútbol en Uruguay. Indumentaria oficial, reliquias clásicas, mantos celestes y personalización profesional con dorsales originales.</p><div class="flex items-center gap-space-sm pt-space-xs"><a class="inline-flex items-center gap-space-xs px-space-md py-space-xs rounded bg-surface-container text-primary-container hover:bg-surface-container-high transition-colors font-label-sm text-label-sm" href="https://wa.me/59800000000"><span class="material-symbols-outlined text-[18px]">chat</span><span>WhatsApp Oficial</span></a></div></div><div><h5 class="font-headline-sm text-headline-sm uppercase text-text-primary mb-space-md">Categorías de Juego</h5><ul class="space-y-space-xs font-body-sm text-body-sm"><li class="text-text-secondary hover:text-primary-container transition-colors"><a class="hover:underline" data-path="camisetas-de-clubes" href="#">Primera División Uruguaya</a></li><li class="text-text-secondary hover:text-primary-container transition-colors"><a class="hover:underline" data-path="seleccion-uruguaya" href="#">Selección Uruguaya La Celeste</a></li><li class="text-text-secondary hover:text-primary-container transition-colors"><a class="hover:underline" data-path="ediciones-retro" href="#">Ediciones Retro &amp; Clásicos 1950-2010</a></li><li class="text-text-secondary hover:text-primary-container transition-colors"><a class="hover:underline" data-path="catalogo-y-busqueda-de-camisetas" href="#">Copa Libertadores &amp; Sudamérica</a></li><li class="text-text-secondary hover:text-primary-container transition-colors"><a class="hover:underline" data-path="catalogo-y-busqueda-de-camisetas" href="#">Ligas Europeas (Premier, LaLiga, Serie A)</a></li><li class="text-text-secondary hover:text-primary-container transition-colors"><a class="hover:underline" data-path="personalizadas" href="#">Estampado Oficial de Dorsales</a></li></ul></div><div><h5 class="font-headline-sm text-headline-sm uppercase text-text-primary mb-space-md">Atención al Hincha</h5><ul class="space-y-space-xs font-body-sm text-body-sm"><li class="text-text-secondary hover:text-primary-container transition-colors">Guía de Talles y Medidas</li><li class="text-text-secondary hover:text-primary-container transition-colors">Estado del Envío DAC / Mirtrans</li><li class="text-text-secondary hover:text-primary-container transition-colors">Política de Cambios y Devoluciones</li><li class="text-text-secondary hover:text-primary-container transition-colors">Preguntas Frecuentes (FAQ)</li><li class="text-text-secondary hover:text-primary-container transition-colors">Términos de Compra</li><li class="text-text-secondary hover:text-primary-container transition-colors">Contacto y Soporte</li></ul></div><div><h5 class="font-headline-sm text-headline-sm uppercase text-text-primary mb-space-md">Medios de Pago en Uruguay</h5><p class="font-body-sm text-body-sm text-text-secondary mb-space-sm">Operamos con pasarelas de pago cifradas para todo el territorio uruguayo.</p><div class="flex flex-wrap gap-space-xs mb-space-md"><span class="px-space-sm py-space-xs rounded bg-surface-container font-label-sm text-label-sm text-on-surface">Mercado Pago</span><span class="px-space-sm py-space-xs rounded bg-surface-container font-label-sm text-label-sm text-on-surface">OCA</span><span class="px-space-sm py-space-xs rounded bg-surface-container font-label-sm text-label-sm text-on-surface">VISA</span><span class="px-space-sm py-space-xs rounded bg-surface-container font-label-sm text-label-sm text-on-surface">Mastercard</span><span class="px-space-sm py-space-xs rounded bg-surface-container font-label-sm text-label-sm text-on-surface">Abitab</span><span class="px-space-sm py-space-xs rounded bg-surface-container font-label-sm text-label-sm text-on-surface">RedPagos</span></div><div class="font-body-sm text-body-sm text-text-muted">Montevideo, Uruguay • Envíos a los 19 departamentos</div></div></div><div class="w-full bg-surface-container-lowest py-space-md px-gutter"><div class="max-w-[1360px] mx-auto flex flex-col md:flex-row items-center justify-between gap-space-sm font-label-sm text-label-sm text-text-muted"><div>© 2025 GOLTEX.uy - Pasión por la Camiseta. Todos los derechos reservados.</div><div class="flex items-center gap-space-md"><span>Montevideo &amp; Interior</span><span>•</span><span>Hecho para futboleros</span></div></div></div></footer>
+
+</body></html>

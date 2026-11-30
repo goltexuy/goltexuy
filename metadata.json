@@ -1,0 +1,6 @@
+{
+  "name": "Goltex.uy — Tienda Oficial de Camisetas de Fútbol en Uruguay",
+  "description": "Camisetas oficiales de La Celeste, clubes uruguayos (Peñarol, Nacional), ediciones retro históricas y potencias de Europa con estampado oficial y envíos a los 19 departamentos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
