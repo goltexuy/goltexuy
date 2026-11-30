@@ -7,12 +7,20 @@ import { useStore } from '@/context/StoreContext';
 import { NuevaHeroStage } from './nueva/NuevaHeroStage';
 import { NuevaCategoryBento } from './nueva/NuevaCategoryBento';
 import { NuevaFeaturedCatalog } from './nueva/NuevaFeaturedCatalog';
+import { NuevaVersionComparison } from './nueva/NuevaVersionComparison';
+import { NuevaSizeGuide } from './nueva/NuevaSizeGuide';
 import { NuevaCustomizerStudio } from './nueva/NuevaCustomizerStudio';
+import { NuevaWhatsAppOrderSection } from './nueva/NuevaWhatsAppOrderSection';
 import { NuevaSocialProof } from './nueva/NuevaSocialProof';
 
 export function HomeView({ products: productsProp }: { products?: Product[] } = {}) {
   const { products: storeProducts, recentlyViewed } = useStore();
   const products = productsProp ?? storeProducts;
+
+  const immediateCount = useMemo(
+    () => products.filter((p) => p.inStockImmediate).length,
+    [products]
+  );
 
   const featuredProducts = useMemo(
     () =>
@@ -59,13 +67,20 @@ export function HomeView({ products: productsProp }: { products?: Product[] } = 
   return (
     <MotionConfig reducedMotion="user">
       <div className="flex flex-col w-full">
-        <NuevaHeroStage showcaseProducts={heroShowcase} />
+        <NuevaHeroStage
+          showcaseProducts={heroShowcase}
+          totalCount={products.length}
+          immediateCount={immediateCount}
+        />
         <NuevaCategoryBento />
         <NuevaFeaturedCatalog
           products={products}
           featuredProducts={featuredProducts}
         />
+        <NuevaVersionComparison />
+        <NuevaSizeGuide />
         <NuevaCustomizerStudio customizerProduct={customizerProduct} />
+        <NuevaWhatsAppOrderSection />
         <NuevaSocialProof
           retroShowcase={retroShowcase}
           recentlyViewedProducts={recentlyViewedProducts}

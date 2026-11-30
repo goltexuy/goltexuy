@@ -176,18 +176,18 @@ export function Footer() {
             </li>
             <li>
               <Link
-                href="/producto/uruguay-titular-2024"
+                href="/#guia-talles"
                 className="text-text-secondary hover:text-primary-container transition-colors"
               >
-                Política de Cambios y Devoluciones
+                Guía de Talles Interactiva
               </Link>
             </li>
             <li>
               <Link
-                href="/catalogo"
+                href="/#como-comprar"
                 className="text-text-secondary hover:text-primary-container transition-colors"
               >
-                Preguntas Frecuentes (FAQ)
+                Cómo Comprar por WhatsApp
               </Link>
             </li>
             <li>
@@ -227,7 +227,7 @@ export function Footer() {
       {/* Bottom Copyright */}
       <div className="w-full bg-surface-container-lowest py-4 px-5">
         <div className="max-w-[1360px] mx-auto flex flex-col md:flex-row items-center justify-between gap-2 text-[11px] font-bold tracking-[0.06em] text-text-muted">
-          <div>© 2025 GOLTEX.uy - Pasión por la Camiseta. Todos los derechos reservados.</div>
+          <div>© 2026 GOLTEX.uy - Pasión por la Camiseta. Todos los derechos reservados.</div>
           <div className="flex items-center gap-3">
             <span>Montevideo &amp; Interior</span>
             <span>•</span>

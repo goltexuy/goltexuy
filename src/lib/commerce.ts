@@ -78,3 +78,114 @@ export function buildWhatsAppOrderUrl(params: {
   ];
   return `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(lines.join('\n'))}`;
 }
+
+export function buildWhatsAppInquiryUrl(params: {
+  model: string;
+  size: string;
+  zone: 'Montevideo' | 'Interior';
+}): string {
+  const lines = [
+    'Hola Goltex.uy! Quiero consultar disponibilidad:',
+    `Camiseta: ${params.model.trim()}`,
+    `Talle: ${params.size}`,
+    `Entrega: ${params.zone}`,
+    '',
+    '¿Tienen stock disponible y promociones vigentes?',
+  ];
+  return `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(lines.join('\n'))}`;
+}
+
+export interface JerseyVersionSpec {
+  id: 'jugador' | 'fan' | 'retro';
+  title: string;
+  subtitle: string;
+  description: string;
+  tip?: string;
+  priceHint: string;
+  href: string;
+}
+
+export const JERSEY_VERSIONS: JerseyVersionSpec[] = [
+  {
+    id: 'jugador',
+    title: 'Versión Jugador',
+    subtitle: 'Match Pro • Corte Atlético',
+    description:
+      'Corte entallado en pecho y cintura, tela técnica respirable y escudo termosellado.',
+    tip: 'Si dudás entre dos talles o la preferís holgada, pedí un talle más.',
+    priceHint: 'Desde $ 2.690',
+    href: '/catalogo',
+  },
+  {
+    id: 'fan',
+    title: 'Versión Fan',
+    subtitle: 'Fan Edition • Calce Clásico',
+    description:
+      'Calce clásico, igual a una remera de todos los días. Tela resistente para la calle o la tribuna y escudo bordado.',
+    priceHint: 'Desde $ 2.190',
+    href: '/catalogo',
+  },
+  {
+    id: 'retro',
+    title: 'Edición Retro',
+    subtitle: 'Clásicos Históricos',
+    description:
+      'Clásicos de época con etiquetas, cuellos y dorsales históricos que marcaron el fútbol uruguayo y mundial.',
+    priceHint: 'Desde $ 2.490',
+    href: '/catalogo?comp=retro-clasicas',
+  },
+];
+
+export interface SizeGuideRow {
+  size: 'S' | 'M' | 'L' | 'XL';
+  widthCm: string;
+  lengthCm: string;
+  heightLabel: string;
+  minHeightCm: number;
+  maxHeightCm: number;
+}
+
+export const SIZE_GUIDE_SPECS: SizeGuideRow[] = [
+  {
+    size: 'S',
+    widthCm: '48–50 cm',
+    lengthCm: '70–72 cm',
+    heightLabel: '1,65–1,73 m',
+    minHeightCm: 155,
+    maxHeightCm: 172,
+  },
+  {
+    size: 'M',
+    widthCm: '51–53 cm',
+    lengthCm: '72–74 cm',
+    heightLabel: '1,73–1,80 m',
+    minHeightCm: 173,
+    maxHeightCm: 179,
+  },
+  {
+    size: 'L',
+    widthCm: '54–56 cm',
+    lengthCm: '75–77 cm',
+    heightLabel: '1,80–1,86 m',
+    minHeightCm: 180,
+    maxHeightCm: 185,
+  },
+  {
+    size: 'XL',
+    widthCm: '57–59 cm',
+    lengthCm: '77–79 cm',
+    heightLabel: '1,86 m o más',
+    minHeightCm: 186,
+    maxHeightCm: 205,
+  },
+];
+
+export function getRecommendedSizeByHeight(heightCm: number): {
+  size: 'S' | 'M' | 'L' | 'XL';
+  nextSize: 'M' | 'L' | 'XL' | 'XXL';
+} {
+  if (heightCm <= 172) return { size: 'S', nextSize: 'M' };
+  if (heightCm <= 179) return { size: 'M', nextSize: 'L' };
+  if (heightCm <= 185) return { size: 'L', nextSize: 'XL' };
+  return { size: 'XL', nextSize: 'XXL' };
+}

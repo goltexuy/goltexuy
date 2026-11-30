@@ -20,11 +20,37 @@ import { NuevaJerseyImage } from './NuevaJerseyImage';
 
 const EASE_CURVE = [0.22, 1, 0.36, 1] as const;
 
+const FEATURED_TEAMS_RIBBON = [
+  'Uruguay',
+  'Peñarol',
+  'Nacional',
+  'Real Madrid',
+  'Liverpool',
+  'Inter Miami',
+  'Barcelona',
+  'Manchester United',
+  'Arsenal',
+  'Argentina',
+  'Brasil',
+  'Alemania',
+  'Italia',
+  'Portugal',
+  'España',
+  'Colombia',
+  'Boca',
+] as const;
+
 interface NuevaHeroStageProps {
   showcaseProducts: Product[];
+  totalCount?: number;
+  immediateCount?: number;
 }
 
-export function NuevaHeroStage({ showcaseProducts }: NuevaHeroStageProps) {
+export function NuevaHeroStage({
+  showcaseProducts,
+  totalCount,
+  immediateCount,
+}: NuevaHeroStageProps) {
   const { addToCart, recordRecentlyViewed } = useStore();
   const [heroIndex, setHeroIndex] = useState(0);
 
@@ -64,16 +90,18 @@ export function NuevaHeroStage({ showcaseProducts }: NuevaHeroStageProps) {
             transition={{ duration: 0.45, ease: EASE_CURVE }}
             className="flex flex-col items-start min-w-0"
           >
-            <span className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-surface-container border border-border-subtle/60 text-primary-container text-[13px] font-medium mb-4">
-              Stock disponible en Montevideo
+            <span className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-surface-container border border-border-subtle/60 text-primary-container text-[13px] font-medium mb-4 tabular-nums">
+              {typeof immediateCount === 'number' && typeof totalCount === 'number'
+                ? `${immediateCount} modelos con entrega inmediata, de ${totalCount} en catálogo`
+                : 'Stock disponible en Montevideo y envíos a los 19 departamentos'}
             </span>
 
             <h1 className="font-display text-[46px] sm:text-[62px] lg:text-[70px] font-extrabold text-text-primary tracking-tight leading-[0.96] mb-4 text-balance">
-              Sentí la pasión en cada camiseta
+              La pasión se lleva puesta.
             </h1>
 
             <p className="text-[16px] sm:text-[17px] leading-relaxed text-text-secondary max-w-xl mb-7 text-pretty">
-              Mantos oficiales de La Celeste, clubes uruguayos, reliquias retro y potencias de Europa con estampado al instante.
+              Camisetas de La Celeste, clubes de acá y de afuera, y retros que marcaron época. Confirmamos talle y stock por WhatsApp y enviamos a los 19 departamentos.
             </p>
 
             <div className="flex flex-wrap items-center gap-3.5 w-full sm:w-auto mb-8">
@@ -252,6 +280,22 @@ export function NuevaHeroStage({ showcaseProducts }: NuevaHeroStageProps) {
               </div>
             </motion.div>
           )}
+        </div>
+
+        {/* Team & Selection Ribbon */}
+        <div
+          aria-label="Equipos y selecciones disponibles"
+          className="mt-10 pt-5 border-t border-border-subtle/40 flex items-center gap-2 overflow-x-auto no-scrollbar"
+        >
+          {FEATURED_TEAMS_RIBBON.map((team) => (
+            <Link
+              key={team}
+              href={`/catalogo?q=${encodeURIComponent(team)}`}
+              className="px-3 py-1.5 rounded-lg bg-surface-container-low border border-border-subtle/50 text-[12px] font-medium text-text-secondary hover:text-primary-container hover:border-primary-container/50 whitespace-nowrap shrink-0 transition-colors"
+            >
+              {team}
+            </Link>
+          ))}
         </div>
       </div>
     </section>

@@ -19,12 +19,12 @@ import { GoltexLogo } from './GoltexLogo';
 const NAV_ITEMS = [
   { label: 'Inicio', href: '/', matchKey: 'inicio' },
   { label: 'Catálogo', href: '/catalogo', matchKey: 'catalogo' },
-  { label: 'Camisetas de Clubes', href: '/catalogo?comp=auf-clausura', matchKey: 'auf-clausura' },
   { label: 'Selección Uruguaya', href: '/catalogo?comp=seleccion-uruguaya', matchKey: 'seleccion-uruguaya' },
+  { label: 'Clubes', href: '/catalogo?comp=auf-clausura', matchKey: 'auf-clausura' },
   { label: 'Ediciones Retro', href: '/catalogo?comp=retro-clasicas', matchKey: 'retro-clasicas' },
-  { label: 'Conjuntos & Shorts', href: '/catalogo?comp=conjuntos', matchKey: 'conjuntos' },
+  { label: 'Guía de Talles', href: '/#guia-talles', matchKey: 'guia-talles' },
+  { label: 'Cómo Comprar', href: '/#como-comprar', matchKey: 'como-comprar' },
   { label: 'Personalizadas', href: '/#personalizacion', matchKey: 'personalizadas' },
-  { label: 'Destacada Oficial', href: '/producto/uruguay-titular-2024', matchKey: 'destacada' },
 ];
 
 export function Header() {

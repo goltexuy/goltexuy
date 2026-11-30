@@ -73,10 +73,10 @@ export function NuevaFeaturedCatalog({
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-7">
           <div>
             <h2 className="font-display text-[38px] sm:text-[46px] font-bold text-text-primary leading-none text-balance">
-              Destacados del catálogo
+              Elegí la tuya
             </h2>
-            <p className="text-[14px] text-text-secondary mt-2 text-pretty">
-              Filtrá por categoría o buscá tu club o jugador favorito al instante.
+            <p className="text-[14px] text-text-secondary mt-2 text-pretty tabular-nums">
+              {products.length} modelos entre selecciones, clubes y retros. Tocá una camiseta para ver todas sus fotos.
             </p>
           </div>
 
@@ -173,7 +173,7 @@ export function NuevaFeaturedCatalog({
             href="/catalogo"
             className="min-h-12 inline-flex items-center gap-2 px-7 py-3 rounded-xl bg-surface-container hover:bg-surface-container-high text-primary-container font-display text-[20px] font-bold transition-colors tabular-nums"
           >
-            <span>Ver catálogo completo ({products.length} modelos)</span>
+            <span>Ver las {products.length} camisetas</span>
             <ArrowRight className="w-5 h-5" aria-hidden="true" />
           </Link>
         </div>
