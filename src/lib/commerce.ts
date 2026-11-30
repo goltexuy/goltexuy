@@ -9,6 +9,18 @@ export interface PaymentMethodInfo {
 }
 
 export const WHATSAPP_PHONE = '59899450202';
+export const WHATSAPP_DISPLAY = '+598 99 450 202';
+export const CONTACT_EMAIL = 'goltexuy@gmail.com';
+
+export const CONTACT_SUBJECTS = [
+  'Stock y talle',
+  'Pedido por encargo',
+  'Estampado / dorsal',
+  'Cambio de talle',
+  'Otro',
+] as const;
+
+export type ContactSubject = (typeof CONTACT_SUBJECTS)[number];
 
 export const PAYMENT_METHODS: Record<PaymentMethodId, PaymentMethodInfo> = {
   transferencia: {
@@ -179,6 +191,45 @@ export const SIZE_GUIDE_SPECS: SizeGuideRow[] = [
     maxHeightCm: 205,
   },
 ];
+
+export function buildWhatsAppContactMessage(params: {
+  name: string;
+  subject: ContactSubject;
+  zone: 'Montevideo' | 'Interior';
+  message: string;
+}): string {
+  const lines = [
+    'Hola Goltex.uy! Te escribo desde la página de contacto:',
+    `Nombre: ${params.name.trim()}`,
+    `Motivo: ${params.subject}`,
+    `Zona: ${params.zone}`,
+    '',
+    params.message.trim().slice(0, 800),
+  ];
+  return lines.join('\n');
+}
+
+export function buildWhatsAppContactUrl(params: {
+  name: string;
+  subject: ContactSubject;
+  zone: 'Montevideo' | 'Interior';
+  message: string;
+}): string {
+  return `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(
+    buildWhatsAppContactMessage(params)
+  )}`;
+}
+
+export function buildMailtoContactUrl(params: {
+  name: string;
+  subject: ContactSubject;
+  zone: 'Montevideo' | 'Interior';
+  message: string;
+}): string {
+  const subjectText = `[Goltex.uy] ${params.subject} - ${params.name.trim()}`;
+  const bodyText = buildWhatsAppContactMessage(params);
+  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(bodyText)}`;
+}
 
 export function getRecommendedSizeByHeight(heightCm: number): {
   size: 'S' | 'M' | 'L' | 'XL';

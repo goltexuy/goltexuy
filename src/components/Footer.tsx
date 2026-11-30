@@ -192,10 +192,18 @@ export function Footer() {
             </li>
             <li>
               <Link
+                href="/contacto"
+                className="text-text-secondary hover:text-primary-container transition-colors"
+              >
+                Contacto y Atención Directa
+              </Link>
+            </li>
+            <li>
+              <Link
                 href="/checkout"
                 className="text-text-secondary hover:text-primary-container transition-colors"
               >
-                Finalizar Compra Segura
+                Finalizar Pedido
               </Link>
             </li>
           </ul>

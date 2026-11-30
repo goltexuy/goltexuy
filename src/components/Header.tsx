@@ -24,7 +24,7 @@ const NAV_ITEMS = [
   { label: 'Ediciones Retro', href: '/catalogo?comp=retro-clasicas', matchKey: 'retro-clasicas' },
   { label: 'Guía de Talles', href: '/#guia-talles', matchKey: 'guia-talles' },
   { label: 'Cómo Comprar', href: '/#como-comprar', matchKey: 'como-comprar' },
-  { label: 'Personalizadas', href: '/#personalizacion', matchKey: 'personalizadas' },
+  { label: 'Contacto', href: '/contacto', matchKey: 'contacto' },
 ];
 
 export function Header() {
@@ -40,6 +40,7 @@ export function Header() {
 
   const isNavActive = (matchKey: string) => {
     if (matchKey === 'inicio') return pathname === '/';
+    if (matchKey === 'contacto') return pathname === '/contacto';
     if (matchKey === 'destacada') return pathname.startsWith('/producto');
     if (matchKey === 'catalogo') return pathname === '/catalogo' && !currentComp;
     if (pathname === '/catalogo' && currentComp === matchKey) return true;
