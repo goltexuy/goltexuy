@@ -15,6 +15,7 @@ import {
   ChevronDown,
   ExternalLink,
   Wand2,
+  Sparkles,
 } from 'lucide-react';
 import type {
   AdminProductDTO,
@@ -148,6 +149,10 @@ export function AdminProductForm({
 
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const [autofilling, setAutofilling] = useState(false);
+  const [overwriteAdvanced, setOverwriteAdvanced] = useState(false);
+  const [fieldSources, setFieldSources] = useState<Record<string, 'ai' | 'rule'>>({});
+  const [autofillSummary, setAutofillSummary] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
 
@@ -297,6 +302,100 @@ export function AdminProductForm({
       setUploading(false);
       e.target.value = '';
     }
+  };
+
+  const handleAutofillAdvanced = async () => {
+    setAutofilling(true);
+    setErrorMsg(null);
+    setAutofillSummary(null);
+    setShowAdvanced(true);
+
+    try {
+      const res = await fetch('/api/admin/products/autofill', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          title,
+          slug: slug || slugify(title),
+          team,
+          season,
+          brand,
+          category,
+          kit_version: kitVersion,
+          style,
+          color,
+          material,
+          size,
+          delivery_mode: deliveryMode,
+          description,
+        }),
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        throw new Error(json.error || 'No se pudo autocompletar.');
+      }
+
+      const suggested = json.fields as Record<string, string>;
+      const sources = (json.sources ?? {}) as Record<string, 'ai' | 'rule'>;
+      const appliedSources: Record<string, 'ai' | 'rule'> = {};
+      let updatedCount = 0;
+
+      const applyField = (
+        key: string,
+        currentVal: string,
+        setter: React.Dispatch<React.SetStateAction<string>>
+      ) => {
+        const nextVal = suggested[key];
+        if (!nextVal) return;
+        if (overwriteAdvanced || !currentVal.trim()) {
+          setter(nextVal);
+          if (sources[key]) appliedSources[key] = sources[key];
+          updatedCount += 1;
+        }
+      };
+
+      applyField('item_group_id', itemGroupId, setItemGroupId);
+      applyField('shipping_weight', shippingWeight, setShippingWeight);
+      applyField('sport', sport, setSport);
+      applyField('condition', condition, setCondition);
+      applyField('gender', gender, setGender);
+      applyField('age_group', ageGroup, setAgeGroup);
+      applyField('google_product_category', googleCategory, setGoogleCategory);
+      applyField('fb_product_category', fbCategory, setFbCategory);
+      applyField('link', link, setLink);
+      applyField('pattern', pattern, setPattern);
+      applyField('shipping', shipping, setShipping);
+      applyField('offer_disclaimer', offerDisclaimer, setOfferDisclaimer);
+
+      setFieldSources((prev) => ({ ...prev, ...appliedSources }));
+      setAutofillSummary(
+        updatedCount > 0
+          ? `Se completaron ${updatedCount} campos (${json.mode === 'ai' ? 'Gemini IA + Reglas' : 'Reglas deterministas'}). Revisalos antes de guardar.`
+          : 'Todos los campos sugeribles ya tenían valor. Activá "Sobrescribir existentes" si querés reemplazarlos.'
+      );
+    } catch (err) {
+      setErrorMsg(
+        err instanceof Error ? err.message : 'Error al autocompletar con IA.'
+      );
+    } finally {
+      setAutofilling(false);
+    }
+  };
+
+  const renderSourceBadge = (key: string) => {
+    const src = fieldSources[key];
+    if (!src) return null;
+    return (
+      <span
+        className={`ml-2 inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold uppercase ${
+          src === 'ai'
+            ? 'bg-primary-container/20 text-primary-container'
+            : 'bg-surface-container text-text-secondary'
+        }`}
+      >
+        {src === 'ai' ? 'IA' : 'Regla'}
+      </span>
+    );
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -938,26 +1037,55 @@ export function AdminProductForm({
 
       {/* Section 5: Campos avanzados de feed / SEO */}
       <section className="bg-pitch-card border border-border-subtle rounded-xl p-5">
-        <button
-          type="button"
-          onClick={() => setShowAdvanced((v) => !v)}
-          className="w-full flex items-center justify-between text-left"
-        >
-          <span className="font-display text-xl font-bold uppercase text-text-primary">
-            5. Campos Avanzados (Feed Meta / Google / Envío)
-          </span>
-          <ChevronDown
-            className={`w-5 h-5 text-text-muted transition-transform ${
-              showAdvanced ? 'rotate-180' : ''
-            }`}
-          />
-        </button>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <button
+            type="button"
+            onClick={() => setShowAdvanced((v) => !v)}
+            className="flex items-center gap-2 text-left"
+          >
+            <span className="font-display text-xl font-bold uppercase text-text-primary">
+              5. Campos Avanzados (Feed Meta / Google / Envío)
+            </span>
+            <ChevronDown
+              className={`w-5 h-5 text-text-muted transition-transform ${
+                showAdvanced ? 'rotate-180' : ''
+              }`}
+            />
+          </button>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <label className="inline-flex items-center gap-1.5 text-[12px] text-text-secondary cursor-pointer">
+              <input
+                type="checkbox"
+                checked={overwriteAdvanced}
+                onChange={(e) => setOverwriteAdvanced(e.target.checked)}
+                className="w-3.5 h-3.5 accent-primary-container"
+              />
+              Sobrescribir existentes
+            </label>
+            <button
+              type="button"
+              disabled={autofilling}
+              onClick={handleAutofillAdvanced}
+              className="px-4 py-2 rounded-lg bg-surface-container hover:bg-primary-container hover:text-on-primary-container text-primary-container text-[12px] font-bold inline-flex items-center gap-1.5 transition-colors disabled:opacity-50"
+            >
+              <Sparkles className="w-4 h-4" />
+              {autofilling ? 'Generando...' : 'Autocompletar con IA'}
+            </button>
+          </div>
+        </div>
+
+        {autofillSummary && (
+          <div className="mt-3 px-3.5 py-2.5 rounded-lg bg-primary-container/10 border border-primary-container/30 text-[12px] text-primary">
+            {autofillSummary}
+          </div>
+        )}
 
         {showAdvanced && (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 mt-4 border-t border-border-subtle">
             <div>
               <label className="block text-[12px] font-semibold text-text-secondary mb-1">
-                Grupo (`item_group_id`)
+                Grupo (`item_group_id`) {renderSourceBadge('item_group_id')}
               </label>
               <input
                 type="text"
@@ -968,7 +1096,7 @@ export function AdminProductForm({
             </div>
             <div>
               <label className="block text-[12px] font-semibold text-text-secondary mb-1">
-                Peso envío (`shipping_weight`)
+                Peso envío (`shipping_weight`) {renderSourceBadge('shipping_weight')}
               </label>
               <input
                 type="text"
@@ -979,7 +1107,7 @@ export function AdminProductForm({
             </div>
             <div>
               <label className="block text-[12px] font-semibold text-text-secondary mb-1">
-                Deporte (`sport`)
+                Deporte (`sport`) {renderSourceBadge('sport')}
               </label>
               <input
                 type="text"
@@ -990,7 +1118,7 @@ export function AdminProductForm({
             </div>
             <div>
               <label className="block text-[12px] font-semibold text-text-secondary mb-1">
-                Condición (`condition`)
+                Condición (`condition`) {renderSourceBadge('condition')}
               </label>
               <input
                 type="text"
@@ -1001,7 +1129,7 @@ export function AdminProductForm({
             </div>
             <div>
               <label className="block text-[12px] font-semibold text-text-secondary mb-1">
-                Género (`gender`)
+                Género (`gender`) {renderSourceBadge('gender')}
               </label>
               <input
                 type="text"
@@ -1012,7 +1140,7 @@ export function AdminProductForm({
             </div>
             <div>
               <label className="block text-[12px] font-semibold text-text-secondary mb-1">
-                Grupo edad (`age_group`)
+                Grupo edad (`age_group`) {renderSourceBadge('age_group')}
               </label>
               <input
                 type="text"
@@ -1023,7 +1151,7 @@ export function AdminProductForm({
             </div>
             <div>
               <label className="block text-[12px] font-semibold text-text-secondary mb-1">
-                Google Product Category
+                Google Product Category {renderSourceBadge('google_product_category')}
               </label>
               <input
                 type="text"
@@ -1034,7 +1162,7 @@ export function AdminProductForm({
             </div>
             <div>
               <label className="block text-[12px] font-semibold text-text-secondary mb-1">
-                FB Product Category
+                FB Product Category {renderSourceBadge('fb_product_category')}
               </label>
               <input
                 type="text"
@@ -1067,7 +1195,7 @@ export function AdminProductForm({
             </div>
             <div>
               <label className="block text-[12px] font-semibold text-text-secondary mb-1">
-                Link externo (`link`)
+                Link externo (`link`) {renderSourceBadge('link')}
               </label>
               <input
                 type="text"
@@ -1089,7 +1217,7 @@ export function AdminProductForm({
             </div>
             <div>
               <label className="block text-[12px] font-semibold text-text-secondary mb-1">
-                Patrón (`pattern`)
+                Patrón (`pattern`) {renderSourceBadge('pattern')}
               </label>
               <input
                 type="text"
@@ -1100,7 +1228,7 @@ export function AdminProductForm({
             </div>
             <div>
               <label className="block text-[12px] font-semibold text-text-secondary mb-1">
-                Envío (`shipping`)
+                Envío (`shipping`) {renderSourceBadge('shipping')}
               </label>
               <input
                 type="text"
@@ -1144,7 +1272,7 @@ export function AdminProductForm({
             </div>
             <div>
               <label className="block text-[12px] font-semibold text-text-secondary mb-1">
-                Offer Disclaimer (`offer_disclaimer`)
+                Offer Disclaimer (`offer_disclaimer`) {renderSourceBadge('offer_disclaimer')}
               </label>
               <input
                 type="text"
