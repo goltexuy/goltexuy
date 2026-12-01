@@ -42,8 +42,19 @@ export function AuthCard({ title, subtitle, children, footer }: AuthCardProps) {
         {children}
 
         {footer && (
-          <div className="pt-4 border-t border-border-subtle text-center text-sm text-text-secondary">
-            {footer}
+          <div className="pt-4 border-t border-border-subtle text-center text-sm text-text-secondary space-y-2">
+            <div>{footer}</div>
+            <p className="text-xs text-text-secondary">
+              Al continuar aceptás nuestras{' '}
+              <Link href="/condiciones" className="text-primary-container hover:underline">
+                Condiciones del Servicio
+              </Link>{' '}
+              y la{' '}
+              <Link href="/privacidad" className="text-primary-container hover:underline">
+                Política de Privacidad
+              </Link>
+              .
+            </p>
           </div>
         )}
       </div>

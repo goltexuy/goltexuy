@@ -225,12 +225,18 @@ export function Footer() {
 
       {/* Bottom Copyright */}
       <div className="w-full bg-surface-container-lowest py-4 px-5">
-        <div className="max-w-[1360px] mx-auto flex flex-col md:flex-row items-center justify-between gap-2 text-[11px] font-bold tracking-[0.06em] text-text-muted">
+        <div className="max-w-[1360px] mx-auto flex flex-col md:flex-row items-center justify-between gap-2 text-[11px] font-bold tracking-[0.06em] text-text-secondary">
           <div>© 2026 GOLTEX.uy - Pasión por la Camiseta. Todos los derechos reservados.</div>
-          <div className="flex items-center gap-3">
-            <span>Montevideo &amp; Interior</span>
-            <span>•</span>
-            <span>Hecho para futboleros</span>
+          <div className="flex flex-wrap items-center gap-3">
+            <Link href="/privacidad" className="hover:text-primary-container transition-colors">
+              Política de Privacidad
+            </Link>
+            <span aria-hidden="true">•</span>
+            <Link href="/condiciones" className="hover:text-primary-container transition-colors">
+              Condiciones del Servicio
+            </Link>
+            <span aria-hidden="true" className="hidden sm:inline">•</span>
+            <span className="hidden sm:inline">Montevideo &amp; Interior</span>
           </div>
         </div>
       </div>
