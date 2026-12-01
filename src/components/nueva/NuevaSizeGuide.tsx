@@ -14,7 +14,7 @@ export function NuevaSizeGuide() {
 
   return (
     <section
-      className="w-full bg-pitch-deep py-14 border-t border-border-subtle/40 scroll-mt-[116px] sm:scroll-mt-[152px]"
+      className="w-full bg-background py-14 border-t border-border-subtle/40 scroll-mt-[116px] sm:scroll-mt-[152px]"
       id="guia-talles"
     >
       <div className="max-w-[1360px] mx-auto px-5">

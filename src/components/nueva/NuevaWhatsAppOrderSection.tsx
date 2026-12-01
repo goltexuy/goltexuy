@@ -39,7 +39,7 @@ export function NuevaWhatsAppOrderSection() {
 
   return (
     <section
-      className="w-full bg-surface-container-lowest py-16 border-t border-border-subtle/40 scroll-mt-[116px] sm:scroll-mt-[152px]"
+      className="w-full bg-surface-container-lowest py-14 border-t border-border-subtle/40 scroll-mt-[116px] sm:scroll-mt-[152px]"
       id="como-comprar"
     >
       <div className="max-w-[1360px] mx-auto px-5">
