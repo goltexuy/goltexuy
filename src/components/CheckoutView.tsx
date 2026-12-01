@@ -178,7 +178,13 @@ export function CheckoutView() {
       showToast('Tu carrito está vacío');
       return;
     }
-    const randomCode = `GLTX-2025-${Math.floor(1000 + Math.random() * 9000)}`;
+    if (!fullName.trim() || !email.trim() || !phone.trim()) {
+      setStep(2);
+      showToast('Completá tu nombre, email y celular para continuar');
+      return;
+    }
+    const year = new Date().getFullYear();
+    const randomCode = `GLTX-${year}-${Math.floor(1000 + Math.random() * 9000)}`;
     const paymentLabel = PAYMENT_METHODS[paymentMethod].label;
     const methodLabel = SHIPPING_METHODS[shippingMethod].label;
     const itemsSummary = cartItems.map((item) => {
@@ -327,8 +333,15 @@ export function CheckoutView() {
             {stepsList.map((st, idx) => {
               const isActive = step === st.num;
               const isDone = step > st.num;
+              const hasContactInfo = Boolean(
+                fullName.trim() && email.trim() && phone.trim(),
+              );
               const canClick =
-                st.num < 4 && step !== 4 && (st.num === 1 || cartItems.length > 0);
+                st.num < 4 &&
+                step !== 4 &&
+                (st.num === 1 ||
+                  (st.num === 2 && cartItems.length > 0) ||
+                  (st.num === 3 && cartItems.length > 0 && hasContactInfo));
               return (
                 <React.Fragment key={st.num}>
                   <button

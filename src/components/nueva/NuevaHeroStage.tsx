@@ -1,8 +1,8 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import Link from 'next/link';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import { MOTION_DURATION, MOTION_EASE } from '@/lib/motion';
 import {
   ArrowRight,
@@ -12,12 +12,12 @@ import {
   BadgeCheck,
   RefreshCw,
   ShoppingCart,
-  ChevronLeft,
-  ChevronRight,
 } from 'lucide-react';
 import { Product, formatUYU } from '@/lib/catalog';
 import { useStore } from '@/context/StoreContext';
 import { JerseyImage } from '@/components/JerseyImage';
+import { CardSwap, Card } from '@/components/CardSwap';
+import { buildQuickAddCustomization } from '@/lib/product-card-utils';
 
 interface NuevaHeroStageProps {
   showcaseProducts: Product[];
@@ -32,27 +32,15 @@ export function NuevaHeroStage({
 }: NuevaHeroStageProps) {
   const shouldReduceMotion = useReducedMotion();
   const { addToCart, recordRecentlyViewed } = useStore();
-  const [heroIndex, setHeroIndex] = useState(0);
 
-  const safeIndex =
-    showcaseProducts.length > 0 ? heroIndex % showcaseProducts.length : 0;
-  const activeHeroProduct = showcaseProducts[safeIndex];
-
-  const handleHeroAddToCart = () => {
-    if (!activeHeroProduct) return;
-    recordRecentlyViewed(activeHeroProduct.id);
+  const handleHeroAddToCart = (product: Product) => {
+    recordRecentlyViewed(product.id);
     addToCart({
-      productId: activeHeroProduct.id,
-      size: activeHeroProduct.defaultSize,
-      unitBasePrice: activeHeroProduct.priceUYU,
-      customization: activeHeroProduct.playerPreset
-        ? {
-            dorsalEnabled: true,
-            playerName: activeHeroProduct.playerPreset.name,
-            playerNumber: activeHeroProduct.playerPreset.number,
-            copaPatch: false,
-          }
-        : undefined,
+      productId: product.id,
+      product,
+      size: product.defaultSize,
+      unitBasePrice: product.priceUYU,
+      customization: buildQuickAddCustomization(product),
       openDrawer: true,
     });
   };
@@ -132,131 +120,90 @@ export function NuevaHeroStage({
             </div>
           </motion.div>
 
-          {/* Right Column: Interactive Matchday Stage */}
-          {activeHeroProduct && (
+          {/* Right Column: Interactive 3D CardSwap Stage */}
+          {showcaseProducts.length > 0 && (
             <motion.div
               initial={{ opacity: 0, scale: 0.97 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: MOTION_DURATION.slow, delay: 0.08, ease: MOTION_EASE }}
-              className="relative flex flex-col items-center min-w-0"
+              className="relative flex items-center justify-center min-w-0 pt-10 pb-6 lg:pt-14 lg:pb-8"
+              aria-label="Camisetas destacadas"
             >
-              <div
-                className="relative w-full max-w-[430px] aspect-[4/4.6] rounded-[26px] overflow-hidden bg-surface-container-low border border-border-subtle/70 shadow-2xl"
-                role="region"
-                aria-roledescription="carrusel"
-                aria-label="Camisetas destacadas"
-              >
-                <span className="sr-only" aria-live="polite">
-                  {activeHeroProduct.shortName}
-                </span>
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={activeHeroProduct.id}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    transition={{ duration: MOTION_DURATION.base, ease: MOTION_EASE }}
-                    className="w-full h-full relative p-6 pb-28 flex items-center justify-center"
-                  >
-                    <Link
-                      href={`/producto/${activeHeroProduct.slug}`}
-                      onClick={() => recordRecentlyViewed(activeHeroProduct.id)}
-                      className="w-full h-full flex items-center justify-center"
+              <div className="relative flex items-center justify-center w-[290px] h-[360px] sm:w-[340px] sm:h-[410px] translate-x-[-14px] sm:translate-x-[-20px] translate-y-[18px]">
+                <CardSwap
+                  width={320}
+                  height={395}
+                  cardDistance={36}
+                  verticalDistance={38}
+                  delay={4200}
+                  pauseOnHover
+                  skewAmount={4}
+                  easing="elastic"
+                >
+                  {showcaseProducts.map((product, idx) => (
+                    <Card
+                      key={product.id}
+                      customClass="overflow-hidden group bg-surface-container-low/95 backdrop-blur-md"
                     >
-                      <JerseyImage
-                        src={activeHeroProduct.image}
-                        alt={activeHeroProduct.name}
-                        fallbackTitle={activeHeroProduct.shortName}
-                        priority
-                        sizes="(max-width: 1024px) 100vw, 430px"
-                        className="w-full h-full object-contain rounded-xl"
-                      />
-                    </Link>
-                  </motion.div>
-                </AnimatePresence>
+                      <div className="relative w-full h-full flex flex-col justify-between p-4 bg-[radial-gradient(circle_at_top_right,_rgba(56,182,255,0.14)_0%,_rgba(15,31,51,0)_60%)]">
+                        {/* Top Club Pill */}
+                        <div className="flex items-center justify-between gap-2 z-10">
+                          <span className="px-3 py-1 rounded-lg bg-pitch-deep/85 border border-border-subtle/60 text-primary-container text-[12px] font-semibold backdrop-blur-md truncate">
+                            {product.club}
+                          </span>
+                          {product.badge && (
+                            <span className="px-2.5 py-1 rounded-md bg-gold-edition/15 text-gold-edition text-[11px] font-bold shrink-0">
+                              {product.badge.text}
+                            </span>
+                          )}
+                        </div>
 
-                {/* Top controls for cycling hero jerseys */}
-                {showcaseProducts.length > 1 && (
-                  <div className="absolute top-3.5 left-3.5 right-3.5 z-20 flex items-center justify-between gap-2">
-                    <span className="px-3 py-1.5 rounded-lg bg-pitch-deep/85 border border-border-subtle/60 text-primary-container text-[12px] font-semibold backdrop-blur-md truncate">
-                      {activeHeroProduct.club}
-                    </span>
-                    <div className="flex items-center gap-1.5 shrink-0">
-                      <button
-                        type="button"
-                        aria-label="Camiseta anterior"
-                        onClick={() =>
-                          setHeroIndex(
-                            (i) => (i - 1 + showcaseProducts.length) % showcaseProducts.length
-                          )
-                        }
-                        className="w-10 h-10 rounded-full bg-pitch-deep/85 border border-border-subtle/60 text-text-primary hover:text-primary-container flex items-center justify-center backdrop-blur-md transition-colors"
-                      >
-                        <ChevronLeft className="w-4 h-4" aria-hidden="true" />
-                      </button>
-                      <button
-                        type="button"
-                        aria-label="Siguiente camiseta"
-                        onClick={() =>
-                          setHeroIndex((i) => (i + 1) % showcaseProducts.length)
-                        }
-                        className="w-10 h-10 rounded-full bg-pitch-deep/85 border border-border-subtle/60 text-text-primary hover:text-primary-container flex items-center justify-center backdrop-blur-md transition-colors"
-                      >
-                        <ChevronRight className="w-4 h-4" aria-hidden="true" />
-                      </button>
-                    </div>
-                  </div>
-                )}
-
-                {/* Bottom Action Bar (concentric with outer rounded-[26px] + p-3.5 -> rounded-xl) */}
-                <div className="absolute bottom-3.5 left-3.5 right-3.5 z-20 flex flex-col gap-2">
-                  {showcaseProducts.length > 1 && (
-                    <div className="flex items-center justify-center gap-1.5">
-                      {showcaseProducts.map((item, idx) => (
-                        <button
-                          key={item.id}
-                          type="button"
-                          aria-label={`Ver ${item.shortName}`}
-                          aria-current={idx === safeIndex ? 'true' : undefined}
-                          onClick={() => setHeroIndex(idx)}
-                          className="p-2 flex items-center justify-center"
+                        {/* Jersey Visual */}
+                        <Link
+                          href={`/producto/${product.slug}`}
+                          onClick={() => recordRecentlyViewed(product.id)}
+                          className="relative flex-1 min-h-0 flex items-center justify-center py-2"
                         >
-                          <span
-                            className={`h-2 w-5 rounded-full transition-transform duration-200 origin-center ${
-                              idx === safeIndex
-                                ? 'scale-x-100 bg-primary-container'
-                                : 'scale-x-40 bg-text-secondary/50 hover:bg-text-secondary'
-                            }`}
+                          <JerseyImage
+                            src={product.image}
+                            alt={product.name}
+                            fallbackTitle={product.shortName}
+                            priority={idx === 0}
+                            sizes="(max-width: 1024px) 320px, 340px"
+                            className="w-full h-full object-contain rounded-xl group-hover:scale-[1.03] transition-transform duration-500 ease-out motion-reduce:transition-none"
                           />
-                        </button>
-                      ))}
-                    </div>
-                  )}
+                        </Link>
 
-                  <div className="p-3.5 rounded-xl bg-surface-container/95 border border-border-subtle/60 backdrop-blur-md flex items-center justify-between gap-3">
-                    <Link
-                      href={`/producto/${activeHeroProduct.slug}`}
-                      onClick={() => recordRecentlyViewed(activeHeroProduct.id)}
-                      className="min-w-0"
-                    >
-                      <h2 className="font-display text-[19px] text-text-primary font-semibold truncate hover:text-primary-container transition-colors">
-                        {activeHeroProduct.shortName}
-                      </h2>
-                      <p className="font-display text-[21px] font-bold text-primary-container tabular-nums">
-                        {formatUYU(activeHeroProduct.priceUYU)}
-                      </p>
-                    </Link>
-                    <motion.button
-                      type="button"
-                      whileTap={{ scale: 0.94 }}
-                      onClick={handleHeroAddToCart}
-                      aria-label={`Agregar ${activeHeroProduct.shortName} al carrito`}
-                      className="w-11 h-11 rounded-xl bg-primary-container text-pitch-deep flex items-center justify-center hover:bg-surface-tint transition-colors shrink-0"
-                    >
-                      <ShoppingCart className="w-5 h-5" aria-hidden="true" />
-                    </motion.button>
-                  </div>
-                </div>
+                        {/* Bottom Info + Quick Add */}
+                        <div className="p-3 rounded-xl bg-surface-container/95 border border-border-subtle/60 backdrop-blur-md flex items-center justify-between gap-3 z-10">
+                          <Link
+                            href={`/producto/${product.slug}`}
+                            onClick={() => recordRecentlyViewed(product.id)}
+                            className="min-w-0"
+                          >
+                            <h2 className="font-display text-[18px] text-text-primary font-semibold truncate hover:text-primary-container transition-colors">
+                              {product.shortName}
+                            </h2>
+                            <p className="font-display text-[20px] font-bold text-primary-container tabular-nums">
+                              {formatUYU(product.priceUYU)}
+                            </p>
+                          </Link>
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleHeroAddToCart(product);
+                            }}
+                            aria-label={`Agregar ${product.shortName} al carrito`}
+                            className="w-11 h-11 rounded-xl bg-primary-container text-pitch-deep flex items-center justify-center hover:bg-surface-tint transition-colors shrink-0"
+                          >
+                            <ShoppingCart className="w-5 h-5" aria-hidden="true" />
+                          </button>
+                        </div>
+                      </div>
+                    </Card>
+                  ))}
+                </CardSwap>
               </div>
             </motion.div>
           )}

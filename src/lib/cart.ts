@@ -62,6 +62,7 @@ export const MAX_ITEM_QUANTITY = 10;
 
 export interface AddToCartPayload {
   productId: string;
+  product?: Product;
   size: JerseySize;
   version?: 'Match Pro' | 'Fan Edition' | 'Retro Histórica' | 'Oficial';
   unitBasePrice?: number;

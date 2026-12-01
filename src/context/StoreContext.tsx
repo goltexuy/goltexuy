@@ -102,11 +102,11 @@ export function StoreProvider({
 
   useEffect(() => {
     if (initialProducts.length > 0) return;
-    let cancelled = false;
-    fetch('/api/products')
+    const controller = new AbortController();
+    fetch('/api/products', { signal: controller.signal })
       .then((res) => (res.ok ? res.json() : null))
       .then((data: { products?: Product[] } | null) => {
-        if (!cancelled && Array.isArray(data?.products)) {
+        if (!controller.signal.aborted && Array.isArray(data?.products)) {
           setFetchedProducts(data.products);
         }
       })
@@ -114,7 +114,7 @@ export function StoreProvider({
         // Silencioso: el catálogo por ruta sigue funcionando si falla la precarga global.
       });
     return () => {
-      cancelled = true;
+      controller.abort();
     };
   }, [initialProducts.length]);
 
@@ -203,6 +203,7 @@ export function StoreProvider({
   const addToCart = useCallback(
     ({
       productId,
+      product: productArg,
       size,
       version,
       unitBasePrice,
@@ -210,7 +211,9 @@ export function StoreProvider({
       quantity = 1,
       openDrawer = true,
     }: AddToCartPayload) => {
-      const product = products.find((p) => p.id === productId || p.slug === productId);
+      const product =
+        products.find((p) => p.id === productId || p.slug === productId) ??
+        productArg;
       if (!product) return;
 
       setCartItems((prev) =>
