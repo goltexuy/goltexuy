@@ -2,7 +2,8 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { MOTION_DURATION, MOTION_EASE } from '@/lib/motion';
 import {
   ArrowRight,
   Shield,
@@ -18,8 +19,6 @@ import { Product, formatUYU } from '@/lib/catalog';
 import { useStore } from '@/context/StoreContext';
 import { JerseyImage } from '@/components/JerseyImage';
 
-const EASE_CURVE = [0.22, 1, 0.36, 1] as const;
-
 interface NuevaHeroStageProps {
   showcaseProducts: Product[];
   totalCount?: number;
@@ -31,6 +30,7 @@ export function NuevaHeroStage({
   totalCount,
   immediateCount,
 }: NuevaHeroStageProps) {
+  const shouldReduceMotion = useReducedMotion();
   const { addToCart, recordRecentlyViewed } = useStore();
   const [heroIndex, setHeroIndex] = useState(0);
 
@@ -67,7 +67,7 @@ export function NuevaHeroStage({
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, ease: EASE_CURVE }}
+            transition={{ duration: MOTION_DURATION.slow, ease: MOTION_EASE }}
             className="flex flex-col items-start min-w-0"
           >
             <span className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-surface-container border border-border-subtle/60 text-primary-container text-[13px] font-medium mb-4 tabular-nums">
@@ -86,8 +86,8 @@ export function NuevaHeroStage({
 
             <div className="flex flex-wrap items-center gap-3.5 w-full sm:w-auto mb-8">
               <motion.a
-                whileHover={{ y: -2 }}
-                whileTap={{ scale: 0.98 }}
+                whileHover={shouldReduceMotion ? undefined : { y: -2 }}
+                whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
                 href="#destacados"
                 className="w-full sm:w-auto min-h-12 inline-flex items-center justify-center gap-2 px-7 py-3 bg-primary-container text-pitch-deep font-display text-[20px] font-bold rounded-xl hover:bg-surface-tint transition-colors shadow-lg"
               >
@@ -137,7 +137,7 @@ export function NuevaHeroStage({
             <motion.div
               initial={{ opacity: 0, scale: 0.97 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.5, delay: 0.08, ease: EASE_CURVE }}
+              transition={{ duration: MOTION_DURATION.slow, delay: 0.08, ease: MOTION_EASE }}
               className="relative flex flex-col items-center min-w-0"
             >
               <div
@@ -155,7 +155,7 @@ export function NuevaHeroStage({
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -10 }}
-                    transition={{ duration: 0.24, ease: EASE_CURVE }}
+                    transition={{ duration: MOTION_DURATION.base, ease: MOTION_EASE }}
                     className="w-full h-full relative p-6 pb-28 flex items-center justify-center"
                   >
                     <Link
@@ -222,10 +222,10 @@ export function NuevaHeroStage({
                           className="p-2 flex items-center justify-center"
                         >
                           <span
-                            className={`h-2 rounded-full transition-all duration-200 ${
+                            className={`h-2 w-5 rounded-full transition-transform duration-200 origin-center ${
                               idx === safeIndex
-                                ? 'w-6 bg-primary-container'
-                                : 'w-2 bg-text-secondary/50 hover:bg-text-secondary'
+                                ? 'scale-x-100 bg-primary-container'
+                                : 'scale-x-40 bg-text-secondary/50 hover:bg-text-secondary'
                             }`}
                           />
                         </button>

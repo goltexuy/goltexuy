@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { motion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import { Heart, ShoppingBag, Check } from 'lucide-react';
 import {
   Product,
@@ -11,14 +11,19 @@ import {
 } from '@/lib/catalog';
 import { useStore } from '@/context/StoreContext';
 import { JerseyImage } from '@/components/JerseyImage';
+import { MOTION_DURATION, MOTION_EASE } from '@/lib/motion';
+import {
+  DEFAULT_JERSEY_SIZES,
+  buildQuickAddCustomization,
+  getProductBadgeClass,
+} from '@/lib/product-card-utils';
 
 interface NuevaProductCardProps {
   product: Product;
 }
 
-const DEFAULT_SIZES: JerseySize[] = ['S', 'M', 'L', 'XL', 'XXL'];
-
 export function NuevaProductCard({ product }: NuevaProductCardProps) {
+  const shouldReduceMotion = useReducedMotion();
   const { favorites, toggleFavorite, addToCart, recordRecentlyViewed } = useStore();
   const [sizeSelection, setSizeSelection] = useState<{
     productId: string;
@@ -32,7 +37,7 @@ export function NuevaProductCard({ product }: NuevaProductCardProps) {
     sizeSelection.productId === product.id
       ? sizeSelection.size
       : product.defaultSize;
-  const availableSizes = product.sizes.length > 0 ? product.sizes : DEFAULT_SIZES;
+  const availableSizes = product.sizes.length > 0 ? product.sizes : DEFAULT_JERSEY_SIZES;
 
   useEffect(() => {
     return () => {
@@ -42,14 +47,7 @@ export function NuevaProductCard({ product }: NuevaProductCardProps) {
     };
   }, []);
 
-  const badgeClass =
-    product.badge?.variant === 'gold'
-      ? 'bg-gold-edition text-pitch-deep'
-      : product.badge?.variant === 'sale'
-        ? 'bg-[#be123c] text-white'
-        : product.badge?.variant === 'celeste'
-          ? 'bg-primary-container text-pitch-deep'
-          : 'bg-surface-container-high text-text-primary border border-border-subtle/60';
+  const badgeClass = getProductBadgeClass(product.badge?.variant);
 
   const handleQuickAdd = () => {
     recordRecentlyViewed(product.id);
@@ -57,14 +55,7 @@ export function NuevaProductCard({ product }: NuevaProductCardProps) {
       productId: product.id,
       size: selectedSize,
       unitBasePrice: product.priceUYU,
-      customization: product.playerPreset
-        ? {
-            dorsalEnabled: true,
-            playerName: product.playerPreset.name,
-            playerNumber: product.playerPreset.number,
-            copaPatch: false,
-          }
-        : undefined,
+      customization: buildQuickAddCustomization(product),
       openDrawer: true,
     });
     setJustAdded(true);
@@ -76,8 +67,8 @@ export function NuevaProductCard({ product }: NuevaProductCardProps) {
 
   return (
     <motion.article
-      whileHover={{ y: -4 }}
-      transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+      whileHover={shouldReduceMotion ? undefined : { y: -4 }}
+      transition={{ duration: MOTION_DURATION.base, ease: MOTION_EASE }}
       className="group flex flex-col bg-pitch-card border border-border-subtle/50 rounded-2xl overflow-hidden shadow-lg hover:border-primary-container/40 hover:bg-pitch-card-hover transition-colors duration-200"
     >
       <div className="relative w-full aspect-[4/5] bg-surface-container-low overflow-hidden flex items-center justify-center p-4">
@@ -99,10 +90,10 @@ export function NuevaProductCard({ product }: NuevaProductCardProps) {
           }
           aria-pressed={isFav}
           className={`absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-pitch-deep/85 border border-border-subtle/60 flex items-center justify-center backdrop-blur-md transition-colors duration-150 ${
-            isFav ? 'text-[#ff4d6d]' : 'text-text-secondary hover:text-[#ff4d6d]'
+            isFav ? 'text-favorite-accent' : 'text-text-secondary hover:text-favorite-accent'
           }`}
         >
-          <Heart className={`w-4 h-4 ${isFav ? 'fill-[#ff4d6d]' : ''}`} aria-hidden="true" />
+          <Heart className={`w-4 h-4 ${isFav ? 'fill-favorite-accent' : ''}`} aria-hidden="true" />
         </button>
 
         <Link

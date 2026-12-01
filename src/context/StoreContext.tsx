@@ -1,6 +1,7 @@
 'use client';
 
 import React, { createContext, useContext, useEffect, useState, useCallback, useMemo } from 'react';
+import { MotionConfig } from 'motion/react';
 import { Product } from '@/lib/catalog';
 import {
   AddToCartPayload,
@@ -314,7 +315,8 @@ export function StoreProvider({
   );
 
   return (
-    <StoreContext.Provider
+    <MotionConfig reducedMotion="user">
+      <StoreContext.Provider
       value={{
         products,
         cartItems,
@@ -358,7 +360,8 @@ export function StoreProvider({
       }}
     >
       {children}
-    </StoreContext.Provider>
+      </StoreContext.Provider>
+    </MotionConfig>
   );
 }
 

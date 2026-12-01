@@ -11,14 +11,17 @@ import {
 } from '@/lib/catalog';
 import { useStore } from '@/context/StoreContext';
 import { JerseyImage } from './JerseyImage';
+import {
+  DEFAULT_JERSEY_SIZES,
+  buildQuickAddCustomization,
+  getProductBadgeClass,
+} from '@/lib/product-card-utils';
 
 interface ProductCardProps {
   product: Product;
   variant?: 'home' | 'catalog';
   viewMode?: 'grid' | 'list';
 }
-
-const DEFAULT_SIZES: JerseySize[] = ['S', 'M', 'L', 'XL', 'XXL'];
 
 export function ProductCard({
   product,
@@ -38,7 +41,7 @@ export function ProductCard({
     sizeSelection.productId === product.id
       ? sizeSelection.size
       : product.defaultSize;
-  const availableSizes = product.sizes.length > 0 ? product.sizes : DEFAULT_SIZES;
+  const availableSizes = product.sizes.length > 0 ? product.sizes : DEFAULT_JERSEY_SIZES;
 
   useEffect(() => {
     return () => {
@@ -48,14 +51,7 @@ export function ProductCard({
     };
   }, []);
 
-  const badgeClass =
-    product.badge?.variant === 'gold'
-      ? 'bg-gold-edition text-pitch-deep'
-      : product.badge?.variant === 'sale'
-        ? 'bg-[#be123c] text-white'
-        : product.badge?.variant === 'celeste'
-          ? 'bg-primary-container text-pitch-deep'
-          : 'bg-surface-container-high text-text-primary border border-border-subtle/60';
+  const badgeClass = getProductBadgeClass(product.badge?.variant);
 
   const handleQuickAdd = () => {
     recordRecentlyViewed(product.id);
@@ -63,14 +59,7 @@ export function ProductCard({
       productId: product.id,
       size: selectedSize,
       unitBasePrice: product.priceUYU,
-      customization: product.playerPreset
-        ? {
-            dorsalEnabled: true,
-            playerName: product.playerPreset.name,
-            playerNumber: product.playerPreset.number,
-            copaPatch: false,
-          }
-        : undefined,
+      customization: buildQuickAddCustomization(product),
       openDrawer: true,
     });
     setJustAdded(true);
@@ -131,10 +120,10 @@ export function ProductCard({
               }
               aria-pressed={isFav}
               className={`w-10 h-10 rounded-full bg-pitch-deep/80 border border-border-subtle/60 flex items-center justify-center transition-colors shrink-0 ${
-                isFav ? 'text-[#ff4d6d]' : 'text-text-secondary hover:text-[#ff4d6d]'
+                isFav ? 'text-favorite-accent' : 'text-text-secondary hover:text-favorite-accent'
               }`}
             >
-              <Heart className={`w-4 h-4 ${isFav ? 'fill-[#ff4d6d]' : ''}`} aria-hidden="true" />
+              <Heart className={`w-4 h-4 ${isFav ? 'fill-favorite-accent' : ''}`} aria-hidden="true" />
             </button>
           </div>
 
@@ -224,7 +213,7 @@ export function ProductCard({
               </span>
             )}
             {product.secondaryBadge && (
-              <span className="bg-[#be123c] text-white text-[10px] px-2.5 py-0.5 rounded-md font-bold tracking-wide shadow">
+              <span className="bg-sale-badge-strong text-white text-[10px] px-2.5 py-0.5 rounded-md font-bold tracking-wide shadow">
                 {product.secondaryBadge}
               </span>
             )}
@@ -241,10 +230,10 @@ export function ProductCard({
             }
             aria-pressed={isFav}
             className={`absolute top-3 right-3 w-10 h-10 rounded-full bg-pitch-deep/85 border border-border-subtle/60 hover:bg-pitch-deep flex items-center justify-center backdrop-blur-md transition-colors z-10 ${
-              isFav ? 'text-[#ff4d6d]' : 'text-text-secondary hover:text-[#ff4d6d]'
+              isFav ? 'text-favorite-accent' : 'text-text-secondary hover:text-favorite-accent'
             }`}
           >
-            <Heart className={`w-4 h-4 ${isFav ? 'fill-[#ff4d6d]' : ''}`} aria-hidden="true" />
+            <Heart className={`w-4 h-4 ${isFav ? 'fill-favorite-accent' : ''}`} aria-hidden="true" />
           </button>
 
           <Link
@@ -395,10 +384,10 @@ export function ProductCard({
           }
           aria-pressed={isFav}
           className={`absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-pitch-deep/85 border border-border-subtle/60 flex items-center justify-center backdrop-blur-md transition-colors ${
-            isFav ? 'text-[#ff4d6d]' : 'text-text-secondary hover:text-[#ff4d6d]'
+            isFav ? 'text-favorite-accent' : 'text-text-secondary hover:text-favorite-accent'
           }`}
         >
-          <Heart className={`w-4 h-4 ${isFav ? 'fill-[#ff4d6d]' : ''}`} aria-hidden="true" />
+          <Heart className={`w-4 h-4 ${isFav ? 'fill-favorite-accent' : ''}`} aria-hidden="true" />
         </button>
 
         <Link

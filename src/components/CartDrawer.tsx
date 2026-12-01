@@ -1,9 +1,10 @@
 'use client';
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { AnimatePresence, motion } from 'motion/react';
+import { MOTION_DURATION, MOTION_SPRING_DRAWER } from '@/lib/motion';
 import {
   X,
   ArrowRight,
@@ -32,6 +33,8 @@ import { JerseyImage } from './JerseyImage';
 
 export function CartDrawer() {
   const router = useRouter();
+  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
   const {
     products,
     cartItems,
@@ -52,11 +55,26 @@ export function CartDrawer() {
   } = useStore();
 
   useEffect(() => {
+    if (!isCartOpen) {
+      previousFocusRef.current?.focus();
+      previousFocusRef.current = null;
+      return;
+    }
+
+    previousFocusRef.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const rafId = window.requestAnimationFrame(() => {
+      closeButtonRef.current?.focus();
+    });
+
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && isCartOpen) setIsCartOpen(false);
+      if (e.key === 'Escape') setIsCartOpen(false);
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [isCartOpen, setIsCartOpen]);
 
   const cartProductIds = new Set(cartItems.map((item) => item.productId));
@@ -78,7 +96,7 @@ export function CartDrawer() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
+            transition={{ duration: MOTION_DURATION.fast }}
             onClick={() => setIsCartOpen(false)}
             className="fixed inset-0 bg-pitch-deep/80 backdrop-blur-md"
           />
@@ -88,7 +106,7 @@ export function CartDrawer() {
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
-            transition={{ type: 'spring', damping: 28, stiffness: 280 }}
+            transition={MOTION_SPRING_DRAWER}
             className="relative z-10 h-full w-full max-w-[490px] bg-pitch-deep shadow-2xl flex flex-col justify-between overflow-hidden border-l border-border-subtle/60"
           >
             {/* Ambient radial glow */}
@@ -104,10 +122,11 @@ export function CartDrawer() {
                   </span>
                 </h2>
                 <button
+                  ref={closeButtonRef}
                   type="button"
                   onClick={() => setIsCartOpen(false)}
                   aria-label="Cerrar carrito"
-                  className="w-9 h-9 rounded-full bg-surface-container hover:bg-surface-container-highest text-on-surface hover:text-text-primary flex items-center justify-center transition-colors group"
+                  className="w-10 h-10 rounded-full bg-surface-container hover:bg-surface-container-highest text-on-surface hover:text-text-primary flex items-center justify-center transition-colors group"
                 >
                   <X className="w-5 h-5 transition-transform group-hover:rotate-90" />
                 </button>
@@ -144,17 +163,17 @@ export function CartDrawer() {
                       </span>
                     )}
                   </div>
-                  <span className="text-text-muted tabular-nums shrink-0">
+                  <span className="text-text-secondary tabular-nums shrink-0">
                     Meta: {formatUYUShort(FREE_SHIPPING_THRESHOLD)}
                   </span>
                 </div>
                 <div className="relative w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
                   <div
-                    className="h-full bg-primary-container rounded-full shadow-[0_0_10px_#38b6ff] transition-all duration-500 ease-out"
-                    style={{ width: `${freeShippingProgress}%` }}
+                    className="h-full w-full origin-left bg-primary-container rounded-full shadow-[0_0_10px_#38b6ff] transition-transform duration-500 ease-out motion-reduce:transition-none"
+                    style={{ transform: `scaleX(${Math.max(0, Math.min(1, freeShippingProgress / 100))})` }}
                   />
                 </div>
-                <div className="flex justify-between items-center text-[10px] font-bold uppercase text-text-muted">
+                <div className="flex justify-between items-center text-[10px] font-bold uppercase text-text-secondary">
                   <span>Montevideo e Interior</span>
                   <span className="text-primary-container tabular-nums">
                     {freeShippingProgress}% completado
@@ -240,7 +259,7 @@ export function CartDrawer() {
                                 onClick={() => removeCartItem(item.cartItemId)}
                                 title="Eliminar camiseta"
                                 aria-label={`Eliminar ${item.name}`}
-                                className="text-text-muted hover:text-sale-badge transition-colors p-1 shrink-0"
+                                className="text-text-secondary hover:text-sale-badge transition-colors p-1 shrink-0"
                               >
                                 <Trash2 className="w-4 h-4" />
                               </button>
@@ -269,7 +288,7 @@ export function CartDrawer() {
                                   </span>
                                 </div>
                               ) : (
-                                <span className="text-text-muted text-[11px] block italic">
+                                <span className="text-text-secondary text-[11px] block italic">
                                   Sin dorsal estampado
                                 </span>
                               )}
@@ -282,7 +301,7 @@ export function CartDrawer() {
                                 type="button"
                                 onClick={() => updateQuantity(item.cartItemId, -1)}
                                 aria-label="Restar"
-                                className="w-7 h-7 flex items-center justify-center text-text-secondary hover:text-primary-container hover:bg-surface-container-high rounded transition-colors"
+                                className="min-w-10 min-h-10 flex items-center justify-center text-text-secondary hover:text-primary-container hover:bg-surface-container-high rounded transition-colors"
                               >
                                 <Minus className="w-3.5 h-3.5" />
                               </button>
@@ -293,7 +312,7 @@ export function CartDrawer() {
                                 type="button"
                                 onClick={() => updateQuantity(item.cartItemId, 1)}
                                 aria-label="Sumar"
-                                className="w-7 h-7 flex items-center justify-center text-text-secondary hover:text-primary-container hover:bg-surface-container-high rounded transition-colors"
+                                className="min-w-10 min-h-10 flex items-center justify-center text-text-secondary hover:text-primary-container hover:bg-surface-container-high rounded transition-colors"
                               >
                                 <Plus className="w-3.5 h-3.5" />
                               </button>
@@ -322,7 +341,7 @@ export function CartDrawer() {
                       Completá tu conjunto
                     </span>
                   </div>
-                  <span className="text-[11px] text-text-muted font-semibold">
+                  <span className="text-[11px] text-text-secondary font-semibold">
                     Packs con descuento
                   </span>
                 </div>
@@ -348,7 +367,7 @@ export function CartDrawer() {
                           </h4>
                           <div className="font-display text-[18px] leading-tight text-primary-container font-bold tabular-nums">
                             {formatUYUShort(prod.priceUYU)}{' '}
-                            <span className="text-[10px] font-sans text-text-muted">UYU</span>
+                            <span className="text-[10px] font-sans text-text-secondary">UYU</span>
                           </div>
                         </div>
                       </div>
@@ -385,7 +404,7 @@ export function CartDrawer() {
                       <Gift className="w-4 h-4 text-gold-edition" />
                       <span>¿Es para regalo? (Sin costo extra)</span>
                     </span>
-                    <span className="text-[11px] text-text-muted block mt-0.5">
+                    <span className="text-[11px] text-text-secondary block mt-0.5">
                       Incluye caja premium Goltex negra, papel de seda celeste y dedicatoria
                       personalizada.
                     </span>
@@ -455,7 +474,7 @@ export function CartDrawer() {
                   type="button"
                   disabled={cartItems.length === 0}
                   onClick={goToCheckout}
-                  className="w-full py-3 px-4 bg-primary-container hover:bg-primary-fixed-dim disabled:opacity-40 text-on-primary-container font-display text-[22px] uppercase tracking-wider font-bold rounded-lg shadow-[0_0_20px_rgba(56,182,255,0.3)] hover:shadow-[0_0_28px_rgba(56,182,255,0.45)] transition-all flex items-center justify-center gap-2 group"
+                  className="w-full py-3 px-4 bg-primary-container hover:bg-primary-fixed-dim disabled:opacity-40 text-on-primary-container font-display text-[22px] uppercase tracking-wider font-bold rounded-lg shadow-[0_0_20px_rgba(56,182,255,0.3)] transition-colors flex items-center justify-center gap-2 group"
                 >
                   <Lock className="w-5 h-5 group-hover:scale-110 transition-transform" />
                   <span>FINALIZAR COMPRA AHORA</span>
@@ -473,7 +492,7 @@ export function CartDrawer() {
 
               {/* Trust Badges */}
               <div className="pt-1 space-y-1.5 text-center">
-                <div className="flex items-center justify-center gap-3 text-[10px] font-bold uppercase tracking-wider text-text-muted">
+                <div className="flex items-center justify-center gap-3 text-[10px] font-bold uppercase tracking-wider text-text-secondary">
                   <span className="flex items-center gap-1">
                     <Shield className="w-3 h-3 text-primary-container" /> Compra 100% Cifrada
                   </span>
