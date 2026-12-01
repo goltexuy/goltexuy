@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useMemo } from 'react';
-import { MotionConfig } from 'motion/react';
 import { Product } from '@/lib/catalog';
 import { isPlaceholderImage } from '@/lib/image-utils';
 import { useStore } from '@/context/StoreContext';
@@ -67,28 +66,26 @@ export function HomeView({ products: productsProp }: { products?: Product[] } = 
   );
 
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="flex flex-col w-full">
-        <NuevaHeroStage
-          showcaseProducts={heroShowcase}
-          totalCount={products.length}
-          immediateCount={immediateCount}
-        />
-        <NuevaTeamsTicker products={products} />
-        <NuevaCategoryBento />
-        <NuevaFeaturedCatalog
-          products={products}
-          featuredProducts={featuredProducts}
-        />
-        <NuevaVersionComparison />
-        <NuevaSizeGuide />
-        <NuevaCustomizerStudio customizerProduct={customizerProduct} />
-        <NuevaWhatsAppOrderSection />
-        <NuevaSocialProof
-          retroShowcase={retroShowcase}
-          recentlyViewedProducts={recentlyViewedProducts}
-        />
-      </div>
-    </MotionConfig>
+    <div className="flex flex-col w-full">
+      <NuevaHeroStage
+        showcaseProducts={heroShowcase}
+        totalCount={products.length}
+        immediateCount={immediateCount}
+      />
+      <NuevaTeamsTicker products={products} />
+      <NuevaCategoryBento />
+      <NuevaFeaturedCatalog
+        products={products}
+        featuredProducts={featuredProducts}
+      />
+      <NuevaVersionComparison />
+      <NuevaSizeGuide />
+      <NuevaCustomizerStudio customizerProduct={customizerProduct} />
+      <NuevaWhatsAppOrderSection />
+      <NuevaSocialProof
+        retroShowcase={retroShowcase}
+        recentlyViewedProducts={recentlyViewedProducts}
+      />
+    </div>
   );
 }
