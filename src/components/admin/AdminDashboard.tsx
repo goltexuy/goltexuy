@@ -16,7 +16,7 @@ import {
   AlertTriangle,
 } from 'lucide-react';
 import type { AdminProductDTO } from '@/lib/admin-products';
-import type { OrderDTO } from '@/lib/orders';
+import type { OrderDTO } from '@/lib/order-types';
 import { formatUYUShort } from '@/lib/catalog';
 import { GoltexLogo } from '@/components/GoltexLogo';
 import { AdminOrdersPanel } from '@/components/admin/AdminOrdersPanel';

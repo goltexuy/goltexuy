@@ -2,8 +2,8 @@
 
 import React, { useMemo, useState } from 'react';
 import { CheckCircle2, Clock, MessageCircle, XCircle } from 'lucide-react';
-import type { OrderDTO, OrderStatus } from '@/lib/orders';
-import { ORDER_STATUS_LABELS } from '@/lib/orders';
+import type { OrderDTO, OrderStatus } from '@/lib/order-types';
+import { ORDER_STATUS_LABELS } from '@/lib/order-types';
 import { formatUYUShort } from '@/lib/catalog';
 
 const STATUS_BADGE_CLASSES: Record<OrderStatus, string> = {
