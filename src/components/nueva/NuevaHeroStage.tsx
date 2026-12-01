@@ -1,9 +1,8 @@
 'use client';
 
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { motion, useReducedMotion } from 'motion/react';
-import { MOTION_DURATION, MOTION_EASE } from '@/lib/motion';
+import { useReducedMotion } from 'motion/react';
 import {
   ArrowRight,
   Truck,
@@ -17,7 +16,6 @@ import { Product, formatUYU } from '@/lib/catalog';
 import { WHATSAPP_PHONE } from '@/lib/commerce';
 import { useStore } from '@/context/StoreContext';
 import { JerseyImage } from '@/components/JerseyImage';
-import { CardSwap, Card } from '@/components/CardSwap';
 import { buildQuickAddCustomization } from '@/lib/product-card-utils';
 
 interface NuevaHeroStageProps {
@@ -37,9 +35,14 @@ export function NuevaHeroStage({
 }: NuevaHeroStageProps) {
   const shouldReduceMotion = useReducedMotion();
   const { addToCart, recordRecentlyViewed } = useStore();
+  const [activeIndex, setActiveIndex] = useState(0);
   const stageRef = useRef<HTMLDivElement>(null);
   const tiltCardRef = useRef<HTMLDivElement>(null);
   const rafRef = useRef<number | null>(null);
+
+  const safeIndex =
+    activeIndex >= 0 && activeIndex < showcaseProducts.length ? activeIndex : 0;
+  const featuredProduct = showcaseProducts[safeIndex];
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -53,12 +56,12 @@ export function NuevaHeroStage({
       const centerX = rect.width / 2;
       const centerY = rect.height / 2;
 
-      const rotateX = ((y - centerY) / centerY) * -6;
-      const rotateY = ((x - centerX) / centerX) * 7;
+      const rotateX = ((y - centerY) / centerY) * -5;
+      const rotateY = ((x - centerX) / centerX) * 6;
 
       if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
       rafRef.current = requestAnimationFrame(() => {
-        tiltCard.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.012, 1.012, 1.012)`;
+        tiltCard.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.01, 1.01, 1.01)`;
       });
     };
 
@@ -106,12 +109,7 @@ export function NuevaHeroStage({
       <div className="max-w-[1440px] mx-auto px-5 lg:px-14 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           {/* Left Column: Copy & Actions */}
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: MOTION_DURATION.slow, ease: MOTION_EASE }}
-            className="lg:col-span-5 flex flex-col justify-center order-2 lg:order-1 pt-2 lg:pt-0 min-w-0"
-          >
+          <div className="lg:col-span-5 flex flex-col justify-center order-2 lg:order-1 pt-2 lg:pt-0 min-w-0">
             <p className="text-[11px] lg:text-xs tracking-[0.3em] font-semibold text-primary uppercase mb-4">
               MONTEVIDEO E INTERIOR · 19 DEPARTAMENTOS
             </p>
@@ -182,28 +180,25 @@ export function NuevaHeroStage({
                 </span>
               </div>
             </div>
-          </motion.div>
+          </div>
 
-          {/* Right Column: Interactive 3D Tilt Stage + CardSwap */}
-          {showcaseProducts.length > 0 && (
-            <motion.div
+          {/* Right Column: Static Framed Hero Showcase (No Auto-Animating Card Stack) */}
+          {featuredProduct && (
+            <div
               ref={stageRef}
-              initial={{ opacity: 0, scale: 0.97 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: MOTION_DURATION.slow, delay: 0.08, ease: MOTION_EASE }}
               className="lg:col-span-7 relative order-1 lg:order-2 hero-perspective-stage min-w-0"
-              aria-label="Camisetas destacadas"
+              aria-label="Camiseta destacada"
             >
-              {/* Floating Flash Offer Badge */}
+              {/* Floating Shipping Badge */}
               <aside
                 aria-label="Envíos a todo el país"
-                className="animate-badge-pulse hidden sm:flex absolute top-3 right-3 md:top-5 md:right-5 z-20 text-center flex-col items-center bg-pitch-deep/85 backdrop-blur-md p-3 rounded-lg border border-primary-container/40 shadow-[0_4px_20px_rgba(0,0,0,0.5)]"
+                className="hidden sm:flex absolute top-3 right-3 md:top-5 md:right-5 z-20 text-center flex-col items-center bg-pitch-deep/85 backdrop-blur-md p-3 rounded-lg border border-primary-container/40 shadow-[0_4px_20px_rgba(0,0,0,0.5)]"
               >
                 <Zap className="w-4 h-4 text-primary-container fill-current mb-0.5" aria-hidden="true" />
                 <span className="text-[9px] font-bold tracking-[0.2em] text-on-surface block uppercase">
                   ENVÍOS A TODO EL PAÍS
                 </span>
-                <span className="font-condensed text-3xl text-primary-container leading-none my-0.5 block drop-shadow-[0_0_10px_rgba(56,182,255,0.6)]">
+                <span className="font-condensed text-3xl text-primary-container leading-none my-0.5 block">
                   19 DEPARTAMENTOS
                 </span>
                 <span className="text-[8px] font-bold tracking-wider text-text-secondary block uppercase">
@@ -214,7 +209,7 @@ export function NuevaHeroStage({
               {/* Framed 3D Tilt Stage */}
               <div
                 ref={tiltCardRef}
-                className="relative w-full rounded-2xl overflow-hidden min-h-[440px] sm:min-h-[520px] lg:min-h-[560px] flex items-center justify-center border border-border-subtle transition-transform duration-200 ease-out will-change-transform [transform-style:preserve-3d]"
+                className="relative w-full rounded-2xl overflow-hidden min-h-[440px] sm:min-h-[520px] lg:min-h-[560px] flex flex-col justify-between p-5 sm:p-7 border border-border-subtle transition-transform duration-200 ease-out will-change-transform [transform-style:preserve-3d]"
               >
                 {/* Celeste Night Backdrop */}
                 <div
@@ -222,94 +217,102 @@ export function NuevaHeroStage({
                   className="absolute inset-0 bg-gradient-to-tr from-[#070e18] via-[#0d2238] to-[#38b6ff]/25 z-0"
                 />
 
-                {/* Pulsing Ambient Glow */}
+                {/* Static Ambient Celeste Glow behind jersey */}
                 <div
                   aria-hidden="true"
-                  className="animate-pulse-glow absolute w-[360px] h-[260px] bg-primary-container/25 rounded-full blur-[70px] pointer-events-none z-0"
+                  className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] h-[260px] bg-primary-container/20 rounded-full blur-[80px] pointer-events-none z-0"
                 />
 
-                {/* 3D Jersey CardSwap */}
-                <div className="relative z-10 flex items-center justify-center w-[285px] h-[360px] sm:w-[340px] sm:h-[410px] translate-x-[-10px] sm:translate-x-[-16px] translate-y-[14px]">
-                  <CardSwap
-                    width={320}
-                    height={395}
-                    cardDistance={36}
-                    verticalDistance={38}
-                    delay={4200}
-                    pauseOnHover
-                    skewAmount={4}
-                    easing="elastic"
-                  >
-                    {showcaseProducts.map((product, idx) => (
-                      <Card
-                        key={product.id}
-                        customClass="overflow-hidden group bg-surface-container-low/95 backdrop-blur-md"
-                      >
-                        <div className="relative w-full h-full flex flex-col justify-between p-4 bg-[radial-gradient(circle_at_top_right,_rgba(56,182,255,0.14)_0%,_rgba(15,31,51,0)_60%)]">
-                          <div className="flex items-center justify-between gap-2 z-10">
-                            <span className="px-3 py-1 rounded-lg bg-pitch-deep/85 border border-border-subtle/60 text-primary-container text-[12px] font-semibold backdrop-blur-md truncate">
-                              {product.club}
-                            </span>
-                            {product.badge && (
-                              <span className="px-2.5 py-1 rounded-md bg-gold-edition/15 text-gold-edition text-[11px] font-bold shrink-0">
-                                {product.badge.text}
-                              </span>
-                            )}
-                          </div>
-
-                          <Link
-                            href={`/producto/${product.slug}`}
-                            onClick={() => recordRecentlyViewed(product.id)}
-                            className="relative flex-1 min-h-0 flex items-center justify-center py-2"
-                          >
-                            <JerseyImage
-                              src={product.image}
-                              alt={product.name}
-                              fallbackTitle={product.shortName}
-                              priority={idx === 0}
-                              sizes="(max-width: 1024px) 320px, 340px"
-                              className="w-full h-full object-contain rounded-xl group-hover:scale-[1.03] transition-transform duration-500 ease-out motion-reduce:transition-none"
-                            />
-                          </Link>
-
-                          <div className="p-3 rounded-xl bg-surface-container/95 border border-border-subtle/60 backdrop-blur-md flex items-center justify-between gap-3 z-10">
-                            <Link
-                              href={`/producto/${product.slug}`}
-                              onClick={() => recordRecentlyViewed(product.id)}
-                              className="min-w-0"
-                            >
-                              <h2 className="font-display text-[18px] text-text-primary font-semibold truncate hover:text-primary-container transition-colors">
-                                {product.shortName}
-                              </h2>
-                              <p className="font-display text-[20px] font-bold text-primary-container tabular-nums">
-                                {formatUYU(product.priceUYU)}
-                              </p>
-                            </Link>
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                handleHeroAddToCart(product);
-                              }}
-                              aria-label={`Agregar ${product.shortName} al carrito`}
-                              className="w-11 h-11 rounded-xl bg-primary-container text-on-primary flex items-center justify-center hover:bg-surface-tint transition-colors shrink-0"
-                            >
-                              <ShoppingCart className="w-5 h-5" aria-hidden="true" />
-                            </button>
-                          </div>
-                        </div>
-                      </Card>
-                    ))}
-                  </CardSwap>
+                {/* Top Club & Edition Pill */}
+                <div className="relative z-10 flex items-center gap-2 pr-36 sm:pr-44">
+                  <span className="px-3 py-1 rounded-md bg-pitch-deep/85 border border-border-subtle text-primary-container text-xs font-bold uppercase tracking-wider backdrop-blur-md truncate">
+                    {featuredProduct.club}
+                  </span>
+                  {featuredProduct.badge && (
+                    <span className="px-2.5 py-1 rounded-md bg-gold-edition/15 border border-gold-edition/30 text-gold-edition text-[11px] font-bold shrink-0">
+                      {featuredProduct.badge.text}
+                    </span>
+                  )}
                 </div>
 
-                {/* Bottom Fade */}
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-background/90 to-transparent z-10 pointer-events-none"
-                />
+                {/* Central Jersey Image */}
+                <Link
+                  href={`/producto/${featuredProduct.slug}`}
+                  onClick={() => recordRecentlyViewed(featuredProduct.id)}
+                  className="group relative z-10 flex-1 flex items-center justify-center py-4 sm:py-6"
+                >
+                  <JerseyImage
+                    src={featuredProduct.image}
+                    alt={featuredProduct.name}
+                    fallbackTitle={featuredProduct.shortName}
+                    priority
+                    sizes="(max-width: 1024px) 360px, 440px"
+                    className="max-h-[290px] sm:max-h-[340px] lg:max-h-[370px] w-auto object-contain drop-shadow-[0_28px_36px_rgba(0,0,0,0.85)] group-hover:scale-[1.03] transition-transform duration-500 ease-out motion-reduce:transition-none"
+                  />
+                </Link>
+
+                {/* Bottom Product Bar + Manual Selector */}
+                <div className="relative z-10 flex flex-col gap-3">
+                  {showcaseProducts.length > 1 && (
+                    <div
+                      className="flex items-center gap-2 overflow-x-auto no-scrollbar"
+                      role="tablist"
+                      aria-label="Seleccionar camiseta destacada"
+                    >
+                      {showcaseProducts.map((item, idx) => {
+                        const isSelected = idx === safeIndex;
+                        return (
+                          <button
+                            key={item.id}
+                            type="button"
+                            role="tab"
+                            aria-selected={isSelected}
+                            onClick={() => setActiveIndex(idx)}
+                            className={`min-h-9 px-3 py-1.5 rounded-md text-[11px] font-bold tracking-wide uppercase transition-colors whitespace-nowrap shrink-0 border ${
+                              isSelected
+                                ? 'bg-primary-container text-on-primary border-primary-container'
+                                : 'bg-pitch-deep/75 text-text-secondary border-border-subtle hover:text-text-primary hover:border-primary-container/50'
+                            }`}
+                          >
+                            {item.shortName}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+
+                  <div className="p-3.5 sm:p-4 rounded-xl bg-pitch-deep/90 border border-border-subtle backdrop-blur-md flex items-center justify-between gap-4">
+                    <Link
+                      href={`/producto/${featuredProduct.slug}`}
+                      onClick={() => recordRecentlyViewed(featuredProduct.id)}
+                      className="min-w-0 group"
+                    >
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-primary truncate">
+                        {featuredProduct.leagueLabel}
+                      </p>
+                      <h2 className="font-display text-xl sm:text-2xl text-text-primary font-bold truncate group-hover:text-primary-container transition-colors">
+                        {featuredProduct.name}
+                      </h2>
+                    </Link>
+
+                    <div className="flex items-center gap-3 shrink-0">
+                      <span className="font-display text-2xl sm:text-[28px] font-bold text-primary-container tabular-nums">
+                        {formatUYU(featuredProduct.priceUYU)}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => handleHeroAddToCart(featuredProduct)}
+                        aria-label={`Agregar ${featuredProduct.shortName} al carrito`}
+                        className="min-h-11 px-4 rounded-lg bg-primary-container text-on-primary font-extrabold text-xs uppercase tracking-wider flex items-center gap-2 hover:bg-surface-tint transition-colors"
+                      >
+                        <ShoppingCart className="w-4 h-4" aria-hidden="true" />
+                        <span className="hidden sm:inline">Comprar</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
               </div>
-            </motion.div>
+            </div>
           )}
         </div>
 
