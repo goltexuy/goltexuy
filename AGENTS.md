@@ -81,3 +81,17 @@ src/
 4. **Accesibilidad y Diseño:**
    - Contraste WCAG AA (evitar `text-text-muted` para texto legible sobre superficies oscuras; preferir `text-text-secondary`).
    - Áreas táctiles mínimas de `40x40px` (`min-h-10` / `w-10 h-10`), `prefers-reduced-motion` respetado, y `scroll-mt-[116px] sm:scroll-mt-[152px]` en secciones ancladas por el header fijo.
+
+## Agent skills
+
+### Issue tracker
+
+GitHub Issues (`goltexuy/goltexuy_opcion1`) vía `gh` CLI. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Spanish triage labels (`por-clasificar`, `falta-info`, `listo-para-agente`, `listo-para-humano`, `no-se-hara`). See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context (`GLOSSARY.md` + `docs/adr/` at repo root). See `docs/agents/domain.md`.

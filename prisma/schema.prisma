@@ -84,3 +84,39 @@ model ProductImage {
   @@index([fileName])
   @@map("product_images")
 }
+
+enum OrderStatus {
+  INQUIRY
+  PENDING_PAYMENT
+  CONFIRMED
+  NOT_COMPLETED
+}
+
+model Order {
+  id              String      @id @default(cuid())
+  orderCode       String      @unique @db.VarChar(40)
+  status          OrderStatus @default(INQUIRY)
+  buyerName       String      @default("") @db.VarChar(160)
+  buyerEmail      String      @default("") @db.VarChar(200)
+  buyerPhone      String      @default("") @db.VarChar(60)
+  department      String      @default("") @db.VarChar(80)
+  locality        String      @default("") @db.VarChar(120)
+  address         String      @default("") @db.Text
+  docCi           String      @default("") @db.VarChar(40)
+  shippingMethod  String      @default("") @db.VarChar(60)
+  paymentMethod   String      @default("") @db.VarChar(60)
+  notes           String      @default("") @db.Text
+  totalUyu        Int         @default(0)
+  items           Json        @default("[]")
+  zernioVisitorId String?     @db.VarChar(120)
+  zernioEventId   String?     @db.VarChar(120)
+  pendingPaymentAt DateTime?
+  confirmedAt      DateTime?
+  notCompletedAt   DateTime?
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+
+  @@index([status, createdAt(sort: Desc)])
+  @@index([buyerEmail])
+  @@map("orders")
+}

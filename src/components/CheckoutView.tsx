@@ -213,6 +213,37 @@ export function CheckoutView() {
       buyerEmail: email,
       whatsappUrl,
     });
+
+    // Registra la orden en Prisma en estado inicial "Consulta" (INQUIRY) sin bloquear el flujo WhatsApp.
+    void fetch('/api/orders', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        orderCode: randomCode,
+        buyerName: fullName,
+        buyerEmail: email,
+        buyerPhone: phone,
+        department: selectedDeptObj.name,
+        locality,
+        address,
+        docCi,
+        shippingMethod: methodLabel,
+        paymentMethod: paymentLabel,
+        notes: orderNotes,
+        totalUyu: grandTotal,
+        items: cartItems.map((item) => ({
+          productId: item.productId,
+          name: item.name,
+          size: item.size,
+          quantity: item.quantity,
+          unitPriceUyu: item.unitBasePrice,
+          customization: item.customization,
+        })),
+      }),
+    }).catch(() => {
+      // No interrumpir el handoff a WhatsApp si falla el registro en segundo plano.
+    });
+
     clearCart();
     setStep(4);
     window.scrollTo({ top: 0, behavior: 'smooth' });

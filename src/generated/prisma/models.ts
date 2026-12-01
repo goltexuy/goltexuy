@@ -10,4 +10,5 @@
  */
 export type * from './models/Product'
 export type * from './models/ProductImage'
+export type * from './models/Order'
 export type * from './commonInputTypes'

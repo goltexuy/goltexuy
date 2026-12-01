@@ -16,8 +16,10 @@ import {
   AlertTriangle,
 } from 'lucide-react';
 import type { AdminProductDTO } from '@/lib/admin-products';
+import type { OrderDTO } from '@/lib/orders';
 import { formatUYUShort } from '@/lib/catalog';
 import { GoltexLogo } from '@/components/GoltexLogo';
+import { AdminOrdersPanel } from '@/components/admin/AdminOrdersPanel';
 
 const CATEGORY_LABELS: Record<string, string> = {
   todas: 'Todas las categorías',
@@ -29,9 +31,12 @@ const CATEGORY_LABELS: Record<string, string> = {
 
 export function AdminDashboard({
   initialProducts,
+  initialOrders = [],
 }: {
   initialProducts: AdminProductDTO[];
+  initialOrders?: OrderDTO[];
 }) {
+  const [activeTab, setActiveTab] = useState<'products' | 'orders'>('products');
   const [products, setProducts] = useState<AdminProductDTO[]>(initialProducts);
   const [search, setSearch] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('todas');
@@ -143,11 +148,35 @@ export function AdminDashboard({
               Panel de Administración • Prisma PostgreSQL
             </p>
             <h1 className="font-display text-3xl sm:text-4xl font-bold uppercase tracking-tight text-text-primary mt-1">
-              Gestión de Productos
+              {activeTab === 'products' ? 'Gestión de Productos' : 'Gestión de Órdenes'}
             </h1>
           </div>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="inline-flex rounded-lg bg-surface-container p-1 border border-border-subtle">
+            <button
+              type="button"
+              onClick={() => setActiveTab('products')}
+              className={`min-h-10 px-3.5 py-1.5 rounded-md text-[13px] font-semibold transition-colors ${
+                activeTab === 'products'
+                  ? 'bg-primary-container text-on-primary-container'
+                  : 'text-text-secondary hover:text-text-primary'
+              }`}
+            >
+              Productos ({products.length})
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab('orders')}
+              className={`min-h-10 px-3.5 py-1.5 rounded-md text-[13px] font-semibold transition-colors ${
+                activeTab === 'orders'
+                  ? 'bg-primary-container text-on-primary-container'
+                  : 'text-text-secondary hover:text-text-primary'
+              }`}
+            >
+              Órdenes ({initialOrders.length})
+            </button>
+          </div>
           <Link
             href="/catalogo"
             className="px-4 py-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-text-secondary hover:text-text-primary text-[13px] font-semibold transition-colors inline-flex items-center gap-2"
@@ -165,6 +194,10 @@ export function AdminDashboard({
         </div>
       </div>
 
+      {activeTab === 'orders' ? (
+        <AdminOrdersPanel initialOrders={initialOrders} />
+      ) : (
+        <>
       {/* KPIs */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="bg-pitch-card border border-border-subtle rounded-xl p-4">
@@ -452,6 +485,8 @@ export function AdminDashboard({
             </div>
           </div>
         </div>
+      )}
+        </>
       )}
     </div>
   );
