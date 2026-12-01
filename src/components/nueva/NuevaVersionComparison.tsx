@@ -12,7 +12,7 @@ export function NuevaVersionComparison() {
       <div className="max-w-[1360px] mx-auto px-5">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
           <div>
-            <h2 className="font-display text-[38px] sm:text-[46px] font-bold text-text-primary leading-none text-balance">
+            <h2 className="font-space text-3xl sm:text-4xl font-bold uppercase tracking-tight text-text-primary leading-none text-balance">
               ¿Jugador, Fan o Retro?
             </h2>
             <p className="text-[15px] text-text-secondary mt-2 max-w-2xl text-pretty">
@@ -21,7 +21,7 @@ export function NuevaVersionComparison() {
           </div>
           <Link
             href="/catalogo"
-            className="min-h-10 font-display text-[19px] text-primary-container hover:text-surface-tint transition-colors inline-flex items-center gap-1.5 font-semibold shrink-0"
+            className="min-h-10 font-space text-sm uppercase tracking-wider text-primary-container hover:text-surface-tint transition-colors inline-flex items-center gap-1.5 font-bold shrink-0"
           >
             <span>Explorar versiones</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -55,7 +55,7 @@ export function NuevaVersionComparison() {
                   <p className="text-[12px] font-medium text-text-secondary mb-1">
                     {ver.subtitle}
                   </p>
-                  <h3 className="font-display text-[26px] font-bold text-text-primary leading-tight mb-2.5 text-balance">
+                  <h3 className="font-space text-xl font-bold tracking-tight text-text-primary leading-tight mb-2.5 text-balance">
                     {ver.title}
                   </h3>
                   <p className="text-[14px] text-text-secondary leading-relaxed text-pretty">
@@ -70,7 +70,7 @@ export function NuevaVersionComparison() {
 
                 <Link
                   href={ver.href}
-                  className="min-h-11 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-surface-container hover:bg-primary-container text-primary-container hover:text-pitch-deep font-display text-[17px] font-bold transition-colors"
+                  className="min-h-11 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-surface-container hover:bg-primary-container text-primary-container hover:text-pitch-deep font-space text-sm uppercase tracking-wider font-bold transition-colors"
                 >
                   <span>Ver modelos</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />

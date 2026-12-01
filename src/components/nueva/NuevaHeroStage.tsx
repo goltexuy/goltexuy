@@ -114,9 +114,9 @@ export function NuevaHeroStage({
               MONTEVIDEO E INTERIOR · 19 DEPARTAMENTOS
             </p>
 
-            <h1 className="font-condensed text-[68px] sm:text-[88px] xl:text-[108px] tracking-tight uppercase mb-5 leading-[0.88] text-balance">
+            <h1 className="font-space text-5xl sm:text-6xl xl:text-7xl font-bold tracking-tight uppercase mb-5 leading-[0.94] text-balance">
               <span className="block text-text-primary">LA PASIÓN</span>
-              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary-container">
+              <span className="font-brush block text-primary-container text-4xl sm:text-5xl xl:text-6xl tracking-normal -rotate-1 mt-1">
                 SE LLEVA PUESTA
               </span>
             </h1>
@@ -198,7 +198,7 @@ export function NuevaHeroStage({
                 <span className="text-[9px] font-bold tracking-[0.2em] text-on-surface block uppercase">
                   ENVÍOS A TODO EL PAÍS
                 </span>
-                <span className="font-condensed text-3xl text-primary-container leading-none my-0.5 block">
+                <span className="font-space text-2xl font-bold tracking-tight text-primary-container leading-none my-1 block">
                   19 DEPARTAMENTOS
                 </span>
                 <span className="text-[8px] font-bold tracking-wider text-text-secondary block uppercase">
@@ -290,13 +290,13 @@ export function NuevaHeroStage({
                       <p className="text-[11px] font-bold uppercase tracking-wider text-primary truncate">
                         {featuredProduct.leagueLabel}
                       </p>
-                      <h2 className="font-display text-xl sm:text-2xl text-text-primary font-bold truncate group-hover:text-primary-container transition-colors">
+                      <h2 className="font-space text-lg sm:text-xl text-text-primary font-bold tracking-tight truncate group-hover:text-primary-container transition-colors">
                         {featuredProduct.name}
                       </h2>
                     </Link>
 
                     <div className="flex items-center gap-3 shrink-0">
-                      <span className="font-display text-2xl sm:text-[28px] font-bold text-primary-container tabular-nums">
+                      <span className="font-space text-xl sm:text-2xl font-bold text-primary-container tabular-nums">
                         {formatUYU(featuredProduct.priceUYU)}
                       </span>
                       <button

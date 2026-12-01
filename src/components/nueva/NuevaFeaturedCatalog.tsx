@@ -72,7 +72,7 @@ export function NuevaFeaturedCatalog({
       <div className="max-w-[1360px] mx-auto px-5">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-7">
           <div>
-            <h2 className="font-display text-[38px] sm:text-[46px] font-bold text-text-primary leading-none text-balance">
+            <h2 className="font-space text-3xl sm:text-4xl font-bold uppercase tracking-tight text-text-primary leading-none text-balance">
               Elegí la tuya
             </h2>
             <p className="text-[14px] text-text-secondary mt-2 text-pretty tabular-nums">
@@ -149,7 +149,7 @@ export function NuevaFeaturedCatalog({
           </div>
         ) : (
           <div className="rounded-2xl bg-surface-container border border-border-subtle/60 p-8 text-center flex flex-col items-center gap-3">
-            <p className="font-display text-[24px] font-semibold text-text-primary text-balance">
+            <p className="font-space text-xl font-bold text-text-primary text-balance">
               No encontramos camisetas con ese filtro
             </p>
             <p className="text-[14px] text-text-secondary max-w-md text-pretty">
@@ -161,7 +161,7 @@ export function NuevaFeaturedCatalog({
                 setActiveTab('todos');
                 setQuery('');
               }}
-              className="min-h-11 px-6 py-2.5 rounded-xl bg-primary-container text-pitch-deep font-display text-[17px] font-bold hover:bg-surface-tint transition-colors"
+              className="min-h-11 px-6 py-2.5 rounded-xl bg-primary-container text-pitch-deep font-space text-sm font-bold uppercase tracking-wider hover:bg-surface-tint transition-colors"
             >
               Limpiar filtros
             </button>
@@ -171,7 +171,7 @@ export function NuevaFeaturedCatalog({
         <div className="mt-8 text-center">
           <Link
             href="/catalogo"
-            className="min-h-12 inline-flex items-center gap-2 px-7 py-3 rounded-xl bg-surface-container hover:bg-surface-container-high text-primary-container font-display text-[20px] font-bold transition-colors tabular-nums"
+            className="min-h-12 inline-flex items-center gap-2 px-7 py-3 rounded-xl bg-surface-container hover:bg-surface-container-high text-primary-container font-space text-base font-bold uppercase tracking-wider transition-colors tabular-nums"
           >
             <span>Ver las {products.length} camisetas</span>
             <ArrowRight className="w-5 h-5" aria-hidden="true" />

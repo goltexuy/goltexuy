@@ -27,7 +27,7 @@ function TickerCardContent({ product }: { product: Product }) {
         <p className="text-[11px] font-semibold text-primary-container truncate">
           {product.club}
         </p>
-        <p className="font-display text-[17px] font-bold text-text-primary truncate leading-tight">
+        <p className="font-space text-sm font-bold text-text-primary truncate leading-tight">
           {product.shortName}
         </p>
         <p className="text-[12px] font-semibold text-text-secondary tabular-nums">

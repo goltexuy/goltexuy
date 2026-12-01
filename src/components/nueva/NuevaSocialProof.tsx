@@ -35,12 +35,12 @@ export function NuevaSocialProof({
         <section className="w-full bg-background py-14">
           <div className="max-w-[1360px] mx-auto px-5">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-9">
-              <h2 className="font-display text-[38px] sm:text-[46px] font-bold text-text-primary leading-none text-balance">
+              <h2 className="font-space text-3xl sm:text-4xl font-bold uppercase tracking-tight text-text-primary leading-none text-balance">
                 Colección histórica retro
               </h2>
               <Link
                 href="/catalogo?comp=retro-clasicas"
-                className="min-h-10 font-display text-[20px] text-primary-container hover:text-surface-tint transition-colors inline-flex items-center gap-1.5 font-semibold"
+                className="min-h-10 font-space text-sm uppercase tracking-wider text-primary-container hover:text-surface-tint transition-colors inline-flex items-center gap-1.5 font-bold"
               >
                 <span>Ver todas las retro</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -64,7 +64,7 @@ export function NuevaSocialProof({
         <div className="max-w-[1360px] mx-auto px-5">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
             <div>
-              <h2 className="font-display text-[34px] sm:text-[42px] font-bold text-text-primary leading-none text-balance">
+              <h2 className="font-space text-2xl sm:text-3xl font-bold uppercase tracking-tight text-text-primary leading-none text-balance">
                 Vistos recientemente
               </h2>
               <p className="text-[14px] text-text-secondary mt-1.5 text-pretty">
@@ -97,7 +97,7 @@ export function NuevaSocialProof({
                   <History className="w-5 h-5" aria-hidden="true" />
                 </div>
                 <div>
-                  <p className="font-display text-[20px] text-text-primary font-semibold leading-tight">
+                  <p className="font-space text-base text-text-primary font-bold leading-tight">
                     Todavía no exploraste ninguna camiseta
                   </p>
                   <p className="text-[13px] text-text-secondary mt-0.5 text-pretty">
@@ -107,7 +107,7 @@ export function NuevaSocialProof({
               </div>
               <Link
                 href="/catalogo"
-                className="min-h-11 inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-primary-container hover:bg-surface-tint text-pitch-deep font-display text-[17px] font-bold transition-colors shrink-0"
+                className="min-h-11 inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-primary-container hover:bg-surface-tint text-pitch-deep font-space text-sm uppercase tracking-wider font-bold transition-colors shrink-0"
               >
                 <span>Explorar catálogo</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -121,7 +121,7 @@ export function NuevaSocialProof({
       <section className="w-full bg-background py-14 border-t border-border-subtle/30">
         <div className="max-w-[1360px] mx-auto px-5 space-y-14">
           <div>
-            <h2 className="font-display text-[38px] sm:text-[46px] font-bold text-text-primary leading-none mb-8 text-balance">
+            <h2 className="font-space text-3xl sm:text-4xl font-bold uppercase tracking-tight text-text-primary leading-none mb-8 text-balance">
               Opiniones de hinchas
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -159,7 +159,7 @@ export function NuevaSocialProof({
                       />
                     </div>
                     <div>
-                      <p className="font-display text-[19px] text-text-primary font-semibold leading-none">
+                      <p className="font-space text-sm text-text-primary font-bold leading-none">
                         {rev.author}
                       </p>
                       <p className="text-[12px] text-text-secondary mt-1">
@@ -179,7 +179,7 @@ export function NuevaSocialProof({
               sizes="56px"
               className="w-14 h-14 mb-4 ring-2 ring-primary-container/30 shadow-lg"
             />
-            <h2 className="font-display text-[40px] sm:text-[52px] font-extrabold text-text-primary leading-none mb-3 text-balance">
+            <h2 className="font-space text-3xl sm:text-4xl lg:text-5xl font-bold uppercase tracking-tight text-text-primary leading-none mb-3 text-balance">
               Sumate al Club Goltex
             </h2>
             <p className="text-[16px] text-text-secondary max-w-xl mb-7 leading-relaxed text-pretty">
@@ -204,7 +204,7 @@ export function NuevaSocialProof({
               />
               <button
                 type="submit"
-                className="min-h-12 px-7 py-3 bg-primary-container text-pitch-deep font-display text-[19px] font-bold rounded-xl hover:bg-surface-tint transition-colors shrink-0"
+                className="min-h-12 px-7 py-3 bg-primary-container text-pitch-deep font-space text-sm uppercase tracking-wider font-bold rounded-xl hover:bg-surface-tint transition-colors shrink-0"
               >
                 Sumarme al Club
               </button>

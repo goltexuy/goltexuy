@@ -78,7 +78,7 @@ export function NuevaCustomizerStudio({
               <span className="px-3.5 py-1.5 rounded-full bg-surface-container border border-border-subtle/60 text-primary-container text-[12px] font-semibold mb-3">
                 Taller de estampado en Montevideo
               </span>
-              <h2 className="font-display text-[44px] sm:text-[56px] font-extrabold text-text-primary leading-[0.96] tracking-tight mb-4 text-balance">
+              <h2 className="font-space text-3xl sm:text-4xl lg:text-5xl font-bold uppercase text-text-primary leading-[0.98] tracking-tight mb-4 text-balance">
                 Personalizá tu camiseta
               </h2>
               <p className="text-[16px] text-text-secondary mb-6 leading-relaxed text-pretty">
@@ -111,7 +111,7 @@ export function NuevaCustomizerStudio({
                 })}
               </div>
 
-              <p className="font-display text-[22px] text-primary-container font-bold mb-6 tabular-nums">
+              <p className="font-space text-lg text-primary-container font-bold mb-6 tabular-nums">
                 Adicional estampado: $ 450 UYU
               </p>
 
@@ -121,7 +121,7 @@ export function NuevaCustomizerStudio({
                     type="button"
                     whileTap={{ scale: 0.98 }}
                     onClick={handleAddCustomized}
-                    className="w-full sm:w-auto min-h-12 inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl bg-primary-container text-pitch-deep font-display text-[20px] font-bold hover:bg-surface-tint transition-colors shadow-lg"
+                    className="w-full sm:w-auto min-h-12 inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl bg-primary-container text-pitch-deep font-space text-sm uppercase tracking-wider font-bold hover:bg-surface-tint transition-colors shadow-lg"
                   >
                     <ShoppingBag className="w-5 h-5" aria-hidden="true" />
                     <span>Agregar personalizada</span>
@@ -129,7 +129,7 @@ export function NuevaCustomizerStudio({
                 )}
                 <Link
                   href={targetHref}
-                  className="w-full sm:w-auto min-h-12 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-transparent border border-border-subtle text-text-primary font-display text-[18px] font-semibold hover:bg-surface-container transition-colors"
+                  className="w-full sm:w-auto min-h-12 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-transparent border border-border-subtle text-text-primary font-space text-sm uppercase tracking-wider font-bold hover:bg-surface-container transition-colors"
                 >
                   <Paintbrush className="w-4 h-4 text-primary-container" aria-hidden="true" />
                   <span>Ver detalles del modelo</span>
