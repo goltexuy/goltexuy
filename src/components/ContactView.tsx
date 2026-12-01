@@ -23,6 +23,7 @@ import {
   buildWhatsAppContactMessage,
   buildWhatsAppContactUrl,
 } from '@/lib/commerce';
+import { identifyZernioUser, trackZernioEvent } from '@/lib/zernio-client';
 import { useStore } from '@/context/StoreContext';
 
 const CONTACT_FAQS = [
@@ -94,12 +95,28 @@ export function ContactView() {
   const handleWhatsAppSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!validateForm()) return;
+    identifyZernioUser({ name: name.trim() });
+    trackZernioEvent('Lead', {
+      value: 0,
+      currency: 'UYU',
+      channel: 'whatsapp_contact',
+      subject,
+      zone,
+    });
     const url = buildWhatsAppContactUrl({ name, subject, zone, message });
     window.open(url, '_blank', 'noopener,noreferrer');
   };
 
   const handleMailtoClick = () => {
     if (!validateForm()) return;
+    identifyZernioUser({ name: name.trim() });
+    trackZernioEvent('Lead', {
+      value: 0,
+      currency: 'UYU',
+      channel: 'email_contact',
+      subject,
+      zone,
+    });
     const mailUrl = buildMailtoContactUrl({ name, subject, zone, message });
     window.location.href = mailUrl;
   };

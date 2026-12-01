@@ -53,6 +53,7 @@ import {
   PATCH_PRICE,
 } from '@/context/StoreContext';
 import { JerseyImage } from './JerseyImage';
+import { identifyZernioUser, trackZernioEvent } from '@/lib/zernio-client';
 
 type CheckoutStep = 1 | 2 | 3 | 4;
 
@@ -214,6 +215,19 @@ export function CheckoutView() {
       whatsappUrl,
     });
 
+    // Identifica al comprador y registra el evento Lead en el navegador con el mismo eventId que el servidor.
+    identifyZernioUser({
+      email: email.trim(),
+      phone: phone.trim(),
+      name: fullName.trim(),
+    });
+    const leadEventId = trackZernioEvent('Lead', {
+      eventId: `lead_${randomCode}`,
+      value: grandTotal,
+      currency: 'UYU',
+      orderId: randomCode,
+    });
+
     // Registra la orden en Prisma en estado inicial "Consulta" (INQUIRY) sin bloquear el flujo WhatsApp.
     void fetch('/api/orders', {
       method: 'POST',
@@ -231,6 +245,7 @@ export function CheckoutView() {
         paymentMethod: paymentLabel,
         notes: orderNotes,
         totalUyu: grandTotal,
+        zernioEventId: leadEventId,
         items: cartItems.map((item) => ({
           productId: item.productId,
           name: item.name,

@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import { createOrderInquiry, OrderError, type CreateOrderInput } from "@/lib/orders";
+import { sendZernioServerEvent } from "@/lib/zernio-server";
 
 export async function POST(request: Request) {
   try {
@@ -24,6 +25,19 @@ export async function POST(request: Request) {
       items: Array.isArray(body.items) ? body.items : [],
       zernioVisitorId: body.zernioVisitorId ?? zidCookie,
       zernioEventId: body.zernioEventId ?? null,
+    });
+
+    after(async () => {
+      await sendZernioServerEvent({
+        eventName: "Lead",
+        eventId: order.zernioEventId ?? `lead_${order.orderCode}`,
+        value: order.totalUyu,
+        currency: "UYU",
+        orderId: order.orderCode,
+        visitorId: order.zernioVisitorId,
+        email: order.buyerEmail,
+        phone: order.buyerPhone,
+      });
     });
 
     return NextResponse.json({ order }, { status: 201 });

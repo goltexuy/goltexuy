@@ -58,6 +58,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       lang="es"
       className={`dark ${barlowCondensed.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
     >
+      <head>
+        <script
+          async
+          src="https://edge.zernio-edge.com/z.js?s=zs_fk1lYX8gPpgGjyoOCCK73Cc7"
+        />
+      </head>
       <body
         className="bg-background font-sans text-on-surface antialiased min-h-screen flex flex-col"
         suppressHydrationWarning

@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, MessageCircle, ShieldCheck } from 'lucide-react';
 import { buildWhatsAppInquiryUrl } from '@/lib/commerce';
+import { trackZernioEvent } from '@/lib/zernio-client';
 
 const QUICK_SIZES = ['S', 'M', 'L', 'XL', 'XXL'] as const;
 
@@ -20,6 +21,14 @@ export function NuevaWhatsAppOrderSection() {
       return;
     }
     setErrorMsg(null);
+    trackZernioEvent('Lead', {
+      value: 0,
+      currency: 'UYU',
+      channel: 'home_quick_whatsapp',
+      model: modelQuery.trim(),
+      size: selectedSize,
+      zone,
+    });
     const url = buildWhatsAppInquiryUrl({
       model: modelQuery,
       size: selectedSize,
