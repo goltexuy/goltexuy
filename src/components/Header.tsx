@@ -101,7 +101,7 @@ export function Header() {
                     : 'text-text-secondary hover:text-text-primary'
                 }`}
               >
-                {item.label}
+                <span className="ds-trim-both">{item.label}</span>
                 {active ? (
                   <span
                     aria-hidden="true"
@@ -110,7 +110,7 @@ export function Header() {
                 ) : (
                   <span
                     aria-hidden="true"
-                    className="absolute bottom-0 left-0 w-0 h-[2px] bg-primary-container rounded-full transition-[width] duration-300 group-hover:w-full"
+                    className="absolute bottom-0 left-0 w-full h-[2px] origin-left scale-x-0 bg-primary-container rounded-full transition-transform duration-300 group-hover:scale-x-100"
                   />
                 )}
               </Link>

@@ -79,6 +79,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`dark ${barlowCondensed.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable} ${bebasNeue.variable} ${spaceGrotesk.variable} ${permanentMarker.variable}`}
     >
       <head>
+        <meta name="color-scheme" content="dark" />
         <script
           async
           src="https://edge.zernio-edge.com/z.js?s=zs_fk1lYX8gPpgGjyoOCCK73Cc7"
@@ -92,6 +93,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Suspense fallback={<div className="h-[68px] bg-background border-b border-border-subtle" />}>
             <Header />
           </Suspense>
+          <div className="ds-scroll-progress" aria-hidden="true" />
           <main className="w-full pt-[68px] bg-background flex-1">{children}</main>
           <Footer />
           <StoreOverlays />

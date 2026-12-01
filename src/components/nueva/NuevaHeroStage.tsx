@@ -114,7 +114,7 @@ export function NuevaHeroStage({
               MONTEVIDEO E INTERIOR · 19 DEPARTAMENTOS
             </p>
 
-            <h1 className="font-space text-5xl sm:text-6xl xl:text-7xl font-bold tracking-tight uppercase mb-5 leading-[0.94] text-balance">
+            <h1 className="ds-trim-start font-space text-5xl sm:text-6xl xl:text-7xl font-bold tracking-tight uppercase mb-5 leading-[0.94] text-balance">
               <span className="block text-text-primary">LA PASIÓN</span>
               <span className="font-brush block text-primary-container text-4xl sm:text-5xl xl:text-6xl tracking-normal -rotate-1 mt-1">
                 SE LLEVA PUESTA
@@ -131,7 +131,7 @@ export function NuevaHeroStage({
                 href="#destacados"
                 className="btn-shop-glow group min-h-12 inline-flex items-center justify-center gap-2 bg-primary-container text-on-primary font-extrabold text-xs tracking-wider px-7 py-3.5 rounded-md shadow-[0_0_20px_rgba(56,182,255,0.35)] uppercase"
               >
-                <span>EXPLORAR COLECCIÓN</span>
+                <span className="ds-trim-both">EXPLORAR COLECCIÓN</span>
                 <ArrowRight
                   className="w-4 h-4 stroke-[2.5] transform group-hover:translate-x-1.5 transition-transform duration-200"
                   aria-hidden="true"
@@ -143,7 +143,7 @@ export function NuevaHeroStage({
                 rel="noopener noreferrer"
                 className="btn-explore-glow min-h-12 inline-flex items-center justify-center border border-border-subtle bg-surface-container-low/70 text-primary font-extrabold text-xs tracking-wider px-7 py-3.5 rounded-md uppercase"
               >
-                CONSULTAR WHATSAPP
+                <span className="ds-trim-both">CONSULTAR WHATSAPP</span>
               </a>
             </div>
 
@@ -192,7 +192,7 @@ export function NuevaHeroStage({
               {/* Floating Shipping Badge */}
               <aside
                 aria-label="Envíos a todo el país"
-                className="hidden sm:flex absolute top-3 right-3 md:top-5 md:right-5 z-20 text-center flex-col items-center bg-pitch-deep/85 backdrop-blur-md p-3 rounded-lg border border-primary-container/40 shadow-[0_4px_20px_rgba(0,0,0,0.5)]"
+                className="ds-liquid-glass hidden sm:flex absolute top-3 right-3 md:top-5 md:right-5 z-20 text-center flex-col items-center bg-pitch-deep/85 backdrop-blur-md p-3 rounded-lg"
               >
                 <Zap className="w-4 h-4 text-primary-container fill-current mb-0.5" aria-hidden="true" />
                 <span className="text-[9px] font-bold tracking-[0.2em] text-on-surface block uppercase">

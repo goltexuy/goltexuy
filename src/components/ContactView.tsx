@@ -318,16 +318,19 @@ export function ContactView() {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
+              <div className="ds-field-group">
                 <label
                   htmlFor="contact-name"
-                  className="block text-[12px] font-semibold text-text-secondary mb-1.5"
+                  className="ds-field-label block text-[12px] font-semibold text-text-secondary mb-1.5"
                 >
                   Tu nombre *
                 </label>
                 <input
                   id="contact-name"
                   type="text"
+                  required
+                  minLength={2}
+                  autoComplete="given-name"
                   value={name}
                   onChange={(e) => {
                     setName(e.target.value);
@@ -372,16 +375,18 @@ export function ContactView() {
               </div>
             </div>
 
-            <div>
+            <div className="ds-field-group">
               <label
                 htmlFor="contact-message"
-                className="block text-[12px] font-semibold text-text-secondary mb-1.5"
+                className="ds-field-label block text-[12px] font-semibold text-text-secondary mb-1.5"
               >
                 Tu consulta *
               </label>
               <textarea
                 id="contact-message"
                 rows={4}
+                required
+                minLength={5}
                 value={message}
                 onChange={(e) => {
                   setMessage(e.target.value);
@@ -402,10 +407,10 @@ export function ContactView() {
             <div className="flex flex-wrap gap-3 pt-1">
               <button
                 type="submit"
-                className="flex-1 min-w-[220px] min-h-12 px-6 py-3 rounded-xl bg-primary-container hover:bg-surface-tint text-pitch-deep font-display text-[19px] font-bold flex items-center justify-center gap-2 transition-colors shadow-lg"
+                className="btn-shop-glow flex-1 min-w-[220px] min-h-12 px-6 py-3 rounded-xl bg-primary-container hover:bg-surface-tint text-pitch-deep font-display text-[19px] font-bold flex items-center justify-center gap-2 transition-colors shadow-lg"
               >
                 <MessageCircle className="w-5 h-5" aria-hidden="true" />
-                <span>Enviar por WhatsApp</span>
+                <span className="ds-trim-both">Enviar por WhatsApp</span>
               </button>
               <button
                 type="button"

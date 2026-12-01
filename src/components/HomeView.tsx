@@ -78,14 +78,24 @@ export function HomeView({ products: productsProp }: { products?: Product[] } = 
         products={products}
         featuredProducts={featuredProducts}
       />
-      <NuevaVersionComparison />
-      <NuevaSizeGuide />
-      <NuevaCustomizerStudio customizerProduct={customizerProduct} />
-      <NuevaWhatsAppOrderSection />
-      <NuevaSocialProof
-        retroShowcase={retroShowcase}
-        recentlyViewedProducts={recentlyViewedProducts}
-      />
+      <div className="ds-deferred-section">
+        <NuevaVersionComparison />
+      </div>
+      <div className="ds-deferred-section">
+        <NuevaSizeGuide />
+      </div>
+      <div className="ds-deferred-section">
+        <NuevaCustomizerStudio customizerProduct={customizerProduct} />
+      </div>
+      <div className="ds-deferred-section">
+        <NuevaWhatsAppOrderSection />
+      </div>
+      <div className="ds-deferred-section">
+        <NuevaSocialProof
+          retroShowcase={retroShowcase}
+          recentlyViewedProducts={recentlyViewedProducts}
+        />
+      </div>
     </div>
   );
 }
