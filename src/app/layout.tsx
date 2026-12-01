@@ -10,6 +10,7 @@ import {
 } from 'next/font/google';
 import './globals.css';
 import { StoreProvider } from '@/context/StoreContext';
+import { ThemeProvider } from '@/context/ThemeContext';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { StoreOverlays } from '@/components/StoreOverlays';
@@ -76,10 +77,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="es"
+      data-theme="dark"
+      suppressHydrationWarning
       className={`dark ${barlowCondensed.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable} ${bebasNeue.variable} ${spaceGrotesk.variable} ${permanentMarker.variable}`}
     >
       <head>
-        <meta name="color-scheme" content="dark" />
+        <meta name="color-scheme" content="dark light" />
         <script
           async
           src="https://edge.zernio-edge.com/z.js?s=zs_fk1lYX8gPpgGjyoOCCK73Cc7"
@@ -89,15 +92,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         className="bg-background font-sans text-on-surface antialiased min-h-screen flex flex-col selection:bg-primary-container selection:text-on-primary"
         suppressHydrationWarning
       >
-        <StoreProvider>
-          <Suspense fallback={<div className="h-[68px] bg-background border-b border-border-subtle" />}>
-            <Header />
-          </Suspense>
-          <div className="ds-scroll-progress" aria-hidden="true" />
-          <main className="w-full pt-[68px] bg-background flex-1">{children}</main>
-          <Footer />
-          <StoreOverlays />
-        </StoreProvider>
+        <ThemeProvider>
+          <StoreProvider>
+            <Suspense fallback={<div className="h-[68px] bg-background border-b border-border-subtle" />}>
+              <Header />
+            </Suspense>
+            <div className="ds-scroll-progress" aria-hidden="true" />
+            <main className="w-full pt-[68px] bg-background flex-1">{children}</main>
+            <Footer />
+            <StoreOverlays />
+          </StoreProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

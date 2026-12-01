@@ -353,7 +353,7 @@
 
 html[data-theme="dark"],
 .ds-theme-shell[data-ds-theme="dark"] {
-  color-scheme: dark;
+  color-scheme: only dark;
   background-color: var(--color-background);
   color: var(--color-on-surface);
   accent-color: var(--color-primary-container);
@@ -361,7 +361,7 @@ html[data-theme="dark"],
 
 html[data-theme="light"],
 .ds-theme-shell[data-ds-theme="light"] {
-  color-scheme: light;
+  color-scheme: only light;
   --color-background: #f4f7fb;
   --color-pitch-deep: #eaf0f8;
   --color-pitch-card: #ffffff;
@@ -468,6 +468,55 @@ html[data-theme="light"],
   }
   to {
     transform: scaleX(1);
+  }
+}
+
+/* CSS Custom Highlight API for Token Explorer search matches */
+::highlight(token-match) {
+  background-color: #38b6ff;
+  color: #00344f;
+}
+
+[data-theme="light"] ::highlight(token-match),
+[data-ds-theme="light"] ::highlight(token-match) {
+  background-color: #bae6fd;
+  color: #081423;
+}
+
+/* Reactive Density Token — Container Style Queries + :where() fallback */
+.ds-density-target {
+  --ds-card-pad: 16px;
+  --ds-card-gap: 14px;
+  --ds-stage-h: 224px;
+  padding: var(--ds-card-pad);
+  gap: var(--ds-card-gap);
+}
+
+:where([data-density="compact"]) .ds-density-target {
+  --ds-card-pad: 10px;
+  --ds-card-gap: 8px;
+  --ds-stage-h: 176px;
+}
+
+:where([data-density="spacious"]) .ds-density-target {
+  --ds-card-pad: 24px;
+  --ds-card-gap: 20px;
+  --ds-stage-h: 264px;
+}
+
+@container style(--density: compact) {
+  .ds-density-target {
+    --ds-card-pad: 10px;
+    --ds-card-gap: 8px;
+    --ds-stage-h: 176px;
+  }
+}
+
+@container style(--density: spacious) {
+  .ds-density-target {
+    --ds-card-pad: 24px;
+    --ds-card-gap: 20px;
+    --ds-stage-h: 264px;
   }
 }
 

@@ -10,8 +10,11 @@ import {
   User,
   Menu,
   X,
+  Sun,
+  Moon,
 } from 'lucide-react';
 import { useStore } from '@/context/StoreContext';
+import { useTheme } from '@/context/ThemeContext';
 import { GoltexLogo } from './GoltexLogo';
 
 const NAV_ITEMS = [
@@ -36,6 +39,7 @@ export function Header() {
     setIsFavoritesOpen,
     setIsAccountOpen,
   } = useStore();
+  const { theme, toggleTheme } = useTheme();
   const [searchValue, setSearchValue] = useState('');
   const [searchOpen, setSearchOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -74,7 +78,7 @@ export function Header() {
         >
           <GoltexLogo
             variant="circular"
-            surface="dark"
+            surface={theme}
             priority
             sizes="40px"
             className="w-10 h-10 rounded-full shadow-[0_0_12px_rgba(56,182,255,0.4)] transform group-hover:scale-110 transition-transform duration-300"
@@ -156,6 +160,21 @@ export function Header() {
             <span className="absolute top-0.5 right-0.5 bg-primary-container text-on-primary font-black text-[10px] w-4 h-4 rounded-full flex items-center justify-center tabular-nums shadow-[0_0_8px_rgba(56,182,255,0.7)] group-hover:scale-125 group-hover:rotate-12 transition-transform duration-200">
               {isHydrated ? totalItemCount : 0}
             </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={toggleTheme}
+            title={theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
+            aria-label={theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
+            aria-pressed={theme === 'light'}
+            className="min-w-10 min-h-10 p-2 rounded-full text-text-secondary hover:text-primary-container hover:scale-110 active:scale-95 transition-transform duration-200 flex items-center justify-center"
+          >
+            {theme === 'dark' ? (
+              <Sun className="w-5 h-5" aria-hidden="true" />
+            ) : (
+              <Moon className="w-5 h-5" aria-hidden="true" />
+            )}
           </button>
 
           <button
