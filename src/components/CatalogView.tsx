@@ -742,30 +742,6 @@ function CatalogViewInner({
                   ))}
                 </div>
 
-                {/* In-Catalog Promo Banner */}
-                <div className="w-full rounded-xl p-6 bg-gradient-to-r from-surface-container-low via-pitch-card to-surface-container-low shadow-xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6">
-                  <div className="relative z-10 max-w-xl">
-                    <div className="inline-flex items-center gap-1.5 text-gold-edition text-[11px] uppercase font-bold tracking-wider mb-1">
-                      <Paintbrush className="w-4 h-4" /> Taller de Estampados Goltex
-                    </div>
-                    <h3 className="font-display text-[30px] uppercase text-text-primary leading-tight font-bold">
-                      ¡Personalizá cualquier camiseta con tu nombre y número oficial por solo $450
-                      UYU!
-                    </h3>
-                    <p className="text-[13px] text-text-secondary mt-1">
-                      Tipografía original de cada selección y club. Vinilos termosellados de alta
-                      resistencia deportiva, parches de campeón y estrellas históricas.
-                    </p>
-                  </div>
-                  <Link
-                    href="/producto/uruguay-titular-2024"
-                    className="relative z-10 shrink-0 px-6 py-3 rounded bg-primary-container hover:bg-tertiary-container text-on-primary-container font-display text-[18px] uppercase tracking-wider font-bold transition-all shadow-lg flex items-center gap-2"
-                  >
-                    <Paintbrush className="w-4 h-4" />
-                    <span>Personalizar Manto</span>
-                  </Link>
-                </div>
-
                 {secondRow.length > 0 && (
                   <div
                     className={

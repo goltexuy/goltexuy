@@ -11,6 +11,7 @@ import {
 import './globals.css';
 import { StoreProvider } from '@/context/StoreContext';
 import { ThemeProvider } from '@/context/ThemeContext';
+import { AuthProvider } from '@/components/auth/AuthProvider';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { StoreOverlays } from '@/components/StoreOverlays';
@@ -54,7 +55,7 @@ const permanentMarker = Permanent_Marker({
 export const metadata: Metadata = {
   title: 'Goltex.uy — Tienda Oficial de Camisetas de Fútbol en Uruguay',
   description:
-    'Camisetas oficiales de La Celeste, clubes uruguayos (Peñarol, Nacional), ediciones retro históricas y potencias de Europa con estampado oficial y envíos a los 19 departamentos.',
+    'Camisetas oficiales de La Celeste, clubes uruguayos (Peñarol, Nacional), ediciones retro históricas y potencias de Europa con envíos a los 19 departamentos.',
   icons: {
     icon: '/logos/01_Circular/circular_celeste_blanco.webp',
     apple: '/logos/01_Circular/circular_celeste_blanco.webp',
@@ -62,7 +63,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Goltex.uy — Tienda Oficial de Camisetas de Fútbol en Uruguay',
     description:
-      'Camisetas oficiales de La Celeste, clubes uruguayos (Peñarol, Nacional), ediciones retro históricas y potencias de Europa con estampado oficial y envíos a los 19 departamentos.',
+      'Camisetas oficiales de La Celeste, clubes uruguayos (Peñarol, Nacional), ediciones retro históricas y potencias de Europa con envíos a los 19 departamentos.',
     type: 'website',
   },
   twitter: {
@@ -92,17 +93,19 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         className="bg-background font-sans text-on-surface antialiased min-h-screen flex flex-col selection:bg-primary-container selection:text-on-primary"
         suppressHydrationWarning
       >
-        <ThemeProvider>
-          <StoreProvider>
-            <Suspense fallback={<div className="h-[68px] bg-background border-b border-border-subtle" />}>
-              <Header />
-            </Suspense>
-            <div className="ds-scroll-progress" aria-hidden="true" />
-            <main className="w-full pt-[68px] bg-background flex-1">{children}</main>
-            <Footer />
-            <StoreOverlays />
-          </StoreProvider>
-        </ThemeProvider>
+        <AuthProvider>
+          <ThemeProvider>
+            <StoreProvider>
+              <Suspense fallback={<div className="h-[68px] bg-background border-b border-border-subtle" />}>
+                <Header />
+              </Suspense>
+              <div className="ds-scroll-progress" aria-hidden="true" />
+              <main className="w-full pt-[68px] bg-background flex-1">{children}</main>
+              <Footer />
+              <StoreOverlays />
+            </StoreProvider>
+          </ThemeProvider>
+        </AuthProvider>
       </body>
     </html>
   );

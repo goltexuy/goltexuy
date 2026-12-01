@@ -274,7 +274,7 @@ export function CartDrawer() {
                                 <span>{item.version}</span>
                               </div>
                               {item.customization &&
-                                (item.customization.dorsalEnabled || item.customization.copaPatch) ? (
+                                (item.customization.dorsalEnabled || item.customization.copaPatch) && (
                                 <div className="inline-flex items-center gap-1 bg-surface-container-low px-2 py-1 rounded text-primary-container text-[11px]">
                                   <span>
                                     Estampado:{' '}
@@ -287,10 +287,6 @@ export function CartDrawer() {
                                     (+{formatUYUShort(extra)})
                                   </span>
                                 </div>
-                              ) : (
-                                <span className="text-text-secondary text-[11px] block italic">
-                                  Sin dorsal estampado
-                                </span>
                               )}
                             </div>
                           </div>

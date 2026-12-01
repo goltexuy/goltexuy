@@ -29,6 +29,7 @@ export class OrderError extends Error {
 
 export interface CreateOrderInput {
   orderCode?: string;
+  userId?: string | null;
   buyerName?: string;
   buyerEmail?: string;
   buyerPhone?: string;
@@ -155,6 +156,7 @@ export async function createOrderInquiry(input: CreateOrderInput): Promise<Order
       data: {
         orderCode,
         status: "INQUIRY",
+        userId: input.userId?.trim() || null,
         buyerName: (input.buyerName ?? "").trim().slice(0, 160),
         buyerEmail: (input.buyerEmail ?? "").trim().slice(0, 200),
         buyerPhone: (input.buyerPhone ?? "").trim().slice(0, 60),

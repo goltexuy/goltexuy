@@ -148,7 +148,7 @@ export function ContactView() {
             Hablá directo con Goltex.uy
           </h1>
           <p className="text-[15px] sm:text-[16px] text-text-secondary max-w-2xl leading-relaxed text-pretty">
-            Confirmamos stock, medidas reales, estampados y promociones vigentes por WhatsApp antes de que coordines el pago.
+            Confirmamos stock, medidas reales y promociones vigentes por WhatsApp antes de que coordines el pago.
           </p>
         </div>
       </section>

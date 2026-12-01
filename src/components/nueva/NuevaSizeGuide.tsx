@@ -80,7 +80,7 @@ export function NuevaSizeGuide() {
                   Te va el {size}
                 </p>
                 <p className="text-[13px] text-text-secondary mt-0.5 text-pretty">
-                  En Versión Jugador, si la querés holgada, pedí <strong className="text-text-primary">{nextSize}</strong>.
+                  Si preferís un calce más holgado o estás entre dos talles, pedí <strong className="text-text-primary">{nextSize}</strong>.
                 </p>
               </div>
             </div>

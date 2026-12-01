@@ -530,8 +530,22 @@ html[data-theme="light"],
   border-color: var(--color-sale-badge);
 }
 
-.ds-field-group :is(input, select, textarea):is(:user-invalid, .user-invalid-fallback) + .ds-field-error {
+.ds-field-group :is(input, select, textarea):is(:user-invalid, .user-invalid-fallback) + .ds-field-error,
+.ds-field-group:has(:is(input, select, textarea):is(:user-invalid, .user-invalid-fallback)) .ds-field-error {
   display: flex;
+}
+
+.ds-field-group :is(input, select, textarea):user-valid {
+  border-color: #22c55e;
+}
+
+.ds-field-group:has(:is(input):is(:user-invalid, .user-invalid-fallback)) .ds-password-rules {
+  color: var(--color-sale-badge);
+  font-weight: 600;
+}
+
+.ds-field-group:has(input:user-valid) .ds-password-rules {
+  visibility: hidden;
 }
 
 .ds-field-error {

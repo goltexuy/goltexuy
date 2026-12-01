@@ -1,5 +1,6 @@
 import { cookies } from "next/headers";
 import { after, NextResponse } from "next/server";
+import { auth } from "@/auth";
 import { createOrderInquiry, OrderError, type CreateOrderInput } from "@/lib/orders";
 import { sendZernioServerEvent } from "@/lib/zernio-server";
 
@@ -16,11 +17,12 @@ export async function POST(request: Request) {
   }
 
   try {
-    const cookieStore = await cookies();
+    const [cookieStore, session] = await Promise.all([cookies(), auth()]);
     const zidCookie = cookieStore.get("_zid")?.value ?? null;
 
     const order = await createOrderInquiry({
       orderCode: body.orderCode,
+      userId: session?.user?.id ?? null,
       buyerName: body.buyerName,
       buyerEmail: body.buyerEmail,
       buyerPhone: body.buyerPhone,

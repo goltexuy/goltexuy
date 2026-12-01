@@ -1,10 +1,13 @@
 import { NextResponse } from "next/server";
 import { OrderStatus } from "@/generated/prisma/client";
+import { requireAdminSession } from "@/lib/admin-auth";
 import { listOrders, OrderError } from "@/lib/orders";
 
 const VALID_STATUSES = new Set<string>(Object.values(OrderStatus));
 
 export async function GET(request: Request) {
+  const denied = await requireAdminSession();
+  if (denied) return denied;
   try {
     const { searchParams } = new URL(request.url);
     const statusParam = searchParams.get("status");

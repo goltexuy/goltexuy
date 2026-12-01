@@ -1,8 +1,9 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { useSession } from 'next-auth/react';
 import {
   Search,
   Heart,
@@ -17,6 +18,16 @@ import { useStore } from '@/context/StoreContext';
 import { useTheme } from '@/context/ThemeContext';
 import { GoltexLogo } from './GoltexLogo';
 
+const emptySubscribe = () => () => {};
+
+function useIsClient() {
+  return useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
+}
+
 const NAV_ITEMS = [
   { label: 'INICIO', href: '/', matchKey: 'inicio' },
   { label: 'CATÁLOGO', href: '/catalogo', matchKey: 'catalogo' },
@@ -28,16 +39,17 @@ const NAV_ITEMS = [
 ];
 
 export function Header() {
+  const isClient = useIsClient();
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const router = useRouter();
+  const { data: session } = useSession();
   const {
     isHydrated,
     totalItemCount,
     favorites,
     setIsCartOpen,
     setIsFavoritesOpen,
-    setIsAccountOpen,
   } = useStore();
   const { theme, toggleTheme } = useTheme();
   const [searchValue, setSearchValue] = useState('');
@@ -142,7 +154,7 @@ export function Header() {
             className="group relative min-w-10 min-h-10 p-2 rounded-full text-text-secondary hover:text-primary-container hover:scale-110 active:scale-95 transition-transform duration-200 flex items-center justify-center"
           >
             <Heart className="w-5 h-5" aria-hidden="true" />
-            {isHydrated && favorites.length > 0 && (
+            {isClient && isHydrated && favorites.length > 0 && (
               <span className="absolute top-0.5 right-0.5 bg-surface-container-high text-primary font-bold text-[10px] w-4 h-4 rounded-full flex items-center justify-center tabular-nums">
                 {favorites.length}
               </span>
@@ -158,7 +170,7 @@ export function Header() {
           >
             <ShoppingBag className="w-5 h-5" aria-hidden="true" />
             <span className="absolute top-0.5 right-0.5 bg-primary-container text-on-primary font-black text-[10px] w-4 h-4 rounded-full flex items-center justify-center tabular-nums shadow-[0_0_8px_rgba(56,182,255,0.7)] group-hover:scale-125 group-hover:rotate-12 transition-transform duration-200">
-              {isHydrated ? totalItemCount : 0}
+              {isClient && isHydrated ? totalItemCount : 0}
             </span>
           </button>
 
@@ -177,14 +189,20 @@ export function Header() {
             )}
           </button>
 
-          <button
-            type="button"
-            onClick={() => setIsAccountOpen(true)}
-            aria-label="Mi Cuenta"
-            className="hidden sm:flex min-w-10 min-h-10 p-2 rounded-full text-text-secondary hover:text-primary-container hover:scale-110 active:scale-95 transition-transform duration-200 items-center justify-center"
+          <Link
+            href={session?.user ? '/cuenta' : '/login'}
+            aria-label={session?.user ? 'Mi Cuenta' : 'Iniciar sesión'}
+            title={session?.user ? `Mi Cuenta (${session.user.name || session.user.email})` : 'Iniciar sesión'}
+            className="hidden sm:flex relative min-w-10 min-h-10 p-2 rounded-full text-text-secondary hover:text-primary-container hover:scale-110 active:scale-95 transition-transform duration-200 items-center justify-center"
           >
             <User className="w-5 h-5" aria-hidden="true" />
-          </button>
+            {session?.user && (
+              <span
+                aria-hidden="true"
+                className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary-container shadow-[0_0_6px_#38b6ff]"
+              />
+            )}
+          </Link>
 
           <button
             type="button"
@@ -254,6 +272,14 @@ export function Header() {
                 </Link>
               );
             })}
+            <Link
+              href={session?.user ? '/cuenta' : '/login'}
+              onClick={() => setMobileMenuOpen(false)}
+              className="min-h-10 inline-flex items-center gap-1.5 text-[11px] tracking-[0.12em] uppercase px-3 py-2 rounded-md whitespace-nowrap bg-surface-container text-primary-container hover:text-text-primary font-bold"
+            >
+              <User className="w-3.5 h-3.5" aria-hidden="true" />
+              {session?.user ? 'MI CUENTA' : 'INGRESAR'}
+            </Link>
           </div>
         </div>
       )}

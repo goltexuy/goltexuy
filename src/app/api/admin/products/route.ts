@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { requireAdminSession } from "@/lib/admin-auth";
 import {
   createAdminProduct,
   getAdminErrorResponse,
@@ -7,6 +8,8 @@ import {
 } from "@/lib/admin-products";
 
 export async function GET() {
+  const denied = await requireAdminSession();
+  if (denied) return denied;
   try {
     const products = await getAdminProducts();
     return NextResponse.json({ products });
@@ -17,6 +20,8 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  const denied = await requireAdminSession();
+  if (denied) return denied;
   try {
     const body = await request.json();
     const product = await createAdminProduct(body);

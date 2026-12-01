@@ -72,14 +72,6 @@ export function ProductDetailView({
     product.edition === 'Fan Edition' ? 'Fan Edition' : 'Match Pro'
   );
   const [selectedSize, setSelectedSize] = useState<JerseySize>(product.defaultSize);
-  const [dorsalEnabled, setDorsalEnabled] = useState(Boolean(urlName || product.playerPreset));
-  const [customName, setCustomName] = useState(
-    urlName?.toUpperCase() || product.playerPreset?.name || 'VALVERDE'
-  );
-  const [customNumber, setCustomNumber] = useState(
-    urlNumber || product.playerPreset?.number || '15'
-  );
-  const [copaPatch, setCopaPatch] = useState(false);
   const [quantity, setQuantity] = useState(1);
 
   const [shippingInput, setShippingInput] = useState('');
@@ -117,9 +109,7 @@ export function ProductDetailView({
         : fanPrice
       : product.priceUYU;
 
-  const dorsalExtra = dorsalEnabled ? DORSAL_PRICE : 0;
-  const patchExtra = copaPatch ? PATCH_PRICE : 0;
-  const totalPrice = (baseUnitPrice + dorsalExtra + patchExtra) * quantity;
+  const totalPrice = baseUnitPrice * quantity;
   const savings = product.originalPriceUYU
     ? Math.max(0, product.originalPriceUYU - baseUnitPrice)
     : 500;
@@ -139,15 +129,7 @@ export function ProductDetailView({
       size: selectedSize,
       version: product.edition === 'Retro Histórica' ? 'Retro Histórica' : selectedVersion,
       unitBasePrice: baseUnitPrice,
-      customization:
-        dorsalEnabled || copaPatch
-          ? {
-            dorsalEnabled,
-            playerName: customName.trim().toUpperCase() || 'VALVERDE',
-            playerNumber: customNumber.trim() || '15',
-            copaPatch,
-          }
-          : undefined,
+      customization: undefined,
       quantity,
       openDrawer: !goToCheckout,
     });
@@ -537,143 +519,6 @@ export function ProductDetailView({
                 </div>
               </div>
 
-              {/* 3. Customization Engine */}
-              {product.supportsCustomization && (
-                <div className="p-4 rounded-xl bg-pitch-card space-y-4 shadow-md">
-                  <div className="flex items-center justify-between">
-                    <label
-                      htmlFor="toggle-custom-dorsal"
-                      className="flex items-center gap-2 cursor-pointer select-none"
-                    >
-                      <input
-                        id="toggle-custom-dorsal"
-                        type="checkbox"
-                        checked={dorsalEnabled}
-                        onChange={(e) => setDorsalEnabled(e.target.checked)}
-                        className="w-4 h-4 rounded accent-primary-container cursor-pointer"
-                      />
-                      <span className="text-[12px] uppercase tracking-wider text-text-primary font-bold">
-                        Estampado Oficial de Dorsal
-                      </span>
-                    </label>
-                    <span className="px-2 py-0.5 rounded bg-surface-container-high text-primary text-[11px] font-bold tabular-nums">
-                      + $ {DORSAL_PRICE} UYU
-                    </span>
-                  </div>
-
-                  <div className="space-y-3 pt-1">
-                    <p className="text-[13px] text-text-secondary">
-                      Elegí una figura histórica o personalizá con tu propio nombre y número:
-                    </p>
-
-                    {/* Quick Player Chips */}
-                    <div className="flex flex-wrap gap-1.5">
-                      {PLAYER_PRESETS.map((preset) => (
-                        <button
-                          key={preset.label}
-                          type="button"
-                          onClick={() => {
-                            setCustomName(preset.name);
-                            setCustomNumber(preset.number);
-                            setDorsalEnabled(true);
-                          }}
-                          className={`px-2.5 py-1 rounded text-[11px] font-bold transition-all ${dorsalEnabled &&
-                              customName === preset.name &&
-                              customNumber === preset.number
-                              ? 'bg-primary-container text-pitch-deep'
-                              : 'bg-surface-container-low hover:bg-surface-container-high text-text-primary'
-                            }`}
-                        >
-                          {preset.label}
-                        </button>
-                      ))}
-                    </div>
-
-                    {/* Custom Inputs */}
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
-                      <div className="sm:col-span-2 space-y-1">
-                        <label
-                          htmlFor="pdp-custom-name"
-                          className="text-[11px] font-bold text-text-secondary uppercase block"
-                        >
-                          Nombre en espalda (Máx 12 letras)
-                        </label>
-                        <input
-                          id="pdp-custom-name"
-                          type="text"
-                          maxLength={12}
-                          value={customName}
-                          onChange={(e) => {
-                            setCustomName(e.target.value.toUpperCase());
-                            if (!dorsalEnabled) setDorsalEnabled(true);
-                          }}
-                          placeholder="EJ: FORLÁN"
-                          className="w-full bg-surface-container-lowest text-text-primary font-display text-[19px] uppercase px-3 py-2 rounded focus:outline-none focus:ring-1 focus:ring-primary-container"
-                        />
-                      </div>
-                      <div className="space-y-1">
-                        <label
-                          htmlFor="pdp-custom-number"
-                          className="text-[11px] font-bold text-text-secondary uppercase block"
-                        >
-                          Dorsal (0-99)
-                        </label>
-                        <input
-                          id="pdp-custom-number"
-                          type="number"
-                          min={0}
-                          max={99}
-                          value={customNumber}
-                          onChange={(e) => {
-                            setCustomNumber(e.target.value.slice(0, 2));
-                            if (!dorsalEnabled) setDorsalEnabled(true);
-                          }}
-                          placeholder="10"
-                          className="w-full bg-surface-container-lowest text-text-primary font-display text-[19px] text-center px-3 py-2 rounded focus:outline-none focus:ring-1 focus:ring-primary-container tabular-nums"
-                        />
-                      </div>
-                    </div>
-
-                    {/* Live Preview */}
-                    <div className="p-3 rounded-lg bg-surface-container-lowest flex items-center justify-between">
-                      <span className="text-[11px] font-bold text-text-muted">
-                        Vista previa de dorsal tipografía oficial:
-                      </span>
-                      <div className="flex items-center gap-2 bg-pitch-card px-3 py-1 rounded">
-                        <span className="font-display text-[18px] text-primary uppercase font-bold tracking-widest">
-                          {dorsalEnabled ? customName || 'TU NOMBRE' : 'SIN ESTAMPADO'}
-                        </span>
-                        {dorsalEnabled && (
-                          <span className="font-display text-[26px] text-primary font-extrabold tabular-nums">
-                            {customNumber || '10'}
-                          </span>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Tournament Patch Option */}
-                  <div className="flex items-center justify-between pt-3 border-t border-surface-container">
-                    <label
-                      htmlFor="toggle-copa-patch"
-                      className="flex items-center gap-2 cursor-pointer select-none text-[12px] font-semibold text-text-primary"
-                    >
-                      <input
-                        id="toggle-copa-patch"
-                        type="checkbox"
-                        checked={copaPatch}
-                        onChange={(e) => setCopaPatch(e.target.checked)}
-                        className="w-4 h-4 rounded accent-primary-container cursor-pointer"
-                      />
-                      <span>Parche Oficial Manga Conmebol Copa América 2024</span>
-                    </label>
-                    <span className="text-primary text-[11px] font-bold shrink-0 tabular-nums">
-                      + $ {PATCH_PRICE} UYU
-                    </span>
-                  </div>
-                </div>
-              )}
-
               {/* 4. Quantity & Action Buttons */}
               <div className="space-y-3">
                 <div className="flex items-center gap-3">
@@ -856,8 +701,8 @@ export function ProductDetailView({
                       presentando boleta digital.
                     </p>
                     <p>
-                      • Las prendas con personalización de nombre y dorsal propio tienen garantía
-                      sobre defectos de confección o estampado.
+                      • Cambios sujetos a disponibilidad de talle y estado original de la prenda
+                      (sin uso y con etiquetas).
                     </p>
                     <p>
                       • Cambios disponibles en nuestro punto de Pocitos o mediante envío bonificado

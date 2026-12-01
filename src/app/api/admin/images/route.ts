@@ -1,10 +1,13 @@
 import { NextResponse } from "next/server";
+import { requireAdminSession } from "@/lib/admin-auth";
 import {
   getAdminErrorResponse,
   uploadAdminProductImage,
 } from "@/lib/admin-products";
 
 export async function POST(request: Request) {
+  const denied = await requireAdminSession();
+  if (denied) return denied;
   try {
     const formData = await request.formData();
     const file = formData.get("file");

@@ -80,8 +80,7 @@ export function Footer() {
           </Link>
           <p className="text-[13px] text-text-secondary leading-relaxed">
             La tienda online definitiva de camisetas de fútbol en Uruguay. Indumentaria oficial,
-            reliquias clásicas, mantos celestes y personalización profesional con dorsales
-            originales.
+            reliquias clásicas y mantos celestes con envíos a los 19 departamentos.
           </p>
           <div className="pt-1">
             <button
@@ -140,14 +139,6 @@ export function Footer() {
                 className="text-text-secondary hover:text-primary-container transition-colors"
               >
                 Ligas Europeas (Premier, LaLiga, Serie A)
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/producto/uruguay-titular-2024"
-                className="text-text-secondary hover:text-primary-container transition-colors"
-              >
-                Estampado Oficial de Dorsales
               </Link>
             </li>
           </ul>

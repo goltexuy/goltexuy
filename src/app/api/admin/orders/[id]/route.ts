@@ -1,5 +1,6 @@
 import { after, NextResponse } from "next/server";
 import { OrderStatus } from "@/generated/prisma/client";
+import { requireAdminSession } from "@/lib/admin-auth";
 import { OrderError, transitionOrderStatus } from "@/lib/orders";
 import { sendZernioServerEvent } from "@/lib/zernio-server";
 
@@ -9,6 +10,8 @@ export async function PATCH(
   request: Request,
   context: { params: Promise<{ id: string }> },
 ) {
+  const denied = await requireAdminSession();
+  if (denied) return denied;
   let body: { status?: string } | null = null;
   try {
     body = (await request.json()) as { status?: string };

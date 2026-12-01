@@ -40,7 +40,7 @@ export function NuevaCategoryBento() {
               </div>
 
               <p className="text-text-secondary text-sm sm:text-base mt-8 max-w-xs leading-relaxed text-pretty">
-                Desde las glorias de Maracaná y Sudáfrica hasta Peñarol, Nacional, selecciones y ligas de Europa. Estampado en vinilo oficial.
+                Desde las glorias de Maracaná y Sudáfrica hasta Peñarol, Nacional, selecciones y ligas de Europa.
               </p>
             </div>
 

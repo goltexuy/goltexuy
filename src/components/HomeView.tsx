@@ -8,9 +8,7 @@ import { NuevaHeroStage } from './nueva/NuevaHeroStage';
 import { NuevaTeamsTicker } from './nueva/NuevaTeamsTicker';
 import { NuevaCategoryBento } from './nueva/NuevaCategoryBento';
 import { NuevaFeaturedCatalog } from './nueva/NuevaFeaturedCatalog';
-import { NuevaVersionComparison } from './nueva/NuevaVersionComparison';
 import { NuevaSizeGuide } from './nueva/NuevaSizeGuide';
-import { NuevaCustomizerStudio } from './nueva/NuevaCustomizerStudio';
 import { NuevaWhatsAppOrderSection } from './nueva/NuevaWhatsAppOrderSection';
 import { NuevaSocialProof } from './nueva/NuevaSocialProof';
 
@@ -48,14 +46,6 @@ export function HomeView({ products: productsProp }: { products?: Product[] } = 
     [products]
   );
 
-  const customizerProduct = useMemo(
-    () =>
-      products.find(
-        (p) => p.categoryTab === 'la-celeste' && p.supportsCustomization
-      ) ?? products.find((p) => p.supportsCustomization),
-    [products]
-  );
-
   const recentlyViewedProducts = useMemo(
     () =>
       recentlyViewed
@@ -79,13 +69,7 @@ export function HomeView({ products: productsProp }: { products?: Product[] } = 
         featuredProducts={featuredProducts}
       />
       <div className="ds-deferred-section">
-        <NuevaVersionComparison />
-      </div>
-      <div className="ds-deferred-section">
         <NuevaSizeGuide />
-      </div>
-      <div className="ds-deferred-section">
-        <NuevaCustomizerStudio customizerProduct={customizerProduct} />
       </div>
       <div className="ds-deferred-section">
         <NuevaWhatsAppOrderSection />

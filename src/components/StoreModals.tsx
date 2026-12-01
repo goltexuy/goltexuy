@@ -242,29 +242,38 @@ export function StoreModals() {
                 </div>
               </div>
 
-              <div className="bg-surface-container-low rounded-lg p-3 flex items-center gap-3">
-                <Package className="w-5 h-5 text-gold-edition shrink-0" />
-                <div className="text-[12px]">
-                  <p className="text-text-primary font-semibold">Último envío DAC #UY-84920</p>
-                  <p className="text-text-secondary">Entregado en Montevideo • Promos vigentes por WhatsApp</p>
+              <div className="bg-surface-container-low rounded-lg p-3 flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <Package className="w-5 h-5 text-gold-edition shrink-0" />
+                  <div className="text-[12px]">
+                    <p className="text-text-primary font-semibold">Tus pedidos y envíos</p>
+                    <p className="text-text-secondary">Ingresá a tu cuenta para ver tu historial real</p>
+                  </div>
                 </div>
+                <Link
+                  href="/cuenta"
+                  onClick={() => setIsAccountOpen(false)}
+                  className="text-xs font-bold uppercase text-primary-container hover:underline shrink-0"
+                >
+                  Mi Cuenta
+                </Link>
               </div>
 
               <div className="flex gap-2">
                 <Link
-                  href="/checkout"
+                  href="/login"
                   onClick={() => setIsAccountOpen(false)}
                   className="flex-1 py-2.5 rounded-lg bg-primary-container text-pitch-deep text-center font-display text-[18px] uppercase font-bold hover:bg-surface-tint transition-colors"
                 >
-                  Ir a Mi Carrito
+                  Iniciar sesión
                 </Link>
-                <button
-                  type="button"
+                <Link
+                  href="/registro"
                   onClick={() => setIsAccountOpen(false)}
-                  className="px-4 py-2.5 rounded-lg bg-surface-container text-text-primary text-[12px] font-bold uppercase hover:bg-surface-container-high transition-colors"
+                  className="px-4 py-2.5 rounded-lg bg-surface-container text-text-primary text-[12px] font-bold uppercase hover:bg-surface-container-high transition-colors flex items-center"
                 >
-                  Guardar
-                </button>
+                  Registrarme
+                </Link>
               </div>
             </motion.div>
           </div>

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { GoogleGenAI, Type } from "@google/genai";
+import { requireAdminSession } from "@/lib/admin-auth";
 import { slugifyText } from "@/lib/admin-products";
 
 interface AutofillRequest {
@@ -82,6 +83,8 @@ function buildDeterministicFields(body: AutofillRequest) {
 }
 
 export async function POST(request: Request) {
+  const denied = await requireAdminSession();
+  if (denied) return denied;
   try {
     const body = (await request.json()) as AutofillRequest;
     const title = (body.title ?? "").trim();

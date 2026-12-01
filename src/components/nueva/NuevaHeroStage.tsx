@@ -202,7 +202,7 @@ export function NuevaHeroStage({
                   19 DEPARTAMENTOS
                 </span>
                 <span className="text-[8px] font-bold tracking-wider text-text-secondary block uppercase">
-                  ESTAMPADO OFICIAL Y RETROS
+                  RETROS Y COLECCIÓN ACTUAL
                 </span>
               </aside>
 
@@ -340,10 +340,10 @@ export function NuevaHeroStage({
             />
             <div>
               <p className="text-xs font-extrabold uppercase tracking-wider text-text-primary leading-tight">
-                Estampado oficial
+                Atención directa
               </p>
               <p className="text-xs text-text-secondary mt-0.5">
-                Nombre, dorsal y parche al instante
+                Confirmamos stock y talles por WhatsApp
               </p>
             </div>
           </div>

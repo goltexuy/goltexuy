@@ -546,17 +546,11 @@ export function CheckoutView() {
                                       Versión:{' '}
                                       <strong className="text-text-primary">{item.version}</strong>
                                     </span>
-                                    {item.customization?.copaPatch ? (
+                                    {item.customization?.copaPatch && (
                                       <span className="px-2 py-1 rounded bg-primary-container/15 text-[11px] font-bold text-primary-container flex items-center gap-1">
                                         <Trophy className="w-3.5 h-3.5" />
                                         Parche Oficial CONMEBOL Copa América 2024
                                       </span>
-                                    ) : (
-                                      !item.customization?.dorsalEnabled && (
-                                        <span className="px-2 py-1 rounded bg-surface-container-low text-[11px] font-semibold text-text-secondary">
-                                          Sin Estampado Dorsal
-                                        </span>
-                                      )
                                     )}
                                   </div>
 
@@ -581,16 +575,6 @@ export function CheckoutView() {
                                         Editar
                                       </button>
                                     </div>
-                                  )}
-                                  {!item.customization?.dorsalEnabled && (
-                                    <button
-                                      type="button"
-                                      onClick={() => openCustomEditor(item)}
-                                      className="mt-2 text-[11px] font-bold text-primary-container hover:underline uppercase tracking-wider inline-flex items-center gap-1"
-                                    >
-                                      <Paintbrush className="w-3.5 h-3.5" />
-                                      Agregar Estampado Dorsal (+{formatUYUShort(DORSAL_PRICE)})
-                                    </button>
                                   )}
                                 </div>
 

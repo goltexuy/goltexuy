@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { requireAdminSession } from "@/lib/admin-auth";
 import {
   deleteAdminProduct,
   getAdminErrorResponse,
@@ -11,6 +12,8 @@ export async function GET(
   _request: Request,
   { params }: { params: Promise<{ uid: string }> }
 ) {
+  const denied = await requireAdminSession();
+  if (denied) return denied;
   try {
     const { uid } = await params;
     const product = await getAdminProductByUid(uid);
@@ -31,6 +34,8 @@ export async function PATCH(
   request: Request,
   { params }: { params: Promise<{ uid: string }> }
 ) {
+  const denied = await requireAdminSession();
+  if (denied) return denied;
   try {
     const { uid } = await params;
     const body = await request.json();
@@ -48,6 +53,8 @@ export async function DELETE(
   _request: Request,
   { params }: { params: Promise<{ uid: string }> }
 ) {
+  const denied = await requireAdminSession();
+  if (denied) return denied;
   try {
     const { uid } = await params;
     const deleted = await deleteAdminProduct(uid);
