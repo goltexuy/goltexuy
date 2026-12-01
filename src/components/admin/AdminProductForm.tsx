@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import { JerseyImage } from '@/components/JerseyImage';
 import {
   ArrowLeft,
   Save,
@@ -1014,11 +1015,15 @@ export function AdminProductForm({
                 className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-xl bg-surface-container-lowest border border-border-subtle"
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  <img
-                    src={img.url}
-                    alt={img.fileName || 'Preview'}
-                    className="w-12 h-12 rounded-lg object-cover bg-pitch-card border border-border-subtle shrink-0"
-                  />
+                  <div className="relative w-12 h-12 rounded-lg overflow-hidden bg-pitch-card border border-border-subtle shrink-0">
+                    <JerseyImage
+                      src={img.url}
+                      alt={img.fileName || 'Preview'}
+                      compact
+                      sizes="48px"
+                      className="object-cover"
+                    />
+                  </div>
                   <div className="min-w-0">
                     <p className="text-[13px] font-semibold text-text-primary truncate">
                       {img.fileName || `Imagen #${idx + 1}`}

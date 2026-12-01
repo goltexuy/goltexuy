@@ -26,7 +26,7 @@ export function classifyImageSrc(src: string): {
     };
   }
 
-  if (trimmed.startsWith('data:')) {
+  if (trimmed.startsWith('data:') || trimmed.startsWith('blob:')) {
     return { valid: true, unoptimized: true };
   }
 

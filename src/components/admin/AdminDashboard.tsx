@@ -18,6 +18,7 @@ import {
 import type { AdminProductDTO } from '@/lib/admin-products';
 import type { OrderDTO } from '@/lib/order-types';
 import { formatUYUShort } from '@/lib/catalog';
+import { JerseyImage } from '@/components/JerseyImage';
 import { GoltexLogo } from '@/components/GoltexLogo';
 import { AdminOrdersPanel } from '@/components/admin/AdminOrdersPanel';
 
@@ -334,11 +335,15 @@ export function AdminDashboard({
                   >
                     <td className="py-3 px-4">
                       <div className="flex items-center gap-3 min-w-[260px]">
-                        <img
-                          src={thumb}
-                          alt={product.title}
-                          className="w-12 h-12 rounded-lg object-cover bg-surface-container-lowest border border-border-subtle shrink-0"
-                        />
+                        <div className="relative w-12 h-12 rounded-lg overflow-hidden bg-surface-container-lowest border border-border-subtle shrink-0">
+                          <JerseyImage
+                            src={thumb}
+                            alt={product.title}
+                            compact
+                            sizes="48px"
+                            className="object-cover"
+                          />
+                        </div>
                         <div className="min-w-0">
                           <Link
                             href={`/admin/productos/${product.uid}`}
