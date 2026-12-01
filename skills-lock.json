@@ -120,6 +120,13 @@
       "skillPath": "skills/misc/migrate-to-shoehorn/SKILL.md",
       "computedHash": "a63549df6d5b5c6595029f8c504ccf31a12f01312f03db70da4b45cb10ba5ca8"
     },
+    "og-image": {
+      "source": "stevysmith/og-image-skill",
+      "commit": "7314a1e754cd6754674d54c310b5b171bd4d816d",
+      "sourceType": "github",
+      "skillPath": "plugins/og-image/skills/og-image/SKILL.md",
+      "computedHash": "3dcaa0c8f5394a33d46dbc63e4cec85eacb783b8724b1cd9dde77813009b7d05"
+    },
     "perfect-docs": {
       "source": "mattpocock/skills",
       "commit": "adadb05629fd2a12717e1db6b4aa698116b6c3c9",
