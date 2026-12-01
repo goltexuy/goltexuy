@@ -1,6 +1,13 @@
 import type { Metadata } from 'next';
 import React, { Suspense } from 'react';
-import { Barlow_Condensed, Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
+import {
+  Barlow_Condensed,
+  Plus_Jakarta_Sans,
+  JetBrains_Mono,
+  Bebas_Neue,
+  Space_Grotesk,
+  Permanent_Marker,
+} from 'next/font/google';
 import './globals.css';
 import { StoreProvider } from '@/context/StoreContext';
 import { Header } from '@/components/Header';
@@ -23,6 +30,24 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
   variable: '--font-jetbrains-mono',
+});
+
+const bebasNeue = Bebas_Neue({
+  subsets: ['latin'],
+  weight: ['400'],
+  variable: '--font-bebas-neue',
+});
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ['latin'],
+  weight: ['500', '600', '700'],
+  variable: '--font-space-grotesk',
+});
+
+const permanentMarker = Permanent_Marker({
+  subsets: ['latin'],
+  weight: ['400'],
+  variable: '--font-permanent-marker',
 });
 
 export const metadata: Metadata = {
@@ -51,7 +76,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="es"
-      className={`dark ${barlowCondensed.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
+      className={`dark ${barlowCondensed.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable} ${bebasNeue.variable} ${spaceGrotesk.variable} ${permanentMarker.variable}`}
     >
       <head>
         <script
@@ -60,14 +85,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body
-        className="bg-background font-sans text-on-surface antialiased min-h-screen flex flex-col"
+        className="bg-background font-sans text-on-surface antialiased min-h-screen flex flex-col selection:bg-primary-container selection:text-on-primary"
         suppressHydrationWarning
       >
         <StoreProvider>
-          <Suspense fallback={<div className="h-32 bg-pitch-deep" />}>
+          <Suspense fallback={<div className="h-[68px] bg-background border-b border-border-subtle" />}>
             <Header />
           </Suspense>
-          <main className="w-full pt-[108px] sm:pt-[144px] bg-background flex-1">{children}</main>
+          <main className="w-full pt-[68px] bg-background flex-1">{children}</main>
           <Footer />
           <StoreOverlays />
         </StoreProvider>

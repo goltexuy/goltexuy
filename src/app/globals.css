@@ -48,6 +48,9 @@
   --color-celeste-glow: rgba(56, 182, 255, 0.2);
 
   --font-display: var(--font-barlow-condensed), "Barlow Condensed", sans-serif;
+  --font-condensed: var(--font-bebas-neue), "Bebas Neue", sans-serif;
+  --font-space: var(--font-space-grotesk), "Space Grotesk", sans-serif;
+  --font-brush: var(--font-permanent-marker), "Permanent Marker", cursive;
   --font-sans: var(--font-plus-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
 }
@@ -74,6 +77,85 @@
   font-family: var(--font-display);
   overflow-wrap: break-word;
   min-width: 0;
+}
+
+.font-condensed {
+  font-family: var(--font-condensed);
+  letter-spacing: 0.04em;
+  line-height: 0.88;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.font-space {
+  font-family: var(--font-space);
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.font-brush {
+  font-family: var(--font-brush);
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes badge-shimmer {
+  0%,
+  100% {
+    border-color: rgba(56, 182, 255, 0.35);
+    box-shadow: 0 0 15px rgba(56, 182, 255, 0.2);
+  }
+  50% {
+    border-color: rgba(56, 182, 255, 0.8);
+    box-shadow: 0 0 25px rgba(56, 182, 255, 0.45);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3.5s ease-in-out infinite;
+}
+
+.animate-badge-pulse {
+  animation: badge-shimmer 2.8s ease-in-out infinite;
+}
+
+.btn-shop-glow {
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s ease;
+}
+.btn-shop-glow:hover {
+  box-shadow: 0 0 25px rgba(56, 182, 255, 0.6);
+  transform: scale(1.03) translateY(-2px);
+}
+.btn-shop-glow:active {
+  transform: scale(0.96);
+}
+
+.btn-explore-glow {
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.btn-explore-glow:hover {
+  box-shadow: 0 0 20px rgba(56, 182, 255, 0.25), inset 0 0 15px rgba(56, 182, 255, 0.08);
+  background-color: var(--color-pitch-card-hover);
+  border-color: var(--color-primary-container);
+  color: var(--color-primary);
+  transform: scale(1.02) translateY(-2px);
+}
+.btn-explore-glow:active {
+  transform: scale(0.96);
+}
+
+.hero-perspective-stage {
+  perspective: 1200px;
 }
 
 @media (prefers-reduced-motion: reduce) {
