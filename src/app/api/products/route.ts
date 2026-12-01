@@ -6,8 +6,10 @@ export async function GET() {
     const products = await getActiveProducts();
     return NextResponse.json({ products });
   } catch (err) {
-    const message =
-      err instanceof Error ? err.message : "No se pudieron cargar los productos.";
-    return NextResponse.json({ error: message }, { status: 500 });
+    console.error("[api/products] Error cargando productos:", err);
+    return NextResponse.json(
+      { error: "Error interno del servidor." },
+      { status: 500 },
+    );
   }
 }

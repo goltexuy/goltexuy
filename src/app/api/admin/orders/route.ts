@@ -23,7 +23,10 @@ export async function GET(request: Request) {
     if (err instanceof OrderError) {
       return NextResponse.json({ error: err.message }, { status: err.statusCode });
     }
-    const message = err instanceof Error ? err.message : "Error al listar órdenes.";
-    return NextResponse.json({ error: message }, { status: 500 });
+    console.error("[api/admin/orders] Error listando órdenes:", err);
+    return NextResponse.json(
+      { error: "Error interno del servidor." },
+      { status: 500 },
+    );
   }
 }

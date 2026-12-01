@@ -60,6 +60,7 @@ export function ProductCard({
     recordRecentlyViewed(product.id);
     addToCart({
       productId: product.id,
+      product,
       size: selectedSize,
       unitBasePrice: product.priceUYU,
       customization: buildQuickAddCustomization(product),

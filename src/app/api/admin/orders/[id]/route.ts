@@ -9,11 +9,17 @@ export async function PATCH(
   request: Request,
   context: { params: Promise<{ id: string }> },
 ) {
+  let body: { status?: string } | null = null;
+  try {
+    body = (await request.json()) as { status?: string };
+  } catch {
+    return NextResponse.json({ error: "Cuerpo JSON inválido." }, { status: 400 });
+  }
+
   try {
     const { id } = await context.params;
-    const body = (await request.json()) as { status?: string };
 
-    if (!body.status || !VALID_STATUSES.has(body.status)) {
+    if (!body?.status || !VALID_STATUSES.has(body.status)) {
       return NextResponse.json({ error: "Estado de destino inválido." }, { status: 400 });
     }
 
@@ -39,7 +45,10 @@ export async function PATCH(
     if (err instanceof OrderError) {
       return NextResponse.json({ error: err.message }, { status: err.statusCode });
     }
-    const message = err instanceof Error ? err.message : "Error al actualizar la orden.";
-    return NextResponse.json({ error: message }, { status: 500 });
+    console.error("[api/admin/orders/[id]] Error actualizando orden:", err);
+    return NextResponse.json(
+      { error: "Error interno del servidor." },
+      { status: 500 },
+    );
   }
 }

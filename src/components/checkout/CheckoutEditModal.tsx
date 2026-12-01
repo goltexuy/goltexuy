@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Sparkles, X } from 'lucide-react';
 import { formatUYUShort } from '@/lib/catalog';
@@ -33,10 +33,22 @@ export function CheckoutEditModal({
   onClose,
   onSave,
 }: CheckoutEditModalProps) {
+  useEffect(() => {
+    if (!editingItem) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [editingItem, onClose]);
+
   return (
     <AnimatePresence>
       {editingItem && (
         <motion.div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="edit-custom-modal-title"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -54,7 +66,10 @@ export function CheckoutEditModal({
             <div className="flex items-center justify-between border-b border-border-subtle pb-3">
               <div className="flex items-center gap-2">
                 <Sparkles className="w-5 h-5 text-primary-container" />
-                <h3 className="font-display text-[22px] uppercase text-text-primary font-bold">
+                <h3
+                  id="edit-custom-modal-title"
+                  className="font-display text-[22px] uppercase text-text-primary font-bold"
+                >
                   Editar Estampado Oficial
                 </h3>
               </div>
@@ -84,10 +99,14 @@ export function CheckoutEditModal({
               {editDorsalEnabled && (
                 <div className="grid grid-cols-3 gap-3">
                   <div className="col-span-2">
-                    <label className="block text-[11px] font-bold uppercase text-text-secondary mb-1">
+                    <label
+                      htmlFor="edit-player-name"
+                      className="block text-[11px] font-bold uppercase text-text-secondary mb-1"
+                    >
                       Nombre en Espalda
                     </label>
                     <input
+                      id="edit-player-name"
                       type="text"
                       maxLength={14}
                       value={editPlayerName}
@@ -97,10 +116,14 @@ export function CheckoutEditModal({
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] font-bold uppercase text-text-secondary mb-1">
+                    <label
+                      htmlFor="edit-player-number"
+                      className="block text-[11px] font-bold uppercase text-text-secondary mb-1"
+                    >
                       Número
                     </label>
                     <input
+                      id="edit-player-number"
                       type="text"
                       maxLength={2}
                       value={editPlayerNumber}

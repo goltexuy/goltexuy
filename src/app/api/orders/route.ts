@@ -4,8 +4,18 @@ import { createOrderInquiry, OrderError, type CreateOrderInput } from "@/lib/ord
 import { sendZernioServerEvent } from "@/lib/zernio-server";
 
 export async function POST(request: Request) {
+  let body: Partial<CreateOrderInput> | null = null;
   try {
-    const body = (await request.json()) as Partial<CreateOrderInput>;
+    body = (await request.json()) as Partial<CreateOrderInput>;
+  } catch {
+    return NextResponse.json({ error: "Cuerpo JSON inválido." }, { status: 400 });
+  }
+
+  if (!body || typeof body !== "object") {
+    return NextResponse.json({ error: "Cuerpo JSON inválido." }, { status: 400 });
+  }
+
+  try {
     const cookieStore = await cookies();
     const zidCookie = cookieStore.get("_zid")?.value ?? null;
 
@@ -45,7 +55,10 @@ export async function POST(request: Request) {
     if (err instanceof OrderError) {
       return NextResponse.json({ error: err.message }, { status: err.statusCode });
     }
-    const message = err instanceof Error ? err.message : "Error al registrar la orden.";
-    return NextResponse.json({ error: message }, { status: 500 });
+    console.error("[api/orders] Error registrando orden:", err);
+    return NextResponse.json(
+      { error: "Error interno del servidor." },
+      { status: 500 },
+    );
   }
 }

@@ -103,6 +103,42 @@ function generateOrderCode(): string {
   return `GLTX-${year}-${suffix}`;
 }
 
+function validateOrderItems(rawItems: OrderItemInput[]): OrderItemInput[] {
+  return rawItems.map((item, idx) => {
+    if (!item || typeof item !== "object") {
+      throw new OrderError(`El producto #${idx + 1} de la orden es inválido.`, 400);
+    }
+    const name = typeof item.name === "string" ? item.name.trim() : "";
+    const size = typeof item.size === "string" ? item.size.trim() : "";
+    const productId =
+      typeof item.productId === "string" ? item.productId.trim() : "";
+    const quantity = Number(item.quantity);
+    const unitPriceUyu = Number(item.unitPriceUyu);
+
+    if (!name || !size || !productId) {
+      throw new OrderError(
+        `El producto #${idx + 1} debe incluir id, nombre y talle.`,
+        400,
+      );
+    }
+    if (!Number.isInteger(quantity) || quantity < 1 || quantity > 99) {
+      throw new OrderError(`Cantidad inválida en el producto "${name}".`, 400);
+    }
+    if (!Number.isFinite(unitPriceUyu) || unitPriceUyu < 0) {
+      throw new OrderError(`Precio inválido en el producto "${name}".`, 400);
+    }
+
+    return {
+      productId: productId.slice(0, 100),
+      name: name.slice(0, 200),
+      size: size.slice(0, 20),
+      quantity,
+      unitPriceUyu: Math.round(unitPriceUyu),
+      ...(item.customization ? { customization: item.customization } : {}),
+    };
+  });
+}
+
 export async function createOrderInquiry(input: CreateOrderInput): Promise<OrderDTO> {
   if (!Array.isArray(input.items) || input.items.length === 0) {
     throw new OrderError("La orden debe incluir al menos un producto.", 400);
@@ -111,30 +147,42 @@ export async function createOrderInquiry(input: CreateOrderInput): Promise<Order
     throw new OrderError("El total en UYU no es válido.", 400);
   }
 
-  const orderCode = input.orderCode?.trim() || generateOrderCode();
+  const sanitizedItems = validateOrderItems(input.items);
+  const orderCode = (input.orderCode?.trim() || generateOrderCode()).slice(0, 40);
 
-  const created = await prisma.order.create({
-    data: {
-      orderCode,
-      status: "INQUIRY",
-      buyerName: (input.buyerName ?? "").trim().slice(0, 160),
-      buyerEmail: (input.buyerEmail ?? "").trim().slice(0, 200),
-      buyerPhone: (input.buyerPhone ?? "").trim().slice(0, 60),
-      department: (input.department ?? "").trim().slice(0, 80),
-      locality: (input.locality ?? "").trim().slice(0, 120),
-      address: (input.address ?? "").trim(),
-      docCi: (input.docCi ?? "").trim().slice(0, 40),
-      shippingMethod: (input.shippingMethod ?? "").trim().slice(0, 60),
-      paymentMethod: (input.paymentMethod ?? "").trim().slice(0, 60),
-      notes: (input.notes ?? "").trim(),
-      totalUyu: Math.round(input.totalUyu),
-      items: input.items as unknown as Prisma.InputJsonValue,
-      zernioVisitorId: input.zernioVisitorId?.trim() || null,
-      zernioEventId: input.zernioEventId?.trim() || null,
-    },
-  });
+  try {
+    const created = await prisma.order.create({
+      data: {
+        orderCode,
+        status: "INQUIRY",
+        buyerName: (input.buyerName ?? "").trim().slice(0, 160),
+        buyerEmail: (input.buyerEmail ?? "").trim().slice(0, 200),
+        buyerPhone: (input.buyerPhone ?? "").trim().slice(0, 60),
+        department: (input.department ?? "").trim().slice(0, 80),
+        locality: (input.locality ?? "").trim().slice(0, 120),
+        address: (input.address ?? "").trim(),
+        docCi: (input.docCi ?? "").trim().slice(0, 40),
+        shippingMethod: (input.shippingMethod ?? "").trim().slice(0, 60),
+        paymentMethod: (input.paymentMethod ?? "").trim().slice(0, 60),
+        notes: (input.notes ?? "").trim(),
+        totalUyu: Math.round(input.totalUyu),
+        items: sanitizedItems as unknown as Prisma.InputJsonValue,
+        zernioVisitorId: input.zernioVisitorId?.trim().slice(0, 120) || null,
+        zernioEventId: input.zernioEventId?.trim().slice(0, 120) || null,
+      },
+    });
 
-  return toOrderDTO(created);
+    return toOrderDTO(created);
+  } catch (err) {
+    const code =
+      typeof err === "object" && err !== null && "code" in err
+        ? (err as { code?: unknown }).code
+        : undefined;
+    if (code === "P2002") {
+      throw new OrderError("Ya existe una orden registrada con ese código.", 409);
+    }
+    throw err;
+  }
 }
 
 export async function listOrders(status?: OrderStatus): Promise<OrderDTO[]> {
@@ -162,15 +210,26 @@ export async function transitionOrderStatus(
   }
 
   const now = new Date();
-  const updated = await prisma.order.update({
-    where: { id },
-    data: {
-      status: nextStatus,
-      ...(nextStatus === "PENDING_PAYMENT" ? { pendingPaymentAt: now } : {}),
-      ...(nextStatus === "CONFIRMED" ? { confirmedAt: now } : {}),
-      ...(nextStatus === "NOT_COMPLETED" ? { notCompletedAt: now } : {}),
-    },
-  });
+  try {
+    const updated = await prisma.order.update({
+      where: { id, status: existing.status },
+      data: {
+        status: nextStatus,
+        ...(nextStatus === "PENDING_PAYMENT" ? { pendingPaymentAt: now } : {}),
+        ...(nextStatus === "CONFIRMED" ? { confirmedAt: now } : {}),
+        ...(nextStatus === "NOT_COMPLETED" ? { notCompletedAt: now } : {}),
+      },
+    });
 
-  return toOrderDTO(updated);
+    return toOrderDTO(updated);
+  } catch (err) {
+    const code =
+      typeof err === "object" && err !== null && "code" in err
+        ? (err as { code?: unknown }).code
+        : undefined;
+    if (code === "P2025") {
+      throw new OrderError("La orden cambió de estado concurrentemente.", 409);
+    }
+    throw err;
+  }
 }
