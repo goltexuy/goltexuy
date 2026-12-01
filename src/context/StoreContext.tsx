@@ -81,7 +81,11 @@ export function StoreProvider({
   children: React.ReactNode;
   initialProducts?: Product[];
 }) {
-  const products = initialProducts;
+  const [fetchedProducts, setFetchedProducts] = useState<Product[] | null>(null);
+  const products = useMemo(
+    () => (initialProducts.length > 0 ? initialProducts : (fetchedProducts ?? [])),
+    [initialProducts, fetchedProducts]
+  );
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [savedItems, setSavedItems] = useState<CartItem[]>([]);
   const [favorites, setFavorites] = useState<string[]>([]);
@@ -95,6 +99,24 @@ export function StoreProvider({
   const [locality, setLocality] = useState('Pocitos, Parque Batlle, Buceo');
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [hydrated, setHydrated] = useState(false);
+
+  useEffect(() => {
+    if (initialProducts.length > 0) return;
+    let cancelled = false;
+    fetch('/api/products')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { products?: Product[] } | null) => {
+        if (!cancelled && Array.isArray(data?.products)) {
+          setFetchedProducts(data.products);
+        }
+      })
+      .catch(() => {
+        // Silencioso: el catálogo por ruta sigue funcionando si falla la precarga global.
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [initialProducts.length]);
 
   useEffect(() => {
     let cancelled = false;

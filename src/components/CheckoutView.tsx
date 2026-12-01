@@ -54,6 +54,11 @@ import {
 } from '@/context/StoreContext';
 import { JerseyImage } from './JerseyImage';
 import { identifyZernioUser, trackZernioEvent } from '@/lib/zernio-client';
+import {
+  CheckoutSuccessView,
+  type ConfirmedOrderSnapshot,
+} from '@/components/checkout/CheckoutSuccessView';
+import { CheckoutEditModal } from '@/components/checkout/CheckoutEditModal';
 
 type CheckoutStep = 1 | 2 | 3 | 4;
 
@@ -102,28 +107,18 @@ export function CheckoutView() {
   const [editCopaPatch, setEditCopaPatch] = useState(false);
 
   // Step 2: Shipping & Contact form state
-  const [fullName, setFullName] = useState('Martín Silveira');
-  const [email, setEmail] = useState('martin.silveira@correo.uy');
-  const [phone, setPhone] = useState('099 452 810');
-  const [address, setAddress] = useState('Av. Brasil 2740, Apto 402');
-  const [docCi, setDocCi] = useState('4.582.910-3');
+  const [fullName, setFullName] = useState('');
+  const [email, setEmail] = useState('');
+  const [phone, setPhone] = useState('');
+  const [address, setAddress] = useState('');
+  const [docCi, setDocCi] = useState('');
   const [orderNotes, setOrderNotes] = useState('');
 
   // Step 3: Payment coordination state
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethodId>('transferencia');
 
   // Step 4: Confirmed order snapshot
-  const [confirmedOrder, setConfirmedOrder] = useState<{
-    orderCode: string;
-    total: number;
-    itemsCount: number;
-    paymentLabel: string;
-    deptName: string;
-    methodLabel: string;
-    buyerName: string;
-    buyerEmail: string;
-    whatsappUrl: string;
-  } | null>(null);
+  const [confirmedOrder, setConfirmedOrder] = useState<ConfirmedOrderSnapshot | null>(null);
 
   // Stock countdown timer
   useEffect(() => {
@@ -373,83 +368,7 @@ export function CheckoutView() {
       {/* Main Checkout Grid Section */}
       <section className="w-full py-10 px-5">
         {step === 4 && confirmedOrder ? (
-          /* STEP 4: ORDER CONFIRMATION */
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="max-w-[780px] mx-auto bg-pitch-card border border-primary-container/30 rounded-xl p-6 sm:p-10 shadow-2xl space-y-6"
-          >
-            <div className="flex flex-col items-center text-center space-y-3">
-              <div className="w-16 h-16 rounded-full bg-primary-container/20 text-primary-container flex items-center justify-center">
-                <CheckCircle2 className="w-9 h-9" />
-              </div>
-              <span className="px-3 py-1 rounded bg-gold-edition/15 text-gold-edition text-[11px] font-bold uppercase tracking-wider">
-                Orden Verificada • Goltex.uy
-              </span>
-              <h2 className="font-display text-[36px] uppercase text-text-primary leading-none font-bold">
-                ¡Solicitud lista, {confirmedOrder.buyerName.split(' ')[0]}!
-              </h2>
-              <p className="text-[14px] text-text-secondary max-w-md text-pretty">
-                Ahora confirmamos stock, talle y promociones vigentes por WhatsApp; recién después coordinamos el pago y compartimos el número de seguimiento apenas salga tu paquete.
-              </p>
-            </div>
-
-            <div className="bg-surface-container-low rounded-xl p-5 grid grid-cols-1 sm:grid-cols-2 gap-4 text-[13px]">
-              <div>
-                <span className="text-[11px] uppercase text-text-muted font-bold block">
-                  Número de Pedido
-                </span>
-                <span className="font-mono text-[16px] text-primary-container font-bold">
-                  #{confirmedOrder.orderCode}
-                </span>
-              </div>
-              <div>
-                <span className="text-[11px] uppercase text-text-muted font-bold block">
-                  Total Abonado
-                </span>
-                <span className="font-display text-[22px] text-text-primary font-bold tabular-nums">
-                  {formatUYUShort(confirmedOrder.total)} UYU
-                </span>
-              </div>
-              <div>
-                <span className="text-[11px] uppercase text-text-muted font-bold block">
-                  Método de Pago
-                </span>
-                <span className="text-text-primary font-medium">{confirmedOrder.paymentLabel}</span>
-              </div>
-              <div>
-                <span className="text-[11px] uppercase text-text-muted font-bold block">
-                  Despacho a {confirmedOrder.deptName}
-                </span>
-                <span className="text-text-primary font-medium">{confirmedOrder.methodLabel}</span>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-              <a
-                href={confirmedOrder.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="min-h-12 px-6 py-3 rounded-xl bg-primary-container hover:bg-surface-tint text-pitch-deep font-display text-[20px] uppercase font-bold tracking-wider transition-colors flex items-center gap-2 shadow-lg"
-              >
-                <MessageCircle className="w-5 h-5" aria-hidden="true" />
-                Confirmar Stock y Pagar por WhatsApp
-              </a>
-              <Link
-                href="/catalogo"
-                className="min-h-12 px-6 py-3 rounded-xl bg-surface-container hover:bg-surface-container-high text-text-primary font-display text-[20px] uppercase font-bold tracking-wider transition-colors flex items-center gap-2"
-              >
-                <ShoppingBag className="w-5 h-5" aria-hidden="true" />
-                Seguir Explorando
-              </Link>
-              <Link
-                href="/"
-                className="min-h-12 px-6 py-3 rounded-xl bg-transparent border border-border-subtle hover:bg-surface-container text-text-primary font-display text-[20px] uppercase font-bold tracking-wider transition-colors"
-              >
-                Volver al Inicio
-              </Link>
-            </div>
-          </motion.div>
+          <CheckoutSuccessView confirmedOrder={confirmedOrder} />
         ) : (
           <div className="max-w-[1360px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* LEFT COLUMN: 65% Cart / Shipping / Payment (8 Cols) */}
@@ -1414,115 +1333,19 @@ export function CheckoutView() {
       </section>
 
       {/* Edit Customization Modal */}
-      <AnimatePresence>
-        {editingItem && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-pitch-deep/80 backdrop-blur-sm flex items-center justify-center p-4"
-            onClick={() => setEditingItem(null)}
-          >
-            <motion.form
-              initial={{ scale: 0.96, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.96, opacity: 0 }}
-              onClick={(e) => e.stopPropagation()}
-              onSubmit={handleSaveCustomEditor}
-              className="w-full max-w-md bg-pitch-card border border-border-subtle rounded-xl p-6 shadow-2xl space-y-5"
-            >
-              <div className="flex items-center justify-between border-b border-border-subtle pb-3">
-                <div className="flex items-center gap-2">
-                  <Sparkles className="w-5 h-5 text-primary-container" />
-                  <h3 className="font-display text-[22px] uppercase text-text-primary font-bold">
-                    Editar Estampado Oficial
-                  </h3>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setEditingItem(null)}
-                  className="p-1 rounded-full hover:bg-surface-container text-text-secondary"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
-
-              <div className="space-y-4">
-                <label className="flex items-center justify-between p-3 rounded-lg bg-surface-container-low cursor-pointer">
-                  <span className="text-[13px] font-semibold text-text-primary">
-                    Incluir Nombre y Dorsal (+{formatUYUShort(DORSAL_PRICE)} UYU)
-                  </span>
-                  <input
-                    type="checkbox"
-                    checked={editDorsalEnabled}
-                    onChange={(e) => setEditDorsalEnabled(e.target.checked)}
-                    className="accent-[#38b6ff] w-4 h-4"
-                  />
-                </label>
-
-                {editDorsalEnabled && (
-                  <div className="grid grid-cols-3 gap-3">
-                    <div className="col-span-2">
-                      <label className="block text-[11px] font-bold uppercase text-text-secondary mb-1">
-                        Nombre en Espalda
-                      </label>
-                      <input
-                        type="text"
-                        maxLength={14}
-                        value={editPlayerName}
-                        onChange={(e) => setEditPlayerName(e.target.value.toUpperCase())}
-                        placeholder="VALVERDE"
-                        className="w-full bg-surface-container-low text-text-primary font-display text-[20px] uppercase px-3 py-2 rounded border border-border-subtle focus:outline-none focus:ring-1 focus:ring-primary-container"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-[11px] font-bold uppercase text-text-secondary mb-1">
-                        Número
-                      </label>
-                      <input
-                        type="text"
-                        maxLength={2}
-                        value={editPlayerNumber}
-                        onChange={(e) => setEditPlayerNumber(e.target.value.replace(/\D/g, ''))}
-                        placeholder="15"
-                        className="w-full bg-surface-container-low text-text-primary font-display text-[20px] text-center px-3 py-2 rounded border border-border-subtle focus:outline-none focus:ring-1 focus:ring-primary-container"
-                      />
-                    </div>
-                  </div>
-                )}
-
-                <label className="flex items-center justify-between p-3 rounded-lg bg-surface-container-low cursor-pointer">
-                  <span className="text-[13px] font-semibold text-text-primary">
-                    Parche Oficial CONMEBOL (+{formatUYUShort(PATCH_PRICE)} UYU)
-                  </span>
-                  <input
-                    type="checkbox"
-                    checked={editCopaPatch}
-                    onChange={(e) => setEditCopaPatch(e.target.checked)}
-                    className="accent-[#38b6ff] w-4 h-4"
-                  />
-                </label>
-              </div>
-
-              <div className="flex justify-end gap-2 pt-2">
-                <button
-                  type="button"
-                  onClick={() => setEditingItem(null)}
-                  className="px-4 py-2 rounded bg-surface-container text-text-secondary hover:text-text-primary text-[12px] font-bold uppercase"
-                >
-                  Cancelar
-                </button>
-                <button
-                  type="submit"
-                  className="px-5 py-2 rounded bg-primary-container hover:bg-surface-tint text-pitch-deep font-display text-[18px] uppercase font-bold"
-                >
-                  Guardar Estampado
-                </button>
-              </div>
-            </motion.form>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <CheckoutEditModal
+        editingItem={editingItem}
+        editDorsalEnabled={editDorsalEnabled}
+        setEditDorsalEnabled={setEditDorsalEnabled}
+        editPlayerName={editPlayerName}
+        setEditPlayerName={setEditPlayerName}
+        editPlayerNumber={editPlayerNumber}
+        setEditPlayerNumber={setEditPlayerNumber}
+        editCopaPatch={editCopaPatch}
+        setEditCopaPatch={setEditCopaPatch}
+        onClose={() => setEditingItem(null)}
+        onSave={handleSaveCustomEditor}
+      />
     </div>
   );
 }

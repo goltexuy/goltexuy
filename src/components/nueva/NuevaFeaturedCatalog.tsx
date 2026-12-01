@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { motion } from 'motion/react';
 import { ArrowRight, Search, X } from 'lucide-react';
 import { Product } from '@/lib/catalog';
-import { NuevaProductCard } from './NuevaProductCard';
+import { ProductCard } from '@/components/ProductCard';
 
 export type HomeFilterTab =
   | 'todos'
@@ -144,7 +144,7 @@ export function NuevaFeaturedCatalog({
         {visibleProducts.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {visibleProducts.map((product) => (
-              <NuevaProductCard key={product.id} product={product} />
+              <ProductCard key={product.id} product={product} variant="home" />
             ))}
           </div>
         ) : (

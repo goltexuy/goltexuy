@@ -6,7 +6,7 @@ import { ArrowRight, History, Star, Trash2 } from 'lucide-react';
 import { HOME_REVIEWS, Product } from '@/lib/catalog';
 import { useStore } from '@/context/StoreContext';
 import { GoltexLogo } from '@/components/GoltexLogo';
-import { NuevaProductCard } from './NuevaProductCard';
+import { ProductCard } from '@/components/ProductCard';
 import { JerseyImage } from '@/components/JerseyImage';
 
 interface NuevaSocialProofProps {
@@ -49,7 +49,7 @@ export function NuevaSocialProof({
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {retroShowcase.map((relic) => (
-                <NuevaProductCard key={relic.id} product={relic} />
+                <ProductCard key={relic.id} product={relic} variant="home" />
               ))}
             </div>
           </div>
@@ -87,7 +87,7 @@ export function NuevaSocialProof({
           {recentlyViewedProducts.length > 0 ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {recentlyViewedProducts.map((product) => (
-                <NuevaProductCard key={product.id} product={product} />
+                <ProductCard key={product.id} product={product} variant="home" />
               ))}
             </div>
           ) : (

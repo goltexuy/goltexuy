@@ -2,7 +2,9 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { motion, useReducedMotion } from 'motion/react';
 import { Heart, ShoppingBag, Eye, Star, CreditCard, Check } from 'lucide-react';
+import { MOTION_DURATION, MOTION_EASE } from '@/lib/motion';
 import {
   Product,
   JerseySize,
@@ -28,6 +30,7 @@ export function ProductCard({
   variant = 'home',
   viewMode = 'grid',
 }: ProductCardProps) {
+  const shouldReduceMotion = useReducedMotion();
   const { favorites, toggleFavorite, addToCart, recordRecentlyViewed } = useStore();
   const [sizeSelection, setSizeSelection] = useState<{
     productId: string;
@@ -364,7 +367,11 @@ export function ProductCard({
 
   // Default Home Showcase Card
   return (
-    <article className="group flex flex-col bg-pitch-card border border-border-subtle/50 rounded-2xl overflow-hidden shadow-lg transition-colors duration-200 hover:border-primary-container/40 hover:bg-pitch-card-hover">
+    <motion.article
+      whileHover={shouldReduceMotion ? undefined : { y: -4 }}
+      transition={{ duration: MOTION_DURATION.base, ease: MOTION_EASE }}
+      className="group flex flex-col bg-pitch-card border border-border-subtle/50 rounded-2xl overflow-hidden shadow-lg transition-colors duration-200 hover:border-primary-container/40 hover:bg-pitch-card-hover"
+    >
       <div className="relative w-full aspect-[4/5] bg-surface-container-low overflow-hidden flex items-center justify-center p-4">
         {product.badge && (
           <span
@@ -406,13 +413,20 @@ export function ProductCard({
 
       <div className="p-4 flex flex-col flex-1 justify-between gap-3">
         <div>
-          <p
-            className={`text-[12px] font-medium mb-1 ${
-              product.badge?.variant === 'gold' ? 'text-gold-edition' : 'text-text-secondary'
-            }`}
-          >
-            {product.club}
-          </p>
+          <div className="flex items-center justify-between gap-2 mb-1">
+            <p
+              className={`text-[12px] font-medium truncate ${
+                product.badge?.variant === 'gold' ? 'text-gold-edition' : 'text-text-secondary'
+              }`}
+            >
+              {product.club}
+            </p>
+            {product.edition && (
+              <span className="text-[11px] font-medium text-text-secondary shrink-0">
+                {product.edition}
+              </span>
+            )}
+          </div>
           <Link href={`/producto/${product.slug}`} onClick={() => recordRecentlyViewed(product.id)}>
             <h3 className="font-display text-[21px] leading-snug text-text-primary group-hover:text-primary-container transition-colors line-clamp-2 font-semibold text-balance">
               {product.shortName}
@@ -481,6 +495,6 @@ export function ProductCard({
           </button>
         </div>
       </div>
-    </article>
+    </motion.article>
   );
 }
