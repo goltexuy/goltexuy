@@ -16,23 +16,28 @@ import {
   ExternalLink,
   Wand2,
   Sparkles,
+  FolderOpen,
 } from 'lucide-react';
 import type {
   AdminProductDTO,
   AdminProductImageInput,
 } from '@/lib/admin-products';
+import type { NuevasImageAsset } from '@/lib/admin-nuevas';
 import { slugifyText as slugify } from '@/lib/text-utils';
+import { NuevasImagePicker } from '@/components/admin/NuevasImagePicker';
 
 const ALL_SIZES = ['S', 'M', 'L', 'XL', 'XXL', '3XL', 'Kids'] as const;
 
 interface AdminProductFormProps {
   mode: 'create' | 'edit';
   initialProduct?: AdminProductDTO;
+  availableNuevasImages?: NuevasImageAsset[];
 }
 
 export function AdminProductForm({
   mode,
   initialProduct,
+  availableNuevasImages = [],
 }: AdminProductFormProps) {
   const router = useRouter();
 
@@ -95,6 +100,7 @@ export function AdminProductForm({
   );
 
   const [imageLink, setImageLink] = useState(initialProduct?.image_link ?? '');
+  const [showNuevasPicker, setShowNuevasPicker] = useState(false);
   const [images, setImages] = useState<AdminProductImageInput[]>(
     initialProduct?.images.map((img) => ({
       id: img.id,
@@ -217,6 +223,22 @@ export function AdminProductForm({
     }
     setNewImageUrl('');
     setNewImageFileName('');
+  };
+
+  const handleAddNuevasImage = (asset: NuevasImageAsset) => {
+    setImages((prev) => {
+      if (prev.some((img) => img.url === asset.url)) return prev;
+      const next: AdminProductImageInput = {
+        url: asset.url,
+        fileName: asset.fileName,
+        position: prev.length,
+        isCover: prev.length === 0,
+      };
+      return [...prev, next];
+    });
+    if (!imageLink.trim()) {
+      setImageLink(asset.url);
+    }
   };
 
   const handleSetCover = (idx: number) => {
@@ -892,20 +914,47 @@ export function AdminProductForm({
           <h2 className="font-display text-xl font-bold uppercase text-text-primary">
             4. Imágenes (`ProductImage` e `image_link`)
           </h2>
-          {mode === 'edit' && (
-            <label className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-primary-container text-[12px] font-bold cursor-pointer">
-              <Upload className="w-4 h-4" />
-              {uploading ? 'Subiendo...' : 'Subir archivo a PostgreSQL'}
-              <input
-                type="file"
-                accept="image/*"
-                disabled={uploading}
-                onChange={handleFileUpload}
-                className="hidden"
-              />
-            </label>
-          )}
+          <div className="flex flex-wrap items-center gap-2">
+            {availableNuevasImages.length > 0 && (
+              <button
+                type="button"
+                onClick={() => setShowNuevasPicker((v) => !v)}
+                className={`min-h-10 inline-flex items-center gap-2 px-4 py-2 rounded-lg text-[12px] font-bold transition-colors ${
+                  showNuevasPicker
+                    ? 'bg-primary-container text-pitch-deep'
+                    : 'bg-surface-container hover:bg-surface-container-high text-primary-container border border-primary-container/35'
+                }`}
+              >
+                <FolderOpen className="w-4 h-4" />
+                {showNuevasPicker
+                  ? 'Ocultar galería public/nuevas'
+                  : `Elegir de public/nuevas (${availableNuevasImages.length})`}
+              </button>
+            )}
+            {mode === 'edit' && (
+              <label className="min-h-10 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-primary-container text-[12px] font-bold cursor-pointer">
+                <Upload className="w-4 h-4" />
+                {uploading ? 'Subiendo...' : 'Subir archivo a PostgreSQL'}
+                <input
+                  type="file"
+                  accept="image/*"
+                  disabled={uploading}
+                  onChange={handleFileUpload}
+                  className="hidden"
+                />
+              </label>
+            )}
+          </div>
         </div>
+
+        {showNuevasPicker && availableNuevasImages.length > 0 && (
+          <NuevasImagePicker
+            assets={availableNuevasImages}
+            selectedUrls={images.map((img) => img.url)}
+            onAddImage={handleAddNuevasImage}
+            onClose={() => setShowNuevasPicker(false)}
+          />
+        )}
 
         <div>
           <label className="block text-[12px] font-semibold text-text-secondary mb-1">
