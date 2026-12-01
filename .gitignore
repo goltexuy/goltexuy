@@ -62,3 +62,5 @@ yarn-error.log*
 /.agents
 /.claude
 /docs/media-catalog/images
+/docs/media-catalog/videos
+/docs/media-catalog
