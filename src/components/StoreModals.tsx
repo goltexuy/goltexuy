@@ -110,7 +110,7 @@ export function StoreModals() {
                         />
                       </Link>
                       <div className="flex-1 min-w-0">
-                        <p className="text-[11px] uppercase text-text-secondary font-semibold truncate">
+                        <p className="text-[11px] text-text-secondary font-semibold truncate">
                           {p.leagueLabel}
                         </p>
                         <Link
@@ -131,7 +131,7 @@ export function StoreModals() {
                             addToCart({ productId: p.id, size: p.defaultSize, openDrawer: true });
                             setIsFavoritesOpen(false);
                           }}
-                          className="px-3 py-2 rounded bg-primary-container text-pitch-deep text-[11px] font-bold uppercase flex items-center gap-1 hover:bg-surface-tint transition-colors"
+                          className="px-3 py-2 rounded bg-primary-container text-pitch-deep text-xs font-semibold flex items-center gap-1 hover:bg-surface-tint transition-colors"
                         >
                           <ShoppingBag className="w-3.5 h-3.5" />
                           <span>Agregar</span>
@@ -205,7 +205,7 @@ export function StoreModals() {
 
               <div className="space-y-3 text-[13px]">
                 <div>
-                  <label className="text-[11px] font-bold uppercase text-text-secondary block mb-1">
+                  <label className="text-xs font-semibold text-text-secondary block mb-1">
                     Nombre completo
                   </label>
                   <input
@@ -216,7 +216,7 @@ export function StoreModals() {
                   />
                 </div>
                 <div>
-                  <label className="text-[11px] font-bold uppercase text-text-secondary block mb-1">
+                  <label className="text-xs font-semibold text-text-secondary block mb-1">
                     Correo electrónico
                   </label>
                   <input
@@ -227,7 +227,7 @@ export function StoreModals() {
                   />
                 </div>
                 <div>
-                  <label className="text-[11px] font-bold uppercase text-text-secondary block mb-1">
+                  <label className="text-xs font-semibold text-text-secondary block mb-1">
                     Dirección de envío habitual
                   </label>
                   <div className="relative">
@@ -253,7 +253,7 @@ export function StoreModals() {
                 <Link
                   href="/cuenta"
                   onClick={() => setIsAccountOpen(false)}
-                  className="text-xs font-bold uppercase text-primary-container hover:underline shrink-0"
+                  className="text-xs font-semibold text-primary-container hover:underline shrink-0"
                 >
                   Mi Cuenta
                 </Link>
@@ -270,7 +270,7 @@ export function StoreModals() {
                 <Link
                   href="/registro"
                   onClick={() => setIsAccountOpen(false)}
-                  className="px-4 py-2.5 rounded-lg bg-surface-container text-text-primary text-[12px] font-bold uppercase hover:bg-surface-container-high transition-colors flex items-center"
+                  className="px-4 py-2.5 rounded-lg bg-surface-container text-text-primary text-xs font-semibold hover:bg-surface-container-high transition-colors flex items-center"
                 >
                   Registrarme
                 </Link>

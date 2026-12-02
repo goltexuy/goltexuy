@@ -4,9 +4,6 @@ import {
   Barlow_Condensed,
   Plus_Jakarta_Sans,
   JetBrains_Mono,
-  Bebas_Neue,
-  Space_Grotesk,
-  Permanent_Marker,
 } from 'next/font/google';
 import './globals.css';
 import { StoreProvider } from '@/context/StoreContext';
@@ -33,24 +30,6 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
   variable: '--font-jetbrains-mono',
-});
-
-const bebasNeue = Bebas_Neue({
-  subsets: ['latin'],
-  weight: ['400'],
-  variable: '--font-bebas-neue',
-});
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ['latin'],
-  weight: ['500', '600', '700'],
-  variable: '--font-space-grotesk',
-});
-
-const permanentMarker = Permanent_Marker({
-  subsets: ['latin'],
-  weight: ['400'],
-  variable: '--font-permanent-marker',
 });
 
 export const metadata: Metadata = {
@@ -111,7 +90,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="es"
       data-theme="dark"
       suppressHydrationWarning
-      className={`dark ${barlowCondensed.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable} ${bebasNeue.variable} ${spaceGrotesk.variable} ${permanentMarker.variable}`}
+      className={`dark ${barlowCondensed.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
     >
       <head>
         <meta name="color-scheme" content="dark light" />

@@ -92,14 +92,14 @@ export function ProductCard({
             src={product.image}
             alt={product.name}
             fallbackTitle={product.shortName}
-            className="w-full h-full object-contain rounded-lg group-hover:scale-105 transition-transform duration-500 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+            className="w-full h-full object-contain rounded-lg"
           />
         </Link>
 
         <div className="p-5 flex-1 flex flex-col justify-between gap-4">
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-primary-container block">
+              <span className="text-xs font-medium text-primary-container block">
                 {product.leagueLabel}
               </span>
               <Link
@@ -207,7 +207,7 @@ export function ProductCard({
     return (
       <article className="bg-pitch-card border border-border-subtle/50 rounded-2xl overflow-hidden flex flex-col group transition-colors duration-200 hover:border-primary-container/40 hover:bg-pitch-card-hover shadow-lg">
         {/* Image Vessel */}
-        <div className="relative w-full aspect-[4/5] bg-gradient-to-b from-surface-container-high/40 to-pitch-card flex items-center justify-center p-4 overflow-hidden">
+        <div className="relative w-full aspect-[4/5] flex items-center justify-center p-4 overflow-hidden">
           <div className="absolute top-3 left-3 flex flex-col gap-1 z-10">
             {product.badge && (
               <span
@@ -249,16 +249,16 @@ export function ProductCard({
               src={product.image}
               alt={product.name}
               fallbackTitle={product.shortName}
-              className="w-full h-full object-contain rounded-lg group-hover:scale-105 transition-transform duration-500 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+              className="w-full h-full object-contain rounded-lg"
             />
           </Link>
         </div>
 
         {/* Card Body */}
-        <div className="p-4 flex flex-col flex-1 justify-between gap-3 bg-pitch-card">
+        <div className="p-4 flex flex-col flex-1 justify-between gap-3">
           <div>
             <span
-              className={`text-[11px] uppercase font-bold tracking-wider block ${
+              className={`text-xs font-medium block ${
                 product.badge?.variant === 'gold' ? 'text-gold-edition' : 'text-primary-container'
               }`}
             >
@@ -476,7 +476,7 @@ export function ProductCard({
           <button
             type="button"
             onClick={handleQuickAdd}
-            className={`w-full min-h-11 flex items-center justify-center gap-1.5 py-2.5 rounded-xl font-display text-[17px] font-bold tracking-wide transition-colors shadow-sm ${
+            className={`w-full min-h-11 flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl font-display text-[17px] font-bold tracking-wide whitespace-nowrap transition-colors shadow-sm ${
               justAdded
                 ? 'bg-primary-container text-pitch-deep'
                 : 'bg-surface-container-high text-primary-container hover:bg-primary-container hover:text-pitch-deep'
@@ -484,13 +484,13 @@ export function ProductCard({
           >
             {justAdded ? (
               <>
-                <Check className="w-4 h-4" aria-hidden="true" />
+                <Check className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>Agregada</span>
               </>
             ) : (
               <>
-                <ShoppingBag className="w-4 h-4" aria-hidden="true" />
-                <span>Agregar al carrito</span>
+                <ShoppingBag className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>Agregar</span>
               </>
             )}
           </button>

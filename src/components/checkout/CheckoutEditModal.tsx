@@ -92,7 +92,7 @@ export function CheckoutEditModal({
                   type="checkbox"
                   checked={editDorsalEnabled}
                   onChange={(e) => setEditDorsalEnabled(e.target.checked)}
-                  className="accent-[#38b6ff] w-4 h-4"
+                  className="accent-primary-container w-4 h-4"
                 />
               </label>
 
@@ -101,7 +101,7 @@ export function CheckoutEditModal({
                   <div className="col-span-2">
                     <label
                       htmlFor="edit-player-name"
-                      className="block text-[11px] font-bold uppercase text-text-secondary mb-1"
+                      className="block text-xs font-semibold text-text-secondary mb-1"
                     >
                       Nombre en Espalda
                     </label>
@@ -118,7 +118,7 @@ export function CheckoutEditModal({
                   <div>
                     <label
                       htmlFor="edit-player-number"
-                      className="block text-[11px] font-bold uppercase text-text-secondary mb-1"
+                      className="block text-xs font-semibold text-text-secondary mb-1"
                     >
                       Número
                     </label>
@@ -143,7 +143,7 @@ export function CheckoutEditModal({
                   type="checkbox"
                   checked={editCopaPatch}
                   onChange={(e) => setEditCopaPatch(e.target.checked)}
-                  className="accent-[#38b6ff] w-4 h-4"
+                  className="accent-primary-container w-4 h-4"
                 />
               </label>
             </div>
@@ -152,7 +152,7 @@ export function CheckoutEditModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="min-h-10 px-4 py-2 rounded bg-surface-container text-text-secondary hover:text-text-primary text-[12px] font-bold uppercase"
+                className="min-h-10 px-4 py-2 rounded bg-surface-container text-text-secondary hover:text-text-primary text-xs font-semibold"
               >
                 Cancelar
               </button>

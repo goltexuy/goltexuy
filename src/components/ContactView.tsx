@@ -144,11 +144,11 @@ export function ContactView() {
             <span className="text-primary-container">Contacto</span>
           </nav>
 
-          <h1 className="font-display text-[42px] sm:text-[54px] font-extrabold text-text-primary leading-[0.96] tracking-tight text-balance">
+          <h1 className="font-display text-[42px] sm:text-[54px] font-extrabold text-text-primary leading-[1.04] tracking-tight text-balance">
             Hablá directo con Goltex.uy
           </h1>
           <p className="text-[15px] sm:text-[16px] text-text-secondary max-w-2xl leading-relaxed text-pretty">
-            Confirmamos stock, medidas reales y promociones vigentes por WhatsApp antes de que coordines el pago.
+            Confirmamos stock y talles reales por WhatsApp antes de pagar.
           </p>
         </div>
       </section>
@@ -342,7 +342,7 @@ export function ContactView() {
                   className="w-full min-h-11 bg-surface-container-low text-text-primary placeholder:text-text-secondary/75 text-[14px] px-3.5 py-2.5 rounded-xl border border-border-subtle/60"
                 />
                 {errors.name && (
-                  <p id="contact-name-error" role="alert" className="text-[12px] text-[#ff4d6d] mt-1 font-medium">
+                  <p id="contact-name-error" role="alert" className="text-[12px] text-favorite-accent mt-1 font-medium">
                     {errors.name}
                   </p>
                 )}
@@ -398,7 +398,7 @@ export function ContactView() {
                 className="w-full bg-surface-container-low text-text-primary placeholder:text-text-secondary/75 text-[14px] px-3.5 py-2.5 rounded-xl border border-border-subtle/60"
               />
               {errors.message && (
-                <p id="contact-message-error" role="alert" className="text-[12px] text-[#ff4d6d] mt-1 font-medium">
+                <p id="contact-message-error" role="alert" className="text-[12px] text-favorite-accent mt-1 font-medium">
                   {errors.message}
                 </p>
               )}

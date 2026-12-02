@@ -100,38 +100,26 @@ export function NuevaHeroStage({
       id="home"
       className="relative w-full overflow-x-clip bg-background pt-8 pb-14 lg:pt-12 lg:pb-16 border-b border-border-subtle"
     >
-      {/* Ambient Background Graphic Texture */}
-      <div className="absolute inset-0 pointer-events-none opacity-45" aria-hidden="true">
-        <div className="absolute -top-32 right-0 w-[550px] h-[550px] bg-primary-container/15 rounded-full blur-[140px]" />
-        <div className="absolute top-1/2 left-1/4 w-[350px] h-[350px] bg-pitch-deep rounded-full blur-[90px]" />
-      </div>
-
       <div className="max-w-[1440px] mx-auto px-5 lg:px-14 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           {/* Left Column: Copy & Actions */}
           <div className="lg:col-span-5 flex flex-col justify-center order-2 lg:order-1 pt-2 lg:pt-0 min-w-0">
-            <p className="text-[11px] lg:text-xs tracking-[0.3em] font-semibold text-primary uppercase mb-4">
-              MONTEVIDEO E INTERIOR · 19 DEPARTAMENTOS
-            </p>
-
-            <h1 className="ds-trim-start font-space text-5xl sm:text-6xl xl:text-7xl font-bold tracking-tight uppercase mb-5 leading-[0.94] text-balance">
-              <span className="block text-text-primary">LA PASIÓN</span>
-              <span className="font-brush block text-primary-container text-4xl sm:text-5xl xl:text-6xl tracking-normal -rotate-1 mt-1">
-                SE LLEVA PUESTA
-              </span>
+            <h1 className="ds-trim-start font-display text-5xl sm:text-6xl xl:text-7xl font-bold tracking-tight uppercase mb-5 leading-[1.04] text-balance">
+              <span className="block text-text-primary">La pasión</span>
+              <span className="block text-primary-container">se lleva puesta</span>
             </h1>
 
             <p className="text-on-surface text-sm sm:text-base font-normal max-w-sm mb-8 leading-relaxed text-pretty">
-              Camisetas de La Celeste, clubes uruguayos, ligas europeas y retros históricas. Confirmamos talle y stock por WhatsApp antes de coordinar el pago.
+              Camisetas de La Celeste, clubes uruguayos, ligas europeas y retros históricas.
             </p>
 
             {/* Call to Action Buttons */}
             <div className="flex flex-wrap items-center gap-3.5 mb-9">
               <a
                 href="#destacados"
-                className="btn-shop-glow group min-h-12 inline-flex items-center justify-center gap-2 bg-primary-container text-on-primary font-extrabold text-xs tracking-wider px-7 py-3.5 rounded-md shadow-[0_0_20px_rgba(56,182,255,0.35)] uppercase"
+                className="btn-shop-glow group min-h-12 inline-flex items-center justify-center gap-2 bg-primary-container text-on-primary font-bold text-sm px-7 py-3.5 rounded-md whitespace-nowrap"
               >
-                <span className="ds-trim-both">EXPLORAR COLECCIÓN</span>
+                <span className="ds-trim-both">Explorar colección</span>
                 <ArrowRight
                   className="w-4 h-4 stroke-[2.5] transform group-hover:translate-x-1.5 transition-transform duration-200"
                   aria-hidden="true"
@@ -141,9 +129,9 @@ export function NuevaHeroStage({
                 href={WHATSAPP_HERO_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-explore-glow min-h-12 inline-flex items-center justify-center border border-border-subtle bg-surface-container-low/70 text-primary font-extrabold text-xs tracking-wider px-7 py-3.5 rounded-md uppercase"
+                className="btn-explore-glow min-h-12 inline-flex items-center justify-center border border-border-subtle bg-surface-container-low/70 text-primary font-bold text-sm px-7 py-3.5 rounded-md whitespace-nowrap"
               >
-                <span className="ds-trim-both">CONSULTAR WHATSAPP</span>
+                <span className="ds-trim-both">Consultar WhatsApp</span>
               </a>
             </div>
 
@@ -166,17 +154,17 @@ export function NuevaHeroStage({
                 {typeof immediateCount === 'number' && typeof totalCount === 'number' ? (
                   <span className="block text-text-primary font-bold text-sm tracking-tight">
                     <strong className="text-primary-container">
-                      {immediateCount} ENTREGA INMEDIATA
+                      {immediateCount} entrega inmediata
                     </strong>{' '}
-                    · {totalCount} modelos
+                    en {totalCount} modelos
                   </span>
                 ) : (
                   <span className="block text-text-primary font-bold text-sm tracking-tight">
-                    <strong className="text-primary-container">STOCK VERIFICADO</strong> · Envíos a todo el país
+                    <strong className="text-primary-container">Stock verificado</strong> con envíos a todo el país
                   </span>
                 )}
-                <span className="block text-text-secondary font-medium text-[11px] mt-0.5">
-                  Atención directa WhatsApp · Stock y talle al instante
+                <span className="block text-text-secondary font-medium text-xs mt-0.5">
+                  Atención directa por WhatsApp en el acto
                 </span>
               </div>
             </div>
@@ -195,14 +183,14 @@ export function NuevaHeroStage({
                 className="ds-liquid-glass hidden sm:flex absolute top-3 right-3 md:top-5 md:right-5 z-20 text-center flex-col items-center bg-pitch-deep/85 backdrop-blur-md p-3 rounded-lg"
               >
                 <Zap className="w-4 h-4 text-primary-container fill-current mb-0.5" aria-hidden="true" />
-                <span className="text-[9px] font-bold tracking-[0.2em] text-on-surface block uppercase">
-                  ENVÍOS A TODO EL PAÍS
+                <span className="text-[11px] font-semibold text-on-surface block">
+                  Envíos a todo el país
                 </span>
-                <span className="font-space text-2xl font-bold tracking-tight text-primary-container leading-none my-1 block">
-                  19 DEPARTAMENTOS
+                <span className="font-display text-2xl font-bold tracking-tight text-primary-container leading-none my-1 block">
+                  19 Departamentos
                 </span>
-                <span className="text-[8px] font-bold tracking-wider text-text-secondary block uppercase">
-                  RETROS Y COLECCIÓN ACTUAL
+                <span className="text-[11px] font-medium text-text-secondary block">
+                  Retros y colección actual
                 </span>
               </aside>
 
@@ -214,18 +202,12 @@ export function NuevaHeroStage({
                 {/* Celeste Night Backdrop */}
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-tr from-[#070e18] via-[#0d2238] to-[#38b6ff]/25 z-0"
-                />
-
-                {/* Static Ambient Celeste Glow behind jersey */}
-                <div
-                  aria-hidden="true"
-                  className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] h-[260px] bg-primary-container/20 rounded-full blur-[80px] pointer-events-none z-0"
+                  className="absolute inset-0 bg-gradient-to-tr from-pitch-deep via-pitch-card to-primary-container/20 z-0"
                 />
 
                 {/* Top Club & Edition Pill */}
                 <div className="relative z-10 flex items-center gap-2 pr-36 sm:pr-44">
-                  <span className="px-3 py-1 rounded-md bg-pitch-deep/85 border border-border-subtle text-primary-container text-xs font-bold uppercase tracking-wider backdrop-blur-md truncate">
+                  <span className="px-3 py-1 rounded-md bg-pitch-deep/85 border border-border-subtle text-primary-container text-xs font-semibold backdrop-blur-md truncate">
                     {featuredProduct.club}
                   </span>
                   {featuredProduct.badge && (
@@ -247,7 +229,7 @@ export function NuevaHeroStage({
                     fallbackTitle={featuredProduct.shortName}
                     priority
                     sizes="(max-width: 1024px) 360px, 440px"
-                    className="max-h-[290px] sm:max-h-[340px] lg:max-h-[370px] w-auto object-contain drop-shadow-[0_28px_36px_rgba(0,0,0,0.85)] group-hover:scale-[1.03] transition-transform duration-500 ease-out motion-reduce:transition-none"
+                    className="max-h-[290px] sm:max-h-[340px] lg:max-h-[370px] w-auto object-contain [filter:drop-shadow(var(--drop-shadow-hero-cutout))] group-hover:scale-[1.03] transition-transform duration-500 ease-out motion-reduce:transition-none"
                   />
                 </Link>
 
@@ -268,7 +250,7 @@ export function NuevaHeroStage({
                             role="tab"
                             aria-selected={isSelected}
                             onClick={() => setActiveIndex(idx)}
-                            className={`min-h-9 px-3 py-1.5 rounded-md text-[11px] font-bold tracking-wide uppercase transition-colors whitespace-nowrap shrink-0 border ${
+                            className={`min-h-9 px-3 py-1.5 rounded-md text-xs font-semibold transition-colors whitespace-nowrap shrink-0 border ${
                               isSelected
                                 ? 'bg-primary-container text-on-primary border-primary-container'
                                 : 'bg-pitch-deep/75 text-text-secondary border-border-subtle hover:text-text-primary hover:border-primary-container/50'
@@ -287,23 +269,23 @@ export function NuevaHeroStage({
                       onClick={() => recordRecentlyViewed(featuredProduct.id)}
                       className="min-w-0 group"
                     >
-                      <p className="text-[11px] font-bold uppercase tracking-wider text-primary truncate">
+                      <p className="text-xs font-medium text-primary truncate">
                         {featuredProduct.leagueLabel}
                       </p>
-                      <h2 className="font-space text-lg sm:text-xl text-text-primary font-bold tracking-tight truncate group-hover:text-primary-container transition-colors">
+                      <h2 className="font-display text-xl sm:text-2xl text-text-primary font-bold tracking-tight truncate group-hover:text-primary-container transition-colors">
                         {featuredProduct.name}
                       </h2>
                     </Link>
 
                     <div className="flex items-center gap-3 shrink-0">
-                      <span className="font-space text-xl sm:text-2xl font-bold text-primary-container tabular-nums">
+                      <span className="font-display text-2xl sm:text-3xl font-bold text-primary-container tabular-nums">
                         {formatUYU(featuredProduct.priceUYU)}
                       </span>
                       <button
                         type="button"
                         onClick={() => handleHeroAddToCart(featuredProduct)}
                         aria-label={`Agregar ${featuredProduct.shortName} al carrito`}
-                        className="min-h-11 px-4 rounded-lg bg-primary-container text-on-primary font-extrabold text-xs uppercase tracking-wider flex items-center gap-2 hover:bg-surface-tint transition-colors"
+                        className="min-h-11 px-4 rounded-lg bg-primary-container text-on-primary font-bold text-xs flex items-center gap-2 hover:bg-surface-tint transition-colors whitespace-nowrap"
                       >
                         <ShoppingCart className="w-4 h-4" aria-hidden="true" />
                         <span className="hidden sm:inline">Comprar</span>
@@ -320,11 +302,11 @@ export function NuevaHeroStage({
         <div className="mt-10 pt-6 border-t border-border-subtle grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
           <div className="group flex items-center gap-3.5 p-3 rounded-lg transition-colors duration-200 hover:bg-surface-container">
             <Truck
-              className="w-7 h-7 text-primary-container shrink-0 transform group-hover:scale-110 transition-transform duration-200"
+              className="w-7 h-7 text-primary-container shrink-0"
               aria-hidden="true"
             />
             <div>
-              <p className="text-xs font-extrabold uppercase tracking-wider text-text-primary leading-tight">
+              <p className="text-xs font-bold text-text-primary leading-tight">
                 Envíos a todo el país
               </p>
               <p className="text-xs text-text-secondary mt-0.5">
@@ -335,11 +317,11 @@ export function NuevaHeroStage({
 
           <div className="group flex items-center gap-3.5 p-3 rounded-lg transition-colors duration-200 hover:bg-surface-container">
             <Palette
-              className="w-7 h-7 text-primary-container shrink-0 transform group-hover:scale-110 transition-transform duration-200"
+              className="w-7 h-7 text-primary-container shrink-0"
               aria-hidden="true"
             />
             <div>
-              <p className="text-xs font-extrabold uppercase tracking-wider text-text-primary leading-tight">
+              <p className="text-xs font-bold text-text-primary leading-tight">
                 Atención directa
               </p>
               <p className="text-xs text-text-secondary mt-0.5">
@@ -350,11 +332,11 @@ export function NuevaHeroStage({
 
           <div className="group flex items-center gap-3.5 p-3 rounded-lg transition-colors duration-200 hover:bg-surface-container">
             <BadgeCheck
-              className="w-7 h-7 text-primary-container shrink-0 transform group-hover:scale-110 transition-transform duration-200"
+              className="w-7 h-7 text-primary-container shrink-0"
               aria-hidden="true"
             />
             <div>
-              <p className="text-xs font-extrabold uppercase tracking-wider text-text-primary leading-tight">
+              <p className="text-xs font-bold text-text-primary leading-tight">
                 Pagos flexibles
               </p>
               <p className="text-xs text-text-secondary mt-0.5">
@@ -365,11 +347,11 @@ export function NuevaHeroStage({
 
           <div className="group flex items-center gap-3.5 p-3 rounded-lg transition-colors duration-200 hover:bg-surface-container">
             <RefreshCw
-              className="w-7 h-7 text-primary-container shrink-0 transform group-hover:scale-110 group-hover:rotate-45 transition-transform duration-300"
+              className="w-7 h-7 text-primary-container shrink-0"
               aria-hidden="true"
             />
             <div>
-              <p className="text-xs font-extrabold uppercase tracking-wider text-text-primary leading-tight">
+              <p className="text-xs font-bold text-text-primary leading-tight">
                 Stock confirmado
               </p>
               <p className="text-xs text-text-secondary mt-0.5">

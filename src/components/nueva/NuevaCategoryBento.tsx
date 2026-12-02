@@ -22,11 +22,11 @@ export function NuevaCategoryBento() {
           {/* Left Column: Editorial Manifesto */}
           <div className="lg:col-span-4 flex flex-col justify-between py-2 min-w-0">
             <div>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold uppercase tracking-tight text-text-primary leading-none font-space text-balance">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold uppercase tracking-tight text-text-primary leading-[1.04] font-display text-balance">
                 NO SON SOLO CAMISETAS
               </h2>
               <div className="mt-1">
-                <span className="font-brush text-primary-container text-3xl sm:text-4xl lg:text-5xl tracking-normal block transform -rotate-1 hover:rotate-0 transition-transform duration-300 cursor-default">
+                <span className="font-display font-bold uppercase text-primary-container text-3xl sm:text-4xl lg:text-5xl tracking-tight leading-[1.04] block">
                   ES IDENTIDAD
                 </span>
                 <svg
@@ -47,13 +47,13 @@ export function NuevaCategoryBento() {
             <div className="pt-8 space-y-4">
               <Link
                 href="/catalogo"
-                className="group min-h-10 inline-flex items-center gap-3 text-xs sm:text-sm font-extrabold tracking-widest text-primary hover:text-primary-container transition-colors pb-2 border-b border-border-subtle hover:border-primary-container uppercase"
+                className="group min-h-10 inline-flex items-center gap-3 text-sm font-bold text-primary hover:text-primary-container transition-colors pb-2 border-b border-border-subtle hover:border-primary-container"
               >
                 <span className="relative">
-                  VER COLECCIÓN COMPLETA
+                  Ver colección completa
                   <span
                     aria-hidden="true"
-                    className="absolute bottom-0 left-0 w-0 h-[1.5px] bg-primary-container transition-[width] duration-300 group-hover:w-full"
+                    className="absolute bottom-0 left-0 w-full h-[1.5px] bg-primary-container origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100"
                   />
                 </span>
                 <ArrowRight
@@ -87,7 +87,7 @@ export function NuevaCategoryBento() {
                 <Link
                   key={cat.id}
                   href={`/catalogo?comp=${cat.filterCompetition}`}
-                  className="group relative rounded-2xl overflow-hidden bg-pitch-card border border-border-subtle flex flex-col justify-between transition-transform transition-colors duration-300 hover:-translate-y-2 hover:border-primary-container hover:bg-pitch-card-hover hover:shadow-[0_15px_30px_rgba(56,182,255,0.2)] min-w-0"
+                  className="group relative rounded-2xl overflow-hidden bg-pitch-card border border-border-subtle flex flex-col justify-between transition-transform transition-colors duration-300 hover:-translate-y-1.5 hover:border-primary-container hover:bg-pitch-card-hover min-w-0"
                 >
                   {/* Card Image Container */}
                   <div className="relative h-[320px] sm:h-[360px] w-full overflow-hidden bg-pitch-deep flex items-center justify-center p-5">
@@ -109,7 +109,7 @@ export function NuevaCategoryBento() {
                       <Icon className="w-4 h-4 text-primary-container" aria-hidden="true" />
                     </div>
                     <div className="min-w-0">
-                      <h3 className="font-extrabold text-sm tracking-wider uppercase leading-none text-on-primary truncate">
+                      <h3 className="font-bold text-sm leading-none text-on-primary truncate">
                         {cat.title}
                       </h3>
                       <p className="text-[11px] font-medium text-on-primary/85 mt-1 leading-none truncate">

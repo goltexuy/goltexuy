@@ -30,13 +30,13 @@ function useIsClient() {
 }
 
 const NAV_ITEMS = [
-  { label: 'INICIO', href: '/', matchKey: 'inicio' },
-  { label: 'CATÁLOGO', href: '/catalogo', matchKey: 'catalogo' },
-  { label: 'LA CELESTE', href: '/catalogo?comp=seleccion-uruguaya', matchKey: 'seleccion-uruguaya' },
-  { label: 'CLUBES', href: '/catalogo?comp=auf-clausura', matchKey: 'auf-clausura' },
-  { label: 'RETROS', href: '/catalogo?comp=retro-clasicas', matchKey: 'retro-clasicas' },
-  { label: 'TALLES', href: '/#guia-talles', matchKey: 'guia-talles' },
-  { label: 'CONTACTO', href: '/contacto', matchKey: 'contacto' },
+  { label: 'Inicio', href: '/', matchKey: 'inicio' },
+  { label: 'Catálogo', href: '/catalogo', matchKey: 'catalogo' },
+  { label: 'La Celeste', href: '/catalogo?comp=seleccion-uruguaya', matchKey: 'seleccion-uruguaya' },
+  { label: 'Clubes', href: '/catalogo?comp=auf-clausura', matchKey: 'auf-clausura' },
+  { label: 'Retros', href: '/catalogo?comp=retro-clasicas', matchKey: 'retro-clasicas' },
+  { label: 'Talles', href: '/#guia-talles', matchKey: 'guia-talles' },
+  { label: 'Contacto', href: '/contacto', matchKey: 'contacto' },
 ];
 
 export function Header() {
@@ -94,9 +94,9 @@ export function Header() {
             surface={theme}
             priority
             sizes="40px"
-            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full shadow-[0_0_12px_rgba(56,182,255,0.4)] transform group-hover:scale-110 transition-transform duration-300"
+            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full ring-1 ring-border-subtle transition-opacity duration-200"
           />
-          <span className="text-xl sm:text-2xl font-bold tracking-wider text-text-primary font-space group-hover:text-primary-container transition-colors">
+          <span className="text-2xl sm:text-[26px] font-bold tracking-wide text-text-primary font-display group-hover:text-primary-container transition-colors">
             GOLTEX<span className="text-primary-container">.UY</span>
           </span>
         </Link>
@@ -104,7 +104,7 @@ export function Header() {
         {/* Center Navigation Links */}
         <nav
           aria-label="Navegación principal"
-          className="hidden md:flex items-center space-x-6 lg:space-x-7 text-xs font-bold tracking-[0.16em]"
+          className="hidden md:flex items-center space-x-6 lg:space-x-7 text-sm font-semibold"
         >
           {NAV_ITEMS.map((item) => {
             const active = isNavActive(item.matchKey);
@@ -122,7 +122,7 @@ export function Header() {
                 {active ? (
                   <span
                     aria-hidden="true"
-                    className="absolute bottom-0 left-0 w-full h-[2.5px] bg-primary-container rounded-full shadow-[0_0_8px_#38b6ff]"
+                    className="absolute bottom-0 left-0 w-full h-[2.5px] bg-primary-container rounded-full"
                   />
                 ) : (
                   <span
@@ -136,13 +136,13 @@ export function Header() {
         </nav>
 
         {/* Right Action Icons */}
-        <div className="flex items-center gap-1 sm:gap-3 shrink-0">
+        <div className="flex items-center gap-1 sm:gap-2 shrink-0">
           <button
             type="button"
             onClick={() => setSearchOpen((v) => !v)}
             aria-label="Buscar camisetas"
             aria-expanded={searchOpen}
-            className="min-w-11 min-h-11 p-2 rounded-full text-text-secondary hover:text-primary-container hover:scale-110 active:scale-95 transition-transform duration-200 flex items-center justify-center"
+            className="min-w-11 min-h-11 p-2 rounded-full text-text-secondary hover:text-primary-container hover:bg-surface-container transition-colors duration-200 flex items-center justify-center"
           >
             <Search className="w-5 h-5" aria-hidden="true" />
           </button>
@@ -152,7 +152,7 @@ export function Header() {
             onClick={() => setIsFavoritesOpen(true)}
             title="Favoritos"
             aria-label="Ver favoritos"
-            className="hidden sm:flex group relative min-w-11 min-h-11 p-2 rounded-full text-text-secondary hover:text-primary-container hover:scale-110 active:scale-95 transition-transform duration-200 items-center justify-center"
+            className="hidden sm:flex group relative min-w-11 min-h-11 p-2 rounded-full text-text-secondary hover:text-primary-container hover:bg-surface-container transition-colors duration-200 items-center justify-center"
           >
             <Heart className="w-5 h-5" aria-hidden="true" />
             {isClient && isHydrated && favorites.length > 0 && (
@@ -167,10 +167,10 @@ export function Header() {
             onClick={() => setIsCartOpen(true)}
             title="Carrito de compras"
             aria-label="Abrir carrito de compras"
-            className="group relative min-w-11 min-h-11 p-2 rounded-full text-text-secondary hover:text-primary-container hover:scale-110 active:scale-95 transition-transform duration-200 flex items-center justify-center"
+            className="group relative min-w-11 min-h-11 p-2 rounded-full text-text-secondary hover:text-primary-container hover:bg-surface-container transition-colors duration-200 flex items-center justify-center"
           >
             <ShoppingBag className="w-5 h-5" aria-hidden="true" />
-            <span className="absolute top-0.5 right-0.5 bg-primary-container text-on-primary font-black text-[10px] w-4 h-4 rounded-full flex items-center justify-center tabular-nums shadow-[0_0_8px_rgba(56,182,255,0.7)] group-hover:scale-125 group-hover:rotate-12 transition-transform duration-200">
+            <span className="absolute top-0.5 right-0.5 bg-primary-container text-on-primary font-bold text-[10px] w-4 h-4 rounded-full flex items-center justify-center tabular-nums">
               {isClient && isHydrated ? totalItemCount : 0}
             </span>
           </button>
@@ -181,7 +181,7 @@ export function Header() {
             title={theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
             aria-label={theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
             aria-pressed={theme === 'light'}
-            className="hidden sm:flex min-w-11 min-h-11 p-2 rounded-full text-text-secondary hover:text-primary-container hover:scale-110 active:scale-95 transition-transform duration-200 items-center justify-center"
+            className="hidden sm:flex min-w-11 min-h-11 p-2 rounded-full text-text-secondary hover:text-primary-container hover:bg-surface-container transition-colors duration-200 items-center justify-center"
           >
             {theme === 'dark' ? (
               <Sun className="w-5 h-5" aria-hidden="true" />
@@ -198,7 +198,7 @@ export function Header() {
                 href="/login"
                 aria-label="Iniciar sesión"
                 title="Iniciar sesión"
-                className="relative min-w-11 min-h-11 p-2 rounded-full text-text-secondary hover:text-primary-container hover:scale-110 active:scale-95 transition-transform duration-200 flex items-center justify-center"
+                className="relative min-w-11 min-h-11 p-2 rounded-full text-text-secondary hover:text-primary-container hover:bg-surface-container transition-colors duration-200 flex items-center justify-center"
               >
                 <User className="w-5 h-5" aria-hidden="true" />
               </Link>
@@ -233,7 +233,7 @@ export function Header() {
             <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-text-muted" aria-hidden="true" />
             <button
               type="submit"
-              className="absolute right-2 top-1/2 -translate-y-1/2 px-3 py-1 rounded bg-primary-container text-on-primary text-[11px] font-bold uppercase tracking-wider hover:bg-surface-tint transition-colors"
+              className="absolute right-2 top-1/2 -translate-y-1/2 px-3 py-1 rounded bg-primary-container text-on-primary text-xs font-semibold hover:bg-surface-tint transition-colors"
             >
               Buscar
             </button>
@@ -263,10 +263,10 @@ export function Header() {
                   key={item.matchKey}
                   href={item.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`min-h-10 inline-flex items-center text-[11px] tracking-[0.12em] uppercase px-3 py-2 rounded-md whitespace-nowrap ${
+                  className={`min-h-10 inline-flex items-center text-xs px-3 py-2 rounded-md whitespace-nowrap ${
                     active
-                      ? 'bg-primary-container text-on-primary font-extrabold'
-                      : 'bg-surface-container text-text-secondary hover:text-text-primary font-bold'
+                      ? 'bg-primary-container text-on-primary font-bold'
+                      : 'bg-surface-container text-text-secondary hover:text-text-primary font-semibold'
                   }`}
                 >
                   {item.label}
@@ -276,10 +276,10 @@ export function Header() {
             <Link
               href={session?.user ? '/cuenta' : '/login'}
               onClick={() => setMobileMenuOpen(false)}
-              className="min-h-11 inline-flex items-center gap-1.5 text-[11px] tracking-[0.12em] uppercase px-3 py-2 rounded-md whitespace-nowrap bg-surface-container text-primary-container hover:text-text-primary font-bold"
+              className="min-h-11 inline-flex items-center gap-1.5 text-xs px-3 py-2 rounded-md whitespace-nowrap bg-surface-container text-primary-container hover:text-text-primary font-semibold"
             >
               <User className="w-3.5 h-3.5" aria-hidden="true" />
-              {session?.user ? 'MI CUENTA' : 'INGRESAR'}
+              {session?.user ? 'Mi cuenta' : 'Ingresar'}
             </Link>
             <button
               type="button"
@@ -287,26 +287,26 @@ export function Header() {
                 setMobileMenuOpen(false);
                 setIsFavoritesOpen(true);
               }}
-              className="sm:hidden min-h-11 inline-flex items-center gap-1.5 text-[11px] tracking-[0.12em] uppercase px-3 py-2 rounded-md whitespace-nowrap bg-surface-container text-text-secondary hover:text-text-primary font-bold"
+              className="sm:hidden min-h-11 inline-flex items-center gap-1.5 text-xs px-3 py-2 rounded-md whitespace-nowrap bg-surface-container text-text-secondary hover:text-text-primary font-semibold"
             >
               <Heart className="w-3.5 h-3.5" aria-hidden="true" />
-              FAVORITOS{isClient && isHydrated && favorites.length > 0 ? ` (${favorites.length})` : ''}
+              Favoritos{isClient && isHydrated && favorites.length > 0 ? ` (${favorites.length})` : ''}
             </button>
             <button
               type="button"
               onClick={toggleTheme}
               aria-pressed={theme === 'light'}
-              className="sm:hidden min-h-11 inline-flex items-center gap-1.5 text-[11px] tracking-[0.12em] uppercase px-3 py-2 rounded-md whitespace-nowrap bg-surface-container text-text-secondary hover:text-text-primary font-bold"
+              className="sm:hidden min-h-11 inline-flex items-center gap-1.5 text-xs px-3 py-2 rounded-md whitespace-nowrap bg-surface-container text-text-secondary hover:text-text-primary font-semibold"
             >
               {theme === 'dark' ? (
                 <>
                   <Sun className="w-3.5 h-3.5" aria-hidden="true" />
-                  MODO CLARO
+                  Modo claro
                 </>
               ) : (
                 <>
                   <Moon className="w-3.5 h-3.5" aria-hidden="true" />
-                  MODO OSCURO
+                  Modo oscuro
                 </>
               )}
             </button>

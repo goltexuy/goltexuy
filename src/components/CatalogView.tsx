@@ -245,7 +245,7 @@ function CatalogViewInner({
           {/* Headline Block + Stat Bar */}
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 pt-1">
             <div>
-              <span className="inline-block px-2.5 py-0.5 rounded bg-surface-container-high text-primary-container text-[11px] font-bold uppercase mb-1.5">
+              <span className="inline-block px-2.5 py-0.5 rounded bg-surface-container-high text-primary-container text-xs font-semibold mb-1.5">
                 Manto Sagrado • Stock Oficial 2024 / 2025
               </span>
               <h1 className="font-display text-[40px] sm:text-[48px] font-bold uppercase text-text-primary tracking-tight leading-none text-balance">
@@ -263,19 +263,19 @@ function CatalogViewInner({
                 <div className="font-display text-[22px] font-bold text-primary-container tabular-nums">
                   100%
                 </div>
-                <div className="text-[10px] font-bold text-text-muted uppercase">Garantizadas</div>
+                <div className="text-[11px] font-semibold text-text-secondary">Garantizadas</div>
               </div>
               <div className="px-4 py-1.5 bg-pitch-card rounded text-center">
                 <div className="font-display text-[22px] font-bold text-gold-edition tabular-nums">
                   19 DEPTOS
                 </div>
-                <div className="text-[10px] font-bold text-text-secondary uppercase">Todo el país</div>
+                <div className="text-[11px] font-semibold text-text-secondary">Todo el país</div>
               </div>
               <div className="px-4 py-1.5 bg-pitch-card rounded text-center">
                 <div className="font-display text-[22px] font-bold text-primary tabular-nums">
                   24 HS
                 </div>
-                <div className="text-[10px] font-bold text-text-muted uppercase">Despacho DAC</div>
+                <div className="text-[11px] font-semibold text-text-secondary">Despacho DAC</div>
               </div>
             </div>
           </div>
@@ -313,7 +313,7 @@ function CatalogViewInner({
 
             {/* Quick Trending Searches */}
             <div className="flex flex-wrap items-center gap-2 mt-3 pt-1">
-              <span className="text-[11px] font-bold uppercase text-text-secondary flex items-center gap-1">
+              <span className="text-xs font-semibold text-text-secondary flex items-center gap-1">
                 <Flame className="w-3.5 h-3.5 text-primary-container" aria-hidden="true" /> Búsquedas top:
               </span>
               {TRENDING_TAGS.map((tag) => (
@@ -406,7 +406,7 @@ function CatalogViewInner({
               <button
                 type="button"
                 onClick={clearAllFilters}
-                className="text-[11px] font-bold text-sale-badge hover:underline uppercase ml-1"
+                className="text-xs font-semibold text-sale-badge hover:underline ml-1"
               >
                 Limpiar todos
               </button>
@@ -418,7 +418,7 @@ function CatalogViewInner({
             <div className="flex items-center gap-2">
               <label
                 htmlFor="catalog-sort"
-                className="text-[11px] font-bold uppercase text-text-muted hidden sm:inline"
+                className="text-xs font-semibold text-text-secondary hidden sm:inline"
               >
                 Ordenar por:
               </label>
@@ -585,13 +585,13 @@ function CatalogViewInner({
               </div>
               <div className="grid grid-cols-2 gap-2">
                 <div className="bg-surface-container-lowest px-2.5 py-1.5 rounded flex flex-col">
-                  <span className="text-[10px] font-bold text-text-muted uppercase">Mínimo</span>
+                  <span className="text-[11px] font-semibold text-text-secondary">Mínimo</span>
                   <span className="font-display text-[17px] text-text-primary font-bold tabular-nums">
                     $690
                   </span>
                 </div>
                 <div className="bg-surface-container-lowest px-2.5 py-1.5 rounded flex flex-col">
-                  <span className="text-[10px] font-bold text-text-muted uppercase">Máximo</span>
+                  <span className="text-[11px] font-semibold text-text-secondary">Máximo</span>
                   <span className="font-display text-[17px] text-text-primary font-bold tabular-nums">
                     {formatUYUShort(maxPriceDraft)}
                   </span>
@@ -600,7 +600,7 @@ function CatalogViewInner({
               <button
                 type="button"
                 onClick={() => setAppliedMaxPrice(maxPriceDraft)}
-                className="w-full py-1.5 rounded bg-surface-container-high hover:bg-surface-container-highest text-primary-container text-[11px] uppercase font-bold transition-all"
+                className="w-full py-1.5 rounded bg-surface-container-high hover:bg-surface-container-highest text-primary-container text-xs font-semibold transition-colors"
               >
                 Aplicar Precio
               </button>
@@ -627,7 +627,7 @@ function CatalogViewInner({
                       key={sz}
                       type="button"
                       onClick={() => setSelectedSize(active ? null : sz)}
-                      className={`py-2 rounded font-display text-[16px] font-bold transition-all ${sz === 'Kids' ? 'col-span-2 text-[13px] uppercase' : ''
+                      className={`py-2 rounded font-display text-[16px] font-bold transition-colors ${sz === 'Kids' ? 'col-span-2 text-xs' : ''
                         } ${active
                           ? 'bg-primary-container text-on-primary-container shadow-md'
                           : 'bg-surface-container-lowest text-text-secondary hover:text-text-primary'
@@ -670,7 +670,7 @@ function CatalogViewInner({
 
             {/* 6. Disponibilidad */}
             <div className="bg-surface-container-lowest rounded-lg p-4 flex flex-col gap-2">
-              <div className="text-[11px] uppercase text-primary-container font-bold flex items-center gap-1">
+              <div className="text-xs text-primary-container font-semibold flex items-center gap-1">
                 <Zap className="w-4 h-4" /> Despacho Rápido
               </div>
               <label className="flex items-center gap-2 text-[13px] text-text-primary cursor-pointer">
@@ -802,7 +802,7 @@ function CatalogViewInner({
                     <button
                       type="button"
                       onClick={() => setVisibleLimit((n) => n + 6)}
-                      className="w-full sm:w-auto px-5 py-2 rounded bg-surface-container-high hover:bg-surface-container-highest text-primary-container text-[12px] uppercase font-bold transition-all flex items-center justify-center gap-2"
+                      className="w-full sm:w-auto px-5 py-2 rounded bg-surface-container-high hover:bg-surface-container-highest text-primary-container text-xs font-semibold transition-colors flex items-center justify-center gap-2 whitespace-nowrap"
                     >
                       <RefreshCw className="w-4 h-4" />
                       <span>Cargar más camisetas</span>
@@ -824,7 +824,7 @@ function CatalogViewInner({
         <div className="max-w-[1360px] mx-auto flex flex-col gap-6">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <div>
-              <span className="text-[11px] uppercase text-primary-container font-bold tracking-wider">
+              <span className="text-xs text-primary-container font-semibold">
                 COMPROMISO GOLTEX URUGUAY
               </span>
               <h4 className="font-display text-[32px] uppercase text-text-primary font-bold leading-none mt-1">

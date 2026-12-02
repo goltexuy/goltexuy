@@ -291,7 +291,7 @@ export function CheckoutView() {
       <section className="w-full bg-pitch-deep py-6 px-5 border-b border-border-subtle/50">
         <div className="max-w-[1360px] mx-auto flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-1">
-            <div className="flex items-center gap-1.5 text-text-muted text-[11px] font-bold uppercase tracking-wider">
+            <div className="flex items-center gap-1.5 text-text-secondary text-xs font-medium">
               <Link href="/" className="hover:text-primary transition-colors">
                 Inicio
               </Link>
@@ -361,7 +361,7 @@ export function CheckoutView() {
                     >
                       {isDone ? <CheckCircle2 className="w-4 h-4" /> : st.num}
                     </div>
-                    <span className="text-[12px] font-semibold uppercase tracking-wider hidden sm:inline">
+                    <span className="text-xs font-semibold hidden sm:inline">
                       {st.label}
                     </span>
                   </button>
@@ -430,13 +430,13 @@ export function CheckoutView() {
                           </span>
                         )}
                       </span>
-                      <span className="text-[11px] font-bold text-text-secondary uppercase tracking-wider tabular-nums">
+                      <span className="text-xs font-semibold text-text-secondary tabular-nums">
                         {freeShippingProgress}% Alcanzado
                       </span>
                     </div>
                     <div className="w-full h-2.5 bg-surface-container-lowest rounded-full overflow-hidden">
                       <div
-                        className="h-full bg-gradient-to-r from-primary-container to-surface-tint rounded-full transition-all duration-700"
+                        className="h-full bg-gradient-to-r from-primary-container to-surface-tint rounded-full transition-colors duration-700"
                         style={{ width: `${freeShippingProgress}%` }}
                       />
                     </div>
@@ -448,7 +448,7 @@ export function CheckoutView() {
                       <span className="font-display text-[20px] uppercase text-text-primary tracking-wide font-semibold">
                         Artículos en tu Pedido ({totalItemCount})
                       </span>
-                      <span className="text-[11px] font-bold text-text-muted uppercase tracking-wider">
+                      <span className="text-xs font-medium text-text-secondary">
                         Precios en Pesos Uruguayos (UYU)
                       </span>
                     </div>
@@ -466,7 +466,7 @@ export function CheckoutView() {
                         </div>
                         <Link
                           href="/catalogo"
-                          className="inline-flex items-center gap-2 px-6 py-2.5 rounded bg-primary-container hover:bg-surface-tint text-pitch-deep font-display text-[19px] uppercase font-bold tracking-wider transition-colors"
+                          className="inline-flex items-center gap-2 px-6 py-2.5 rounded bg-primary-container hover:bg-surface-tint text-pitch-deep font-display text-[19px] font-bold transition-colors"
                         >
                           Ver Catálogo Completo
                         </Link>
@@ -501,7 +501,7 @@ export function CheckoutView() {
                                   className="w-full h-full object-contain"
                                 />
                                 <span
-                                  className={`absolute top-2 left-2 text-[10px] px-1.5 py-0.5 rounded uppercase tracking-wider ${badgeBg}`}
+                                  className={`absolute top-2 left-2 text-[11px] px-1.5 py-0.5 rounded font-semibold ${badgeBg}`}
                                 >
                                   {item.badgeLabel}
                                 </span>
@@ -512,7 +512,7 @@ export function CheckoutView() {
                                   <div className="flex items-start justify-between gap-2">
                                     <div>
                                       <span
-                                        className={`text-[11px] font-bold uppercase tracking-wider block ${item.badgeVariant === 'gold'
+                                        className={`text-xs font-semibold block ${item.badgeVariant === 'gold'
                                             ? 'text-gold-edition'
                                             : 'text-primary-container'
                                           }`}
@@ -570,7 +570,7 @@ export function CheckoutView() {
                                       <button
                                         type="button"
                                         onClick={() => openCustomEditor(item)}
-                                        className="text-[11px] font-bold text-primary hover:underline uppercase tracking-wider"
+                                        className="text-xs font-semibold text-primary hover:underline"
                                       >
                                         Editar
                                       </button>
@@ -605,7 +605,7 @@ export function CheckoutView() {
                                     <button
                                       type="button"
                                       onClick={() => saveForLater(item.cartItemId)}
-                                      className="text-[11px] font-bold text-text-muted hover:text-text-primary transition-colors flex items-center gap-1 uppercase tracking-wider"
+                                      className="text-xs font-semibold text-text-secondary hover:text-text-primary transition-colors flex items-center gap-1"
                                     >
                                       <Bookmark className="w-3.5 h-3.5" />
                                       Guardar para después
@@ -642,7 +642,7 @@ export function CheckoutView() {
                     <div className="bg-surface-container-low px-6 py-4 flex flex-wrap items-center justify-between gap-4 border-t border-pitch-deep">
                       <Link
                         href="/catalogo"
-                        className="inline-flex items-center gap-1.5 text-primary text-[12px] font-bold uppercase tracking-wider hover:underline"
+                        className="inline-flex items-center gap-1.5 text-primary text-xs font-semibold hover:underline"
                       >
                         <ArrowLeft className="w-4 h-4" />
                         Seguir Mirando Más Camisetas
@@ -651,7 +651,7 @@ export function CheckoutView() {
                         <button
                           type="button"
                           onClick={clearCart}
-                          className="inline-flex items-center gap-1.5 text-text-muted hover:text-sale-badge text-[12px] font-bold uppercase tracking-wider transition-colors"
+                          className="inline-flex items-center gap-1.5 text-text-secondary hover:text-sale-badge text-xs font-semibold transition-colors"
                         >
                           <Trash2 className="w-4 h-4" />
                           Vaciar Todo el Carrito
@@ -695,7 +695,7 @@ export function CheckoutView() {
                             <button
                               type="button"
                               onClick={() => moveSavedToCart(item.cartItemId)}
-                              className="px-3 py-1.5 rounded bg-primary-container/15 hover:bg-primary-container hover:text-pitch-deep text-primary-container text-[11px] font-bold uppercase tracking-wider transition-colors shrink-0"
+                              className="px-3 py-1.5 rounded bg-primary-container/15 hover:bg-primary-container hover:text-pitch-deep text-primary-container text-xs font-semibold transition-colors shrink-0"
                             >
                               Mover al Carrito
                             </button>
@@ -716,14 +716,14 @@ export function CheckoutView() {
                           Calculá tu Envío para los 19 Departamentos
                         </h3>
                       </div>
-                      <span className="text-[11px] font-bold text-primary-container uppercase bg-primary-container/10 px-2.5 py-1 rounded tracking-wider">
+                      <span className="text-xs font-semibold text-primary-container bg-primary-container/10 px-2.5 py-1 rounded">
                         Logística Certificada DAC &amp; Mirtrans
                       </span>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-[11px] font-bold text-text-secondary uppercase tracking-wider mb-1">
+                        <label className="block text-xs font-semibold text-text-secondary mb-1">
                           Departamento
                         </label>
                         <select
@@ -744,7 +744,7 @@ export function CheckoutView() {
                         </select>
                       </div>
                       <div>
-                        <label className="block text-[11px] font-bold text-text-secondary uppercase tracking-wider mb-1">
+                        <label className="block text-xs font-semibold text-text-secondary mb-1">
                           Localidad o Barrio
                         </label>
                         <input
@@ -778,7 +778,7 @@ export function CheckoutView() {
                                 name="shipping-method"
                                 checked={active}
                                 onChange={() => setShippingMethod(mId)}
-                                className="accent-[#38b6ff] w-4 h-4 cursor-pointer"
+                                className="accent-primary-container w-4 h-4 cursor-pointer"
                               />
                               <div>
                                 <div className="flex flex-wrap items-center gap-2">
@@ -787,7 +787,7 @@ export function CheckoutView() {
                                   </span>
                                   {method.badge && (
                                     <span
-                                      className={`px-2 py-0.5 text-[10px] font-bold rounded uppercase ${mId === 'pickup'
+                                      className={`px-2 py-0.5 text-[11px] font-semibold rounded ${mId === 'pickup'
                                           ? 'bg-gold-edition/20 text-gold-edition'
                                           : 'bg-primary-container/20 text-primary-container'
                                         }`}
@@ -822,14 +822,14 @@ export function CheckoutView() {
                   <div className="bg-pitch-card p-6 rounded-xl shadow-lg space-y-4 border border-border-subtle/40">
                     <div className="flex items-center justify-between gap-2">
                       <div>
-                        <span className="text-[11px] font-bold text-primary-container uppercase tracking-wider block">
+                        <span className="text-xs font-semibold text-primary-container block">
                           Accesorios &amp; Complementos Oficiales
                         </span>
                         <h3 className="font-display text-[22px] uppercase text-text-primary font-semibold">
                           Completá tu Armadura Celeste antes de Pagar
                         </h3>
                       </div>
-                      <span className="text-[11px] text-text-muted uppercase font-semibold">
+                      <span className="text-xs text-text-secondary font-medium">
                         Agregado en 1 clic
                       </span>
                     </div>
@@ -838,7 +838,7 @@ export function CheckoutView() {
                       {upsellProducts.map((u) => (
                         <div
                           key={u.id}
-                          className="bg-surface-container-low p-4 rounded-lg flex flex-col justify-between space-y-3 hover:bg-surface-container transition-all"
+                          className="bg-surface-container-low p-4 rounded-lg flex flex-col justify-between space-y-3 hover:bg-surface-container transition-colors"
                         >
                           <Link
                             href={`/producto/${u.slug}`}
@@ -850,13 +850,13 @@ export function CheckoutView() {
                               className="w-full h-full object-contain"
                             />
                             {u.badge && (
-                              <span className="absolute top-1.5 right-1.5 bg-surface-container text-[9px] font-bold text-text-secondary px-1.5 py-0.5 rounded uppercase">
+                              <span className="absolute top-1.5 right-1.5 bg-surface-container text-[10px] font-semibold text-text-secondary px-1.5 py-0.5 rounded">
                                 {u.badge.text}
                               </span>
                             )}
                           </Link>
                           <div>
-                            <p className="text-[10px] font-bold text-text-muted uppercase">
+                            <p className="text-[11px] font-medium text-text-secondary">
                               {u.leagueLabel.split('•')[0].trim()}
                             </p>
                             <Link
@@ -878,7 +878,7 @@ export function CheckoutView() {
                                 openDrawer: false,
                               })
                             }
-                            className="w-full bg-surface-container hover:bg-primary-container hover:text-on-primary-container text-primary font-display text-[17px] uppercase font-bold py-1.5 rounded transition-all flex items-center justify-center gap-1"
+                            className="w-full bg-surface-container hover:bg-primary-container hover:text-on-primary-container text-primary font-display text-[17px] uppercase font-bold py-1.5 rounded transition-colors flex items-center justify-center gap-1"
                           >
                             <Plus className="w-4 h-4" />
                             Agregar al Carrito
@@ -898,7 +898,7 @@ export function CheckoutView() {
                 >
                   <div className="flex items-center justify-between border-b border-border-subtle/50 pb-4">
                     <div>
-                      <span className="text-[11px] font-bold text-primary-container uppercase tracking-wider block">
+                      <span className="text-xs font-semibold text-primary-container block">
                         Paso 2 de 4 • Despacho Nacional
                       </span>
                       <h2 className="font-display text-[28px] uppercase text-text-primary font-bold">
@@ -908,7 +908,7 @@ export function CheckoutView() {
                     <button
                       type="button"
                       onClick={() => setStep(1)}
-                      className="text-[12px] font-bold uppercase text-text-secondary hover:text-primary-container flex items-center gap-1"
+                      className="text-xs font-semibold text-text-secondary hover:text-primary-container flex items-center gap-1"
                     >
                       <ChevronLeft className="w-4 h-4" />
                       Volver al Carrito
@@ -917,7 +917,7 @@ export function CheckoutView() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-[11px] font-bold text-text-secondary uppercase mb-1">
+                      <label className="block text-xs font-semibold text-text-secondary mb-1">
                         Nombre y Apellido Completo *
                       </label>
                       <input
@@ -929,7 +929,7 @@ export function CheckoutView() {
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] font-bold text-text-secondary uppercase mb-1">
+                      <label className="block text-xs font-semibold text-text-secondary mb-1">
                         Cédula de Identidad (para factura/DAC) *
                       </label>
                       <input
@@ -941,7 +941,7 @@ export function CheckoutView() {
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] font-bold text-text-secondary uppercase mb-1">
+                      <label className="block text-xs font-semibold text-text-secondary mb-1">
                         Correo Electrónico *
                       </label>
                       <input
@@ -953,7 +953,7 @@ export function CheckoutView() {
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] font-bold text-text-secondary uppercase mb-1">
+                      <label className="block text-xs font-semibold text-text-secondary mb-1">
                         Celular / WhatsApp de Contacto *
                       </label>
                       <input
@@ -965,7 +965,7 @@ export function CheckoutView() {
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] font-bold text-text-secondary uppercase mb-1">
+                      <label className="block text-xs font-semibold text-text-secondary mb-1">
                         Departamento
                       </label>
                       <select
@@ -981,7 +981,7 @@ export function CheckoutView() {
                       </select>
                     </div>
                     <div>
-                      <label className="block text-[11px] font-bold text-text-secondary uppercase mb-1">
+                      <label className="block text-xs font-semibold text-text-secondary mb-1">
                         Localidad / Barrio
                       </label>
                       <input
@@ -994,7 +994,7 @@ export function CheckoutView() {
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-bold text-text-secondary uppercase mb-1">
+                    <label className="block text-xs font-semibold text-text-secondary mb-1">
                       Dirección de Entrega o Sucursal de Retiro *
                     </label>
                     <input
@@ -1007,7 +1007,7 @@ export function CheckoutView() {
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-bold text-text-secondary uppercase mb-1">
+                    <label className="block text-xs font-semibold text-text-secondary mb-1">
                       Aclaraciones para el repartidor (opcional)
                     </label>
                     <textarea
@@ -1029,7 +1029,7 @@ export function CheckoutView() {
                     </button>
                     <button
                       type="submit"
-                      className="px-7 py-3 rounded bg-primary-container hover:bg-surface-tint text-pitch-deep font-display text-[20px] uppercase font-bold tracking-wider flex items-center gap-2 transition-colors shadow-lg shadow-primary-container/20"
+                      className="px-7 py-3 rounded bg-primary-container hover:bg-surface-tint text-pitch-deep font-display text-[20px] font-bold flex items-center gap-2 transition-colors shadow-lg shadow-primary-container/20"
                     >
                       <span>Continuar al Pago</span>
                       <ArrowRight className="w-5 h-5" />
@@ -1043,7 +1043,7 @@ export function CheckoutView() {
                 <div className="bg-pitch-card p-6 sm:p-8 rounded-xl shadow-xl border border-border-subtle/50 space-y-6">
                   <div className="flex items-center justify-between border-b border-border-subtle/50 pb-4">
                     <div>
-                      <span className="text-[11px] font-bold text-primary-container uppercase tracking-wider block">
+                      <span className="text-xs font-semibold text-primary-container block">
                         Paso 3 de 4 • Coordinación de Pago
                       </span>
                       <h2 className="font-display text-[28px] uppercase text-text-primary font-bold">
@@ -1053,7 +1053,7 @@ export function CheckoutView() {
                     <button
                       type="button"
                       onClick={() => setStep(2)}
-                      className="min-h-10 text-[12px] font-bold uppercase text-text-secondary hover:text-primary-container flex items-center gap-1"
+                      className="min-h-10 text-xs font-semibold text-text-secondary hover:text-primary-container flex items-center gap-1"
                     >
                       <ChevronLeft className="w-4 h-4" />
                       Editar Envío
@@ -1095,7 +1095,7 @@ export function CheckoutView() {
                                   name="payment-method"
                                   checked={isSelected}
                                   onChange={() => setPaymentMethod(methodId)}
-                                  className="accent-[#38b6ff] w-4 h-4"
+                                  className="accent-primary-container w-4 h-4"
                                 />
                                 <div>
                                   <div className="flex flex-wrap items-center gap-2">
@@ -1103,7 +1103,7 @@ export function CheckoutView() {
                                       {method.label}
                                     </span>
                                     {method.badge && (
-                                      <span className="px-2 py-0.5 rounded bg-primary-container/20 text-primary-container text-[10px] font-bold uppercase">
+                                      <span className="px-2 py-0.5 rounded bg-primary-container/20 text-primary-container text-[11px] font-semibold">
                                         {method.badge}
                                       </span>
                                     )}
@@ -1137,7 +1137,7 @@ export function CheckoutView() {
                     <button
                       type="button"
                       onClick={handleConfirmOrder}
-                      className="px-8 py-3.5 rounded bg-primary-container hover:bg-surface-tint text-pitch-deep font-display text-[22px] uppercase font-bold tracking-wider flex items-center gap-2 transition-colors shadow-lg shadow-primary-container/25"
+                      className="px-8 py-3.5 rounded bg-primary-container hover:bg-surface-tint text-pitch-deep font-display text-[22px] font-bold flex items-center gap-2 transition-colors shadow-lg shadow-primary-container/25"
                     >
                       <Lock className="w-5 h-5" />
                       <span>Confirmar Pedido ({formatUYUShort(grandTotal)} UYU)</span>
@@ -1149,7 +1149,7 @@ export function CheckoutView() {
 
             {/* RIGHT COLUMN: 35% Sticky Order Summary & Direct Actions (4 Cols) */}
             <aside className="lg:col-span-4 lg:sticky lg:top-36 space-y-4">
-              <div className="bg-surface-container-low rounded-xl p-6 shadow-2xl space-y-5 relative overflow-hidden border border-border-subtle/50">
+              <div className="bg-surface-container-low rounded-xl p-6 space-y-5 relative overflow-hidden border border-border-subtle/50">
                 <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary via-primary-container to-gold-edition" />
 
                 <div className="flex items-center justify-between">
@@ -1232,7 +1232,7 @@ export function CheckoutView() {
                         setStep(2);
                         window.scrollTo({ top: 0, behavior: 'smooth' });
                       }}
-                      className="w-full bg-primary-container hover:bg-primary disabled:opacity-40 text-pitch-deep font-display text-[22px] tracking-wider uppercase font-bold py-3.5 rounded shadow-lg shadow-primary-container/20 hover:shadow-primary-container/40 transition-all flex items-center justify-center gap-2 group"
+                      className="w-full bg-primary-container hover:bg-primary disabled:opacity-40 text-pitch-deep font-display text-[22px] font-bold py-3.5 rounded shadow-lg shadow-primary-container/20 hover:shadow-primary-container/40 transition-colors flex items-center justify-center gap-2 group"
                     >
                       <span>INICIAR CHECKOUT SEGURO</span>
                       <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
@@ -1241,9 +1241,9 @@ export function CheckoutView() {
                       type="button"
                       disabled={cartItems.length === 0}
                       onClick={handleOneClickMercadoPago}
-                      className="w-full bg-[#009EE3]/15 hover:bg-[#009EE3]/25 disabled:opacity-40 text-text-primary font-display text-[19px] uppercase font-semibold py-2.5 rounded transition-colors flex items-center justify-center gap-2"
+                      className="w-full bg-mercado-pago-surface hover:bg-mercado-pago/25 disabled:opacity-40 text-text-primary font-display text-[19px] uppercase font-semibold py-2.5 rounded transition-colors flex items-center justify-center gap-2"
                     >
-                      <Zap className="w-5 h-5 text-[#009EE3]" aria-hidden="true" />
+                      <Zap className="w-5 h-5 text-mercado-pago" aria-hidden="true" />
                       Coordinar con Mercado Pago por WhatsApp
                     </button>
                   </div>
@@ -1298,7 +1298,7 @@ export function CheckoutView() {
                   {['Transferencia', 'Mercado Pago', 'Efectivo', 'DAC', 'Mirtrans', 'Correo Uy'].map((pm) => (
                     <span
                       key={pm}
-                      className="px-2 py-0.5 rounded bg-surface-container text-[10px] font-bold uppercase tracking-wider"
+                      className="px-2 py-0.5 rounded bg-surface-container text-[11px] font-semibold"
                     >
                       {pm}
                     </span>

@@ -72,13 +72,13 @@ export function NuevaCustomizerStudio({
       id="personalizacion"
     >
       <div className="max-w-[1360px] mx-auto px-5">
-        <div className="p-6 sm:p-10 lg:p-12 rounded-[28px] bg-pitch-card border border-border-subtle/70 shadow-2xl">
+        <div className="p-6 sm:p-10 lg:p-12 rounded-[28px] bg-pitch-card border border-border-subtle/70">
           <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-10 items-center">
             <div className="flex flex-col items-start min-w-0">
               <span className="px-3.5 py-1.5 rounded-full bg-surface-container border border-border-subtle/60 text-primary-container text-[12px] font-semibold mb-3">
                 Taller de estampado en Montevideo
               </span>
-              <h2 className="font-space text-3xl sm:text-4xl lg:text-5xl font-bold uppercase text-text-primary leading-[0.98] tracking-tight mb-4 text-balance">
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold uppercase text-text-primary leading-[0.98] tracking-tight mb-4 text-balance">
                 Personalizá tu camiseta
               </h2>
               <p className="text-[16px] text-text-secondary mb-6 leading-relaxed text-pretty">
@@ -111,7 +111,7 @@ export function NuevaCustomizerStudio({
                 })}
               </div>
 
-              <p className="font-space text-lg text-primary-container font-bold mb-6 tabular-nums">
+              <p className="font-display text-lg text-primary-container font-bold mb-6 tabular-nums">
                 Adicional estampado: $ 450 UYU
               </p>
 
@@ -121,7 +121,7 @@ export function NuevaCustomizerStudio({
                     type="button"
                     whileTap={{ scale: 0.98 }}
                     onClick={handleAddCustomized}
-                    className="w-full sm:w-auto min-h-12 inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl bg-primary-container text-pitch-deep font-space text-sm uppercase tracking-wider font-bold hover:bg-surface-tint transition-colors shadow-lg"
+                    className="w-full sm:w-auto min-h-12 inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl bg-primary-container text-pitch-deep font-display text-sm font-bold hover:bg-surface-tint transition-colors shadow-lg"
                   >
                     <ShoppingBag className="w-5 h-5" aria-hidden="true" />
                     <span>Agregar personalizada</span>
@@ -129,7 +129,7 @@ export function NuevaCustomizerStudio({
                 )}
                 <Link
                   href={targetHref}
-                  className="w-full sm:w-auto min-h-12 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-transparent border border-border-subtle text-text-primary font-space text-sm uppercase tracking-wider font-bold hover:bg-surface-container transition-colors"
+                  className="w-full sm:w-auto min-h-12 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-transparent border border-border-subtle text-text-primary font-display text-sm font-bold hover:bg-surface-container transition-colors"
                 >
                   <Paintbrush className="w-4 h-4 text-primary-container" aria-hidden="true" />
                   <span>Ver detalles del modelo</span>
@@ -149,10 +149,10 @@ export function NuevaCustomizerStudio({
                   />
                   <div className="absolute inset-0 bg-pitch-deep/35 pointer-events-none" />
                   <div className="relative z-10 flex flex-col items-center justify-center select-none">
-                    <span className="font-display text-[36px] sm:text-[44px] uppercase text-text-primary tracking-[0.16em] font-extrabold drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
+                    <span className="font-display text-[36px] sm:text-[44px] uppercase text-text-primary tracking-[0.16em] font-extrabold [filter:drop-shadow(var(--drop-shadow-hero-cutout))]">
                       {safeName}
                     </span>
-                    <span className="font-display text-[92px] sm:text-[108px] leading-none text-text-primary font-extrabold drop-shadow-[0_4px_12px_rgba(0,0,0,0.9)] -mt-2 tabular-nums">
+                    <span className="font-display text-[92px] sm:text-[108px] leading-none text-text-primary font-extrabold [filter:drop-shadow(var(--drop-shadow-hero-cutout))] -mt-2 tabular-nums">
                       {safeNumber}
                     </span>
                   </div>

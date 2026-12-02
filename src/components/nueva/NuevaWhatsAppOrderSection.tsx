@@ -47,7 +47,7 @@ export function NuevaWhatsAppOrderSection() {
           {/* Left: 3-Step Flow */}
           <div className="space-y-6">
             <div>
-              <h2 className="font-space text-3xl sm:text-4xl font-bold uppercase tracking-tight text-text-primary leading-none text-balance">
+              <h2 className="font-display text-3xl sm:text-4xl font-bold uppercase tracking-tight text-text-primary leading-none text-balance">
                 Pedila por WhatsApp
               </h2>
               <p className="text-[15px] text-text-secondary mt-2 max-w-xl text-pretty">
@@ -57,10 +57,10 @@ export function NuevaWhatsAppOrderSection() {
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div className="p-5 rounded-2xl bg-pitch-card border border-border-subtle/50 space-y-2">
-                <span className="inline-flex w-8 h-8 rounded-lg bg-primary-container text-pitch-deep font-space text-sm font-bold items-center justify-center">
+                <span className="inline-flex w-8 h-8 rounded-lg bg-primary-container text-pitch-deep font-display text-sm font-bold items-center justify-center">
                   1
                 </span>
-                <h3 className="font-space text-base font-bold text-text-primary leading-tight">
+                <h3 className="font-display text-base font-bold text-text-primary leading-tight">
                   Elegís modelo y talle
                 </h3>
                 <p className="text-[13px] text-text-secondary leading-relaxed text-pretty">
@@ -69,10 +69,10 @@ export function NuevaWhatsAppOrderSection() {
               </div>
 
               <div className="p-5 rounded-2xl bg-pitch-card border border-border-subtle/50 space-y-2">
-                <span className="inline-flex w-8 h-8 rounded-lg bg-primary-container text-pitch-deep font-space text-sm font-bold items-center justify-center">
+                <span className="inline-flex w-8 h-8 rounded-lg bg-primary-container text-pitch-deep font-display text-sm font-bold items-center justify-center">
                   2
                 </span>
-                <h3 className="font-space text-base font-bold text-text-primary leading-tight">
+                <h3 className="font-display text-base font-bold text-text-primary leading-tight">
                   Confirmamos stock y precio
                 </h3>
                 <p className="text-[13px] text-text-secondary leading-relaxed text-pretty">
@@ -81,10 +81,10 @@ export function NuevaWhatsAppOrderSection() {
               </div>
 
               <div className="p-5 rounded-2xl bg-pitch-card border border-border-subtle/50 space-y-2">
-                <span className="inline-flex w-8 h-8 rounded-lg bg-primary-container text-pitch-deep font-space text-sm font-bold items-center justify-center">
+                <span className="inline-flex w-8 h-8 rounded-lg bg-primary-container text-pitch-deep font-display text-sm font-bold items-center justify-center">
                   3
                 </span>
-                <h3 className="font-space text-base font-bold text-text-primary leading-tight">
+                <h3 className="font-display text-base font-bold text-text-primary leading-tight">
                   La recibís
                 </h3>
                 <p className="text-[13px] text-text-secondary leading-relaxed text-pretty">
@@ -108,7 +108,7 @@ export function NuevaWhatsAppOrderSection() {
             className="p-6 sm:p-8 rounded-2xl bg-pitch-card border border-border-subtle/70 shadow-2xl space-y-5"
           >
             <div>
-              <h3 className="font-space text-xl font-bold text-text-primary leading-tight">
+              <h3 className="font-display text-xl font-bold text-text-primary leading-tight">
                 Consulta rápida por WhatsApp
               </h3>
               <p className="text-[13px] text-text-secondary mt-1">
@@ -135,7 +135,7 @@ export function NuevaWhatsAppOrderSection() {
                 className="w-full min-h-11 bg-surface-container-low text-text-primary placeholder:text-text-secondary/75 text-[14px] px-3.5 py-2.5 rounded-xl border border-border-subtle/60"
               />
               {errorMsg && (
-                <p role="alert" className="text-[12px] text-[#ff4d6d] mt-1.5 font-medium">
+                <p role="alert" className="text-[12px] text-favorite-accent mt-1.5 font-medium">
                   {errorMsg}
                 </p>
               )}
@@ -195,7 +195,7 @@ export function NuevaWhatsAppOrderSection() {
 
             <button
               type="submit"
-              className="w-full min-h-12 px-6 py-3 rounded-xl bg-primary-container hover:bg-surface-tint text-pitch-deep font-space text-sm uppercase tracking-wider font-bold flex items-center justify-center gap-2 transition-colors shadow-lg"
+              className="w-full min-h-12 px-6 py-3 rounded-xl bg-primary-container hover:bg-surface-tint text-pitch-deep font-display text-base font-bold flex items-center justify-center gap-2 transition-colors shadow-lg whitespace-nowrap"
             >
               <MessageCircle className="w-5 h-5" aria-hidden="true" />
               <span>Enviar consulta por WhatsApp</span>

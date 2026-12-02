@@ -37,7 +37,7 @@ export function CheckoutSuccessView({
         <div className="w-16 h-16 rounded-full bg-primary-container/20 text-primary-container flex items-center justify-center">
           <CheckCircle2 className="w-9 h-9" />
         </div>
-        <span className="px-3 py-1 rounded bg-gold-edition/15 text-gold-edition text-[11px] font-bold uppercase tracking-wider">
+        <span className="px-3 py-1 rounded bg-gold-edition/15 text-gold-edition text-xs font-semibold">
           Orden Verificada • Goltex.uy
         </span>
         <h2 className="font-display text-[36px] uppercase text-text-primary leading-none font-bold">
@@ -50,7 +50,7 @@ export function CheckoutSuccessView({
 
       <div className="bg-surface-container-low rounded-xl p-5 grid grid-cols-1 sm:grid-cols-2 gap-4 text-[13px]">
         <div>
-          <span className="text-[11px] uppercase text-text-secondary font-bold block">
+          <span className="text-xs text-text-secondary font-semibold block">
             Número de Pedido
           </span>
           <span className="font-mono text-[16px] text-primary-container font-bold">
@@ -58,7 +58,7 @@ export function CheckoutSuccessView({
           </span>
         </div>
         <div>
-          <span className="text-[11px] uppercase text-text-secondary font-bold block">
+          <span className="text-xs text-text-secondary font-semibold block">
             Total Estimado
           </span>
           <span className="font-display text-[22px] text-text-primary font-bold tabular-nums">
@@ -66,13 +66,13 @@ export function CheckoutSuccessView({
           </span>
         </div>
         <div>
-          <span className="text-[11px] uppercase text-text-secondary font-bold block">
+          <span className="text-xs text-text-secondary font-semibold block">
             Método de Pago
           </span>
           <span className="text-text-primary font-medium">{confirmedOrder.paymentLabel}</span>
         </div>
         <div>
-          <span className="text-[11px] uppercase text-text-secondary font-bold block">
+          <span className="text-xs text-text-secondary font-semibold block">
             Despacho a {confirmedOrder.deptName}
           </span>
           <span className="text-text-primary font-medium">{confirmedOrder.methodLabel}</span>
@@ -84,21 +84,21 @@ export function CheckoutSuccessView({
           href={confirmedOrder.whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="min-h-12 px-6 py-3 rounded-xl bg-primary-container hover:bg-surface-tint text-pitch-deep font-display text-[20px] uppercase font-bold tracking-wider transition-colors flex items-center gap-2 shadow-lg"
+          className="min-h-12 px-6 py-3 rounded-xl bg-primary-container hover:bg-surface-tint text-pitch-deep font-display text-[20px] font-bold transition-colors flex items-center gap-2 shadow-lg"
         >
           <MessageCircle className="w-5 h-5" aria-hidden="true" />
           Confirmar Stock y Pagar por WhatsApp
         </a>
         <Link
           href="/catalogo"
-          className="min-h-12 px-6 py-3 rounded-xl bg-surface-container hover:bg-surface-container-high text-text-primary font-display text-[20px] uppercase font-bold tracking-wider transition-colors flex items-center gap-2"
+          className="min-h-12 px-6 py-3 rounded-xl bg-surface-container hover:bg-surface-container-high text-text-primary font-display text-[20px] font-bold transition-colors flex items-center gap-2"
         >
           <ShoppingBag className="w-5 h-5" aria-hidden="true" />
           Seguir Explorando
         </Link>
         <Link
           href="/"
-          className="min-h-12 px-6 py-3 rounded-xl bg-transparent border border-border-subtle hover:bg-surface-container text-text-primary font-display text-[20px] uppercase font-bold tracking-wider transition-colors"
+          className="min-h-12 px-6 py-3 rounded-xl bg-transparent border border-border-subtle hover:bg-surface-container text-text-primary font-display text-[20px] font-bold transition-colors"
         >
           Volver al Inicio
         </Link>

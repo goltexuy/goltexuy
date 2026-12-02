@@ -137,7 +137,7 @@ export function CartDrawer() {
                 <button
                   type="button"
                   onClick={() => setIsCartOpen(false)}
-                  className="text-[11px] font-bold uppercase tracking-wider text-primary hover:text-primary-container transition-colors inline-flex items-center gap-1 group"
+                  className="text-xs font-semibold text-primary hover:text-primary-container transition-colors inline-flex items-center gap-1 group"
                 >
                   <span>Seguir comprando</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
@@ -169,11 +169,11 @@ export function CartDrawer() {
                 </div>
                 <div className="relative w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
                   <div
-                    className="h-full w-full origin-left bg-primary-container rounded-full shadow-[0_0_10px_#38b6ff] transition-transform duration-500 ease-out motion-reduce:transition-none"
+                    className="h-full w-full origin-left bg-primary-container rounded-full transition-transform duration-500 ease-out motion-reduce:transition-none"
                     style={{ transform: `scaleX(${Math.max(0, Math.min(1, freeShippingProgress / 100))})` }}
                   />
                 </div>
-                <div className="flex justify-between items-center text-[10px] font-bold uppercase text-text-secondary">
+                <div className="flex justify-between items-center text-[11px] font-semibold text-text-secondary">
                   <span>Montevideo e Interior</span>
                   <span className="text-primary-container tabular-nums">
                     {freeShippingProgress}% completado
@@ -229,7 +229,7 @@ export function CartDrawer() {
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                           />
                           <span
-                            className={`absolute top-1 left-1 px-1.5 py-0.5 rounded text-[9px] font-bold uppercase ${item.badgeVariant === 'gold'
+                            className={`absolute top-1 left-1 px-1.5 py-0.5 rounded text-[10px] font-semibold ${item.badgeVariant === 'gold'
                                 ? 'bg-gold-edition/90 text-pitch-deep'
                                 : 'bg-surface-container-lowest/85 text-primary-container'
                               }`}
@@ -243,7 +243,7 @@ export function CartDrawer() {
                           <div>
                             <div className="flex items-start justify-between gap-2">
                               <div className="min-w-0">
-                                <span className="text-[10px] font-bold uppercase tracking-wider text-text-secondary block truncate">
+                                <span className="text-[11px] font-semibold text-text-secondary block truncate">
                                   {item.clubLabel}
                                 </span>
                                 <Link
@@ -358,7 +358,7 @@ export function CartDrawer() {
                           />
                         </div>
                         <div className="min-w-0 flex-1">
-                          <h4 className="text-[12px] font-semibold text-text-primary uppercase truncate">
+                          <h4 className="text-[12px] font-semibold text-text-primary truncate">
                             {prod.shortName}
                           </h4>
                           <div className="font-display text-[18px] leading-tight text-primary-container font-bold tabular-nums">
@@ -376,7 +376,7 @@ export function CartDrawer() {
                             openDrawer: true,
                           })
                         }
-                        className="mt-2.5 w-full py-1.5 rounded bg-surface-container-high hover:bg-primary-container hover:text-on-primary-container text-[11px] uppercase font-bold text-text-primary transition-colors flex items-center justify-center gap-1"
+                        className="mt-2.5 w-full py-1.5 rounded bg-surface-container-high hover:bg-primary-container hover:text-on-primary-container text-xs font-semibold text-text-primary transition-colors flex items-center justify-center gap-1"
                       >
                         <Plus className="w-3.5 h-3.5" />
                         <span>Agregar</span>
@@ -470,16 +470,16 @@ export function CartDrawer() {
                   type="button"
                   disabled={cartItems.length === 0}
                   onClick={goToCheckout}
-                  className="w-full py-3 px-4 bg-primary-container hover:bg-primary-fixed-dim disabled:opacity-40 text-on-primary-container font-display text-[22px] uppercase tracking-wider font-bold rounded-lg shadow-[0_0_20px_rgba(56,182,255,0.3)] transition-colors flex items-center justify-center gap-2 group"
+                  className="w-full py-3 px-4 bg-primary-container hover:bg-primary-fixed-dim disabled:opacity-40 text-on-primary-container font-display text-[22px] font-bold rounded-lg transition-colors flex items-center justify-center gap-2 group"
                 >
-                  <Lock className="w-5 h-5 group-hover:scale-110 transition-transform" />
-                  <span>FINALIZAR COMPRA AHORA</span>
+                  <Lock className="w-5 h-5" />
+                  <span>Finalizar compra ahora</span>
                   <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </button>
                 <button
                   type="button"
                   onClick={goToCheckout}
-                  className="w-full py-2 px-4 bg-surface-container hover:bg-surface-container-high text-text-secondary hover:text-text-primary text-[12px] font-bold uppercase tracking-wider rounded-lg transition-colors flex items-center justify-center gap-1.5"
+                  className="w-full py-2 px-4 bg-surface-container hover:bg-surface-container-high text-text-secondary hover:text-text-primary text-xs font-semibold rounded-lg transition-colors flex items-center justify-center gap-1.5"
                 >
                   <ShoppingCart className="w-4 h-4" />
                   <span>Ver Carrito Detallado Completo</span>
@@ -488,7 +488,7 @@ export function CartDrawer() {
 
               {/* Trust Badges */}
               <div className="pt-1 space-y-1.5 text-center">
-                <div className="flex items-center justify-center gap-3 text-[10px] font-bold uppercase tracking-wider text-text-secondary">
+                <div className="flex items-center justify-center gap-3 text-[11px] font-semibold text-text-secondary">
                   <span className="flex items-center gap-1">
                     <Shield className="w-3 h-3 text-primary-container" /> Compra 100% Cifrada
                   </span>

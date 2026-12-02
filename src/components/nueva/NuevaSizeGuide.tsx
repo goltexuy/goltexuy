@@ -26,7 +26,7 @@ export function NuevaSizeGuide() {
                 <Ruler className="w-5 h-5" aria-hidden="true" />
               </div>
               <div>
-                <h2 className="font-space text-2xl sm:text-3xl font-bold uppercase tracking-tight text-text-primary leading-none text-balance">
+                <h2 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-text-primary leading-none text-balance">
                   ¿Qué talle te va?
                 </h2>
                 <p className="text-[13px] text-text-secondary mt-1">
@@ -43,7 +43,7 @@ export function NuevaSizeGuide() {
                 >
                   Tu altura:
                 </label>
-                <span className="font-space text-2xl font-bold text-primary-container tabular-nums">
+                <span className="font-display text-2xl font-bold text-primary-container tabular-nums">
                   {heightMetersLabel} m
                 </span>
               </div>
@@ -72,11 +72,11 @@ export function NuevaSizeGuide() {
               aria-live="polite"
               className="p-4 rounded-xl bg-surface-container border border-primary-container/40 flex items-center gap-4"
             >
-              <div className="w-14 h-14 rounded-xl bg-primary-container text-pitch-deep font-space text-2xl font-bold flex items-center justify-center shrink-0">
+              <div className="w-14 h-14 rounded-xl bg-primary-container text-pitch-deep font-display text-2xl font-bold flex items-center justify-center shrink-0">
                 {size}
               </div>
               <div className="min-w-0">
-                <p className="font-space text-lg font-bold text-text-primary leading-tight">
+                <p className="font-display text-lg font-bold text-text-primary leading-tight">
                   Te va el {size}
                 </p>
                 <p className="text-[13px] text-text-secondary mt-0.5 text-pretty">
@@ -104,7 +104,7 @@ export function NuevaSizeGuide() {
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="font-space text-xl font-bold tracking-tight text-text-primary leading-none">
+                    <span className="font-display text-xl font-bold tracking-tight text-text-primary leading-none">
                       Talle {row.size}
                     </span>
                     <span

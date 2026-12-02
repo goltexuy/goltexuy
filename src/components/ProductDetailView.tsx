@@ -195,7 +195,7 @@ export function ProductDetailView({
 
           <div className="flex items-center gap-2 text-primary-container bg-surface-container-low px-3 py-1 rounded">
             <BadgeCheck className="w-4 h-4 shrink-0" />
-            <span className="text-[11px] uppercase tracking-wider text-primary font-bold">
+            <span className="text-xs text-primary font-semibold">
               Stock inmediato en depósito Pocitos, MVD
             </span>
           </div>
@@ -210,15 +210,15 @@ export function ProductDetailView({
             <div className="relative w-full aspect-[4/5] rounded-xl overflow-hidden bg-surface-container-lowest flex items-center justify-center group">
               {/* Visual Badges */}
               <div className="absolute top-4 left-4 z-20 flex flex-col items-start gap-1.5 pointer-events-none">
-                <span className="bg-primary-container text-on-primary-container text-[11px] font-extrabold px-2.5 py-1 rounded tracking-wider uppercase shadow-md flex items-center gap-1">
+                <span className="bg-primary-container text-on-primary-container text-xs font-bold px-2.5 py-1 rounded shadow-md flex items-center gap-1">
                   <BadgeCheck className="w-3.5 h-3.5" />
                   {product.badge?.text ?? 'OFICIAL LICENCIADO'}
                 </span>
-                <span className="bg-surface-container-highest/95 text-text-primary text-[11px] font-bold px-2.5 py-1 rounded uppercase tracking-wider">
+                <span className="bg-surface-container-highest/95 text-text-primary text-xs font-semibold px-2.5 py-1 rounded">
                   TEMPORADA 2024 / 2025
                 </span>
                 {product.secondaryBadge && (
-                  <span className="bg-sale-badge text-text-primary text-[11px] font-bold px-2.5 py-1 rounded uppercase tracking-wider shadow-sm">
+                  <span className="bg-sale-badge text-text-primary text-xs font-bold px-2.5 py-1 rounded shadow-sm">
                     {product.secondaryBadge}
                   </span>
                 )}
@@ -230,7 +230,7 @@ export function ProductDetailView({
                   type="button"
                   onClick={() => setIsZoomed((z) => !z)}
                   title={isZoomed ? 'Alejar imagen' : 'Ampliar imagen de tela'}
-                  className={`w-10 h-10 rounded-full flex items-center justify-center shadow-lg transition-all ${isZoomed
+                  className={`w-10 h-10 rounded-full flex items-center justify-center shadow-lg transition-colors ${isZoomed
                       ? 'bg-primary-container text-pitch-deep'
                       : 'bg-pitch-card/90 text-text-primary hover:text-primary-container hover:bg-surface-container-high'
                     }`}
@@ -241,7 +241,7 @@ export function ProductDetailView({
                   type="button"
                   onClick={() => toggleFavorite(product.id)}
                   title="Guardar en favoritos"
-                  className={`w-10 h-10 rounded-full bg-pitch-card/90 hover:bg-surface-container-high transition-all flex items-center justify-center shadow-lg ${isFav ? 'text-sale-badge' : 'text-text-primary hover:text-sale-badge'
+                  className={`w-10 h-10 rounded-full bg-pitch-card/90 hover:bg-surface-container-high transition-colors flex items-center justify-center shadow-lg ${isFav ? 'text-sale-badge' : 'text-text-primary hover:text-sale-badge'
                     }`}
                 >
                   <Heart className={`w-5 h-5 ${isFav ? 'fill-sale-badge' : ''}`} />
@@ -257,7 +257,7 @@ export function ProductDetailView({
                   src={gallery[activeImageIdx]?.url ?? product.image}
                   alt={gallery[activeImageIdx]?.caption ?? product.name}
                   fallbackTitle={product.shortName}
-                  className={`w-full h-full object-contain drop-shadow-[0_20px_35px_rgba(56,182,255,0.18)] transition-transform duration-500 ease-out ${isZoomed ? 'scale-150 cursor-zoom-out' : 'group-hover:scale-105'
+                  className={`w-full h-full object-contain [filter:drop-shadow(var(--drop-shadow-hero-cutout))] transition-transform duration-500 ease-out ${isZoomed ? 'scale-150 cursor-zoom-out' : 'group-hover:scale-105'
                     }`}
                 />
               </div>
@@ -286,7 +286,7 @@ export function ProductDetailView({
                         setActiveImageIdx(idx);
                         setIsZoomed(false);
                       }}
-                      className={`group relative aspect-square rounded-lg bg-surface-container-low overflow-hidden p-2 transition-all ${active
+                      className={`group relative aspect-square rounded-lg bg-surface-container-low overflow-hidden p-2 transition-colors ${active
                           ? 'ring-2 ring-primary-container opacity-100'
                           : 'opacity-70 hover:opacity-100'
                         }`}
@@ -295,10 +295,10 @@ export function ProductDetailView({
                         src={item.url}
                         alt={item.caption}
                         fallbackTitle={item.label}
-                        className="w-full h-full object-contain group-hover:scale-110 transition-transform"
+                        className="w-full h-full object-contain"
                       />
                       <span
-                        className={`absolute bottom-1 inset-x-1 text-center text-[9px] font-bold uppercase bg-pitch-deep/85 py-0.5 rounded truncate ${active ? 'text-primary' : 'text-text-secondary'
+                        className={`absolute bottom-1 inset-x-1 text-center text-[10px] font-semibold bg-pitch-deep/85 py-0.5 rounded truncate ${active ? 'text-primary' : 'text-text-secondary'
                           }`}
                       >
                         {item.label}
@@ -346,10 +346,10 @@ export function ProductDetailView({
             {/* Header & Identity */}
             <div className="space-y-2">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[12px] uppercase tracking-wider text-primary font-bold">
+                <span className="text-xs text-primary font-semibold">
                   {product.leagueLabel}
                 </span>
-                <span className="font-mono text-[12px] text-text-muted">SKU: {product.sku}</span>
+                <span className="text-xs text-text-secondary">SKU: <span className="font-mono">{product.sku}</span></span>
               </div>
               <h1 className="font-display text-[38px] sm:text-[46px] font-bold uppercase text-text-primary leading-[1.0] tracking-tight">
                 {product.name}
@@ -382,7 +382,7 @@ export function ProductDetailView({
                   </span>
                 )}
                 {savings > 0 && (
-                  <span className="px-2 py-0.5 rounded bg-sale-badge/20 text-sale-badge text-[11px] font-bold uppercase tabular-nums">
+                  <span className="px-2 py-0.5 rounded bg-sale-badge/20 text-sale-badge text-xs font-semibold tabular-nums">
                     Ahorrás $ {savings.toLocaleString('es-UY')}
                   </span>
                 )}
@@ -407,7 +407,7 @@ export function ProductDetailView({
               {product.fanPriceUYU && (
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-[12px] font-bold uppercase tracking-wider text-text-primary">
+                    <span className="text-xs font-semibold text-text-primary">
                       1. Selección de Versión
                     </span>
                     <span className="text-primary text-[11px] font-semibold">
@@ -418,7 +418,7 @@ export function ProductDetailView({
                     <button
                       type="button"
                       onClick={() => setSelectedVersion('Match Pro')}
-                      className={`p-3 rounded-lg text-left transition-all ${selectedVersion === 'Match Pro'
+                      className={`p-3 rounded-lg text-left transition-colors ${selectedVersion === 'Match Pro'
                           ? 'ring-1 ring-border-active bg-pitch-card-hover opacity-100'
                           : 'bg-surface-container opacity-75 hover:opacity-100'
                         }`}
@@ -439,7 +439,7 @@ export function ProductDetailView({
                     <button
                       type="button"
                       onClick={() => setSelectedVersion('Fan Edition')}
-                      className={`p-3 rounded-lg text-left transition-all ${selectedVersion === 'Fan Edition'
+                      className={`p-3 rounded-lg text-left transition-colors ${selectedVersion === 'Fan Edition'
                           ? 'ring-1 ring-border-active bg-pitch-card-hover opacity-100'
                           : 'bg-surface-container opacity-75 hover:opacity-100'
                         }`}
@@ -464,7 +464,7 @@ export function ProductDetailView({
               <div className="space-y-2" id="guia-talles">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-1.5">
-                    <span className="text-[12px] font-bold uppercase tracking-wider text-text-primary">
+                    <span className="text-xs font-semibold text-text-primary">
                       2. Talle Uruguayo
                     </span>
                     <span className="text-[12px] text-primary font-bold">
@@ -491,7 +491,7 @@ export function ProductDetailView({
                         type="button"
                         disabled={!available}
                         onClick={() => setSelectedSize(sz)}
-                        className={`py-3 rounded font-display text-[19px] uppercase transition-all relative overflow-hidden ${active
+                        className={`py-3 rounded font-display text-[19px] uppercase transition-colors relative overflow-hidden ${active
                             ? 'bg-primary-container text-on-primary-container font-bold shadow-md ring-1 ring-primary-container'
                             : available
                               ? 'bg-surface-container hover:bg-surface-container-high text-text-primary font-semibold'
@@ -500,7 +500,7 @@ export function ProductDetailView({
                       >
                         <span>{sz}</span>
                         {sz === 'XXL' && available && (
-                          <span className="absolute bottom-0.5 text-[8px] font-sans text-sale-badge font-bold uppercase inset-x-0 text-center">
+                          <span className="absolute bottom-0.5 text-[10px] font-sans text-sale-badge font-semibold inset-x-0 text-center">
                             Últimas
                           </span>
                         )}
@@ -547,7 +547,7 @@ export function ProductDetailView({
                   <button
                     type="button"
                     onClick={() => handleAddToCart(false)}
-                    className="flex-1 bg-primary-container hover:bg-primary-fixed text-on-primary-container py-3 px-4 rounded-lg font-display text-[20px] uppercase tracking-wider flex items-center justify-center gap-2 shadow-xl transition-all font-extrabold tabular-nums"
+                    className="flex-1 bg-primary-container hover:bg-primary-fixed text-on-primary-container py-3 px-4 rounded-lg font-display text-[20px] flex items-center justify-center gap-2 shadow-xl transition-colors font-extrabold tabular-nums whitespace-nowrap"
                   >
                     <ShoppingBag className="w-5 h-5" />
                     <span>AGREGAR AL CARRITO • {formatUYU(totalPrice)}</span>
@@ -557,7 +557,7 @@ export function ProductDetailView({
                 <button
                   type="button"
                   onClick={() => handleAddToCart(true)}
-                  className="w-full bg-surface-container hover:bg-surface-container-high text-primary py-3 px-4 rounded-lg font-display text-[19px] uppercase tracking-wider font-bold flex items-center justify-center gap-2 transition-all"
+                  className="w-full bg-surface-container hover:bg-surface-container-high text-primary py-3 px-4 rounded-lg font-display text-[19px] font-bold flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
                 >
                   <Zap className="w-5 h-5" />
                   <span>COMPRAR Y COORDINAR POR WHATSAPP</span>
@@ -581,7 +581,7 @@ export function ProductDetailView({
                 />
                 <button
                   type="submit"
-                  className="bg-surface-container-high hover:bg-pitch-card-hover text-text-primary text-[12px] font-bold px-4 py-2 rounded uppercase transition-colors"
+                  className="bg-surface-container-high hover:bg-pitch-card-hover text-text-primary text-xs font-semibold px-4 py-2 rounded transition-colors"
                 >
                   Calcular
                 </button>
@@ -721,7 +721,7 @@ export function ProductDetailView({
         <div className="max-w-[1360px] mx-auto space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <div>
-              <span className="text-[12px] uppercase text-primary tracking-widest font-bold">
+              <span className="text-xs text-primary font-semibold">
                 Pack de Juego Oficial AUF
               </span>
               <h2 className="font-display text-[32px] uppercase text-text-primary font-bold leading-none mt-1">
@@ -730,7 +730,7 @@ export function ProductDetailView({
             </div>
             <Link
               href="/catalogo?comp=seleccion-uruguaya"
-              className="inline-flex items-center gap-1.5 text-[12px] text-primary-container hover:underline uppercase font-bold"
+              className="inline-flex items-center gap-1.5 text-xs text-primary-container hover:underline font-semibold"
             >
               <span>Ver colección Celeste 2024 completa</span>
               <ArrowRight className="w-4 h-4" />
@@ -741,14 +741,14 @@ export function ProductDetailView({
             {relatedProducts.map((rel) => (
               <div
                 key={rel.id}
-                className="bg-pitch-card rounded-lg overflow-hidden group hover:bg-pitch-card-hover transition-all flex flex-col shadow-sm"
+                className="bg-pitch-card rounded-lg overflow-hidden group hover:bg-pitch-card-hover transition-colors flex flex-col shadow-sm"
               >
                 <Link
                   href={`/producto/${rel.slug}`}
                   className="aspect-[4/5] bg-surface-container-low p-4 relative flex items-center justify-center"
                 >
                   {rel.badge && (
-                    <span className="absolute top-2.5 left-2.5 bg-pitch-deep text-primary text-[10px] uppercase font-bold px-2 py-0.5 rounded">
+                    <span className="absolute top-2.5 left-2.5 bg-pitch-deep text-primary text-[11px] font-semibold px-2 py-0.5 rounded">
                       {rel.badge.text}
                     </span>
                   )}
@@ -756,12 +756,12 @@ export function ProductDetailView({
                     src={rel.image}
                     alt={rel.shortName}
                     fallbackTitle={rel.shortName}
-                    className="w-full h-full object-contain group-hover:scale-105 transition-transform"
+                    className="w-full h-full object-contain"
                   />
                 </Link>
                 <div className="p-4 flex-1 flex flex-col justify-between">
                   <div>
-                    <p className="text-[11px] uppercase text-text-secondary font-semibold">
+                    <p className="text-xs text-text-secondary font-medium">
                       {rel.leagueLabel}
                     </p>
                     <Link
@@ -784,7 +784,7 @@ export function ProductDetailView({
                           openDrawer: true,
                         })
                       }
-                      className="px-3 py-1.5 rounded bg-surface-container hover:bg-primary-container hover:text-on-primary-container text-text-primary text-[11px] uppercase font-bold transition-all"
+                      className="px-3 py-1.5 rounded bg-surface-container hover:bg-primary-container hover:text-on-primary-container text-text-primary text-xs font-semibold transition-colors"
                     >
                       Agregar
                     </button>
@@ -823,7 +823,7 @@ export function ProductDetailView({
             <button
               type="button"
               onClick={() => setReviewModalOpen(true)}
-              className="bg-surface-container hover:bg-surface-container-high text-primary text-[12px] uppercase px-4 py-2 rounded font-bold transition-colors"
+              className="bg-surface-container hover:bg-surface-container-high text-primary text-xs px-4 py-2 rounded font-semibold transition-colors"
             >
               Escribir Reseña
             </button>
@@ -873,7 +873,7 @@ export function ProductDetailView({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-pitch-card rounded-xl max-w-2xl w-full p-6 space-y-4 shadow-2xl relative border border-border-subtle"
+            className="bg-pitch-card rounded-xl max-w-2xl w-full p-6 space-y-4 relative border border-border-subtle"
           >
             <div className="flex items-center justify-between">
               <div>
@@ -897,7 +897,7 @@ export function ProductDetailView({
             <div className="overflow-x-auto">
               <table className="w-full text-left text-[13px] tabular-nums">
                 <thead>
-                  <tr className="bg-surface-container-low text-primary text-[11px] font-bold uppercase">
+                  <tr className="bg-surface-container-low text-primary text-xs font-semibold">
                     <th className="p-3">Talle</th>
                     <th className="p-3">Pecho (A)</th>
                     <th className="p-3">Largo Total (B)</th>
@@ -956,7 +956,7 @@ export function ProductDetailView({
           <form
             onClick={(e) => e.stopPropagation()}
             onSubmit={handleReviewSubmit}
-            className="bg-pitch-card rounded-xl max-w-md w-full p-6 space-y-4 shadow-2xl border border-border-subtle"
+            className="bg-pitch-card rounded-xl max-w-md w-full p-6 space-y-4 border border-border-subtle"
           >
             <div className="flex items-center justify-between">
               <h3 className="font-display text-[26px] uppercase text-text-primary font-bold">

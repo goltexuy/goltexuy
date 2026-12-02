@@ -240,7 +240,7 @@ export function Footer() {
           >
             {FOOTER_COLUMNS.map((column) => (
               <div key={column.title}>
-                <h3 className="text-sm font-bold uppercase tracking-wider text-text-primary">
+                <h3 className="text-sm font-semibold text-text-primary">
                   {column.title}
                 </h3>
                 <ul className="mt-4 space-y-2.5 text-sm">
@@ -278,7 +278,7 @@ export function Footer() {
 
         {/* Bottom Copyright + Legal Links */}
         <div className="mt-14 flex flex-col-reverse gap-4 border-t border-border-subtle pt-8 text-sm text-text-secondary sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 GOLTEX.uy — Pasión por la Camiseta. Todos los derechos reservados.</p>
+          <p>© 2026 GOLTEX.uy, Pasión por la Camiseta. Todos los derechos reservados.</p>
           <nav aria-label="Legal">
             <ul className="flex flex-wrap gap-x-6 gap-y-2">
               {LEGAL_LINKS.map((item) => (
