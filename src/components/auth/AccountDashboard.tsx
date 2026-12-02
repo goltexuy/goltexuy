@@ -4,7 +4,7 @@ import React, { useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { signOut, useSession } from 'next-auth/react';
-import { LogOut, Package, ShieldCheck, User as UserIcon } from 'lucide-react';
+import { LogOut, Package, ShieldCheck, ShoppingBag, CheckCircle2, User as UserIcon } from 'lucide-react';
 import { formatUYU } from '@/lib/catalog';
 import { useAccessibleFormValidation } from './useAccessibleFormValidation';
 
@@ -67,6 +67,13 @@ export function AccountDashboard({ initialProfile }: { initialProfile: AccountPr
   const [isSaving, setIsSaving] = useState(false);
   const [saveMessage, setSaveMessage] = useState<string | null>(null);
   const [saveError, setSaveError] = useState<string | null>(null);
+
+  const confirmedOrdersCount = initialProfile.orders.filter(
+    (o) => o.status === 'CONFIRMED'
+  ).length;
+  const totalSpentUyu = initialProfile.orders
+    .filter((o) => o.status === 'CONFIRMED')
+    .reduce((sum, o) => sum + o.totalUyu, 0);
 
   const handleSave = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -163,6 +170,45 @@ export function AccountDashboard({ initialProfile }: { initialProfile: AccountPr
             <LogOut className="w-4 h-4" aria-hidden="true" />
             Cerrar sesión
           </button>
+        </div>
+      </div>
+
+      {/* KPI Summary Strip */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="bg-pitch-card border border-border-subtle rounded-xl p-4 flex items-center justify-between gap-3">
+          <div>
+            <p className="text-xs font-medium text-text-secondary">Pedidos registrados</p>
+            <p className="font-display text-3xl font-bold text-text-primary mt-1 tabular-nums">
+              {initialProfile.orders.length}
+            </p>
+          </div>
+          <div className="w-11 h-11 rounded-xl bg-primary-container/15 text-primary-container flex items-center justify-center shrink-0">
+            <ShoppingBag className="w-5 h-5" aria-hidden="true" />
+          </div>
+        </div>
+
+        <div className="bg-pitch-card border border-border-subtle rounded-xl p-4 flex items-center justify-between gap-3">
+          <div>
+            <p className="text-xs font-medium text-text-secondary">Pedidos confirmados</p>
+            <p className="font-display text-3xl font-bold text-emerald-400 mt-1 tabular-nums">
+              {confirmedOrdersCount}
+            </p>
+          </div>
+          <div className="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
+            <CheckCircle2 className="w-5 h-5" aria-hidden="true" />
+          </div>
+        </div>
+
+        <div className="bg-pitch-card border border-border-subtle rounded-xl p-4 flex items-center justify-between gap-3">
+          <div>
+            <p className="text-xs font-medium text-text-secondary">Compras confirmadas</p>
+            <p className="font-display text-3xl font-bold text-primary-container mt-1 tabular-nums">
+              {formatUYU(totalSpentUyu)}
+            </p>
+          </div>
+          <div className="w-11 h-11 rounded-xl bg-surface-container text-primary-container flex items-center justify-center shrink-0">
+            <Package className="w-5 h-5" aria-hidden="true" />
+          </div>
         </div>
       </div>
 

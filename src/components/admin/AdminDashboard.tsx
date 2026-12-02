@@ -14,6 +14,8 @@ import {
   ImageOff,
   Tag,
   AlertTriangle,
+  ShoppingBag,
+  TrendingUp,
 } from 'lucide-react';
 import type { AdminProductDTO } from '@/lib/admin-products';
 import type { OrderDTO } from '@/lib/order-types';
@@ -21,6 +23,7 @@ import { formatUYUShort } from '@/lib/catalog';
 import { JerseyImage } from '@/components/JerseyImage';
 import { GoltexLogo } from '@/components/GoltexLogo';
 import { AdminOrdersPanel } from '@/components/admin/AdminOrdersPanel';
+import { UserAccountMenu } from '@/components/auth/UserAccountMenu';
 
 const CATEGORY_LABELS: Record<string, string> = {
   todas: 'Todas las categorías',
@@ -60,6 +63,23 @@ export function AdminDashboard({
       noImage,
     };
   }, [products]);
+
+  const orderStats = useMemo(() => {
+    const total = initialOrders.length;
+    const confirmed = initialOrders.filter((o) => o.status === 'CONFIRMED');
+    const pending = initialOrders.filter(
+      (o) => o.status === 'INQUIRY' || o.status === 'PENDING_PAYMENT'
+    ).length;
+    const confirmedRevenueUyu = confirmed.reduce((sum, o) => sum + o.totalUyu, 0);
+    const confirmedPct = total > 0 ? Math.round((confirmed.length / total) * 100) : 0;
+    return {
+      total,
+      confirmedCount: confirmed.length,
+      pending,
+      confirmedRevenueUyu,
+      confirmedPct,
+    };
+  }, [initialOrders]);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -187,11 +207,63 @@ export function AdminDashboard({
           </Link>
           <Link
             href="/admin/productos/nuevo"
-            className="px-5 py-2.5 rounded-lg bg-primary-container hover:bg-primary text-on-primary-container text-[13px] font-bold uppercase tracking-wider transition-colors inline-flex items-center gap-2 shadow"
+            className="min-h-11 px-5 py-2.5 rounded-lg bg-primary-container hover:bg-primary text-on-primary-container text-[13px] font-bold uppercase tracking-wider transition-colors inline-flex items-center gap-2 shadow"
           >
             <Plus className="w-4 h-4" />
             Nuevo Producto
           </Link>
+          <UserAccountMenu compact />
+        </div>
+      </div>
+
+      {/* ArchitectUI-inspired Executive Summary Strip */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="bg-pitch-card border border-border-subtle rounded-xl p-4 flex items-center justify-between gap-3">
+          <div>
+            <p className="text-xs font-medium text-text-secondary">Órdenes registradas</p>
+            <p className="font-display text-3xl font-bold text-text-primary mt-1 tabular-nums">
+              {orderStats.total}
+            </p>
+            <p className="text-xs text-text-secondary mt-0.5">
+              {orderStats.pending} activas por coordinar
+            </p>
+          </div>
+          <div className="w-11 h-11 rounded-xl bg-primary-container/15 text-primary-container flex items-center justify-center shrink-0">
+            <ShoppingBag className="w-5 h-5" aria-hidden="true" />
+          </div>
+        </div>
+
+        <div className="bg-pitch-card border border-border-subtle rounded-xl p-4 flex items-center justify-between gap-3">
+          <div>
+            <p className="text-xs font-medium text-text-secondary">Ingresos confirmados</p>
+            <p className="font-display text-3xl font-bold text-primary-container mt-1 tabular-nums">
+              $ {formatUYUShort(orderStats.confirmedRevenueUyu)}
+            </p>
+            <p className="text-xs text-text-secondary mt-0.5">
+              {orderStats.confirmedCount} pedidos confirmados
+            </p>
+          </div>
+          <div className="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
+            <TrendingUp className="w-5 h-5" aria-hidden="true" />
+          </div>
+        </div>
+
+        <div className="bg-pitch-card border border-border-subtle rounded-xl p-4 flex flex-col justify-between gap-2">
+          <div className="flex items-center justify-between">
+            <p className="text-xs font-medium text-text-secondary">Tasa de confirmación</p>
+            <span className="font-display text-xl font-bold text-text-primary tabular-nums">
+              {orderStats.confirmedPct}%
+            </span>
+          </div>
+          <div className="w-full h-2.5 rounded-full bg-surface-container-lowest overflow-hidden">
+            <div
+              className="h-full rounded-full bg-gradient-to-r from-primary-container to-emerald-400 transition-all duration-500"
+              style={{ width: `${orderStats.confirmedPct}%` }}
+            />
+          </div>
+          <p className="text-xs text-text-secondary">
+            Proporción de consultas convertidas en venta
+          </p>
         </div>
       </div>
 

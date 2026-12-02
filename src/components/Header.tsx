@@ -17,6 +17,7 @@ import {
 import { useStore } from '@/context/StoreContext';
 import { useTheme } from '@/context/ThemeContext';
 import { GoltexLogo } from './GoltexLogo';
+import { UserAccountMenu } from './auth/UserAccountMenu';
 
 const emptySubscribe = () => () => {};
 
@@ -189,20 +190,20 @@ export function Header() {
             )}
           </button>
 
-          <Link
-            href={session?.user ? '/cuenta' : '/login'}
-            aria-label={session?.user ? 'Mi Cuenta' : 'Iniciar sesión'}
-            title={session?.user ? `Mi Cuenta (${session.user.name || session.user.email})` : 'Iniciar sesión'}
-            className="hidden sm:flex relative min-w-11 min-h-11 p-2 rounded-full text-text-secondary hover:text-primary-container hover:scale-110 active:scale-95 transition-transform duration-200 items-center justify-center"
-          >
-            <User className="w-5 h-5" aria-hidden="true" />
-            {session?.user && (
-              <span
-                aria-hidden="true"
-                className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary-container shadow-[0_0_6px_#38b6ff]"
-              />
+          <div className="hidden sm:flex items-center">
+            {session?.user ? (
+              <UserAccountMenu />
+            ) : (
+              <Link
+                href="/login"
+                aria-label="Iniciar sesión"
+                title="Iniciar sesión"
+                className="relative min-w-11 min-h-11 p-2 rounded-full text-text-secondary hover:text-primary-container hover:scale-110 active:scale-95 transition-transform duration-200 flex items-center justify-center"
+              >
+                <User className="w-5 h-5" aria-hidden="true" />
+              </Link>
             )}
-          </Link>
+          </div>
 
           <button
             type="button"
