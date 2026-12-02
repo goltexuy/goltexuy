@@ -53,6 +53,7 @@ const permanentMarker = Permanent_Marker({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://goltexuy.vercel.app'),
   title: 'Goltex.uy — Tienda Oficial de Camisetas de Fútbol en Uruguay',
   description:
     'Camisetas oficiales de La Celeste, clubes uruguayos (Peñarol, Nacional), ediciones retro históricas y potencias de Europa con envíos a los 19 departamentos.',
@@ -64,13 +65,42 @@ export const metadata: Metadata = {
     title: 'Goltex.uy — Tienda Oficial de Camisetas de Fútbol en Uruguay',
     description:
       'Camisetas oficiales de La Celeste, clubes uruguayos (Peñarol, Nacional), ediciones retro históricas y potencias de Europa con envíos a los 19 departamentos.',
+    url: 'https://goltexuy.vercel.app',
+    siteName: 'Goltex.uy',
+    locale: 'es_UY',
     type: 'website',
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'Goltex.uy — Tienda Oficial de Camisetas de Fútbol en Uruguay',
+        type: 'image/png',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Goltex.uy — Tienda Oficial de Camisetas de Fútbol en Uruguay',
     description:
       'Camisetas oficiales de La Celeste, clubes uruguayos (Peñarol, Nacional), ediciones retro históricas y potencias de Europa.',
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'Goltex.uy — Tienda Oficial de Camisetas de Fútbol en Uruguay',
+      },
+    ],
+  },
+  other: {
+    'theme-color': '#38b6ff',
+    'msapplication-TileColor': '#050a14',
+  },
+  appleWebApp: {
+    title: 'Goltex.uy',
+    statusBarStyle: 'black-translucent',
+    capable: true,
   },
 };
 
