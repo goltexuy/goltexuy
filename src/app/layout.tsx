@@ -13,6 +13,7 @@ import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { StoreOverlays } from '@/components/StoreOverlays';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
+import { ScrollToTop } from '@/components/ScrollToTop';
 
 const barlowCondensed = Barlow_Condensed({
   subsets: ['latin'],
@@ -106,6 +107,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <AuthProvider>
           <ThemeProvider>
             <StoreProvider>
+              <Suspense fallback={null}>
+                <ScrollToTop />
+              </Suspense>
               <Suspense fallback={<div className="h-[68px] bg-background border-b border-border-subtle" />}>
                 <Header />
               </Suspense>
