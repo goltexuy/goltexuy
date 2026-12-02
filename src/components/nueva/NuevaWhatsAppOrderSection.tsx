@@ -55,7 +55,7 @@ export function NuevaWhatsAppOrderSection() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 gap-3.5">
               <div className="p-5 rounded-2xl bg-pitch-card border border-border-subtle/50 space-y-2">
                 <span className="inline-flex w-8 h-8 rounded-lg bg-primary-container text-pitch-deep font-display text-sm font-bold items-center justify-center">
                   1

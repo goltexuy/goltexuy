@@ -128,7 +128,7 @@ export function ContactView() {
   };
 
   return (
-    <div className="w-full min-h-screen bg-background">
+    <div className="w-full min-h-[100dvh] bg-background">
       {/* Header Banner */}
       <section className="w-full bg-pitch-deep py-8 px-5 border-b border-border-subtle/40">
         <div className="max-w-[1360px] mx-auto space-y-3">

@@ -101,7 +101,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body
-        className="bg-background font-sans text-on-surface antialiased min-h-screen flex flex-col selection:bg-primary-container selection:text-on-primary"
+        className="bg-background font-sans text-on-surface antialiased min-h-[100dvh] flex flex-col selection:bg-primary-container selection:text-on-primary"
         suppressHydrationWarning
       >
         <AuthProvider>

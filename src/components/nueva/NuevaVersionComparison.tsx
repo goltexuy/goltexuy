@@ -28,8 +28,8 @@ export function NuevaVersionComparison() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {JERSEY_VERSIONS.map((ver) => {
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {JERSEY_VERSIONS.map((ver, idx) => {
             const Icon =
               ver.id === 'jugador'
                 ? Sparkles
@@ -40,7 +40,7 @@ export function NuevaVersionComparison() {
             return (
               <div
                 key={ver.id}
-                className="p-6 rounded-2xl bg-pitch-card border border-border-subtle/60 flex flex-col justify-between gap-5 hover:border-primary-container/40 transition-colors"
+                className={`p-6 rounded-2xl bg-pitch-card border border-border-subtle/60 flex flex-col justify-between gap-5 hover:border-primary-container/40 transition-colors ${idx === 0 ? 'md:col-span-2' : ''}`}
               >
                 <div>
                   <div className="flex items-center justify-between gap-3 mb-4">

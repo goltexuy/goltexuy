@@ -47,9 +47,11 @@ export function NuevaSocialProof({
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {retroShowcase.map((relic) => (
-                <ProductCard key={relic.id} product={relic} variant="home" />
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {retroShowcase.map((relic, idx) => (
+                <div key={relic.id} className={idx === 0 ? 'md:col-span-2' : ''}>
+                  <ProductCard product={relic} variant="home" />
+                </div>
               ))}
             </div>
           </div>
@@ -124,11 +126,11 @@ export function NuevaSocialProof({
             <h2 className="font-display text-3xl sm:text-4xl font-bold uppercase tracking-tight text-text-primary leading-none mb-8 text-balance">
               Opiniones de hinchas
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {HOME_REVIEWS.map((rev) => (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {HOME_REVIEWS.map((rev, idx) => (
                 <div
                   key={rev.id}
-                  className="p-6 rounded-2xl bg-surface-container border border-border-subtle/50 flex flex-col justify-between"
+                  className={`p-6 rounded-2xl bg-surface-container border border-border-subtle/50 flex flex-col justify-between ${idx === 0 ? 'md:col-span-2' : ''}`}
                 >
                   <div>
                     <div

@@ -16,14 +16,14 @@
   --color-surface-container-high: #1f2b3a;
   --color-surface-container-highest: #2a3546;
   --color-surface-variant: #2a3546;
-  --color-surface-tint: #8ccdff;
+  --color-surface-tint: #7ebee3;
 
-  --color-primary: #90cfff;
-  --color-on-primary: #00344f;
-  --color-primary-container: #38b6ff;
-  --color-on-primary-container: #004566;
+  --color-primary: #8ac7eb;
+  --color-on-primary: #002e47;
+  --color-primary-container: #3ba3de;
+  --color-on-primary-container: #003b57;
   --color-primary-fixed: #cae6ff;
-  --color-primary-fixed-dim: #8ccdff;
+  --color-primary-fixed-dim: #8ac7eb;
 
   --color-secondary: #b5c8e5;
   --color-on-secondary: #1f3149;
@@ -45,16 +45,16 @@
   --color-sale-badge: #ff385c;
   --color-sale-badge-strong: #be123c;
   --color-favorite-accent: #ff4d6d;
-  --color-border-active: #38b6ff;
+  --color-border-active: #3ba3de;
   --color-border-subtle: #1e3550;
-  --color-celeste-glow: rgba(56, 182, 255, 0.2);
+  --color-celeste-glow: rgba(59, 163, 222, 0.14);
   --color-mercado-pago: #009ee3;
   --color-mercado-pago-surface: rgba(0, 158, 227, 0.15);
   --color-status-valid: #22c55e;
-  --color-shimmer-border: rgba(56, 182, 255, 0.35);
-  --color-shimmer-border-strong: rgba(56, 182, 255, 0.8);
-  --color-shimmer-glow: rgba(56, 182, 255, 0.2);
-  --color-shimmer-glow-strong: rgba(56, 182, 255, 0.45);
+  --color-shimmer-border: rgba(59, 163, 222, 0.28);
+  --color-shimmer-border-strong: rgba(59, 163, 222, 0.62);
+  --color-shimmer-glow: rgba(59, 163, 222, 0.08);
+  --color-shimmer-glow-strong: rgba(59, 163, 222, 0.16);
   --color-btn-highlight: rgba(255, 255, 255, 0.28);
   --color-btn-highlight-hover: rgba(255, 255, 255, 0.36);
   --color-highlight-match-bg: #38b6ff;
@@ -214,11 +214,29 @@
   0%,
   100% {
     border-color: var(--color-shimmer-border);
-    box-shadow: 0 0 15px var(--color-shimmer-glow);
+    opacity: 0.92;
   }
   50% {
     border-color: var(--color-shimmer-border-strong);
-    box-shadow: 0 0 25px var(--color-shimmer-glow-strong);
+    opacity: 1;
+  }
+}
+
+@keyframes skeleton-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+.ds-skeleton {
+  background-color: var(--color-surface-container-high);
+  border: 1px solid var(--color-border-subtle);
+  @media (prefers-reduced-motion: no-preference) {
+    animation: skeleton-pulse 1.8s ease-in-out infinite;
   }
 }
 

@@ -286,7 +286,7 @@ export function CheckoutView() {
   ];
 
   return (
-    <div className="w-full min-h-screen bg-background">
+    <div className="w-full min-h-[100dvh] bg-background">
       {/* Progress Stepper & Hero Header Bar */}
       <section className="w-full bg-pitch-deep py-6 px-5 border-b border-border-subtle/50">
         <div className="max-w-[1360px] mx-auto flex flex-col md:flex-row md:items-end justify-between gap-4">

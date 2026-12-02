@@ -68,7 +68,7 @@ export function NuevaCategoryBento() {
                     <Link
                       key={extra.id}
                       href={`/catalogo?comp=${extra.filterCompetition}`}
-                      className="min-h-10 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-surface-container border border-border-subtle text-xs font-semibold text-text-secondary hover:text-primary-container hover:border-primary-container transition-colors"
+                      className="min-h-11 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-surface-container border border-border-subtle text-xs font-semibold text-text-secondary hover:text-primary-container hover:border-primary-container transition-colors"
                     >
                       <span>{extra.title}</span>
                       <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -79,15 +79,15 @@ export function NuevaCategoryBento() {
             </div>
           </div>
 
-          {/* Right Column: 3 Category Cards Grid */}
-          <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+          {/* Right Column: Asymmetric Category Grid */}
+          <div className="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-6">
             {primaryCategories.map((cat, idx) => {
               const Icon = CARD_ICONS[idx % CARD_ICONS.length];
               return (
                 <Link
                   key={cat.id}
                   href={`/catalogo?comp=${cat.filterCompetition}`}
-                  className="group relative rounded-2xl overflow-hidden bg-pitch-card border border-border-subtle flex flex-col justify-between transition-transform transition-colors duration-300 hover:-translate-y-1.5 hover:border-primary-container hover:bg-pitch-card-hover min-w-0"
+                  className={`group relative rounded-2xl overflow-hidden bg-pitch-card border border-border-subtle flex flex-col justify-between transition-transform transition-colors duration-300 hover:-translate-y-1.5 hover:border-primary-container hover:bg-pitch-card-hover min-w-0 ${idx === 0 ? 'md:col-span-2' : ''}`}
                 >
                   {/* Card Image Container */}
                   <div className="relative h-[320px] sm:h-[360px] w-full overflow-hidden bg-pitch-deep flex items-center justify-center p-5">
