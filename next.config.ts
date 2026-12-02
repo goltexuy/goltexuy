@@ -25,6 +25,9 @@ const nextConfig: NextConfig = {
       {
         pathname: '/nuevas/**',
       },
+      {
+        pathname: '/iconos/**',
+      },
     ],
     remotePatterns: [
       {
