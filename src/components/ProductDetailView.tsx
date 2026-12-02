@@ -887,7 +887,8 @@ export function ProductDetailView({
               <button
                 type="button"
                 onClick={() => setSizeModalOpen(false)}
-                className="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-text-secondary hover:text-text-primary"
+                aria-label="Cerrar guía de talles"
+                className="w-11 h-11 rounded-full bg-surface-container flex items-center justify-center text-text-secondary hover:text-text-primary shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -964,7 +965,8 @@ export function ProductDetailView({
               <button
                 type="button"
                 onClick={() => setReviewModalOpen(false)}
-                className="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-text-secondary hover:text-text-primary"
+                aria-label="Cerrar formulario de reseña"
+                className="w-11 h-11 rounded-full bg-surface-container flex items-center justify-center text-text-secondary hover:text-text-primary shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>

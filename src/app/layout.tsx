@@ -15,6 +15,7 @@ import { AuthProvider } from '@/components/auth/AuthProvider';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { StoreOverlays } from '@/components/StoreOverlays';
+import { MobileBottomNav } from '@/components/MobileBottomNav';
 
 const barlowCondensed = Barlow_Condensed({
   subsets: ['latin'],
@@ -133,6 +134,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <main className="w-full pt-[68px] bg-background flex-1">{children}</main>
               <Footer />
               <StoreOverlays />
+              <MobileBottomNav />
             </StoreProvider>
           </ThemeProvider>
         </AuthProvider>

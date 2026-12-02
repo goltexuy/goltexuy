@@ -80,22 +80,22 @@ export function Header() {
   };
 
   return (
-    <header className="fixed top-0 left-0 w-full z-50 bg-background/95 backdrop-blur-md border-b border-border-subtle px-5 lg:px-14 py-3.5 transition-colors duration-300">
-      <div className="max-w-[1440px] mx-auto flex items-center justify-between gap-4">
+    <header className="fixed top-0 left-0 w-full z-50 bg-background/95 backdrop-blur-md border-b border-border-subtle px-4 sm:px-5 lg:px-14 py-3 sm:py-3.5 transition-colors duration-300">
+      <div className="max-w-[1440px] mx-auto flex items-center justify-between gap-2 sm:gap-4">
         {/* Brand Logo */}
         <Link
           href="/"
           aria-label="GOLTEX.UY — Inicio"
-          className="flex items-center gap-3 group shrink-0"
+          className="flex items-center gap-2.5 sm:gap-3 group shrink-0"
         >
           <GoltexLogo
             variant="circular"
             surface={theme}
             priority
             sizes="40px"
-            className="w-10 h-10 rounded-full shadow-[0_0_12px_rgba(56,182,255,0.4)] transform group-hover:scale-110 transition-transform duration-300"
+            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full shadow-[0_0_12px_rgba(56,182,255,0.4)] transform group-hover:scale-110 transition-transform duration-300"
           />
-          <span className="text-2xl font-bold tracking-wider text-text-primary font-space group-hover:text-primary-container transition-colors">
+          <span className="text-xl sm:text-2xl font-bold tracking-wider text-text-primary font-space group-hover:text-primary-container transition-colors">
             GOLTEX<span className="text-primary-container">.UY</span>
           </span>
         </Link>
@@ -135,13 +135,13 @@ export function Header() {
         </nav>
 
         {/* Right Action Icons */}
-        <div className="flex items-center gap-2 sm:gap-4 shrink-0">
+        <div className="flex items-center gap-1 sm:gap-3 shrink-0">
           <button
             type="button"
             onClick={() => setSearchOpen((v) => !v)}
             aria-label="Buscar camisetas"
             aria-expanded={searchOpen}
-            className="min-w-10 min-h-10 p-2 rounded-full text-text-secondary hover:text-primary-container hover:scale-110 active:scale-95 transition-transform duration-200 flex items-center justify-center"
+            className="min-w-11 min-h-11 p-2 rounded-full text-text-secondary hover:text-primary-container hover:scale-110 active:scale-95 transition-transform duration-200 flex items-center justify-center"
           >
             <Search className="w-5 h-5" aria-hidden="true" />
           </button>
@@ -151,7 +151,7 @@ export function Header() {
             onClick={() => setIsFavoritesOpen(true)}
             title="Favoritos"
             aria-label="Ver favoritos"
-            className="group relative min-w-10 min-h-10 p-2 rounded-full text-text-secondary hover:text-primary-container hover:scale-110 active:scale-95 transition-transform duration-200 flex items-center justify-center"
+            className="hidden sm:flex group relative min-w-11 min-h-11 p-2 rounded-full text-text-secondary hover:text-primary-container hover:scale-110 active:scale-95 transition-transform duration-200 items-center justify-center"
           >
             <Heart className="w-5 h-5" aria-hidden="true" />
             {isClient && isHydrated && favorites.length > 0 && (
@@ -166,7 +166,7 @@ export function Header() {
             onClick={() => setIsCartOpen(true)}
             title="Carrito de compras"
             aria-label="Abrir carrito de compras"
-            className="group relative min-w-10 min-h-10 p-2 rounded-full text-text-secondary hover:text-primary-container hover:scale-110 active:scale-95 transition-transform duration-200 flex items-center justify-center"
+            className="group relative min-w-11 min-h-11 p-2 rounded-full text-text-secondary hover:text-primary-container hover:scale-110 active:scale-95 transition-transform duration-200 flex items-center justify-center"
           >
             <ShoppingBag className="w-5 h-5" aria-hidden="true" />
             <span className="absolute top-0.5 right-0.5 bg-primary-container text-on-primary font-black text-[10px] w-4 h-4 rounded-full flex items-center justify-center tabular-nums shadow-[0_0_8px_rgba(56,182,255,0.7)] group-hover:scale-125 group-hover:rotate-12 transition-transform duration-200">
@@ -180,7 +180,7 @@ export function Header() {
             title={theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
             aria-label={theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
             aria-pressed={theme === 'light'}
-            className="min-w-10 min-h-10 p-2 rounded-full text-text-secondary hover:text-primary-container hover:scale-110 active:scale-95 transition-transform duration-200 flex items-center justify-center"
+            className="hidden sm:flex min-w-11 min-h-11 p-2 rounded-full text-text-secondary hover:text-primary-container hover:scale-110 active:scale-95 transition-transform duration-200 items-center justify-center"
           >
             {theme === 'dark' ? (
               <Sun className="w-5 h-5" aria-hidden="true" />
@@ -193,7 +193,7 @@ export function Header() {
             href={session?.user ? '/cuenta' : '/login'}
             aria-label={session?.user ? 'Mi Cuenta' : 'Iniciar sesión'}
             title={session?.user ? `Mi Cuenta (${session.user.name || session.user.email})` : 'Iniciar sesión'}
-            className="hidden sm:flex relative min-w-10 min-h-10 p-2 rounded-full text-text-secondary hover:text-primary-container hover:scale-110 active:scale-95 transition-transform duration-200 items-center justify-center"
+            className="hidden sm:flex relative min-w-11 min-h-11 p-2 rounded-full text-text-secondary hover:text-primary-container hover:scale-110 active:scale-95 transition-transform duration-200 items-center justify-center"
           >
             <User className="w-5 h-5" aria-hidden="true" />
             {session?.user && (
@@ -207,7 +207,7 @@ export function Header() {
           <button
             type="button"
             onClick={() => setMobileMenuOpen((v) => !v)}
-            className="md:hidden min-w-10 min-h-10 p-2 rounded-lg text-text-secondary hover:text-primary-container transition-colors flex items-center justify-center"
+            className="md:hidden min-w-11 min-h-11 p-2 rounded-lg text-text-secondary hover:text-primary-container transition-colors flex items-center justify-center"
             aria-label="Abrir menú"
             aria-expanded={mobileMenuOpen}
           >
@@ -275,11 +275,40 @@ export function Header() {
             <Link
               href={session?.user ? '/cuenta' : '/login'}
               onClick={() => setMobileMenuOpen(false)}
-              className="min-h-10 inline-flex items-center gap-1.5 text-[11px] tracking-[0.12em] uppercase px-3 py-2 rounded-md whitespace-nowrap bg-surface-container text-primary-container hover:text-text-primary font-bold"
+              className="min-h-11 inline-flex items-center gap-1.5 text-[11px] tracking-[0.12em] uppercase px-3 py-2 rounded-md whitespace-nowrap bg-surface-container text-primary-container hover:text-text-primary font-bold"
             >
               <User className="w-3.5 h-3.5" aria-hidden="true" />
               {session?.user ? 'MI CUENTA' : 'INGRESAR'}
             </Link>
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                setIsFavoritesOpen(true);
+              }}
+              className="sm:hidden min-h-11 inline-flex items-center gap-1.5 text-[11px] tracking-[0.12em] uppercase px-3 py-2 rounded-md whitespace-nowrap bg-surface-container text-text-secondary hover:text-text-primary font-bold"
+            >
+              <Heart className="w-3.5 h-3.5" aria-hidden="true" />
+              FAVORITOS{isClient && isHydrated && favorites.length > 0 ? ` (${favorites.length})` : ''}
+            </button>
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-pressed={theme === 'light'}
+              className="sm:hidden min-h-11 inline-flex items-center gap-1.5 text-[11px] tracking-[0.12em] uppercase px-3 py-2 rounded-md whitespace-nowrap bg-surface-container text-text-secondary hover:text-text-primary font-bold"
+            >
+              {theme === 'dark' ? (
+                <>
+                  <Sun className="w-3.5 h-3.5" aria-hidden="true" />
+                  MODO CLARO
+                </>
+              ) : (
+                <>
+                  <Moon className="w-3.5 h-3.5" aria-hidden="true" />
+                  MODO OSCURO
+                </>
+              )}
+            </button>
           </div>
         </div>
       )}

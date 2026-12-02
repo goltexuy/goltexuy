@@ -586,7 +586,7 @@ export function CheckoutView() {
                                         type="button"
                                         onClick={() => updateQuantity(item.cartItemId, -1)}
                                         aria-label="Restar cantidad"
-                                        className="w-8 h-8 rounded bg-surface-container hover:bg-surface-container-high flex items-center justify-center text-text-primary transition-colors"
+                                        className="w-11 h-11 rounded bg-surface-container hover:bg-surface-container-high flex items-center justify-center text-text-primary transition-colors"
                                       >
                                         <Minus className="w-4 h-4" />
                                       </button>
@@ -597,7 +597,7 @@ export function CheckoutView() {
                                         type="button"
                                         onClick={() => updateQuantity(item.cartItemId, 1)}
                                         aria-label="Sumar cantidad"
-                                        className="w-8 h-8 rounded bg-surface-container hover:bg-surface-container-high flex items-center justify-center text-text-primary transition-colors"
+                                        className="w-11 h-11 rounded bg-surface-container hover:bg-surface-container-high flex items-center justify-center text-text-primary transition-colors"
                                       >
                                         <Plus className="w-4 h-4" />
                                       </button>

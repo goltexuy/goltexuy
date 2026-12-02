@@ -113,9 +113,9 @@ export function CartDrawer() {
             <div className="absolute -top-32 -right-32 w-80 h-80 rounded-full bg-celeste-glow blur-3xl pointer-events-none" />
 
             {/* Drawer Header */}
-            <div className="relative shrink-0 bg-surface-container-lowest/95 backdrop-blur px-6 pt-5 pb-4 border-b border-border-subtle/50">
+            <div className="relative shrink-0 bg-surface-container-lowest/95 backdrop-blur px-4 sm:px-6 pt-5 pb-4 border-b border-border-subtle/50">
               <div className="flex items-center justify-between pb-2">
-                <h2 className="font-display text-[24px] uppercase text-text-primary font-semibold tracking-wide">
+                <h2 className="font-display text-[22px] sm:text-[24px] uppercase text-text-primary font-semibold tracking-wide">
                   TU CARRITO{' '}
                   <span className="text-primary-container font-bold tabular-nums">
                     ({totalItemCount} {totalItemCount === 1 ? 'PRODUCTO' : 'PRODUCTOS'})
@@ -126,7 +126,7 @@ export function CartDrawer() {
                   type="button"
                   onClick={() => setIsCartOpen(false)}
                   aria-label="Cerrar carrito"
-                  className="w-10 h-10 rounded-full bg-surface-container hover:bg-surface-container-highest text-on-surface hover:text-text-primary flex items-center justify-center transition-colors group"
+                  className="w-11 h-11 rounded-full bg-surface-container hover:bg-surface-container-highest text-on-surface hover:text-text-primary flex items-center justify-center transition-colors group"
                 >
                   <X className="w-5 h-5 transition-transform group-hover:rotate-90" />
                 </button>
@@ -297,7 +297,7 @@ export function CartDrawer() {
                                 type="button"
                                 onClick={() => updateQuantity(item.cartItemId, -1)}
                                 aria-label="Restar"
-                                className="min-w-10 min-h-10 flex items-center justify-center text-text-secondary hover:text-primary-container hover:bg-surface-container-high rounded transition-colors"
+                                className="min-w-11 min-h-11 flex items-center justify-center text-text-secondary hover:text-primary-container hover:bg-surface-container-high rounded transition-colors"
                               >
                                 <Minus className="w-3.5 h-3.5" />
                               </button>
@@ -308,7 +308,7 @@ export function CartDrawer() {
                                 type="button"
                                 onClick={() => updateQuantity(item.cartItemId, 1)}
                                 aria-label="Sumar"
-                                className="min-w-10 min-h-10 flex items-center justify-center text-text-secondary hover:text-primary-container hover:bg-surface-container-high rounded transition-colors"
+                                className="min-w-11 min-h-11 flex items-center justify-center text-text-secondary hover:text-primary-container hover:bg-surface-container-high rounded transition-colors"
                               >
                                 <Plus className="w-3.5 h-3.5" />
                               </button>
@@ -410,7 +410,7 @@ export function CartDrawer() {
             </div>
 
             {/* Footer Financial Summary */}
-            <div className="shrink-0 bg-surface-container-lowest/95 backdrop-blur-md px-6 pt-4 pb-5 border-t border-border-subtle/50 space-y-3">
+            <div className="shrink-0 bg-surface-container-lowest/95 backdrop-blur-md px-4 sm:px-6 pt-4 pb-[calc(1.25rem+env(safe-area-inset-bottom))] border-t border-border-subtle/50 space-y-3">
               <div className="space-y-1.5 text-[13px]">
                 <div className="flex justify-between text-text-secondary">
                   <span>

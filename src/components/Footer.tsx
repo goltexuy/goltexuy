@@ -224,7 +224,7 @@ export function Footer() {
       </div>
 
       {/* Bottom Copyright */}
-      <div className="w-full bg-surface-container-lowest py-4 px-5">
+      <div className="w-full bg-surface-container-lowest pt-4 pb-20 sm:pb-4 px-5">
         <div className="max-w-[1360px] mx-auto flex flex-col md:flex-row items-center justify-between gap-2 text-[11px] font-bold tracking-[0.06em] text-text-secondary">
           <div>© 2026 GOLTEX.uy - Pasión por la Camiseta. Todos los derechos reservados.</div>
           <div className="flex flex-wrap items-center gap-3">
