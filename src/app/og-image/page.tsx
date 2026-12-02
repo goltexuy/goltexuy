@@ -153,7 +153,7 @@ export default function OgImagePage() {
             }}
           >
             <Image
-              src="/images/og-stage-jerseys.jpg"
+              src="/images/og-stage-jerseys.webp"
               alt="Camisetas de La Celeste, clubes y retros en Goltex.uy"
               fill
               priority
