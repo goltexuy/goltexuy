@@ -157,6 +157,7 @@ export default function OgImagePage() {
               alt="Camisetas de La Celeste, clubes y retros en Goltex.uy"
               fill
               priority
+              unoptimized
               sizes="420px"
               className="object-cover object-center"
             />
