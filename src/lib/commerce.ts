@@ -8,8 +8,8 @@ export interface PaymentMethodInfo {
   description: string;
 }
 
-export const WHATSAPP_PHONE = '59899450202';
-export const WHATSAPP_DISPLAY = '+598 99 450 202';
+export const WHATSAPP_PHONE = '59892864559';
+export const WHATSAPP_DISPLAY = '+598 92 864 559';
 export const CONTACT_EMAIL = 'goltexuy@gmail.com';
 
 export const CONTACT_SUBJECTS = [

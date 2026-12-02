@@ -86,7 +86,7 @@ export function Footer() {
             <button
               type="button"
               onClick={() =>
-                showToast('Atención por WhatsApp: +598 99 450 202 (Lunes a Sábado 10 a 19:30 hs)')
+                showToast('Atención por WhatsApp: +598 92 864 559 (Lunes a Sábado 10 a 19:30 hs)')
               }
               className="inline-flex items-center gap-2 px-4 py-2 rounded bg-surface-container text-primary-container hover:bg-surface-container-high transition-colors text-[12px] font-bold uppercase tracking-wider"
             >

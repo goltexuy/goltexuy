@@ -48,7 +48,7 @@ export default function TermsOfServicePage() {
           Todos los precios publicados en el sitio están expresados en pesos uruguayos (UYU). El
           envío de un carrito genera una solicitud de pedido cuyo stock, talle, promociones vigentes
           y medio de pago (transferencia bancaria, Mercado Pago o efectivo según entrega) se
-          confirman directamente por WhatsApp (<strong className="text-text-primary">+598 99 450 202</strong>)
+          confirman directamente por WhatsApp (<strong className="text-text-primary">+598 92 864 559</strong>)
           antes de concretar el pago.
         </p>
       </section>
@@ -95,7 +95,7 @@ export default function TermsOfServicePage() {
           <Link href="/contacto" className="text-primary-container hover:underline">
             la página de contacto
           </Link>{' '}
-          o por WhatsApp al <strong className="text-text-primary">+598 99 450 202</strong>.
+          o por WhatsApp al <strong className="text-text-primary">+598 92 864 559</strong>.
         </p>
       </section>
 

@@ -98,7 +98,7 @@ export default function PrivacyPolicyPage() {
           <Link href="/contacto" className="text-primary-container hover:underline">
             nuestro formulario de contacto
           </Link>{' '}
-          o vía WhatsApp al <strong className="text-text-primary">+598 99 450 202</strong>.
+          o vía WhatsApp al <strong className="text-text-primary">+598 92 864 559</strong>.
         </p>
       </section>
 

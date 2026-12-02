@@ -688,7 +688,7 @@ function CatalogViewInner({
             <button
               type="button"
               onClick={() =>
-                showToast('Escribinos por WhatsApp al +598 99 450 202 y te conseguimos tu modelo')
+                showToast('Escribinos por WhatsApp al +598 92 864 559 y te conseguimos tu modelo')
               }
               className="bg-surface-container-low hover:bg-surface-container p-4 rounded-lg flex items-center gap-3 text-left transition-colors"
             >
