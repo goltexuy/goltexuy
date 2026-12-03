@@ -192,7 +192,7 @@ function CatalogViewInner({
           {/* Breadcrumb */}
           <nav
             aria-label="Breadcrumb"
-            className="flex items-center gap-2 text-[12px] font-semibold text-text-muted"
+            className="flex items-center gap-2 text-[12px] font-semibold text-text-secondary"
           >
             <Link href="/" className="hover:text-primary-container transition-colors flex items-center gap-1">
               <Home className="w-3.5 h-3.5" />
@@ -347,8 +347,11 @@ function CatalogViewInner({
           {/* RIGHT PRODUCT AREA */}
           <div className="lg:col-span-9 flex flex-col gap-8">
             {filteredProducts.length === 0 ? (
-              <div className="bg-pitch-card rounded-xl p-12 text-center space-y-4">
-                <h2 className="font-display text-[30px] uppercase text-text-primary font-bold">
+              <div className="bg-pitch-card border border-border-subtle/50 rounded-2xl p-8 sm:p-12 text-center space-y-4">
+                <div className="w-14 h-14 rounded-full bg-surface-container mx-auto flex items-center justify-center text-primary-container">
+                  <Search className="w-6 h-6" aria-hidden="true" />
+                </div>
+                <h2 className="font-display text-[28px] sm:text-[30px] uppercase text-text-primary font-bold">
                   No encontramos camisetas con esos filtros
                 </h2>
                 <p className="text-[14px] text-text-secondary max-w-md mx-auto">
@@ -358,7 +361,7 @@ function CatalogViewInner({
                 <button
                   type="button"
                   onClick={clearAllFilters}
-                  className="px-6 py-2.5 rounded-lg bg-primary-container text-pitch-deep font-display text-[18px] uppercase font-bold hover:bg-surface-tint transition-colors"
+                  className="min-h-11 px-6 py-2.5 rounded-xl bg-primary-container text-pitch-deep font-display text-[18px] uppercase font-bold hover:bg-surface-tint transition-colors"
                 >
                   Restablecer Filtros
                 </button>
@@ -426,7 +429,7 @@ function CatalogViewInner({
                 Llegamos a cada rincón del fútbol uruguayo
               </h4>
             </div>
-            <div className="flex flex-wrap items-center gap-4 text-text-muted text-[13px]">
+            <div className="flex flex-wrap items-center gap-4 text-text-secondary text-[13px]">
               <span className="flex items-center gap-1.5">
                 <BadgeCheck className="w-4 h-4 text-primary-container" /> Prendas 100% Controladas
               </span>

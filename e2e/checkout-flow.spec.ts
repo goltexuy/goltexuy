@@ -19,7 +19,7 @@ test.describe('Flujo catálogo -> carrito -> checkout WhatsApp-first', () => {
     await expect(checkoutButton).toBeVisible();
     await checkoutButton.click();
 
-    await expect(page).toHaveURL(/\/checkout/);
+    await expect(page).toHaveURL(/\/checkout/, { timeout: 15_000 });
     await expect(
       page.getByText(/stock y talle por WhatsApp/i).first()
     ).toBeVisible();

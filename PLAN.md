@@ -39,7 +39,7 @@ Después de **cada paso**, ejecutar **en secuencia** (nunca en paralelo, para ev
 ## Fase 3 — Refactor modular y UX de `/catalogo`
 - [x] **Paso 3.1:** Extraer subcomponentes puros bajo `src/components/catalog/` (`CatalogActiveChips.tsx`, `CatalogPagination.tsx`) con paridad 1:1 y preservando `key={searchKey}` en `CatalogViewInner`.
 - [x] **Paso 3.2:** Extraer `CatalogToolbar.tsx` (búsqueda, orden, toggle `grid | list`) y `CatalogFilters.tsx` (sidebar desktop + drawer móvil con áreas táctiles `>= 40x40px` y cierre con `Escape`).
-- [ ] **Paso 3.3:** Pulir jerarquía móvil, estado vacío con reset claro de filtros y microinteracciones (`motion` + `prefers-reduced-motion`) en `src/components/CatalogView.tsx`.
+- [x] **Paso 3.3:** Pulir jerarquía móvil, estado vacío con reset claro de filtros y microinteracciones (`motion` + `prefers-reduced-motion`) en `src/components/CatalogView.tsx`.
 
 ## Fase 4 — Páginas del storefront
 - [ ] **Paso 4.1:** `src/components/HomeView.tsx` y `src/components/nueva/*` — alinear consistencia visual con los tokens y `ProductCard` actualizados sin romper `src/app/nueva/page.tsx`.
