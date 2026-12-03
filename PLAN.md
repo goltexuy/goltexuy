@@ -26,10 +26,10 @@ Después de **cada paso**, ejecutar **en secuencia** (nunca en paralelo, para ev
 ---
 
 ## Fase 0 — Línea base
-- [ ] **Paso 0.1:** Validar línea base (`pnpm typecheck`, `pnpm test`, `pnpm lint`, `pnpm build`, `pnpm test:e2e`) y relevar acoplamiento entre `HomeView`, `NuevaHomeView` y `src/components/nueva/` sin modificar código funcional.
+- [x] **Paso 0.1:** Validar línea base (`pnpm typecheck`, `pnpm test`, `pnpm lint`, `pnpm build`, `pnpm test:e2e`) y relevar acoplamiento entre `HomeView`, `NuevaHomeView` y `src/components/nueva/` sin modificar código funcional.
 
 ## Fase 1 — Tokens y base visual (`src/app/globals.css`)
-- [ ] **Paso 1.1:** Auditar y refinar tokens `celeste-night` en `src/app/globals.css` (superficies, bordes sutiles, foco visible, contraste AA y utilidades compartidas) preservando los nombres de tokens actuales.
+- [x] **Paso 1.1:** Auditar y refinar tokens `celeste-night` en `src/app/globals.css` (superficies, bordes sutiles, foco visible, contraste AA y utilidades compartidas) preservando los nombres de tokens actuales.
 
 ## Fase 2 — Componentes compartidos
 - [ ] **Paso 2.1:** `src/components/Header.tsx` y `src/components/Footer.tsx` — mejorar jerarquía visual, espaciado, contraste AA y áreas táctiles móviles (`>= 40x40px`) preservando `useSyncExternalStore` y navegación actual.
