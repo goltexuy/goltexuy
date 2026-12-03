@@ -31,7 +31,7 @@ Después de **cada paso**, ejecutar **en secuencia** (nunca en paralelo en Windo
 
 ## Fase M2 — Home Mobile (`src/components/nueva/*`)
 - [x] **Paso M2.1:** `src/components/nueva/NuevaHeroStage.tsx` — optimizar jerarquía above-the-fold en `360px`–`640px`, botones `w-full sm:w-auto min-h-11` y prevención de overflow en títulos/recortes.
-- [ ] **Paso M2.2:** `NuevaCategoryBento.tsx`, `NuevaFeaturedCatalog.tsx`, `NuevaSizeGuide.tsx` y `NuevaWhatsAppOrderSection.tsx` — tabs scrolleables sin desborde, tabla de talles legible en `360px`, inputs/botones `min-h-11` y contraste AA.
+- [x] **Paso M2.2:** `NuevaCategoryBento.tsx`, `NuevaFeaturedCatalog.tsx`, `NuevaSizeGuide.tsx` y `NuevaWhatsAppOrderSection.tsx` — tabs scrolleables sin desborde, tabla de talles legible en `360px`, inputs/botones `min-h-11` y contraste AA.
 
 ## Fase M3 — Catálogo & Tarjetas en Mobile
 - [ ] **Paso M3.1:** `src/components/CatalogView.tsx` y `src/components/catalog/CatalogToolbar.tsx` — compactar header de `/catalogo` en móvil, hacer fila única scrolleable (`overflow-x-auto no-scrollbar sm:flex-wrap`) para trending tags y pulir toolbar sticky en `360px`.

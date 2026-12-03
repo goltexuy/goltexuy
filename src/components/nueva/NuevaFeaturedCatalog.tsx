@@ -94,7 +94,7 @@ export function NuevaFeaturedCatalog({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Buscar Peñarol, Valverde, 1950..."
-              className="w-full min-h-11 bg-surface-container text-text-primary placeholder:text-text-secondary/80 text-[14px] pl-10 pr-10 py-2.5 rounded-xl border border-border-subtle/60"
+              className="w-full min-h-11 bg-surface-container text-text-primary placeholder:text-text-secondary/80 text-base sm:text-[14px] pl-10 pr-10 py-2.5 rounded-xl border border-border-subtle/60"
             />
             {query && (
               <button
