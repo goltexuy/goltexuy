@@ -342,7 +342,7 @@ export function CatalogFilters({
             onClick={onCloseMobile}
             className="fixed inset-0 bg-pitch-deep/80 backdrop-blur-sm"
           />
-          <div className="relative z-10 w-full max-w-sm h-full bg-background border-r border-border-subtle/60 flex flex-col overflow-hidden shadow-2xl">
+          <div className="relative z-10 w-full max-w-sm h-dvh bg-background border-r border-border-subtle/60 flex flex-col overflow-hidden shadow-2xl">
             <div className="shrink-0 px-4 py-3.5 bg-surface-container-lowest border-b border-border-subtle/50 flex items-center justify-between">
               <span className="font-display text-[22px] uppercase text-text-primary font-bold">
                 Filtros

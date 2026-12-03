@@ -35,7 +35,7 @@ Después de **cada paso**, ejecutar **en secuencia** (nunca en paralelo en Windo
 
 ## Fase M3 — Catálogo & Tarjetas en Mobile
 - [x] **Paso M3.1:** `src/components/CatalogView.tsx` y `src/components/catalog/CatalogToolbar.tsx` — compactar header de `/catalogo` en móvil, hacer fila única scrolleable (`overflow-x-auto no-scrollbar sm:flex-wrap`) para trending tags y pulir toolbar sticky en `360px`.
-- [ ] **Paso M3.2:** `src/components/ProductCard.tsx` y `src/components/catalog/CatalogFilters.tsx` — optimizar vista `list` y `grid` en `360px` (sin botones ni textos apretados) y usar `h-[100dvh]` en el drawer de `CatalogFilters`.
+- [x] **Paso M3.2:** `src/components/ProductCard.tsx` y `src/components/catalog/CatalogFilters.tsx` — optimizar vista `list` y `grid` en `360px` (sin botones ni textos apretados) y usar `h-[100dvh]` en el drawer de `CatalogFilters`.
 
 ## Fase M4 — Ficha de Producto, Checkout y Contacto en Mobile
 - [ ] **Paso M4.1:** `src/components/ProductDetailView.tsx` — galería `aspect-square sm:aspect-[4/5]` en móvil, botones de talle/versión `min-h-11` y barra sticky inferior móvil (`lg:hidden`) con precio + CTA rápido sin tapar el footer.
