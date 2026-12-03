@@ -174,7 +174,7 @@ export function ProductDetailView({
       {/* Top Breadcrumb & Stock Indicator Bar */}
       <section className="w-full bg-pitch-deep/60 px-5 py-3">
         <div className="max-w-[1360px] mx-auto flex flex-wrap items-center justify-between gap-3 text-[12px] font-semibold">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-text-muted flex-wrap">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-text-secondary flex-wrap">
             <Link href="/" className="hover:text-primary transition-colors">
               Inicio
             </Link>
@@ -377,7 +377,7 @@ export function ProductDetailView({
                   {formatUYU(totalPrice)}
                 </span>
                 {product.originalPriceUYU && (
-                  <span className="font-display text-[22px] text-text-muted line-through tabular-nums">
+                  <span className="font-display text-[22px] text-text-secondary line-through tabular-nums">
                     {formatUYU(product.originalPriceUYU * quantity)}
                   </span>
                 )}
@@ -577,11 +577,11 @@ export function ProductDetailView({
                   value={shippingInput}
                   onChange={(e) => setShippingInput(e.target.value)}
                   placeholder="Ingresá tu departamento o ciudad (ej. Salto, Maldonado...)"
-                  className="flex-1 bg-surface-container-lowest text-text-primary placeholder:text-text-muted text-[13px] px-3 py-2 rounded focus:outline-none focus:ring-1 focus:ring-primary-container"
+                  className="flex-1 min-h-10 bg-surface-container-lowest text-text-primary placeholder:text-text-secondary/80 text-[13px] px-3 py-2 rounded focus:outline-none focus:ring-1 focus:ring-primary-container"
                 />
                 <button
                   type="submit"
-                  className="bg-surface-container-high hover:bg-pitch-card-hover text-text-primary text-xs font-semibold px-4 py-2 rounded transition-colors"
+                  className="min-h-10 bg-surface-container-high hover:bg-pitch-card-hover text-text-primary text-xs font-semibold px-4 py-2 rounded transition-colors"
                 >
                   Calcular
                 </button>
@@ -608,7 +608,7 @@ export function ProductDetailView({
                         <p className="text-text-primary font-medium">
                           Envío Express por DAC / Mirtrans a domicilio
                         </p>
-                        <p className="text-text-muted text-[12px]">
+                        <p className="text-text-secondary text-[12px]">
                           Entrega estimada en 24 a 48 hs hábiles en los 19 departamentos. Despacho
                           diario.
                         </p>
@@ -620,7 +620,7 @@ export function ProductDetailView({
                         <p className="text-text-primary font-medium">
                           Pick-Up Gratuito en Pocitos, Montevideo
                         </p>
-                        <p className="text-text-muted text-[12px]">
+                        <p className="text-text-secondary text-[12px]">
                           Disponible para retirar hoy mismo de 10:00 a 19:00 hs con tu número de
                           orden.
                         </p>
@@ -843,7 +843,7 @@ export function ProductDetailView({
                       <Star key={i} className="w-4 h-4 fill-gold-edition" />
                     ))}
                   </div>
-                  <span className="text-[11px] font-bold text-text-muted">{rev.dateLabel}</span>
+                  <span className="text-[11px] font-bold text-text-secondary">{rev.dateLabel}</span>
                 </div>
                 <h4 className="font-display text-[20px] uppercase text-text-primary font-semibold">
                   {rev.title}
