@@ -33,7 +33,7 @@ Después de **cada paso**, ejecutar **en secuencia** (nunca en paralelo, para ev
 
 ## Fase 2 — Componentes compartidos
 - [x] **Paso 2.1:** `src/components/Header.tsx` y `src/components/Footer.tsx` — mejorar jerarquía visual, espaciado, contraste AA y áreas táctiles móviles (`>= 40x40px`) preservando `useSyncExternalStore` y navegación actual.
-- [ ] **Paso 2.2:** `src/components/CartDrawer.tsx` — pulir jerarquía de ítems, resumen, estado vacío y cierre accesible (`Escape`, foco) respetando `prefers-reduced-motion`.
+- [x] **Paso 2.2:** `src/components/CartDrawer.tsx` — pulir jerarquía de ítems, resumen, estado vacío y cierre accesible (`Escape`, foco) respetando `prefers-reduced-motion`.
 - [ ] **Paso 2.3:** `src/components/ProductCard.tsx` — refinar variantes `home | catalog` y `grid | list` (jerarquía tipográfica, badges, precio y hover/microinteracciones) manteniendo intactos `HomeView` y `JerseyImage`.
 
 ## Fase 3 — Refactor modular y UX de `/catalogo`
