@@ -26,7 +26,7 @@ Después de **cada paso**, ejecutar **en secuencia** (nunca en paralelo en Windo
 - [x] **Paso M0.1:** Crear `e2e/mobile-layout.spec.ts` para validar en viewport `360x800` que `/`, `/catalogo`, `/checkout` y `/contacto` no tengan overflow horizontal (`scrollWidth <= innerWidth`) y que sus CTAs principales sean visibles. Verificar todos los gates.
 
 ## Fase M1 — Shell Mobile (`Header`, `Footer`, `CartDrawer`)
-- [ ] **Paso M1.1:** `src/components/Header.tsx` — ajustar menú desplegable móvil con `max-h-[calc(100dvh-76px)] overflow-y-auto`, espaciado compacto en `360px` y enlaces `min-h-11`.
+- [x] **Paso M1.1:** `src/components/Header.tsx` — ajustar menú desplegable móvil con `max-h-[calc(100dvh-76px)] overflow-y-auto`, espaciado compacto en `360px` y enlaces `min-h-11`.
 - [ ] **Paso M1.2:** `src/components/CartDrawer.tsx` y `src/components/Footer.tsx` — usar `h-[100dvh]` y footer más compacto en `CartDrawer` para móvil, y verificar columnas/espaciado de `Footer` en `360px`.
 
 ## Fase M2 — Home Mobile (`src/components/nueva/*`)
