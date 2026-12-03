@@ -17,9 +17,6 @@ import {
   Zap,
   Headphones,
   Paintbrush,
-  ChevronLeft,
-  ChevronRight,
-  RefreshCw,
   Truck,
   Mailbox,
   Store,
@@ -38,42 +35,15 @@ import {
 } from '@/lib/catalog';
 import { useStore } from '@/context/StoreContext';
 import { ProductCard } from './ProductCard';
-
-type SortOption =
-  | 'popular'
-  | 'price-asc'
-  | 'price-desc'
-  | 'newest'
-  | 'retro';
-
-const COMPETITION_OPTIONS: { id: CompetitionId; label: string }[] = [
-  { id: 'seleccion-uruguaya', label: 'Selección Uruguaya' },
-  { id: 'auf-clausura', label: 'Torneo AUF Clausura' },
-  { id: 'champions-league', label: 'UEFA Champions League' },
-  { id: 'libertadores', label: 'Conmebol Libertadores' },
-  { id: 'retro-clasicas', label: 'Ediciones Retro Clásicas' },
-  { id: 'mls-america', label: 'MLS & América' },
-  { id: 'conjuntos', label: 'Conjuntos, Shorts & Medias' },
-];
-
-const TRENDING_TAGS = [
-  { label: 'Selección Uruguaya', query: 'Uruguay' },
-  { label: 'Peñarol 1891', query: 'Peñarol' },
-  { label: 'Nacional 2024', query: 'Nacional' },
-  { label: 'Real Madrid', query: 'Real Madrid' },
-  { label: 'Retro 2010 Forlán', query: 'Forlán' },
-  { label: 'Messi 10 Rosa', query: 'Messi' },
-  { label: 'Darwin Núñez', query: 'Darwin' },
-];
-
-const EDITION_OPTIONS: { id: EditionType; label: string }[] = [
-  { id: 'Match Pro', label: 'Jugador Match Pro (Ajuste Atlético)' },
-  { id: 'Fan Edition', label: 'Hincha Fan Edition (Corte Cómodo)' },
-  { id: 'Retro Histórica', label: 'Retro Histórica de Época' },
-  { id: 'Conjunto', label: 'Conjunto / Short / Campera' },
-];
-
-const SIZE_OPTIONS: JerseySize[] = ['S', 'M', 'L', 'XL', 'XXL', '3XL', 'Kids'];
+import {
+  COMPETITION_OPTIONS,
+  EDITION_OPTIONS,
+  SIZE_OPTIONS,
+  TRENDING_TAGS,
+  type SortOption,
+} from './catalog/catalog-constants';
+import { CatalogActiveChips } from './catalog/CatalogActiveChips';
+import { CatalogPagination } from './catalog/CatalogPagination';
 
 export function CatalogView({ products: productsProp }: { products?: Product[] } = {}) {
   const searchParams = useSearchParams();
@@ -337,81 +307,19 @@ function CatalogViewInner({
       {/* Filter Controls Toolbar */}
       <section className="w-full bg-pitch-deep sticky top-[104px] sm:top-[132px] z-30 py-3 px-5 shadow-md border-y border-border-subtle/40">
         <div className="max-w-[1360px] mx-auto flex flex-wrap items-center justify-between gap-4">
-          {/* Active Filter Chips & Counter */}
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="font-display text-[20px] uppercase text-text-primary mr-2 flex items-center gap-1.5 tabular-nums">
-              <span className="text-primary-container font-bold">{filteredProducts.length}</span>{' '}
-              camisetas encontradas
-            </div>
-
-            {searchQuery.trim() && (
-              <span className="inline-flex items-center gap-1.5 bg-surface-container-high text-primary-container px-2.5 py-1 rounded text-[11px] font-bold">
-                &ldquo;{searchQuery.trim()}&rdquo;
-                <button
-                  type="button"
-                  onClick={() => setSearchQuery('')}
-                  className="hover:text-text-primary"
-                >
-                  <X className="w-3.5 h-3.5" />
-                </button>
-              </span>
-            )}
-
-            {selectedComps.map((comp) => (
-              <span
-                key={comp}
-                className="inline-flex items-center gap-1.5 bg-surface-container-high text-primary-container px-2.5 py-1 rounded text-[11px] font-bold"
-              >
-                {COMPETITION_OPTIONS.find((c) => c.id === comp)?.label ?? comp}
-                <button
-                  type="button"
-                  onClick={() => toggleComp(comp)}
-                  className="hover:text-text-primary"
-                >
-                  <X className="w-3.5 h-3.5" />
-                </button>
-              </span>
-            ))}
-
-            {selectedSize && (
-              <span className="inline-flex items-center gap-1.5 bg-surface-container-high text-primary-container px-2.5 py-1 rounded text-[11px] font-bold">
-                Talle {selectedSize}
-                <button
-                  type="button"
-                  onClick={() => setSelectedSize(null)}
-                  className="hover:text-text-primary"
-                >
-                  <X className="w-3.5 h-3.5" />
-                </button>
-              </span>
-            )}
-
-            {selectedClubs.map((club) => (
-              <span
-                key={club}
-                className="inline-flex items-center gap-1.5 bg-surface-container-high text-primary-container px-2.5 py-1 rounded text-[11px] font-bold"
-              >
-                {club}
-                <button
-                  type="button"
-                  onClick={() => toggleClub(club)}
-                  className="hover:text-text-primary"
-                >
-                  <X className="w-3.5 h-3.5" />
-                </button>
-              </span>
-            ))}
-
-            {activeFilterCount > 0 && (
-              <button
-                type="button"
-                onClick={clearAllFilters}
-                className="text-xs font-semibold text-sale-badge hover:underline ml-1"
-              >
-                Limpiar todos
-              </button>
-            )}
-          </div>
+          <CatalogActiveChips
+            totalFiltered={filteredProducts.length}
+            searchQuery={searchQuery}
+            onClearSearch={() => setSearchQuery('')}
+            selectedComps={selectedComps}
+            onToggleComp={toggleComp}
+            selectedSize={selectedSize}
+            onClearSize={() => setSelectedSize(null)}
+            selectedClubs={selectedClubs}
+            onToggleClub={toggleClub}
+            activeFilterCount={activeFilterCount}
+            onClearAll={clearAllFilters}
+          />
 
           {/* Sorting & View Modes */}
           <div className="flex items-center gap-4 ml-auto">
@@ -761,58 +669,13 @@ function CatalogViewInner({
                   </div>
                 )}
 
-                {/* Pagination / Load More */}
-                <div className="flex flex-col sm:flex-row items-center justify-between gap-4 bg-pitch-card p-4 rounded-lg">
-                  <div className="text-[12px] font-semibold text-text-muted tabular-nums">
-                    Mostrando{' '}
-                    <span className="text-text-primary font-bold">
-                      1 - {visibleProducts.length}
-                    </span>{' '}
-                    de{' '}
-                    <span className="text-text-primary font-bold">{filteredProducts.length}</span>{' '}
-                    camisetas
-                  </div>
-
-                  <div className="flex items-center gap-1">
-                    <button
-                      type="button"
-                      disabled
-                      aria-label="Página anterior"
-                      className="w-9 h-9 rounded bg-surface-container text-text-muted flex items-center justify-center opacity-40"
-                    >
-                      <ChevronLeft className="w-4 h-4" />
-                    </button>
-                    <button
-                      type="button"
-                      className="w-9 h-9 rounded bg-primary-container text-on-primary-container font-display text-[18px] font-bold shadow"
-                    >
-                      1
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setVisibleLimit(products.length)}
-                      aria-label="Página siguiente"
-                      className="w-9 h-9 rounded bg-surface-container text-text-secondary hover:text-text-primary flex items-center justify-center transition-colors"
-                    >
-                      <ChevronRight className="w-4 h-4" />
-                    </button>
-                  </div>
-
-                  {visibleLimit < filteredProducts.length ? (
-                    <button
-                      type="button"
-                      onClick={() => setVisibleLimit((n) => n + 6)}
-                      className="w-full sm:w-auto px-5 py-2 rounded bg-surface-container-high hover:bg-surface-container-highest text-primary-container text-xs font-semibold transition-colors flex items-center justify-center gap-2 whitespace-nowrap"
-                    >
-                      <RefreshCw className="w-4 h-4" />
-                      <span>Cargar más camisetas</span>
-                    </button>
-                  ) : (
-                    <span className="text-[12px] text-primary-container font-semibold">
-                      Catálogo completo cargado
-                    </span>
-                  )}
-                </div>
+                <CatalogPagination
+                  visibleCount={visibleProducts.length}
+                  totalFiltered={filteredProducts.length}
+                  visibleLimit={visibleLimit}
+                  onShowAll={() => setVisibleLimit(products.length)}
+                  onLoadMore={() => setVisibleLimit((n) => n + 6)}
+                />
               </>
             )}
           </div>

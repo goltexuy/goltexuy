@@ -37,7 +37,7 @@ Después de **cada paso**, ejecutar **en secuencia** (nunca en paralelo, para ev
 - [x] **Paso 2.3:** `src/components/ProductCard.tsx` — refinar variantes `home | catalog` y `grid | list` (jerarquía tipográfica, badges, precio y hover/microinteracciones) manteniendo intactos `HomeView` y `JerseyImage`.
 
 ## Fase 3 — Refactor modular y UX de `/catalogo`
-- [ ] **Paso 3.1:** Extraer subcomponentes puros bajo `src/components/catalog/` (`CatalogActiveChips.tsx`, `CatalogPagination.tsx`) con paridad 1:1 y preservando `key={searchKey}` en `CatalogViewInner`.
+- [x] **Paso 3.1:** Extraer subcomponentes puros bajo `src/components/catalog/` (`CatalogActiveChips.tsx`, `CatalogPagination.tsx`) con paridad 1:1 y preservando `key={searchKey}` en `CatalogViewInner`.
 - [ ] **Paso 3.2:** Extraer `CatalogToolbar.tsx` (búsqueda, orden, toggle `grid | list`) y `CatalogFilters.tsx` (sidebar desktop + drawer móvil con áreas táctiles `>= 40x40px` y cierre con `Escape`).
 - [ ] **Paso 3.3:** Pulir jerarquía móvil, estado vacío con reset claro de filtros y microinteracciones (`motion` + `prefers-reduced-motion`) en `src/components/CatalogView.tsx`.
 
