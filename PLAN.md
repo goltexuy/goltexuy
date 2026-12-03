@@ -26,25 +26,25 @@ Después de **cada paso**, ejecutar **en secuencia** (nunca en paralelo, para ev
 ---
 
 ## Fase 0 — Línea base
-- [ ] **Paso 0.1:** Validar línea base (`pnpm typecheck`, `pnpm test`, `pnpm lint`, `pnpm build`, `pnpm test:e2e`) y relevar acoplamiento entre `HomeView`, `NuevaHomeView` y `src/components/nueva/` sin modificar código funcional.
+- [x] **Paso 0.1:** Validar línea base (`pnpm typecheck`, `pnpm test`, `pnpm lint`, `pnpm build`, `pnpm test:e2e`) y relevar acoplamiento entre `HomeView`, `NuevaHomeView` y `src/components/nueva/` sin modificar código funcional.
 
 ## Fase 1 — Tokens y base visual (`src/app/globals.css`)
-- [ ] **Paso 1.1:** Auditar y refinar tokens `celeste-night` en `src/app/globals.css` (superficies, bordes sutiles, foco visible, contraste AA y utilidades compartidas) preservando los nombres de tokens actuales.
+- [x] **Paso 1.1:** Auditar y refinar tokens `celeste-night` en `src/app/globals.css` (superficies, bordes sutiles, foco visible, contraste AA y utilidades compartidas) preservando los nombres de tokens actuales.
 
 ## Fase 2 — Componentes compartidos
-- [ ] **Paso 2.1:** `src/components/Header.tsx` y `src/components/Footer.tsx` — mejorar jerarquía visual, espaciado, contraste AA y áreas táctiles móviles (`>= 40x40px`) preservando `useSyncExternalStore` y navegación actual.
-- [ ] **Paso 2.2:** `src/components/CartDrawer.tsx` — pulir jerarquía de ítems, resumen, estado vacío y cierre accesible (`Escape`, foco) respetando `prefers-reduced-motion`.
-- [ ] **Paso 2.3:** `src/components/ProductCard.tsx` — refinar variantes `home | catalog` y `grid | list` (jerarquía tipográfica, badges, precio y hover/microinteracciones) manteniendo intactos `HomeView` y `JerseyImage`.
+- [x] **Paso 2.1:** `src/components/Header.tsx` y `src/components/Footer.tsx` — mejorar jerarquía visual, espaciado, contraste AA y áreas táctiles móviles (`>= 40x40px`) preservando `useSyncExternalStore` y navegación actual.
+- [x] **Paso 2.2:** `src/components/CartDrawer.tsx` — pulir jerarquía de ítems, resumen, estado vacío y cierre accesible (`Escape`, foco) respetando `prefers-reduced-motion`.
+- [x] **Paso 2.3:** `src/components/ProductCard.tsx` — refinar variantes `home | catalog` y `grid | list` (jerarquía tipográfica, badges, precio y hover/microinteracciones) manteniendo intactos `HomeView` y `JerseyImage`.
 
 ## Fase 3 — Refactor modular y UX de `/catalogo`
-- [ ] **Paso 3.1:** Extraer subcomponentes puros bajo `src/components/catalog/` (`CatalogActiveChips.tsx`, `CatalogPagination.tsx`) con paridad 1:1 y preservando `key={searchKey}` en `CatalogViewInner`.
-- [ ] **Paso 3.2:** Extraer `CatalogToolbar.tsx` (búsqueda, orden, toggle `grid | list`) y `CatalogFilters.tsx` (sidebar desktop + drawer móvil con áreas táctiles `>= 40x40px` y cierre con `Escape`).
-- [ ] **Paso 3.3:** Pulir jerarquía móvil, estado vacío con reset claro de filtros y microinteracciones (`motion` + `prefers-reduced-motion`) en `src/components/CatalogView.tsx`.
+- [x] **Paso 3.1:** Extraer subcomponentes puros bajo `src/components/catalog/` (`CatalogActiveChips.tsx`, `CatalogPagination.tsx`) con paridad 1:1 y preservando `key={searchKey}` en `CatalogViewInner`.
+- [x] **Paso 3.2:** Extraer `CatalogToolbar.tsx` (búsqueda, orden, toggle `grid | list`) y `CatalogFilters.tsx` (sidebar desktop + drawer móvil con áreas táctiles `>= 40x40px` y cierre con `Escape`).
+- [x] **Paso 3.3:** Pulir jerarquía móvil, estado vacío con reset claro de filtros y microinteracciones (`motion` + `prefers-reduced-motion`) en `src/components/CatalogView.tsx`.
 
 ## Fase 4 — Páginas del storefront
-- [ ] **Paso 4.1:** `src/components/HomeView.tsx` y `src/components/nueva/*` — alinear consistencia visual con los tokens y `ProductCard` actualizados sin romper `src/app/nueva/page.tsx`.
-- [ ] **Paso 4.2:** `src/app/producto/[slug]/` — pulir galería (`JerseyImage`), selector de talles/versiones y visibilidad del flujo WhatsApp-first.
-- [ ] **Paso 4.3:** `src/components/CheckoutView.tsx` y `src/components/ContactView.tsx` — pulir jerarquía de pasos, mensajes de confirmación, contraste AA y áreas táctiles manteniendo `src/lib/commerce.ts`.
+- [x] **Paso 4.1:** `src/components/HomeView.tsx` y `src/components/nueva/*` — alinear consistencia visual con los tokens y `ProductCard` actualizados sin romper `src/app/nueva/page.tsx`.
+- [x] **Paso 4.2:** `src/app/producto/[slug]/` — pulir galería (`JerseyImage`), selector de talles/versiones y visibilidad del flujo WhatsApp-first.
+- [x] **Paso 4.3:** `src/components/CheckoutView.tsx` y `src/components/ContactView.tsx` — pulir jerarquía de pasos, mensajes de confirmación, contraste AA y áreas táctiles manteniendo `src/lib/commerce.ts`.
 
 ## Fase 5 — Verificación final y entrega
-- [ ] **Paso 5.1:** Ejecutar `pnpm typecheck`, `pnpm test`, `pnpm lint`, `pnpm build` y `pnpm test:e2e` completos. Documentar en `STATUS.md` qué se completó, commits realizados, cualquier pendiente/bloqueo y una checklist manual por ruta (`/`, `/catalogo`, `/producto/[slug]`, `/checkout`, `/contacto`).
+- [x] **Paso 5.1:** Ejecutar `pnpm typecheck`, `pnpm test`, `pnpm lint`, `pnpm build` y `pnpm test:e2e` completos. Documentar en `STATUS.md` qué se completó, commits realizados, cualquier pendiente/bloqueo y una checklist manual por ruta (`/`, `/catalogo`, `/producto/[slug]`, `/checkout`, `/contacto`).

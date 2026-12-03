@@ -3,7 +3,7 @@
 import React, { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { MOTION_DURATION, MOTION_SPRING_DRAWER } from '@/lib/motion';
 import {
   X,
@@ -33,6 +33,7 @@ import { JerseyImage } from './JerseyImage';
 
 export function CartDrawer() {
   const router = useRouter();
+  const shouldReduceMotion = useReducedMotion();
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
   const {
@@ -93,20 +94,20 @@ export function CartDrawer() {
         <div className="fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true" aria-label="Tu carrito">
           {/* Backdrop */}
           <motion.div
-            initial={{ opacity: 0 }}
+            initial={shouldReduceMotion ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: MOTION_DURATION.fast }}
+            transition={shouldReduceMotion ? { duration: 0 } : { duration: MOTION_DURATION.fast }}
             onClick={() => setIsCartOpen(false)}
             className="fixed inset-0 bg-pitch-deep/80 backdrop-blur-md"
           />
 
           {/* Slide-over Drawer */}
           <motion.aside
-            initial={{ x: '100%' }}
+            initial={shouldReduceMotion ? false : { x: '100%' }}
             animate={{ x: 0 }}
-            exit={{ x: '100%' }}
-            transition={MOTION_SPRING_DRAWER}
+            exit={shouldReduceMotion ? { opacity: 0 } : { x: '100%' }}
+            transition={shouldReduceMotion ? { duration: 0 } : MOTION_SPRING_DRAWER}
             className="relative z-10 h-full w-full max-w-[490px] bg-pitch-deep shadow-2xl flex flex-col justify-between overflow-hidden border-l border-border-subtle/60"
           >
             {/* Ambient radial glow */}
@@ -185,9 +186,9 @@ export function CartDrawer() {
             {/* Scrollable Body */}
             <div className="flex-1 overflow-y-auto px-6 py-4 space-y-5 no-scrollbar">
               {cartItems.length === 0 ? (
-                <div className="py-12 text-center space-y-4">
+                <div className="my-4 py-10 px-6 bg-surface-container-low border border-border-subtle/50 rounded-2xl text-center space-y-4">
                   <div className="w-16 h-16 rounded-full bg-surface-container mx-auto flex items-center justify-center text-primary-container">
-                    <ShoppingBag className="w-8 h-8" />
+                    <ShoppingBag className="w-8 h-8" aria-hidden="true" />
                   </div>
                   <div>
                     <h3 className="font-display text-[24px] uppercase text-text-primary font-bold">
@@ -200,10 +201,10 @@ export function CartDrawer() {
                   <Link
                     href="/catalogo"
                     onClick={() => setIsCartOpen(false)}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary-container text-pitch-deep font-display text-[18px] uppercase font-bold hover:bg-surface-tint transition-colors"
+                    className="min-h-11 inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary-container text-pitch-deep font-display text-[18px] uppercase font-bold hover:bg-surface-tint transition-colors"
                   >
                     <span>Explorar Catálogo</span>
-                    <ArrowRight className="w-4 h-4" />
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
                   </Link>
                 </div>
               ) : (
@@ -214,7 +215,7 @@ export function CartDrawer() {
                     return (
                       <div
                         key={item.cartItemId}
-                        className="relative bg-surface-container rounded-xl p-4 flex gap-4 group hover:bg-pitch-card-hover transition-colors"
+                        className="relative bg-surface-container border border-border-subtle/40 hover:border-primary-container/35 rounded-xl p-4 flex gap-4 group hover:bg-pitch-card-hover transition-colors"
                       >
                         {/* Thumbnail */}
                         <Link

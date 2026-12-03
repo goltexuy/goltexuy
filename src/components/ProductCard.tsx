@@ -159,7 +159,7 @@ export function ProductCard({
                       type="button"
                       aria-pressed={active}
                       onClick={() => setSizeSelection({ productId: product.id, size: sz })}
-                      className={`min-w-[38px] min-h-10 px-2.5 py-2 rounded-lg text-[12px] font-bold transition-colors ${
+                      className={`min-w-10 min-h-10 px-2.5 py-2 rounded-lg text-[12px] font-bold transition-colors ${
                         active
                           ? 'bg-primary-container text-pitch-deep'
                           : 'bg-surface-container text-text-secondary hover:text-text-primary hover:bg-surface-container-high'
@@ -207,7 +207,7 @@ export function ProductCard({
     return (
       <article className="bg-pitch-card border border-border-subtle/50 rounded-2xl overflow-hidden flex flex-col group transition-colors duration-200 hover:border-primary-container/40 hover:bg-pitch-card-hover shadow-lg">
         {/* Image Vessel */}
-        <div className="relative w-full aspect-[4/5] flex items-center justify-center p-4 overflow-hidden">
+        <div className="relative w-full aspect-[4/5] bg-surface-container-low/70 flex items-center justify-center p-4 overflow-hidden">
           <div className="absolute top-3 left-3 flex flex-col gap-1 z-10">
             {product.badge && (
               <span
@@ -243,7 +243,7 @@ export function ProductCard({
           <Link
             href={`/producto/${product.slug}`}
             onClick={() => recordRecentlyViewed(product.id)}
-            className="w-full h-full flex items-center justify-center"
+            className="w-full h-full flex items-center justify-center transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transform-none"
           >
             <JerseyImage
               src={product.image}
@@ -316,7 +316,7 @@ export function ProductCard({
                     type="button"
                     aria-pressed={active}
                     onClick={() => setSizeSelection({ productId: product.id, size: sz })}
-                    className={`flex-1 min-w-[36px] min-h-10 px-1.5 py-2 rounded-lg text-[12px] font-semibold transition-colors ${
+                    className={`flex-1 min-w-10 min-h-10 px-1.5 py-2 rounded-lg text-[12px] font-semibold transition-colors ${
                       active
                         ? 'bg-primary-container text-pitch-deep'
                         : 'bg-surface-container text-text-secondary hover:bg-surface-container-high hover:text-text-primary'
@@ -461,7 +461,7 @@ export function ProductCard({
                   type="button"
                   aria-pressed={active}
                   onClick={() => setSizeSelection({ productId: product.id, size: sz })}
-                  className={`flex-1 min-w-[36px] min-h-10 px-1.5 py-2 rounded-lg text-[12px] font-semibold transition-colors ${
+                  className={`flex-1 min-w-10 min-h-10 px-1.5 py-2 rounded-lg text-[12px] font-semibold transition-colors ${
                     active
                       ? 'bg-primary-container text-pitch-deep'
                       : 'bg-surface-container text-text-secondary hover:bg-surface-container-high hover:text-text-primary'

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useSyncExternalStore } from 'react';
+import React, { useEffect, useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useSession } from 'next-auth/react';
@@ -58,6 +58,18 @@ export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const currentComp = searchParams.get('comp');
+
+  useEffect(() => {
+    if (!searchOpen && !mobileMenuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setSearchOpen(false);
+        setMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [searchOpen, mobileMenuOpen]);
 
   const isNavActive = (matchKey: string) => {
     if (matchKey === 'inicio') return pathname === '/';
@@ -228,9 +240,9 @@ export function Header() {
               placeholder="Buscar por club, selección, jugador, talle..."
               aria-label="Buscar camisetas"
               autoFocus
-              className="w-full bg-surface-container-low text-text-primary placeholder:text-text-muted text-[13px] px-4 py-2.5 rounded-lg pl-10 pr-20 border border-border-subtle focus:outline-none focus:ring-1 focus:ring-primary-container focus:border-primary-container transition-colors"
+              className="w-full bg-surface-container-low text-text-primary placeholder:text-text-secondary/80 text-[13px] px-4 py-2.5 rounded-lg pl-10 pr-20 border border-border-subtle focus:outline-none focus:ring-1 focus:ring-primary-container focus:border-primary-container transition-colors"
             />
-            <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-text-muted" aria-hidden="true" />
+            <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-text-secondary" aria-hidden="true" />
             <button
               type="submit"
               className="absolute right-2 top-1/2 -translate-y-1/2 px-3 py-1 rounded bg-primary-container text-on-primary text-xs font-semibold hover:bg-surface-tint transition-colors"
@@ -251,9 +263,9 @@ export function Header() {
               onChange={(e) => setSearchValue(e.target.value)}
               placeholder="Buscar club, selección, jugador..."
               aria-label="Buscar camisetas"
-              className="w-full bg-surface-container-low text-text-primary placeholder:text-text-muted text-[13px] px-4 py-2.5 rounded-lg pl-10 border border-border-subtle focus:outline-none focus:ring-1 focus:ring-primary-container"
+              className="w-full bg-surface-container-low text-text-primary placeholder:text-text-secondary/80 text-[13px] px-4 py-2.5 rounded-lg pl-10 border border-border-subtle focus:outline-none focus:ring-1 focus:ring-primary-container"
             />
-            <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-text-muted" aria-hidden="true" />
+            <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary" aria-hidden="true" />
           </form>
           <div className="flex flex-wrap gap-1.5">
             {NAV_ITEMS.map((item) => {
