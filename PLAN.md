@@ -44,7 +44,7 @@ Después de **cada paso**, ejecutar **en secuencia** (nunca en paralelo, para ev
 ## Fase 4 — Páginas del storefront
 - [x] **Paso 4.1:** `src/components/HomeView.tsx` y `src/components/nueva/*` — alinear consistencia visual con los tokens y `ProductCard` actualizados sin romper `src/app/nueva/page.tsx`.
 - [x] **Paso 4.2:** `src/app/producto/[slug]/` — pulir galería (`JerseyImage`), selector de talles/versiones y visibilidad del flujo WhatsApp-first.
-- [ ] **Paso 4.3:** `src/components/CheckoutView.tsx` y `src/components/ContactView.tsx` — pulir jerarquía de pasos, mensajes de confirmación, contraste AA y áreas táctiles manteniendo `src/lib/commerce.ts`.
+- [x] **Paso 4.3:** `src/components/CheckoutView.tsx` y `src/components/ContactView.tsx` — pulir jerarquía de pasos, mensajes de confirmación, contraste AA y áreas táctiles manteniendo `src/lib/commerce.ts`.
 
 ## Fase 5 — Verificación final y entrega
-- [ ] **Paso 5.1:** Ejecutar `pnpm typecheck`, `pnpm test`, `pnpm lint`, `pnpm build` y `pnpm test:e2e` completos. Documentar en `STATUS.md` qué se completó, commits realizados, cualquier pendiente/bloqueo y una checklist manual por ruta (`/`, `/catalogo`, `/producto/[slug]`, `/checkout`, `/contacto`).
+- [x] **Paso 5.1:** Ejecutar `pnpm typecheck`, `pnpm test`, `pnpm lint`, `pnpm build` y `pnpm test:e2e` completos. Documentar en `STATUS.md` qué se completó, commits realizados, cualquier pendiente/bloqueo y una checklist manual por ruta (`/`, `/catalogo`, `/producto/[slug]`, `/checkout`, `/contacto`).

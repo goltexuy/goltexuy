@@ -40,6 +40,7 @@ import {
   PAYMENT_METHODS,
   PaymentMethodId,
   WHATSAPP_FLOW_NOTE,
+  WHATSAPP_PHONE,
   buildWhatsAppOrderUrl,
 } from '@/lib/commerce';
 import {
@@ -348,7 +349,7 @@ export function CheckoutView() {
                     type="button"
                     disabled={!canClick}
                     onClick={() => canClick && setStep(st.num)}
-                    className={`flex items-center gap-1.5 transition-colors ${isActive || isDone ? 'text-primary-container' : 'text-text-muted'
+                    className={`flex items-center gap-1.5 transition-colors ${isActive || isDone ? 'text-primary-container' : 'text-text-secondary'
                       } ${canClick ? 'cursor-pointer' : 'cursor-default'}`}
                   >
                     <div
@@ -356,7 +357,7 @@ export function CheckoutView() {
                           ? 'bg-primary-container text-on-primary-container'
                           : isDone
                             ? 'bg-primary-container/25 text-primary-container'
-                            : 'bg-surface-container text-text-muted'
+                            : 'bg-surface-container text-text-secondary'
                         }`}
                     >
                       {isDone ? <CheckCircle2 className="w-4 h-4" /> : st.num}
@@ -529,7 +530,7 @@ export function CheckoutView() {
                                     <button
                                       type="button"
                                       onClick={() => removeCartItem(item.cartItemId)}
-                                      className="text-text-muted hover:text-sale-badge transition-colors p-1"
+                                      className="min-w-10 min-h-10 flex items-center justify-center rounded-lg text-text-secondary hover:text-sale-badge hover:bg-surface-container transition-colors"
                                       title="Eliminar artículo"
                                       aria-label={`Eliminar ${item.name}`}
                                     >
@@ -1174,7 +1175,7 @@ export function CheckoutView() {
                     <div className="flex items-center justify-between text-text-secondary">
                       <span className="flex items-center gap-1">
                         Estampado Oficial &amp; Parches
-                        <HelpCircle className="w-3.5 h-3.5 text-text-muted" />
+                        <HelpCircle className="w-3.5 h-3.5 text-text-secondary" />
                       </span>
                       <span className="text-text-primary font-semibold tabular-nums">
                         {formatUYUShort(customizationTotal)} UYU
@@ -1199,7 +1200,7 @@ export function CheckoutView() {
                       <span className="font-display text-[20px] uppercase text-text-primary font-bold block">
                         TOTAL A PAGAR
                       </span>
-                      <span className="text-[11px] text-text-muted">
+                      <span className="text-[11px] text-text-secondary">
                         Impuestos locales uruguayos (IVA) incluidos
                       </span>
                     </div>
@@ -1281,7 +1282,7 @@ export function CheckoutView() {
                     <p>
                       ¿Dudas con el talle?{' '}
                       <a
-                        href="https://wa.me/59899000000"
+                        href={`https://wa.me/${WHATSAPP_PHONE}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-primary-container hover:underline font-semibold"
@@ -1294,7 +1295,7 @@ export function CheckoutView() {
                 </div>
 
                 {/* Accepted Payment Methods */}
-                <div className="pt-1 flex flex-wrap items-center justify-center gap-1.5 text-text-muted">
+                <div className="pt-1 flex flex-wrap items-center justify-center gap-1.5 text-text-secondary">
                   {['Transferencia', 'Mercado Pago', 'Efectivo', 'DAC', 'Mirtrans', 'Correo Uy'].map((pm) => (
                     <span
                       key={pm}
@@ -1322,7 +1323,7 @@ export function CheckoutView() {
                     </p>
                   </div>
                 </div>
-                <ChevronRight className="w-4 h-4 text-text-muted shrink-0" />
+                <ChevronRight className="w-4 h-4 text-text-secondary shrink-0" />
               </Link>
             </aside>
           </div>
