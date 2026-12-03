@@ -34,7 +34,7 @@ Después de **cada paso**, ejecutar **en secuencia** (nunca en paralelo en Windo
 - [x] **Paso M2.2:** `NuevaCategoryBento.tsx`, `NuevaFeaturedCatalog.tsx`, `NuevaSizeGuide.tsx` y `NuevaWhatsAppOrderSection.tsx` — tabs scrolleables sin desborde, tabla de talles legible en `360px`, inputs/botones `min-h-11` y contraste AA.
 
 ## Fase M3 — Catálogo & Tarjetas en Mobile
-- [ ] **Paso M3.1:** `src/components/CatalogView.tsx` y `src/components/catalog/CatalogToolbar.tsx` — compactar header de `/catalogo` en móvil, hacer fila única scrolleable (`overflow-x-auto no-scrollbar sm:flex-wrap`) para trending tags y pulir toolbar sticky en `360px`.
+- [x] **Paso M3.1:** `src/components/CatalogView.tsx` y `src/components/catalog/CatalogToolbar.tsx` — compactar header de `/catalogo` en móvil, hacer fila única scrolleable (`overflow-x-auto no-scrollbar sm:flex-wrap`) para trending tags y pulir toolbar sticky en `360px`.
 - [ ] **Paso M3.2:** `src/components/ProductCard.tsx` y `src/components/catalog/CatalogFilters.tsx` — optimizar vista `list` y `grid` en `360px` (sin botones ni textos apretados) y usar `h-[100dvh]` en el drawer de `CatalogFilters`.
 
 ## Fase M4 — Ficha de Producto, Checkout y Contacto en Mobile
