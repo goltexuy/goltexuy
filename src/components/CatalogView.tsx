@@ -8,14 +8,6 @@ import {
   Search,
   X,
   Flame,
-  LayoutGrid,
-  List,
-  SlidersHorizontal,
-  Trophy,
-  Shield,
-  Banknote,
-  Zap,
-  Headphones,
   Paintbrush,
   Truck,
   Mailbox,
@@ -31,18 +23,15 @@ import {
   CompetitionId,
   EditionType,
   JerseySize,
-  formatUYUShort,
 } from '@/lib/catalog';
 import { useStore } from '@/context/StoreContext';
 import { ProductCard } from './ProductCard';
 import {
-  COMPETITION_OPTIONS,
-  EDITION_OPTIONS,
-  SIZE_OPTIONS,
   TRENDING_TAGS,
   type SortOption,
 } from './catalog/catalog-constants';
-import { CatalogActiveChips } from './catalog/CatalogActiveChips';
+import { CatalogToolbar } from './catalog/CatalogToolbar';
+import { CatalogFilters } from './catalog/CatalogFilters';
 import { CatalogPagination } from './catalog/CatalogPagination';
 
 export function CatalogView({ products: productsProp }: { products?: Product[] } = {}) {
@@ -92,6 +81,7 @@ function CatalogViewInner({
   const [selectedSize, setSelectedSize] = useState<JerseySize | null>(null);
   const [selectedEditions, setSelectedEditions] = useState<EditionType[]>([]);
   const [onlyImmediate, setOnlyImmediate] = useState(false);
+  const [isMobileFiltersOpen, setIsMobileFiltersOpen] = useState(false);
   const [sortBy, setSortBy] = useState<SortOption>('popular');
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [visibleLimit, setVisibleLimit] = useState(9);
@@ -304,313 +294,55 @@ function CatalogViewInner({
         </div>
       </section>
 
-      {/* Filter Controls Toolbar */}
-      <section className="w-full bg-pitch-deep sticky top-[104px] sm:top-[132px] z-30 py-3 px-5 shadow-md border-y border-border-subtle/40">
-        <div className="max-w-[1360px] mx-auto flex flex-wrap items-center justify-between gap-4">
-          <CatalogActiveChips
-            totalFiltered={filteredProducts.length}
-            searchQuery={searchQuery}
-            onClearSearch={() => setSearchQuery('')}
-            selectedComps={selectedComps}
-            onToggleComp={toggleComp}
-            selectedSize={selectedSize}
-            onClearSize={() => setSelectedSize(null)}
-            selectedClubs={selectedClubs}
-            onToggleClub={toggleClub}
-            activeFilterCount={activeFilterCount}
-            onClearAll={clearAllFilters}
-          />
-
-          {/* Sorting & View Modes */}
-          <div className="flex items-center gap-4 ml-auto">
-            <div className="flex items-center gap-2">
-              <label
-                htmlFor="catalog-sort"
-                className="text-xs font-semibold text-text-secondary hidden sm:inline"
-              >
-                Ordenar por:
-              </label>
-              <select
-                id="catalog-sort"
-                value={sortBy}
-                onChange={(e) => setSortBy(e.target.value as SortOption)}
-                className="bg-pitch-card text-text-primary text-[13px] py-1.5 px-3 rounded focus:outline-none focus:ring-1 focus:ring-primary-container cursor-pointer"
-              >
-                <option value="popular">Más populares</option>
-                <option value="price-asc">Precio: menor a mayor</option>
-                <option value="price-desc">Precio: mayor a menor</option>
-                <option value="newest">Novedades 2024/25</option>
-                <option value="retro">Históricas Retro</option>
-              </select>
-            </div>
-
-            <div className="flex items-center bg-surface-container-lowest p-1 rounded-lg gap-1">
-              <button
-                type="button"
-                onClick={() => setViewMode('grid')}
-                title="Vista Cuadrícula"
-                aria-label="Vista cuadrícula"
-                aria-pressed={viewMode === 'grid'}
-                className={`w-10 h-10 rounded flex items-center justify-center transition-colors ${viewMode === 'grid'
-                    ? 'bg-primary-container text-on-primary-container shadow'
-                    : 'text-text-secondary hover:text-text-primary'
-                  }`}
-              >
-                <LayoutGrid className="w-4 h-4" aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                onClick={() => setViewMode('list')}
-                title="Vista Lista"
-                aria-label="Vista lista"
-                aria-pressed={viewMode === 'list'}
-                className={`w-10 h-10 rounded flex items-center justify-center transition-colors ${viewMode === 'list'
-                    ? 'bg-primary-container text-on-primary-container shadow'
-                    : 'text-text-secondary hover:text-text-primary'
-                  }`}
-              >
-                <List className="w-4 h-4" aria-hidden="true" />
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
+      <CatalogToolbar
+        totalFiltered={filteredProducts.length}
+        searchQuery={searchQuery}
+        onClearSearch={() => setSearchQuery('')}
+        selectedComps={selectedComps}
+        onToggleComp={toggleComp}
+        selectedSize={selectedSize}
+        onClearSize={() => setSelectedSize(null)}
+        selectedClubs={selectedClubs}
+        onToggleClub={toggleClub}
+        activeFilterCount={activeFilterCount}
+        onClearAll={clearAllFilters}
+        sortBy={sortBy}
+        onSortChange={setSortBy}
+        viewMode={viewMode}
+        onViewModeChange={setViewMode}
+        onOpenMobileFilters={() => setIsMobileFiltersOpen(true)}
+      />
 
       {/* Main Two-Column Catalog Area */}
       <section className="w-full max-w-[1360px] mx-auto px-5 py-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* LEFT SIDEBAR: Filter Stack */}
-          <aside className="lg:col-span-3 flex flex-col gap-4">
-            <div className="bg-pitch-card rounded-lg p-4 flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <SlidersHorizontal className="w-4 h-4 text-primary-container" />
-                <span className="font-display text-[20px] uppercase text-text-primary font-semibold">
-                  Filtros de Juego
-                </span>
-              </div>
-              <span className="text-[11px] font-bold text-text-muted tabular-nums">
-                {activeFilterCount} activos
-              </span>
-            </div>
-
-            {/* 1. Competiciones */}
-            <div className="bg-pitch-card rounded-lg p-4 flex flex-col gap-2.5">
-              <h3 className="font-display text-[20px] uppercase text-text-primary font-semibold flex items-center justify-between">
-                <span>Competiciones</span>
-                <Trophy className="w-4 h-4 text-text-muted" />
-              </h3>
-              <div className="space-y-1 text-[13px]">
-                {COMPETITION_OPTIONS.map((comp) => {
-                  const checked = selectedComps.includes(comp.id);
-                  const count = products.filter((p) => p.competition === comp.id).length;
-                  return (
-                    <label
-                      key={comp.id}
-                      className={`flex items-center justify-between p-1.5 rounded cursor-pointer transition-colors ${checked
-                          ? 'bg-surface-container-high/70 text-text-primary'
-                          : 'text-text-secondary hover:bg-surface-container hover:text-text-primary'
-                        }`}
-                    >
-                      <span className="flex items-center gap-2">
-                        <input
-                          type="checkbox"
-                          checked={checked}
-                          onChange={() => toggleComp(comp.id)}
-                          className="accent-primary-container w-4 h-4 rounded"
-                        />
-                        <span className={checked ? 'font-semibold text-primary' : ''}>
-                          {comp.label}
-                        </span>
-                      </span>
-                      <span className="text-[11px] font-bold text-text-muted bg-surface-container-lowest px-1.5 py-0.5 rounded tabular-nums">
-                        {count}
-                      </span>
-                    </label>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* 2. Clubes & Países */}
-            <div className="bg-pitch-card rounded-lg p-4 flex flex-col gap-2.5">
-              <h3 className="font-display text-[20px] uppercase text-text-primary font-semibold flex items-center justify-between">
-                <span>Clubes &amp; Países</span>
-                <Shield className="w-4 h-4 text-text-muted" />
-              </h3>
-              <input
-                type="text"
-                value={clubSearch}
-                onChange={(e) => setClubSearch(e.target.value)}
-                placeholder="Filtrar club (ej. Peñarol)..."
-                className="w-full bg-surface-container-lowest text-text-primary placeholder:text-text-muted text-[13px] px-3 py-1.5 rounded focus:outline-none focus:ring-1 focus:ring-primary-container"
-              />
-              <div className="max-h-44 overflow-y-auto space-y-1 text-[13px] no-scrollbar">
-                {filteredClubOptions.map((club) => {
-                  const checked = selectedClubs.includes(club);
-                  const count = products.filter((p) => p.club === club).length;
-                  return (
-                    <label
-                      key={club}
-                      className="flex items-center justify-between p-1 rounded hover:bg-surface-container cursor-pointer text-text-secondary hover:text-text-primary"
-                    >
-                      <span className="flex items-center gap-2">
-                        <input
-                          type="checkbox"
-                          checked={checked}
-                          onChange={() => toggleClub(club)}
-                          className="accent-primary-container"
-                        />
-                        <span className={checked ? 'text-primary font-semibold' : ''}>{club}</span>
-                      </span>
-                      <span className="text-[11px] text-text-muted tabular-nums">{count}</span>
-                    </label>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* 3. Rango de Precio ($ UYU) */}
-            <div className="bg-pitch-card rounded-lg p-4 flex flex-col gap-3">
-              <h3 className="font-display text-[20px] uppercase text-text-primary font-semibold flex items-center justify-between">
-                <span>Rango de Precio</span>
-                <Banknote className="w-4 h-4 text-text-muted" />
-              </h3>
-              <div className="space-y-2">
-                <div className="flex items-center justify-between text-[11px] font-bold text-primary-container tabular-nums">
-                  <span>$690 UYU</span>
-                  <span>Hasta {formatUYUShort(maxPriceDraft)} UYU</span>
-                </div>
-                <input
-                  type="range"
-                  min={690}
-                  max={maxCatalogPrice}
-                  step={100}
-                  value={maxPriceDraft}
-                  onChange={(e) => setMaxPriceDraft(Number(e.target.value))}
-                  aria-label="Precio máximo en UYU"
-                  className="w-full accent-primary-container cursor-pointer"
-                />
-              </div>
-              <div className="grid grid-cols-2 gap-2">
-                <div className="bg-surface-container-lowest px-2.5 py-1.5 rounded flex flex-col">
-                  <span className="text-[11px] font-semibold text-text-secondary">Mínimo</span>
-                  <span className="font-display text-[17px] text-text-primary font-bold tabular-nums">
-                    $690
-                  </span>
-                </div>
-                <div className="bg-surface-container-lowest px-2.5 py-1.5 rounded flex flex-col">
-                  <span className="text-[11px] font-semibold text-text-secondary">Máximo</span>
-                  <span className="font-display text-[17px] text-text-primary font-bold tabular-nums">
-                    {formatUYUShort(maxPriceDraft)}
-                  </span>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setAppliedMaxPrice(maxPriceDraft)}
-                className="w-full py-1.5 rounded bg-surface-container-high hover:bg-surface-container-highest text-primary-container text-xs font-semibold transition-colors"
-              >
-                Aplicar Precio
-              </button>
-            </div>
-
-            {/* 4. Talles Disponibles */}
-            <div className="bg-pitch-card rounded-lg p-4 flex flex-col gap-3">
-              <div className="flex items-center justify-between">
-                <h3 className="font-display text-[20px] uppercase text-text-primary font-semibold">
-                  Talle de Hincha
-                </h3>
-                <Link
-                  href="/producto/uruguay-titular-2024#guia-talles"
-                  className="text-[11px] font-bold text-primary-container hover:underline"
-                >
-                  Guía de Medidas
-                </Link>
-              </div>
-              <div className="grid grid-cols-4 gap-1.5">
-                {SIZE_OPTIONS.map((sz) => {
-                  const active = selectedSize === sz;
-                  return (
-                    <button
-                      key={sz}
-                      type="button"
-                      onClick={() => setSelectedSize(active ? null : sz)}
-                      className={`py-2 rounded font-display text-[16px] font-bold transition-colors ${sz === 'Kids' ? 'col-span-2 text-xs' : ''
-                        } ${active
-                          ? 'bg-primary-container text-on-primary-container shadow-md'
-                          : 'bg-surface-container-lowest text-text-secondary hover:text-text-primary'
-                        }`}
-                    >
-                      {sz === 'Kids' ? 'Niños / Kids' : sz}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* 5. Tipo de Edición */}
-            <div className="bg-pitch-card rounded-lg p-4 flex flex-col gap-2.5">
-              <h3 className="font-display text-[20px] uppercase text-text-primary font-semibold">
-                Tipo de Edición
-              </h3>
-              <div className="space-y-1.5 text-[13px]">
-                {EDITION_OPTIONS.map((ed) => {
-                  const checked = selectedEditions.includes(ed.id);
-                  return (
-                    <label
-                      key={ed.id}
-                      className="flex items-center gap-2 cursor-pointer text-text-secondary hover:text-text-primary"
-                    >
-                      <input
-                        type="checkbox"
-                        checked={checked}
-                        onChange={() => toggleEdition(ed.id)}
-                        className="accent-primary-container"
-                      />
-                      <span className={checked ? 'text-primary font-semibold' : ''}>
-                        {ed.label}
-                      </span>
-                    </label>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* 6. Disponibilidad */}
-            <div className="bg-surface-container-lowest rounded-lg p-4 flex flex-col gap-2">
-              <div className="text-xs text-primary-container font-semibold flex items-center gap-1">
-                <Zap className="w-4 h-4" /> Despacho Rápido
-              </div>
-              <label className="flex items-center gap-2 text-[13px] text-text-primary cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={onlyImmediate}
-                  onChange={(e) => setOnlyImmediate(e.target.checked)}
-                  className="accent-primary-container"
-                />
-                <span>En stock para envío en 24hs (DAC)</span>
-              </label>
-            </div>
-
-            {/* Quick Help Card */}
-            <button
-              type="button"
-              onClick={() =>
-                showToast('Escribinos por WhatsApp al +598 92 864 559 y te conseguimos tu modelo')
-              }
-              className="bg-surface-container-low hover:bg-surface-container p-4 rounded-lg flex items-center gap-3 text-left transition-colors"
-            >
-              <Headphones className="w-8 h-8 text-primary-container shrink-0" />
-              <div>
-                <div className="font-display text-[19px] uppercase text-text-primary font-semibold leading-tight">
-                  ¿Buscás una específica?
-                </div>
-                <p className="text-[12px] text-text-muted mt-0.5">
-                  Escribinos por WhatsApp y conseguimos el modelo que te falta.
-                </p>
-              </div>
-            </button>
-          </aside>
+          <CatalogFilters
+            products={products}
+            activeFilterCount={activeFilterCount}
+            selectedComps={selectedComps}
+            onToggleComp={toggleComp}
+            clubSearch={clubSearch}
+            onClubSearchChange={setClubSearch}
+            filteredClubOptions={filteredClubOptions}
+            selectedClubs={selectedClubs}
+            onToggleClub={toggleClub}
+            maxCatalogPrice={maxCatalogPrice}
+            maxPriceDraft={maxPriceDraft}
+            onMaxPriceDraftChange={setMaxPriceDraft}
+            onApplyMaxPrice={() => setAppliedMaxPrice(maxPriceDraft)}
+            selectedSize={selectedSize}
+            onSelectSize={setSelectedSize}
+            selectedEditions={selectedEditions}
+            onToggleEdition={toggleEdition}
+            onlyImmediate={onlyImmediate}
+            onToggleOnlyImmediate={setOnlyImmediate}
+            onQuickHelp={() =>
+              showToast('Escribinos por WhatsApp al +598 92 864 559 y te conseguimos tu modelo')
+            }
+            onClearAll={clearAllFilters}
+            isMobileOpen={isMobileFiltersOpen}
+            onCloseMobile={() => setIsMobileFiltersOpen(false)}
+          />
 
           {/* RIGHT PRODUCT AREA */}
           <div className="lg:col-span-9 flex flex-col gap-8">

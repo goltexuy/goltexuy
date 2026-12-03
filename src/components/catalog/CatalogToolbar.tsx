@@ -1,0 +1,134 @@
+'use client';
+
+import React from 'react';
+import { LayoutGrid, List, SlidersHorizontal } from 'lucide-react';
+import { CompetitionId, JerseySize } from '@/lib/catalog';
+import { type SortOption } from './catalog-constants';
+import { CatalogActiveChips } from './CatalogActiveChips';
+
+interface CatalogToolbarProps {
+  totalFiltered: number;
+  searchQuery: string;
+  onClearSearch: () => void;
+  selectedComps: CompetitionId[];
+  onToggleComp: (comp: CompetitionId) => void;
+  selectedSize: JerseySize | null;
+  onClearSize: () => void;
+  selectedClubs: string[];
+  onToggleClub: (club: string) => void;
+  activeFilterCount: number;
+  onClearAll: () => void;
+  sortBy: SortOption;
+  onSortChange: (sort: SortOption) => void;
+  viewMode: 'grid' | 'list';
+  onViewModeChange: (mode: 'grid' | 'list') => void;
+  onOpenMobileFilters: () => void;
+}
+
+export function CatalogToolbar({
+  totalFiltered,
+  searchQuery,
+  onClearSearch,
+  selectedComps,
+  onToggleComp,
+  selectedSize,
+  onClearSize,
+  selectedClubs,
+  onToggleClub,
+  activeFilterCount,
+  onClearAll,
+  sortBy,
+  onSortChange,
+  viewMode,
+  onViewModeChange,
+  onOpenMobileFilters,
+}: CatalogToolbarProps) {
+  return (
+    <section className="w-full bg-pitch-deep sticky top-[104px] sm:top-[132px] z-30 py-3 px-5 shadow-md border-y border-border-subtle/40">
+      <div className="max-w-[1360px] mx-auto flex flex-wrap items-center justify-between gap-3 sm:gap-4">
+        <CatalogActiveChips
+          totalFiltered={totalFiltered}
+          searchQuery={searchQuery}
+          onClearSearch={onClearSearch}
+          selectedComps={selectedComps}
+          onToggleComp={onToggleComp}
+          selectedSize={selectedSize}
+          onClearSize={onClearSize}
+          selectedClubs={selectedClubs}
+          onToggleClub={onToggleClub}
+          activeFilterCount={activeFilterCount}
+          onClearAll={onClearAll}
+        />
+
+        {/* Mobile Filters Trigger + Sorting + View Modes */}
+        <div className="flex items-center gap-2.5 sm:gap-4 ml-auto w-full sm:w-auto justify-between sm:justify-end">
+          <button
+            type="button"
+            onClick={onOpenMobileFilters}
+            className="lg:hidden min-h-10 px-3.5 py-2 rounded-lg bg-surface-container-high border border-border-subtle/60 text-text-primary text-xs font-semibold inline-flex items-center gap-2 hover:bg-surface-container-highest transition-colors"
+          >
+            <SlidersHorizontal className="w-4 h-4 text-primary-container" aria-hidden="true" />
+            <span>Filtros</span>
+            {activeFilterCount > 0 && (
+              <span className="px-1.5 py-0.5 rounded-full bg-primary-container text-on-primary-container text-[10px] font-bold tabular-nums">
+                {activeFilterCount}
+              </span>
+            )}
+          </button>
+
+          <div className="flex items-center gap-2 ml-auto sm:ml-0">
+            <label
+              htmlFor="catalog-sort"
+              className="text-xs font-semibold text-text-secondary hidden sm:inline"
+            >
+              Ordenar por:
+            </label>
+            <select
+              id="catalog-sort"
+              value={sortBy}
+              onChange={(e) => onSortChange(e.target.value as SortOption)}
+              className="min-h-10 bg-pitch-card border border-border-subtle/50 text-text-primary text-[13px] py-1.5 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-primary-container cursor-pointer"
+            >
+              <option value="popular">Más populares</option>
+              <option value="price-asc">Precio: menor a mayor</option>
+              <option value="price-desc">Precio: mayor a menor</option>
+              <option value="newest">Novedades 2024/25</option>
+              <option value="retro">Históricas Retro</option>
+            </select>
+          </div>
+
+          <div className="flex items-center bg-surface-container-lowest p-1 rounded-lg gap-1">
+            <button
+              type="button"
+              onClick={() => onViewModeChange('grid')}
+              title="Vista Cuadrícula"
+              aria-label="Vista cuadrícula"
+              aria-pressed={viewMode === 'grid'}
+              className={`w-10 h-10 rounded flex items-center justify-center transition-colors ${
+                viewMode === 'grid'
+                  ? 'bg-primary-container text-on-primary-container shadow'
+                  : 'text-text-secondary hover:text-text-primary'
+              }`}
+            >
+              <LayoutGrid className="w-4 h-4" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={() => onViewModeChange('list')}
+              title="Vista Lista"
+              aria-label="Vista lista"
+              aria-pressed={viewMode === 'list'}
+              className={`w-10 h-10 rounded flex items-center justify-center transition-colors ${
+                viewMode === 'list'
+                  ? 'bg-primary-container text-on-primary-container shadow'
+                  : 'text-text-secondary hover:text-text-primary'
+              }`}
+            >
+              <List className="w-4 h-4" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
