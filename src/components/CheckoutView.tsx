@@ -1020,17 +1020,17 @@ export function CheckoutView() {
                     />
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+                  <div className="flex flex-col-reverse sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-3 sm:gap-4 pt-2">
                     <button
                       type="button"
                       onClick={() => setStep(1)}
-                      className="px-5 py-3 rounded bg-surface-container hover:bg-surface-container-high text-text-primary font-display text-[18px] uppercase font-bold transition-colors"
+                      className="w-full sm:w-auto min-h-12 px-5 py-3 rounded-lg bg-surface-container hover:bg-surface-container-high text-text-primary font-display text-[18px] uppercase font-bold transition-colors text-center"
                     >
                       Volver al Carrito
                     </button>
                     <button
                       type="submit"
-                      className="px-7 py-3 rounded bg-primary-container hover:bg-surface-tint text-pitch-deep font-display text-[20px] font-bold flex items-center gap-2 transition-colors shadow-lg shadow-primary-container/20"
+                      className="w-full sm:w-auto min-h-12 px-7 py-3 rounded-lg bg-primary-container hover:bg-surface-tint text-pitch-deep font-display text-[20px] font-bold flex items-center justify-center gap-2 transition-colors shadow-lg shadow-primary-container/20"
                     >
                       <span>Continuar al Pago</span>
                       <ArrowRight className="w-5 h-5" />
@@ -1127,20 +1127,20 @@ export function CheckoutView() {
                     )}
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+                  <div className="flex flex-col-reverse sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-3 sm:gap-4 pt-2">
                     <button
                       type="button"
                       onClick={() => setStep(2)}
-                      className="px-5 py-3 rounded bg-surface-container hover:bg-surface-container-high text-text-primary font-display text-[18px] uppercase font-bold transition-colors"
+                      className="w-full sm:w-auto min-h-12 px-5 py-3 rounded-lg bg-surface-container hover:bg-surface-container-high text-text-primary font-display text-[18px] uppercase font-bold transition-colors text-center"
                     >
                       Atrás
                     </button>
                     <button
                       type="button"
                       onClick={handleConfirmOrder}
-                      className="px-8 py-3.5 rounded bg-primary-container hover:bg-surface-tint text-pitch-deep font-display text-[22px] font-bold flex items-center gap-2 transition-colors shadow-lg shadow-primary-container/25"
+                      className="w-full sm:w-auto min-h-12 px-6 sm:px-8 py-3.5 rounded-lg bg-primary-container hover:bg-surface-tint text-pitch-deep font-display text-[19px] sm:text-[22px] font-bold flex items-center justify-center gap-2 transition-colors shadow-lg shadow-primary-container/25"
                     >
-                      <Lock className="w-5 h-5" />
+                      <Lock className="w-5 h-5 shrink-0" />
                       <span>Confirmar Pedido ({formatUYUShort(grandTotal)} UYU)</span>
                     </button>
                   </div>
