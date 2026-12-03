@@ -42,7 +42,7 @@ Después de **cada paso**, ejecutar **en secuencia** (nunca en paralelo, para ev
 - [x] **Paso 3.3:** Pulir jerarquía móvil, estado vacío con reset claro de filtros y microinteracciones (`motion` + `prefers-reduced-motion`) en `src/components/CatalogView.tsx`.
 
 ## Fase 4 — Páginas del storefront
-- [ ] **Paso 4.1:** `src/components/HomeView.tsx` y `src/components/nueva/*` — alinear consistencia visual con los tokens y `ProductCard` actualizados sin romper `src/app/nueva/page.tsx`.
+- [x] **Paso 4.1:** `src/components/HomeView.tsx` y `src/components/nueva/*` — alinear consistencia visual con los tokens y `ProductCard` actualizados sin romper `src/app/nueva/page.tsx`.
 - [ ] **Paso 4.2:** `src/app/producto/[slug]/` — pulir galería (`JerseyImage`), selector de talles/versiones y visibilidad del flujo WhatsApp-first.
 - [ ] **Paso 4.3:** `src/components/CheckoutView.tsx` y `src/components/ContactView.tsx` — pulir jerarquía de pasos, mensajes de confirmación, contraste AA y áreas táctiles manteniendo `src/lib/commerce.ts`.
 

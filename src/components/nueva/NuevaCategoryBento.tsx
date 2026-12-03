@@ -14,7 +14,7 @@ export function NuevaCategoryBento() {
 
   return (
     <section
-      className="w-full bg-pitch-deep py-16 lg:py-24 border-b border-border-subtle scroll-mt-[84px]"
+      className="w-full bg-pitch-deep py-16 lg:py-24 border-b border-border-subtle scroll-mt-[116px] sm:scroll-mt-[152px]"
       id="categorias"
     >
       <div className="max-w-[1440px] mx-auto px-5 lg:px-14">
@@ -105,7 +105,7 @@ export function NuevaCategoryBento() {
 
                   {/* Card Bottom Banner */}
                   <div className="bg-primary-container p-4 text-on-primary flex items-center gap-3.5 transition-colors duration-300 group-hover:bg-primary">
-                    <div className="w-9 h-9 rounded-full bg-background flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:rotate-45 group-hover:scale-110">
+                    <div className="w-9 h-9 rounded-full bg-background flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:rotate-45 group-hover:scale-110 motion-reduce:transform-none">
                       <Icon className="w-4 h-4 text-primary-container" aria-hidden="true" />
                     </div>
                     <div className="min-w-0">
