@@ -27,7 +27,7 @@ Después de **cada paso**, ejecutar **en secuencia** (nunca en paralelo en Windo
 
 ## Fase M1 — Shell Mobile (`Header`, `Footer`, `CartDrawer`)
 - [x] **Paso M1.1:** `src/components/Header.tsx` — ajustar menú desplegable móvil con `max-h-[calc(100dvh-76px)] overflow-y-auto`, espaciado compacto en `360px` y enlaces `min-h-11`.
-- [ ] **Paso M1.2:** `src/components/CartDrawer.tsx` y `src/components/Footer.tsx` — usar `h-[100dvh]` y footer más compacto en `CartDrawer` para móvil, y verificar columnas/espaciado de `Footer` en `360px`.
+- [x] **Paso M1.2:** `src/components/CartDrawer.tsx` y `src/components/Footer.tsx` — usar `h-[100dvh]` y footer más compacto en `CartDrawer` para móvil, y verificar columnas/espaciado de `Footer` en `360px`.
 
 ## Fase M2 — Home Mobile (`src/components/nueva/*`)
 - [ ] **Paso M2.1:** `src/components/nueva/NuevaHeroStage.tsx` — optimizar jerarquía above-the-fold en `360px`–`640px`, botones `w-full sm:w-auto min-h-11` y prevención de overflow en títulos/recortes.

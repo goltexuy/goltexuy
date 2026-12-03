@@ -108,7 +108,7 @@ export function CartDrawer() {
             animate={{ x: 0 }}
             exit={shouldReduceMotion ? { opacity: 0 } : { x: '100%' }}
             transition={shouldReduceMotion ? { duration: 0 } : MOTION_SPRING_DRAWER}
-            className="relative z-10 h-full w-full max-w-[490px] bg-pitch-deep shadow-2xl flex flex-col justify-between overflow-hidden border-l border-border-subtle/60"
+            className="relative z-10 h-dvh w-full max-w-[490px] bg-pitch-deep shadow-2xl flex flex-col justify-between overflow-hidden border-l border-border-subtle/60"
           >
             {/* Ambient radial glow */}
             <div className="absolute -top-32 -right-32 w-80 h-80 rounded-full bg-celeste-glow blur-3xl pointer-events-none" />
@@ -184,7 +184,7 @@ export function CartDrawer() {
             </div>
 
             {/* Scrollable Body */}
-            <div className="flex-1 overflow-y-auto px-6 py-4 space-y-5 no-scrollbar">
+            <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-4 space-y-5 no-scrollbar">
               {cartItems.length === 0 ? (
                 <div className="my-4 py-10 px-6 bg-surface-container-low border border-border-subtle/50 rounded-2xl text-center space-y-4">
                   <div className="w-16 h-16 rounded-full bg-surface-container mx-auto flex items-center justify-center text-primary-container">
@@ -411,7 +411,7 @@ export function CartDrawer() {
             </div>
 
             {/* Footer Financial Summary */}
-            <div className="shrink-0 bg-surface-container-lowest/95 backdrop-blur-md px-4 sm:px-6 pt-4 pb-[calc(1.25rem+env(safe-area-inset-bottom))] border-t border-border-subtle/50 space-y-3">
+            <div className="shrink-0 bg-surface-container-lowest/95 backdrop-blur-md px-4 sm:px-6 pt-3 sm:pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:pb-[calc(1.25rem+env(safe-area-inset-bottom))] border-t border-border-subtle/50 space-y-2.5 sm:space-y-3">
               <div className="space-y-1.5 text-[13px]">
                 <div className="flex justify-between text-text-secondary">
                   <span>
@@ -498,7 +498,7 @@ export function CartDrawer() {
                     <RefreshCw className="w-3 h-3 text-primary-container" /> 30 Días para Cambios
                   </span>
                 </div>
-                <div className="flex flex-wrap items-center justify-center gap-1 opacity-90">
+                <div className="hidden sm:flex flex-wrap items-center justify-center gap-1 opacity-90">
                   {['TRANSFERENCIA', 'MERCADO PAGO', 'EFECTIVO', 'DAC', 'MIRTRANS', 'CORREO URUGUAYO'].map(
                     (b) => (
                       <span
