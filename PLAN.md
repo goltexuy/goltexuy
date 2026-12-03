@@ -38,7 +38,7 @@ Después de **cada paso**, ejecutar **en secuencia** (nunca en paralelo en Windo
 - [x] **Paso M3.2:** `src/components/ProductCard.tsx` y `src/components/catalog/CatalogFilters.tsx` — optimizar vista `list` y `grid` en `360px` (sin botones ni textos apretados) y usar `h-[100dvh]` en el drawer de `CatalogFilters`.
 
 ## Fase M4 — Ficha de Producto, Checkout y Contacto en Mobile
-- [ ] **Paso M4.1:** `src/components/ProductDetailView.tsx` — galería `aspect-square sm:aspect-[4/5]` en móvil, botones de talle/versión `min-h-11` y barra sticky inferior móvil (`lg:hidden`) con precio + CTA rápido sin tapar el footer.
+- [x] **Paso M4.1:** `src/components/ProductDetailView.tsx` — galería `aspect-square sm:aspect-[4/5]` en móvil, botones de talle/versión `min-h-11` y barra sticky inferior móvil (`lg:hidden`) con precio + CTA rápido sin tapar el footer.
 - [ ] **Paso M4.2:** `src/components/CheckoutView.tsx` y `src/components/ContactView.tsx` — stepper limpio en `360px`, botones Anterior/Siguiente `w-full sm:w-auto min-h-11`, inputs y tarjetas cómodas en móvil.
 
 ## Fase M5 — Verificación Final Hallmark Mobile & Entrega
