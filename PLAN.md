@@ -1,50 +1,45 @@
-# PLAN.md — Mejora visual y modularización del storefront Goltex.uy
+# PLAN.md — Mejora Mobile-First con Hallmark (`feature/mejora-visual-sitio`)
 
 Rama de trabajo: `feature/mejora-visual-sitio`  
-Contexto base: [AGENTS.md](./AGENTS.md) y [PROJECT-CONTEXT.md](./PROJECT-CONTEXT.md)
+Dirección de diseño: **Hallmark (`celeste-night` / `atmospheric` / `restyle` mobile-first)** — preservando contenido, rutas, wiring, `src/lib/commerce.ts` y `JerseyImage`.
 
 ---
 
 ## Reglas de ejecución y gates obligatorios
 
-Después de **cada paso**, ejecutar **en secuencia** (nunca en paralelo, para evitar `os error 1450` / OOM en Windows):
+Después de **cada paso**, ejecutar **en secuencia** (nunca en paralelo en Windows):
 1. `pnpm typecheck` (`tsc --noEmit --incremental false`)
 2. `pnpm test` (Vitest unitario)
 3. `pnpm exec eslint <archivos modificados>` (y `pnpm lint` al cerrar cada fase)
 4. `pnpm build`
-5. `pnpm test:e2e` (Playwright E2E al cerrar cada fase o tras tocar `/catalogo`, `CartDrawer` o `/checkout`)
+5. `pnpm test:e2e` (Playwright E2E, incluyendo viewport mobile `360x800`)
 
-- Si todos pasan → hacer `git commit` atómico con mensaje claro en `feature/mejora-visual-sitio`.
-- Si algo falla y no puede resolverse sin cambiar alcance o arquitectura → documentarlo arriba de todo en `STATUS.md`, revertir o aislar el intento, y continuar con el siguiente paso independiente (o detenerse si es bloqueante global).
-
-### Restricciones no negociables
-- **React 19:** prohibido `setState` síncrono dentro de `useEffect` (`react-hooks/set-state-in-effect`); preservar `key={searchKey}` en `CatalogViewInner` y `useSyncExternalStore` para `localStorage`.
-- **Imágenes:** toda imagen de producto debe pasar por `JerseyImage` / `NuevaJerseyImage` usando `classifyImageSrc` (`src/lib/image-utils.ts`).
-- **Negocio:** no alterar reglas ni datos de `src/lib/commerce.ts` (WhatsApp-first `+598 99 450 202`, sin cupones ni cuotas automáticas; Transferencia, Mercado Pago, Efectivo).
-- **Accesibilidad:** contraste WCAG AA (evitar `text-text-muted` para texto legible sobre fondos oscuros; preferir `text-text-secondary`), áreas táctiles `>= 40x40px`, `prefers-reduced-motion`, cierre con `Escape` en drawers/modales y `scroll-mt-[116px] sm:scroll-mt-[152px]` en secciones ancladas.
+### Principios Hallmark Mobile aplicables
+- **Cero desborde horizontal:** `scrollWidth <= innerWidth` en `360x800` (`overflow-x: clip`, grids con `minmax(0, 1fr)`, títulos con `min-width: 0; overflow-wrap: break-word`).
+- **Áreas táctiles y ergonomía:** botones/inputs/tabs con `min-h-10` / `min-h-11` (`>= 40–44px`), acciones primarias `w-full sm:w-auto` donde corresponda, `100dvh` en drawers móviles.
+- **Accesibilidad y movimiento:** contraste WCAG AA (`text-text-secondary` en lugar de `text-text-muted`), `prefers-reduced-motion`, `:focus-visible`, `scroll-mt-[116px] sm:scroll-mt-[152px]`.
+- **React 19:** prohibido `setState` síncrono en `useEffect`; preservar `useSyncExternalStore` y `key={searchKey}`.
 
 ---
 
-## Fase 0 — Línea base
-- [x] **Paso 0.1:** Validar línea base (`pnpm typecheck`, `pnpm test`, `pnpm lint`, `pnpm build`, `pnpm test:e2e`) y relevar acoplamiento entre `HomeView`, `NuevaHomeView` y `src/components/nueva/` sin modificar código funcional.
+## Fase M0 — Auditoría Mobile & Baseline E2E (`360x800`)
+- [x] **Paso M0.1:** Crear `e2e/mobile-layout.spec.ts` para validar en viewport `360x800` que `/`, `/catalogo`, `/checkout` y `/contacto` no tengan overflow horizontal (`scrollWidth <= innerWidth`) y que sus CTAs principales sean visibles. Verificar todos los gates.
 
-## Fase 1 — Tokens y base visual (`src/app/globals.css`)
-- [x] **Paso 1.1:** Auditar y refinar tokens `celeste-night` en `src/app/globals.css` (superficies, bordes sutiles, foco visible, contraste AA y utilidades compartidas) preservando los nombres de tokens actuales.
+## Fase M1 — Shell Mobile (`Header`, `Footer`, `CartDrawer`)
+- [x] **Paso M1.1:** `src/components/Header.tsx` — ajustar menú desplegable móvil con `max-h-[calc(100dvh-76px)] overflow-y-auto`, espaciado compacto en `360px` y enlaces `min-h-11`.
+- [x] **Paso M1.2:** `src/components/CartDrawer.tsx` y `src/components/Footer.tsx` — usar `h-[100dvh]` y footer más compacto en `CartDrawer` para móvil, y verificar columnas/espaciado de `Footer` en `360px`.
 
-## Fase 2 — Componentes compartidos
-- [x] **Paso 2.1:** `src/components/Header.tsx` y `src/components/Footer.tsx` — mejorar jerarquía visual, espaciado, contraste AA y áreas táctiles móviles (`>= 40x40px`) preservando `useSyncExternalStore` y navegación actual.
-- [x] **Paso 2.2:** `src/components/CartDrawer.tsx` — pulir jerarquía de ítems, resumen, estado vacío y cierre accesible (`Escape`, foco) respetando `prefers-reduced-motion`.
-- [x] **Paso 2.3:** `src/components/ProductCard.tsx` — refinar variantes `home | catalog` y `grid | list` (jerarquía tipográfica, badges, precio y hover/microinteracciones) manteniendo intactos `HomeView` y `JerseyImage`.
+## Fase M2 — Home Mobile (`src/components/nueva/*`)
+- [x] **Paso M2.1:** `src/components/nueva/NuevaHeroStage.tsx` — optimizar jerarquía above-the-fold en `360px`–`640px`, botones `w-full sm:w-auto min-h-11` y prevención de overflow en títulos/recortes.
+- [x] **Paso M2.2:** `NuevaCategoryBento.tsx`, `NuevaFeaturedCatalog.tsx`, `NuevaSizeGuide.tsx` y `NuevaWhatsAppOrderSection.tsx` — tabs scrolleables sin desborde, tabla de talles legible en `360px`, inputs/botones `min-h-11` y contraste AA.
 
-## Fase 3 — Refactor modular y UX de `/catalogo`
-- [x] **Paso 3.1:** Extraer subcomponentes puros bajo `src/components/catalog/` (`CatalogActiveChips.tsx`, `CatalogPagination.tsx`) con paridad 1:1 y preservando `key={searchKey}` en `CatalogViewInner`.
-- [x] **Paso 3.2:** Extraer `CatalogToolbar.tsx` (búsqueda, orden, toggle `grid | list`) y `CatalogFilters.tsx` (sidebar desktop + drawer móvil con áreas táctiles `>= 40x40px` y cierre con `Escape`).
-- [x] **Paso 3.3:** Pulir jerarquía móvil, estado vacío con reset claro de filtros y microinteracciones (`motion` + `prefers-reduced-motion`) en `src/components/CatalogView.tsx`.
+## Fase M3 — Catálogo & Tarjetas en Mobile
+- [x] **Paso M3.1:** `src/components/CatalogView.tsx` y `src/components/catalog/CatalogToolbar.tsx` — compactar header de `/catalogo` en móvil, hacer fila única scrolleable (`overflow-x-auto no-scrollbar sm:flex-wrap`) para trending tags y pulir toolbar sticky en `360px`.
+- [x] **Paso M3.2:** `src/components/ProductCard.tsx` y `src/components/catalog/CatalogFilters.tsx` — optimizar vista `list` y `grid` en `360px` (sin botones ni textos apretados) y usar `h-[100dvh]` en el drawer de `CatalogFilters`.
 
-## Fase 4 — Páginas del storefront
-- [x] **Paso 4.1:** `src/components/HomeView.tsx` y `src/components/nueva/*` — alinear consistencia visual con los tokens y `ProductCard` actualizados sin romper `src/app/nueva/page.tsx`.
-- [x] **Paso 4.2:** `src/app/producto/[slug]/` — pulir galería (`JerseyImage`), selector de talles/versiones y visibilidad del flujo WhatsApp-first.
-- [x] **Paso 4.3:** `src/components/CheckoutView.tsx` y `src/components/ContactView.tsx` — pulir jerarquía de pasos, mensajes de confirmación, contraste AA y áreas táctiles manteniendo `src/lib/commerce.ts`.
+## Fase M4 — Ficha de Producto, Checkout y Contacto en Mobile
+- [x] **Paso M4.1:** `src/components/ProductDetailView.tsx` — galería `aspect-square sm:aspect-[4/5]` en móvil, botones de talle/versión `min-h-11` y barra sticky inferior móvil (`lg:hidden`) con precio + CTA rápido sin tapar el footer.
+- [x] **Paso M4.2:** `src/components/CheckoutView.tsx` y `src/components/ContactView.tsx` — stepper limpio en `360px`, botones Anterior/Siguiente `w-full sm:w-auto min-h-11`, inputs y tarjetas cómodas en móvil.
 
-## Fase 5 — Verificación final y entrega
-- [x] **Paso 5.1:** Ejecutar `pnpm typecheck`, `pnpm test`, `pnpm lint`, `pnpm build` y `pnpm test:e2e` completos. Documentar en `STATUS.md` qué se completó, commits realizados, cualquier pendiente/bloqueo y una checklist manual por ruta (`/`, `/catalogo`, `/producto/[slug]`, `/checkout`, `/contacto`).
+## Fase M5 — Verificación Final Hallmark Mobile & Entrega
+- [x] **Paso M5.1:** Correr los 5 gates completos (`pnpm typecheck`, `pnpm test`, `pnpm lint`, `pnpm build`, `pnpm test:e2e`), actualizar `STATUS.md` con el reporte matutino completo y commitear.

@@ -170,7 +170,7 @@ export function ProductDetailView({
   };
 
   return (
-    <div className="flex flex-col w-full">
+    <div className="flex flex-col w-full pb-24 lg:pb-0">
       {/* Top Breadcrumb & Stock Indicator Bar */}
       <section className="w-full bg-pitch-deep/60 px-5 py-3">
         <div className="max-w-[1360px] mx-auto flex flex-wrap items-center justify-between gap-3 text-[12px] font-semibold">
@@ -207,7 +207,7 @@ export function ProductDetailView({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           {/* LEFT COLUMN: Product Gallery */}
           <div className="lg:col-span-7 flex flex-col gap-4">
-            <div className="relative w-full aspect-[4/5] rounded-xl overflow-hidden bg-surface-container-lowest flex items-center justify-center group">
+            <div className="relative w-full aspect-square sm:aspect-[4/5] rounded-xl overflow-hidden bg-surface-container-lowest flex items-center justify-center group">
               {/* Visual Badges */}
               <div className="absolute top-4 left-4 z-20 flex flex-col items-start gap-1.5 pointer-events-none">
                 <span className="bg-primary-container text-on-primary-container text-xs font-bold px-2.5 py-1 rounded shadow-md flex items-center gap-1">
@@ -521,13 +521,13 @@ export function ProductDetailView({
 
               {/* 4. Quantity & Action Buttons */}
               <div className="space-y-3">
-                <div className="flex items-center gap-3">
-                  <div className="flex items-center bg-surface-container rounded-lg p-1">
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                  <div className="flex items-center justify-between sm:justify-start bg-surface-container rounded-lg p-1 self-start sm:self-auto">
                     <button
                       type="button"
                       onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                       aria-label="Disminuir cantidad"
-                      className="w-10 h-11 flex items-center justify-center text-text-primary hover:text-primary transition-colors"
+                      className="w-11 h-11 flex items-center justify-center text-text-primary hover:text-primary transition-colors"
                     >
                       <Minus className="w-4 h-4" />
                     </button>
@@ -538,7 +538,7 @@ export function ProductDetailView({
                       type="button"
                       onClick={() => setQuantity((q) => Math.min(10, q + 1))}
                       aria-label="Aumentar cantidad"
-                      className="w-10 h-11 flex items-center justify-center text-text-primary hover:text-primary transition-colors"
+                      className="w-11 h-11 flex items-center justify-center text-text-primary hover:text-primary transition-colors"
                     >
                       <Plus className="w-4 h-4" />
                     </button>
@@ -547,9 +547,9 @@ export function ProductDetailView({
                   <button
                     type="button"
                     onClick={() => handleAddToCart(false)}
-                    className="flex-1 bg-primary-container hover:bg-primary-fixed text-on-primary-container py-3 px-4 rounded-lg font-display text-[20px] flex items-center justify-center gap-2 shadow-xl transition-colors font-extrabold tabular-nums whitespace-nowrap"
+                    className="flex-1 min-h-12 bg-primary-container hover:bg-primary-fixed text-on-primary-container py-3 px-4 rounded-lg font-display text-[18px] sm:text-[20px] flex items-center justify-center gap-2 shadow-xl transition-colors font-extrabold tabular-nums"
                   >
-                    <ShoppingBag className="w-5 h-5" />
+                    <ShoppingBag className="w-5 h-5 shrink-0" aria-hidden="true" />
                     <span>AGREGAR AL CARRITO • {formatUYU(totalPrice)}</span>
                   </button>
                 </div>
@@ -557,9 +557,9 @@ export function ProductDetailView({
                 <button
                   type="button"
                   onClick={() => handleAddToCart(true)}
-                  className="w-full bg-surface-container hover:bg-surface-container-high text-primary py-3 px-4 rounded-lg font-display text-[19px] font-bold flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
+                  className="w-full min-h-12 bg-surface-container hover:bg-surface-container-high text-primary py-3 px-4 rounded-lg font-display text-[17px] sm:text-[19px] font-bold flex items-center justify-center gap-2 transition-colors"
                 >
-                  <Zap className="w-5 h-5" />
+                  <Zap className="w-5 h-5 shrink-0" aria-hidden="true" />
                   <span>COMPRAR Y COORDINAR POR WHATSAPP</span>
                 </button>
               </div>
@@ -1012,6 +1012,26 @@ export function ProductDetailView({
           </form>
         </div>
       )}
+
+      {/* Mobile Sticky Bottom Bar */}
+      <div className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-surface-container-lowest/95 backdrop-blur-md border-t border-border-subtle/60 px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] flex items-center justify-between gap-3 shadow-2xl">
+        <div className="min-w-0">
+          <span className="block text-[11px] font-semibold text-text-secondary truncate">
+            Talle {selectedSize} • {quantity} u.
+          </span>
+          <span className="font-display text-[24px] font-extrabold text-primary-container leading-none tabular-nums">
+            {formatUYU(totalPrice)}
+          </span>
+        </div>
+        <button
+          type="button"
+          onClick={() => handleAddToCart(true)}
+          className="min-h-11 px-5 py-2.5 rounded-xl bg-primary-container hover:bg-surface-tint text-pitch-deep font-display text-[18px] font-extrabold uppercase tracking-wide flex items-center gap-2 shrink-0 shadow-lg"
+        >
+          <ShoppingBag className="w-4 h-4" aria-hidden="true" />
+          <span>Comprar</span>
+        </button>
+      </div>
     </div>
   );
 }

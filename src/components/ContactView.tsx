@@ -339,7 +339,7 @@ export function ContactView() {
                   aria-invalid={Boolean(errors.name)}
                   aria-describedby={errors.name ? 'contact-name-error' : undefined}
                   placeholder="Ej. Martín"
-                  className="w-full min-h-11 bg-surface-container-low text-text-primary placeholder:text-text-secondary/75 text-[14px] px-3.5 py-2.5 rounded-xl border border-border-subtle/60"
+                  className="w-full min-h-11 bg-surface-container-low text-text-primary placeholder:text-text-secondary/75 text-base sm:text-[14px] px-3.5 py-2.5 rounded-xl border border-border-subtle/60"
                 />
                 {errors.name && (
                   <p id="contact-name-error" role="alert" className="text-[12px] text-favorite-accent mt-1 font-medium">
@@ -395,7 +395,7 @@ export function ContactView() {
                 aria-invalid={Boolean(errors.message)}
                 aria-describedby={errors.message ? 'contact-message-error' : undefined}
                 placeholder="Ej. Busco Uruguay Titular 2024 talle L con Valverde #15 para envío a Maldonado..."
-                className="w-full bg-surface-container-low text-text-primary placeholder:text-text-secondary/75 text-[14px] px-3.5 py-2.5 rounded-xl border border-border-subtle/60"
+                className="w-full bg-surface-container-low text-text-primary placeholder:text-text-secondary/75 text-base sm:text-[14px] px-3.5 py-2.5 rounded-xl border border-border-subtle/60"
               />
               {errors.message && (
                 <p id="contact-message-error" role="alert" className="text-[12px] text-favorite-accent mt-1 font-medium">

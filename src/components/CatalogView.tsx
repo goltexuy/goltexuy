@@ -208,17 +208,17 @@ function CatalogViewInner({
               <span className="inline-block px-2.5 py-0.5 rounded bg-surface-container-high text-primary-container text-xs font-semibold mb-1.5">
                 Manto Sagrado • Stock Oficial 2024 / 2025
               </span>
-              <h1 className="font-display text-[40px] sm:text-[48px] font-bold uppercase text-text-primary tracking-tight leading-none text-balance">
+              <h1 className="font-display text-[32px] sm:text-[48px] font-bold uppercase text-text-primary tracking-tight leading-none text-balance break-words min-w-0">
                 CATÁLOGO DE CAMISETAS OFICIALES &amp; RETRO
               </h1>
-              <p className="text-[15px] text-text-secondary mt-1.5 text-pretty tabular-nums">
+              <p className="text-[14px] sm:text-[15px] text-text-secondary mt-1.5 text-pretty tabular-nums">
                 {products.length} modelos disponibles con envío inmediato a todo el país (Montevideo &amp;
                 19 departamentos).
               </p>
             </div>
 
             {/* Mini Stat Bar */}
-            <div className="flex items-center gap-2 bg-surface-container-low p-2 rounded-lg self-start lg:self-auto shrink-0">
+            <div className="hidden sm:flex items-center gap-2 bg-surface-container-low p-2 rounded-lg self-start lg:self-auto shrink-0">
               <div className="px-4 py-1.5 bg-pitch-card rounded text-center">
                 <div className="font-display text-[22px] font-bold text-primary-container tabular-nums">
                   100%
@@ -256,7 +256,7 @@ function CatalogViewInner({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Buscar por equipo, jugador, dorsal, año o selección (ej. Forlán 2010, Peñarol 1891, Valverde)..."
-                className="w-full min-h-12 bg-surface-container-lowest text-text-primary placeholder:text-text-secondary/80 text-[14px] pl-12 pr-28 py-3.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-container"
+                className="w-full min-h-12 bg-surface-container-lowest text-text-primary placeholder:text-text-secondary/80 text-base sm:text-[14px] pl-12 pr-14 sm:pr-28 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-container"
               />
               {searchQuery && (
                 <button
@@ -272,8 +272,8 @@ function CatalogViewInner({
             </form>
 
             {/* Quick Trending Searches */}
-            <div className="flex flex-wrap items-center gap-2 mt-3 pt-1">
-              <span className="text-xs font-semibold text-text-secondary flex items-center gap-1">
+            <div className="flex flex-nowrap sm:flex-wrap items-center gap-2 mt-3 pt-1 overflow-x-auto no-scrollbar">
+              <span className="text-xs font-semibold text-text-secondary flex items-center gap-1 shrink-0 whitespace-nowrap">
                 <Flame className="w-3.5 h-3.5 text-primary-container" aria-hidden="true" /> Búsquedas top:
               </span>
               {TRENDING_TAGS.map((tag) => (
@@ -281,7 +281,7 @@ function CatalogViewInner({
                   key={tag.label}
                   type="button"
                   onClick={() => setSearchQuery(tag.query)}
-                  className={`min-h-10 px-3 py-1.5 rounded-lg text-[11px] font-bold transition-colors ${searchQuery.toLowerCase() === tag.query.toLowerCase()
+                  className={`min-h-10 px-3 py-1.5 rounded-lg text-[11px] font-bold transition-colors shrink-0 whitespace-nowrap ${searchQuery.toLowerCase() === tag.query.toLowerCase()
                       ? 'bg-primary-container text-pitch-deep'
                       : 'bg-surface-container hover:bg-pitch-card-hover text-text-secondary hover:text-text-primary'
                     }`}

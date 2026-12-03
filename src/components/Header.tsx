@@ -255,7 +255,7 @@ export function Header() {
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden pt-3 pb-2 mt-3 space-y-3 border-t border-border-subtle">
+        <div className="md:hidden pt-3 pb-3 mt-3 space-y-3 border-t border-border-subtle max-h-[calc(100dvh-76px)] overflow-y-auto overscroll-contain">
           <form onSubmit={handleSearchSubmit} className="relative w-full">
             <input
               type="text"
@@ -263,11 +263,11 @@ export function Header() {
               onChange={(e) => setSearchValue(e.target.value)}
               placeholder="Buscar club, selección, jugador..."
               aria-label="Buscar camisetas"
-              className="w-full bg-surface-container-low text-text-primary placeholder:text-text-secondary/80 text-[13px] px-4 py-2.5 rounded-lg pl-10 border border-border-subtle focus:outline-none focus:ring-1 focus:ring-primary-container"
+              className="w-full min-h-11 bg-surface-container-low text-text-primary placeholder:text-text-secondary/80 text-base sm:text-[13px] px-4 py-2.5 rounded-lg pl-10 border border-border-subtle focus:outline-none focus:ring-1 focus:ring-primary-container"
             />
             <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary" aria-hidden="true" />
           </form>
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex flex-wrap gap-2">
             {NAV_ITEMS.map((item) => {
               const active = isNavActive(item.matchKey);
               return (
@@ -275,7 +275,7 @@ export function Header() {
                   key={item.matchKey}
                   href={item.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`min-h-10 inline-flex items-center text-xs px-3 py-2 rounded-md whitespace-nowrap ${
+                  className={`min-h-11 inline-flex items-center text-xs px-3.5 py-2 rounded-lg whitespace-nowrap ${
                     active
                       ? 'bg-primary-container text-on-primary font-bold'
                       : 'bg-surface-container text-text-secondary hover:text-text-primary font-semibold'

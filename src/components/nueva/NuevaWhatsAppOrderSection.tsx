@@ -132,7 +132,7 @@ export function NuevaWhatsAppOrderSection() {
                   if (errorMsg) setErrorMsg(null);
                 }}
                 placeholder="Ej. Uruguay 2024 Valverde #15, Peñarol retro..."
-                className="w-full min-h-11 bg-surface-container-low text-text-primary placeholder:text-text-secondary/75 text-[14px] px-3.5 py-2.5 rounded-xl border border-border-subtle/60"
+                className="w-full min-h-11 bg-surface-container-low text-text-primary placeholder:text-text-secondary/75 text-base sm:text-[14px] px-3.5 py-2.5 rounded-xl border border-border-subtle/60"
               />
               {errorMsg && (
                 <p role="alert" className="text-[12px] text-favorite-accent mt-1.5 font-medium">

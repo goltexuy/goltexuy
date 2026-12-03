@@ -79,7 +79,7 @@ export function ProductCard({
         <Link
           href={`/producto/${product.slug}`}
           onClick={() => recordRecentlyViewed(product.id)}
-          className="relative w-full sm:w-52 aspect-[4/5] sm:aspect-auto sm:h-60 bg-gradient-to-b from-surface-container-high/40 to-pitch-card flex items-center justify-center p-4 shrink-0 overflow-hidden"
+          className="relative w-full sm:w-52 aspect-square sm:aspect-auto sm:h-60 bg-gradient-to-b from-surface-container-high/40 to-pitch-card flex items-center justify-center p-4 shrink-0 overflow-hidden"
         >
           {product.badge && (
             <span
@@ -96,7 +96,7 @@ export function ProductCard({
           />
         </Link>
 
-        <div className="p-5 flex-1 flex flex-col justify-between gap-4">
+        <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-4 min-w-0">
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0">
               <span className="text-xs font-medium text-primary-container block">
