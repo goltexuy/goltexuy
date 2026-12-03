@@ -98,30 +98,30 @@ export function NuevaHeroStage({
   return (
     <section
       id="home"
-      className="relative w-full overflow-x-clip bg-background pt-8 pb-14 lg:pt-12 lg:pb-16 border-b border-border-subtle"
+      className="relative w-full overflow-x-clip bg-background pt-5 pb-10 sm:pt-8 sm:pb-14 lg:pt-12 lg:pb-16 border-b border-border-subtle"
     >
-      <div className="max-w-[1440px] mx-auto px-5 lg:px-14 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-5 lg:px-14 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
           {/* Left Column: Copy & Actions */}
-          <div className="lg:col-span-5 flex flex-col justify-center order-2 lg:order-1 pt-2 lg:pt-0 min-w-0">
-            <h1 className="ds-trim-start font-display text-5xl sm:text-6xl xl:text-7xl font-bold tracking-tight uppercase mb-5 leading-[1.04] text-balance">
+          <div className="lg:col-span-5 flex flex-col justify-center order-2 lg:order-1 pt-1 lg:pt-0 min-w-0">
+            <h1 className="ds-trim-start font-display text-4xl sm:text-6xl xl:text-7xl font-bold tracking-tight uppercase mb-3.5 sm:mb-5 leading-[1.04] text-balance break-words min-w-0">
               <span className="block text-text-primary">La pasión</span>
               <span className="block text-primary-container">se lleva puesta</span>
             </h1>
 
-            <p className="text-on-surface text-sm sm:text-base font-normal max-w-sm mb-8 leading-relaxed text-pretty">
+            <p className="text-on-surface text-sm sm:text-base font-normal max-w-sm mb-6 sm:mb-8 leading-relaxed text-pretty">
               Camisetas de La Celeste, clubes uruguayos, ligas europeas y retros históricas.
             </p>
 
             {/* Call to Action Buttons */}
-            <div className="flex flex-wrap items-center gap-3.5 mb-9">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-3.5 mb-7 sm:mb-9">
               <a
                 href="#destacados"
-                className="btn-shop-glow group min-h-12 inline-flex items-center justify-center gap-2 bg-primary-container text-on-primary font-bold text-sm px-7 py-3.5 rounded-md whitespace-nowrap"
+                className="btn-shop-glow group w-full sm:w-auto min-h-12 inline-flex items-center justify-center gap-2 bg-primary-container text-on-primary font-bold text-sm px-7 py-3.5 rounded-md whitespace-nowrap"
               >
                 <span className="ds-trim-both">Explorar colección</span>
                 <ArrowRight
-                  className="w-4 h-4 stroke-[2.5] transform group-hover:translate-x-1.5 transition-transform duration-200"
+                  className="w-4 h-4 stroke-[2.5] transform group-hover:translate-x-1.5 transition-transform duration-200 motion-reduce:transform-none"
                   aria-hidden="true"
                 />
               </a>
@@ -129,7 +129,7 @@ export function NuevaHeroStage({
                 href={WHATSAPP_HERO_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-explore-glow min-h-12 inline-flex items-center justify-center border border-border-subtle bg-surface-container-low/70 text-primary font-bold text-sm px-7 py-3.5 rounded-md whitespace-nowrap"
+                className="btn-explore-glow w-full sm:w-auto min-h-12 inline-flex items-center justify-center border border-border-subtle bg-surface-container-low/70 text-primary font-bold text-sm px-7 py-3.5 rounded-md whitespace-nowrap"
               >
                 <span className="ds-trim-both">Consultar WhatsApp</span>
               </a>
@@ -197,7 +197,7 @@ export function NuevaHeroStage({
               {/* Framed 3D Tilt Stage */}
               <div
                 ref={tiltCardRef}
-                className="relative w-full rounded-2xl overflow-hidden min-h-[440px] sm:min-h-[520px] lg:min-h-[560px] flex flex-col justify-between p-5 sm:p-7 border border-border-subtle transition-transform duration-200 ease-out will-change-transform [transform-style:preserve-3d]"
+                className="relative w-full rounded-2xl overflow-hidden min-h-[340px] sm:min-h-[520px] lg:min-h-[560px] flex flex-col justify-between p-4 sm:p-7 border border-border-subtle transition-transform duration-200 ease-out will-change-transform [transform-style:preserve-3d]"
               >
                 {/* Celeste Night Backdrop */}
                 <div
@@ -206,7 +206,7 @@ export function NuevaHeroStage({
                 />
 
                 {/* Top Club & Edition Pill */}
-                <div className="relative z-10 flex items-center gap-2 pr-36 sm:pr-44">
+                <div className="relative z-10 flex items-center gap-2 pr-0 sm:pr-44">
                   <span className="px-3 py-1 rounded-md bg-pitch-deep/85 border border-border-subtle text-primary-container text-xs font-semibold backdrop-blur-md truncate">
                     {featuredProduct.club}
                   </span>

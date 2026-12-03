@@ -30,7 +30,7 @@ Después de **cada paso**, ejecutar **en secuencia** (nunca en paralelo en Windo
 - [x] **Paso M1.2:** `src/components/CartDrawer.tsx` y `src/components/Footer.tsx` — usar `h-[100dvh]` y footer más compacto en `CartDrawer` para móvil, y verificar columnas/espaciado de `Footer` en `360px`.
 
 ## Fase M2 — Home Mobile (`src/components/nueva/*`)
-- [ ] **Paso M2.1:** `src/components/nueva/NuevaHeroStage.tsx` — optimizar jerarquía above-the-fold en `360px`–`640px`, botones `w-full sm:w-auto min-h-11` y prevención de overflow en títulos/recortes.
+- [x] **Paso M2.1:** `src/components/nueva/NuevaHeroStage.tsx` — optimizar jerarquía above-the-fold en `360px`–`640px`, botones `w-full sm:w-auto min-h-11` y prevención de overflow en títulos/recortes.
 - [ ] **Paso M2.2:** `NuevaCategoryBento.tsx`, `NuevaFeaturedCatalog.tsx`, `NuevaSizeGuide.tsx` y `NuevaWhatsAppOrderSection.tsx` — tabs scrolleables sin desborde, tabla de talles legible en `360px`, inputs/botones `min-h-11` y contraste AA.
 
 ## Fase M3 — Catálogo & Tarjetas en Mobile
