@@ -83,6 +83,9 @@ export const metadata: Metadata = {
     statusBarStyle: 'black-translucent',
     capable: true,
   },
+  verification: {
+    google: 'GX3lOQyXUbdprZcKHUTxf8rM1bsfPDdYUQpZlrLXcBc',
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
