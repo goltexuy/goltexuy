@@ -110,7 +110,7 @@ export function NuevaHeroStage({
             </h1>
 
             <p className="text-on-surface text-sm sm:text-base font-normal max-w-sm mb-6 sm:mb-8 leading-relaxed text-pretty">
-              Camisetas de La Celeste, clubes uruguayos, ligas europeas y retros históricas.
+              Camisetas, shorts y conjuntos para hinchas de todos los deportes. Selecciones, clubes y retro, con fotos reales y atención directa por WhatsApp.
             </p>
 
             {/* Call to Action Buttons */}
@@ -119,7 +119,7 @@ export function NuevaHeroStage({
                 href="#destacados"
                 className="btn-shop-glow group w-full sm:w-auto min-h-12 inline-flex items-center justify-center gap-2 bg-primary-container text-on-primary font-bold text-sm px-7 py-3.5 rounded-md whitespace-nowrap"
               >
-                <span className="ds-trim-both">Explorar colección</span>
+                <span className="ds-trim-both">Ver catálogo</span>
                 <ArrowRight
                   className="w-4 h-4 stroke-[2.5] transform group-hover:translate-x-1.5 transition-transform duration-200 motion-reduce:transform-none"
                   aria-hidden="true"
@@ -131,36 +131,26 @@ export function NuevaHeroStage({
                 rel="noopener noreferrer"
                 className="btn-explore-glow w-full sm:w-auto min-h-12 inline-flex items-center justify-center border border-border-subtle bg-surface-container-low/70 text-primary font-bold text-sm px-7 py-3.5 rounded-md whitespace-nowrap"
               >
-                <span className="ds-trim-both">Consultar WhatsApp</span>
+                <span className="ds-trim-both">Consultar por WhatsApp</span>
               </a>
             </div>
 
-            {/* Social Proof: Avatar Stack & Trust Metrics */}
-            <div className="flex items-center gap-4 pt-1">
-              <div className="flex -space-x-2.5 overflow-hidden shrink-0" aria-hidden="true">
-                {['UY', 'PE', 'NA', 'EU'].map((code) => (
-                  <span
-                    key={code}
-                    className="inline-flex h-9 w-9 rounded-full ring-2 ring-background bg-surface-container-high text-[10px] font-bold text-text-primary items-center justify-center"
-                  >
-                    {code}
-                  </span>
-                ))}
-                <span className="inline-flex items-center justify-center h-9 w-9 rounded-full ring-2 ring-background bg-primary-container text-on-primary font-extrabold text-sm">
-                  +
-                </span>
-              </div>
+            {/* Trust Strip & Catalog Counter */}
+            <div className="space-y-2.5 pt-1">
+              <p className="text-xs font-medium text-text-secondary leading-relaxed">
+                📦 Envío a los 19 departamentos · 💳 Transferencia, Mercado Pago o efectivo · 🔄 Cambio sin costo si hay falla
+              </p>
               <div className="text-xs leading-tight tabular-nums">
                 {typeof immediateCount === 'number' && typeof totalCount === 'number' ? (
                   <span className="block text-text-primary font-bold text-sm tracking-tight">
+                    {totalCount} productos ·{' '}
                     <strong className="text-primary-container">
-                      {immediateCount} entrega inmediata
-                    </strong>{' '}
-                    en {totalCount} modelos
+                      {immediateCount} con entrega inmediata
+                    </strong>
                   </span>
                 ) : (
                   <span className="block text-text-primary font-bold text-sm tracking-tight">
-                    <strong className="text-primary-container">Stock verificado</strong> con envíos a todo el país
+                    <strong className="text-primary-container">Stock confirmado por WhatsApp</strong> con envíos a todo el país
                   </span>
                 )}
                 <span className="block text-text-secondary font-medium text-xs mt-0.5">
@@ -175,7 +165,7 @@ export function NuevaHeroStage({
             <div
               ref={stageRef}
               className="lg:col-span-7 relative order-1 lg:order-2 hero-perspective-stage min-w-0"
-              aria-label="Camiseta destacada"
+              aria-label="Producto destacado"
             >
               {/* Floating Shipping Badge */}
               <aside
@@ -187,10 +177,7 @@ export function NuevaHeroStage({
                   Envíos a todo el país
                 </span>
                 <span className="font-display text-2xl font-bold tracking-tight text-primary-container leading-none my-1 block">
-                  19 Departamentos
-                </span>
-                <span className="text-[11px] font-medium text-text-secondary block">
-                  Retros y colección actual
+                  19 departamentos
                 </span>
               </aside>
 
@@ -239,7 +226,7 @@ export function NuevaHeroStage({
                     <div
                       className="flex items-center gap-2 overflow-x-auto no-scrollbar"
                       role="tablist"
-                      aria-label="Seleccionar camiseta destacada"
+                      aria-label="Seleccionar producto destacado"
                     >
                       {showcaseProducts.map((item, idx) => {
                         const isSelected = idx === safeIndex;
@@ -352,7 +339,7 @@ export function NuevaHeroStage({
             />
             <div>
               <p className="text-xs font-bold text-text-primary leading-tight">
-                Stock confirmado
+                Stock confirmado por WhatsApp
               </p>
               <p className="text-xs text-text-secondary mt-0.5">
                 Validamos talle por WhatsApp primero

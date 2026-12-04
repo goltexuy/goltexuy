@@ -10,6 +10,7 @@ interface AutofillRequest {
   season?: string;
   brand?: string;
   category?: string;
+  collection?: string;
   kit_version?: string;
   style?: string;
   color?: string;
@@ -57,7 +58,7 @@ function buildDeterministicFields(body: AutofillRequest) {
   const teamOrTitle = (body.team ?? "").trim() || (body.title ?? "").trim();
   const groupSlug = slugifyText(teamOrTitle).toUpperCase();
   const seasonPart =
-    body.category === "retros"
+    (body.collection ?? body.category) === "retro" || body.category === "retros"
       ? "RETRO"
       : slugifyText(body.season ?? "").toUpperCase();
 
@@ -101,7 +102,9 @@ export async function POST(request: Request) {
     const hasKidsSize = (body.size ?? "").toLowerCase().includes("kids");
     const defaultAge: (typeof AGE_GROUPS)[number] = hasKidsSize ? "kids" : "adult";
     const defaultPattern: (typeof PATTERNS)[number] =
-      body.category === "retros" ? "Retro" : "Liso";
+      (body.collection ?? body.category) === "retro" || body.category === "retros"
+        ? "Retro"
+        : "Liso";
 
     const fallbackAI: {
       google_product_category: (typeof GOOGLE_CATEGORIES)[number];
@@ -157,7 +160,7 @@ export async function POST(request: Request) {
           team,
           season: body.season ?? "",
           brand: body.brand ?? "",
-          category: body.category ?? "",
+          collection: body.collection ?? body.category ?? "",
           kit_version: body.kit_version ?? "",
           style: body.style ?? "",
           color: body.color ?? "",

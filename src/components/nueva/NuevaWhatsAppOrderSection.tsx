@@ -48,7 +48,7 @@ export function NuevaWhatsAppOrderSection() {
           <div className="space-y-6">
             <div>
               <h2 className="font-display text-3xl sm:text-4xl font-bold uppercase tracking-tight text-text-primary leading-none text-balance">
-                Pedila por WhatsApp
+                Comprá en 3 pasos, sin vueltas
               </h2>
               <p className="text-[15px] text-text-secondary mt-2 max-w-xl text-pretty">
                 Hablás directo con nosotros en Goltex.uy, confirmamos stock y talle, y recién ahí coordinás el pago.
@@ -61,7 +61,7 @@ export function NuevaWhatsAppOrderSection() {
                   1
                 </span>
                 <h3 className="font-display text-base font-bold text-text-primary leading-tight">
-                  Elegís modelo y talle
+                  Elegís producto y talle.
                 </h3>
                 <p className="text-[13px] text-text-secondary leading-relaxed text-pretty">
                   Escribinos con este formulario, desde tu selección o directo por WhatsApp.
@@ -73,7 +73,7 @@ export function NuevaWhatsAppOrderSection() {
                   2
                 </span>
                 <h3 className="font-display text-base font-bold text-text-primary leading-tight">
-                  Confirmamos stock y precio
+                  Confirmamos stock y te mandamos fotos reales antes de pagar.
                 </h3>
                 <p className="text-[13px] text-text-secondary leading-relaxed text-pretty">
                   Te mandamos fotos reales y medidas. Pagás por transferencia bancaria, Mercado Pago o efectivo.
@@ -85,11 +85,8 @@ export function NuevaWhatsAppOrderSection() {
                   3
                 </span>
                 <h3 className="font-display text-base font-bold text-text-primary leading-tight">
-                  La recibís
+                  La recibís: retiro o entrega en Montevideo, o envío al Interior por DAC, Mirtrans o Correo Uruguayo con seguimiento.
                 </h3>
-                <p className="text-[13px] text-text-secondary leading-relaxed text-pretty">
-                  En Montevideo coordinamos entrega o retiro. Al Interior despachamos por DAC, Mirtrans o Correo Uruguayo con seguimiento.
-                </p>
               </div>
             </div>
 
@@ -121,7 +118,7 @@ export function NuevaWhatsAppOrderSection() {
                 htmlFor="nueva-wa-model"
                 className="block text-[12px] font-semibold text-text-secondary mb-1.5"
               >
-                ¿Qué camiseta buscás?
+                ¿Qué estás buscando?
               </label>
               <input
                 id="nueva-wa-model"

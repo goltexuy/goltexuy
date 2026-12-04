@@ -26,7 +26,8 @@ model Product {
   team                         String         @default("") @db.VarChar(120)
   season                       String         @default("") @db.VarChar(40)
   player_number                String         @default("") @db.VarChar(100)
-  category                     String         @default("") @db.VarChar(60)
+  collection                   String         @default("actual") @db.VarChar(60)
+  product_type                 String         @default("camiseta") @db.VarChar(40)
   sport                        String         @default("futbol") @db.VarChar(60)
   kit_version                  String         @default("") @db.VarChar(60)
   delivery_mode                String         @default("") @db.VarChar(60)
@@ -59,7 +60,9 @@ model Product {
 
   @@index([active, updatedAt(sort: Desc)])
   @@index([brand, availability])
-  @@index([category, active])
+  @@index([collection, active])
+  @@index([product_type, active])
+  @@index([sport, active])
   @@index([team])
   @@index([item_group_id])
   @@index([price_uyu])
@@ -203,4 +206,21 @@ model PasswordResetToken {
 
   @@index([userId])
   @@map("password_reset_tokens")
+}
+
+model Subscriber {
+  id             String    @id @default(cuid())
+  nombre         String    @db.VarChar(160)
+  email          String    @unique @db.VarChar(200)
+  whatsapp       String?   @db.VarChar(60)
+  favorito       String?   @db.VarChar(160)
+  consentimiento Boolean   @default(false)
+  consentAt      DateTime
+  origen         String    @default("club-goltex-home") @db.VarChar(80)
+  unsubscribedAt DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@index([createdAt(sort: Desc)])
+  @@map("subscribers")
 }

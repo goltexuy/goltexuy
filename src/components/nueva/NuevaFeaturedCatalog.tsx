@@ -10,16 +10,18 @@ import { ProductCard } from '@/components/ProductCard';
 export type HomeFilterTab =
   | 'todos'
   | 'la-celeste'
-  | 'futbol-uruguayo'
+  | 'clubes-uy'
   | 'internacionales'
-  | 'retro';
+  | 'retro'
+  | 'shorts-conjuntos';
 
 const FILTER_TABS: { id: HomeFilterTab; label: string }[] = [
   { id: 'todos', label: 'Todos' },
   { id: 'la-celeste', label: 'La Celeste' },
-  { id: 'futbol-uruguayo', label: 'Fútbol Uruguayo' },
+  { id: 'clubes-uy', label: 'Clubes uruguayos' },
   { id: 'internacionales', label: 'Internacionales' },
-  { id: 'retro', label: 'Retro Clásicos' },
+  { id: 'retro', label: 'Retro' },
+  { id: 'shorts-conjuntos', label: 'Shorts y conjuntos' },
 ];
 
 interface NuevaFeaturedCatalogProps {
@@ -47,7 +49,9 @@ export function NuevaFeaturedCatalog({
     const byTab =
       activeTab === 'todos'
         ? base
-        : base.filter((p) => p.categoryTab === activeTab);
+        : activeTab === 'shorts-conjuntos'
+          ? base.filter((p) => p.productType === 'short' || p.productType === 'conjunto')
+          : base.filter((p) => p.categoryTab === activeTab);
 
     if (!trimmedQuery) {
       return byTab.slice(0, 8);
@@ -76,13 +80,13 @@ export function NuevaFeaturedCatalog({
               Elegí la tuya
             </h2>
             <p className="text-[14px] text-text-secondary mt-2 text-pretty tabular-nums">
-              {products.length} modelos entre selecciones, clubes y retros. Tocá una camiseta para ver todas sus fotos.
+              {products.length} productos entre camisetas, shorts y conjuntos.
             </p>
           </div>
 
           <div className="relative w-full lg:w-80 shrink-0">
             <label htmlFor="nueva-catalog-search" className="sr-only">
-              Buscar camiseta por club, jugador o modelo
+              Buscar producto por equipo, jugador o prenda
             </label>
             <Search
               className="w-4 h-4 text-text-secondary absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
@@ -93,7 +97,7 @@ export function NuevaFeaturedCatalog({
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Buscar Peñarol, Valverde, 1950..."
+              placeholder="Buscá Peñarol, Valverde, short, básquet..."
               className="w-full min-h-11 bg-surface-container text-text-primary placeholder:text-text-secondary/80 text-base sm:text-[14px] pl-10 pr-10 py-2.5 rounded-xl border border-border-subtle/60"
             />
             {query && (

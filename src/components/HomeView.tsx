@@ -10,7 +10,11 @@ import { NuevaCategoryBento } from './nueva/NuevaCategoryBento';
 import { NuevaFeaturedCatalog } from './nueva/NuevaFeaturedCatalog';
 import { NuevaSizeGuide } from './nueva/NuevaSizeGuide';
 import { NuevaWhatsAppOrderSection } from './nueva/NuevaWhatsAppOrderSection';
-import { NuevaSocialProof } from './nueva/NuevaSocialProof';
+import { NuevaClubGoltexSection } from './nueva/NuevaClubGoltexSection';
+import { NuevaRetroSection } from './nueva/NuevaRetroSection';
+import { NuevaRecentlyViewedSection } from './nueva/NuevaRecentlyViewedSection';
+import { NuevaReviewsSection } from './nueva/NuevaReviewsSection';
+import { NuevaFaqSection } from './nueva/NuevaFaqSection';
 
 export function HomeView({ products: productsProp }: { products?: Product[] } = {}) {
   const { products: storeProducts, recentlyViewed } = useStore();
@@ -69,16 +73,27 @@ export function HomeView({ products: productsProp }: { products?: Product[] } = 
         featuredProducts={featuredProducts}
       />
       <div className="ds-deferred-section">
+        <NuevaClubGoltexSection />
+      </div>
+      <div className="ds-deferred-section">
         <NuevaSizeGuide />
       </div>
       <div className="ds-deferred-section">
         <NuevaWhatsAppOrderSection />
       </div>
       <div className="ds-deferred-section">
-        <NuevaSocialProof
-          retroShowcase={retroShowcase}
+        <NuevaRetroSection retroShowcase={retroShowcase} />
+      </div>
+      <div className="ds-deferred-section">
+        <NuevaRecentlyViewedSection
           recentlyViewedProducts={recentlyViewedProducts}
         />
+      </div>
+      <div className="ds-deferred-section">
+        <NuevaReviewsSection />
+      </div>
+      <div className="ds-deferred-section">
+        <NuevaFaqSection />
       </div>
     </div>
   );

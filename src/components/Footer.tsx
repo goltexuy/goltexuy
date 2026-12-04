@@ -33,11 +33,11 @@ const FOOTER_COLUMNS: FooterColumn[] = [
   {
     title: 'Catálogo',
     links: [
-      { label: 'Todo el catálogo', href: '/catalogo' },
-      { label: 'Primera División', href: '/catalogo?comp=auf-clausura' },
-      { label: 'La Celeste', href: '/catalogo?comp=seleccion-uruguaya' },
-      { label: 'Ediciones Retro', href: '/catalogo?comp=retro-clasicas', badge: 'Clásicos' },
-      { label: 'Ligas Europeas', href: '/catalogo?comp=champions-league' },
+      { label: 'Camisetas', href: '/catalogo?tipo=camiseta' },
+      { label: 'Shorts y conjuntos', href: '/catalogo?tipo=short,conjunto' },
+      { label: 'Fútbol', href: '/catalogo?deporte=futbol' },
+      { label: 'Básquetbol', href: '/catalogo?deporte=basquet' },
+      { label: 'Retro', href: '/catalogo?coleccion=retro', badge: 'Clásicos' },
     ],
   },
   {
@@ -81,15 +81,15 @@ const SOCIAL_LINKS = [
   },
   {
     label: 'Instagram',
-    href: '/contacto',
+    href: 'https://www.instagram.com/goltex.uy',
     icon: '/iconos/instagram.svg',
-    external: false,
+    external: true,
   },
   {
     label: 'Facebook',
-    href: '/contacto',
+    href: 'https://www.facebook.com/goltex.uy/',
     icon: '/iconos/facebook.svg',
-    external: false,
+    external: true,
   },
 ];
 
@@ -175,8 +175,7 @@ export function Footer() {
             </Link>
 
             <p className="mt-5 text-sm leading-relaxed text-pretty text-text-secondary">
-              La tienda online de camisetas de fútbol en Uruguay. Indumentaria oficial, clubes
-              locales, La Celeste y reliquias retro con envíos a los 19 departamentos.
+              Goltex.uy · Indumentaria deportiva con envío a todo Uruguay.
             </p>
 
             <ul className="mt-6 flex items-center gap-2.5">
@@ -188,7 +187,11 @@ export function Footer() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`${item.label} de Goltex.uy`}
-                      title={`${item.label} (${WHATSAPP_DISPLAY})`}
+                      title={
+                        item.label === 'WhatsApp'
+                          ? `${item.label} (${WHATSAPP_DISPLAY})`
+                          : item.label
+                      }
                       className={`grid size-11 place-items-center rounded-full border border-border-subtle bg-surface-container-low hover:border-primary-container hover:bg-surface-container transition-colors ${FOCUS_RING}`}
                     >
                       <Image
@@ -278,7 +281,7 @@ export function Footer() {
 
         {/* Bottom Copyright + Legal Links */}
         <div className="mt-14 flex flex-col-reverse gap-4 border-t border-border-subtle pt-8 text-sm text-text-secondary sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 GOLTEX.uy, Pasión por la Camiseta. Todos los derechos reservados.</p>
+          <p>© 2026 GOLTEX.uy · Pasión por la camiseta</p>
           <nav aria-label="Legal">
             <ul className="flex flex-wrap gap-x-6 gap-y-2">
               {LEGAL_LINKS.map((item) => (

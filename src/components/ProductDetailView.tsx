@@ -68,8 +68,8 @@ export function ProductDetailView({
 
   const [activeImageIdx, setActiveImageIdx] = useState(0);
   const [isZoomed, setIsZoomed] = useState(false);
-  const [selectedVersion, setSelectedVersion] = useState<'Match Pro' | 'Fan Edition'>(
-    product.edition === 'Fan Edition' ? 'Fan Edition' : 'Match Pro'
+  const [selectedVersion, setSelectedVersion] = useState<'Versión Jugador' | 'Versión Hincha'>(
+    product.edition === 'Versión Hincha' ? 'Versión Hincha' : 'Versión Jugador'
   );
   const [selectedSize, setSelectedSize] = useState<JerseySize>(product.defaultSize);
   const [quantity, setQuantity] = useState(1);
@@ -91,7 +91,7 @@ export function ProductDetailView({
     setPrevProductId(product.id);
     setActiveImageIdx(0);
     setSelectedSize(product.defaultSize);
-    setSelectedVersion(product.edition === 'Fan Edition' ? 'Fan Edition' : 'Match Pro');
+    setSelectedVersion(product.edition === 'Versión Hincha' ? 'Versión Hincha' : 'Versión Jugador');
   }
 
   useEffect(() => {
@@ -104,7 +104,7 @@ export function ProductDetailView({
   const fanPrice = product.fanPriceUYU ?? Math.max(1990, product.priceUYU - 600);
   const baseUnitPrice =
     product.supportsCustomization && product.fanPriceUYU
-      ? selectedVersion === 'Match Pro'
+      ? selectedVersion === 'Versión Jugador'
         ? proPrice
         : fanPrice
       : product.priceUYU;
@@ -114,11 +114,35 @@ export function ProductDetailView({
     ? Math.max(0, product.originalPriceUYU - baseUnitPrice)
     : 500;
 
+  const productSeason = (product as Product & { season?: string }).season?.trim() ?? '';
+  const prendaLabel =
+    product.productType === 'short'
+      ? 'Short'
+      : product.productType === 'conjunto'
+        ? 'Conjunto'
+        : product.productType === 'campera'
+          ? 'Campera'
+          : product.productType === 'accesorio'
+            ? 'Accesorio'
+            : 'Camiseta';
+  const versionTitleLabel =
+    product.edition === 'Retro Histórica'
+      ? 'Retro'
+      : product.fanPriceUYU
+        ? selectedVersion
+        : product.edition;
+  const formattedProductTitle =
+    product.club && product.club !== 'Goltex'
+      ? [product.club, productSeason, prendaLabel, versionTitleLabel]
+          .filter(Boolean)
+          .join(' ')
+      : product.name;
+
   const relatedProducts = products
     .filter((p) => p.id !== product.id)
     .sort((a, b) => {
-      const aScore = (a.club === product.club ? 2 : 0) + (a.competition === product.competition ? 1 : 0);
-      const bScore = (b.club === product.club ? 2 : 0) + (b.competition === product.competition ? 1 : 0);
+      const aScore = (a.club === product.club ? 2 : 0) + (a.collection === product.collection ? 1 : 0);
+      const bScore = (b.club === product.club ? 2 : 0) + (b.collection === product.collection ? 1 : 0);
       return bScore - aScore;
     })
     .slice(0, 4);
@@ -184,7 +208,7 @@ export function ProductDetailView({
             </Link>
             <ChevronRight className="w-3.5 h-3.5" />
             <Link
-              href={`/catalogo?comp=${product.competition}`}
+              href={`/catalogo?coleccion=${product.collection}`}
               className="hover:text-primary transition-colors"
             >
               {product.club}
@@ -212,7 +236,7 @@ export function ProductDetailView({
               <div className="absolute top-4 left-4 z-20 flex flex-col items-start gap-1.5 pointer-events-none">
                 <span className="bg-primary-container text-on-primary-container text-xs font-bold px-2.5 py-1 rounded shadow-md flex items-center gap-1">
                   <BadgeCheck className="w-3.5 h-3.5" />
-                  {product.badge?.text ?? 'OFICIAL LICENCIADO'}
+                  {product.badge?.text ?? product.edition}
                 </span>
                 <span className="bg-surface-container-highest/95 text-text-primary text-xs font-semibold px-2.5 py-1 rounded">
                   TEMPORADA 2024 / 2025
@@ -315,9 +339,9 @@ export function ProductDetailView({
                 <ShieldCheck className="w-7 h-7 text-primary-container shrink-0" />
                 <div>
                   <p className="font-display text-[19px] uppercase text-text-primary font-semibold leading-tight">
-                    100% Auténtico
+                    Fotos reales antes de pagar
                   </p>
-                  <p className="text-[12px] text-text-secondary">Con hologramas oficiales</p>
+                  <p className="text-[12px] text-text-secondary">Ves la tuya por WhatsApp</p>
                 </div>
               </div>
               <div className="p-4 rounded-lg bg-surface-container-low flex items-center gap-3">
@@ -352,8 +376,25 @@ export function ProductDetailView({
                 <span className="text-xs text-text-secondary">SKU: <span className="font-mono">{product.sku}</span></span>
               </div>
               <h1 className="font-display text-[38px] sm:text-[46px] font-bold uppercase text-text-primary leading-[1.0] tracking-tight">
-                {product.name}
+                {formattedProductTitle}
               </h1>
+              {product.playerPreset && (
+                <p className="text-xs font-semibold text-primary-container">
+                  Dorsal: {product.playerPreset.name}
+                  {product.playerPreset.number ? ` #${product.playerPreset.number}` : ''}
+                </p>
+              )}
+              <p className="text-xs text-text-secondary leading-relaxed">
+                Producto no oficial · Te mandamos fotos reales antes de pagar ·{' '}
+                <Link href="/#preguntas" className="text-primary-container underline hover:text-surface-tint">
+                  Ver preguntas frecuentes
+                </Link>
+              </p>
+              {product.supportsCustomization && (
+                <p className="text-xs font-semibold text-text-secondary">
+                  Nombre y número +$ 450 · Parche +$ 250
+                </p>
+              )}
               <div className="flex items-center gap-2 pt-1">
                 <div className="flex text-gold-edition">
                   {[1, 2, 3, 4, 5].map((i) => (
@@ -417,43 +458,43 @@ export function ProductDetailView({
                   <div className="grid grid-cols-2 gap-2.5">
                     <button
                       type="button"
-                      onClick={() => setSelectedVersion('Match Pro')}
-                      className={`p-3 rounded-lg text-left transition-colors ${selectedVersion === 'Match Pro'
+                      onClick={() => setSelectedVersion('Versión Jugador')}
+                      className={`p-3 rounded-lg text-left transition-colors ${selectedVersion === 'Versión Jugador'
                           ? 'ring-1 ring-border-active bg-pitch-card-hover opacity-100'
                           : 'bg-surface-container opacity-75 hover:opacity-100'
                         }`}
                     >
                       <div className="flex items-center justify-between mb-1">
                         <span className="font-display text-[19px] uppercase text-text-primary font-semibold">
-                          Match Pro
+                          Versión Jugador
                         </span>
                         <span className="text-[12px] font-bold text-primary-container tabular-nums">
                           {formatUYU(proPrice)}
                         </span>
                       </div>
                       <p className="text-[12px] text-text-secondary leading-snug">
-                        Corte Jugador • Ajuste atlético slim con tejido Ultraweave
+                        Calce ajustado y tela liviana, inspirada en la de cancha
                       </p>
                     </button>
 
                     <button
                       type="button"
-                      onClick={() => setSelectedVersion('Fan Edition')}
-                      className={`p-3 rounded-lg text-left transition-colors ${selectedVersion === 'Fan Edition'
+                      onClick={() => setSelectedVersion('Versión Hincha')}
+                      className={`p-3 rounded-lg text-left transition-colors ${selectedVersion === 'Versión Hincha'
                           ? 'ring-1 ring-border-active bg-pitch-card-hover opacity-100'
                           : 'bg-surface-container opacity-75 hover:opacity-100'
                         }`}
                     >
                       <div className="flex items-center justify-between mb-1">
                         <span className="font-display text-[19px] uppercase text-text-primary font-semibold">
-                          Fan Edition
+                          Versión Hincha
                         </span>
                         <span className="text-[12px] font-bold text-primary-container tabular-nums">
                           {formatUYU(fanPrice)}
                         </span>
                       </div>
                       <p className="text-[12px] text-text-secondary leading-snug">
-                        Corte Hincha • Calce clásico estándar holgado
+                        Más suelta y resistente, ideal para el día a día
                       </p>
                     </button>
                   </div>
@@ -669,8 +710,7 @@ export function ProductDetailView({
                 {openAccordion === 'care' && (
                   <div className="px-4 pb-4 text-[13px] text-text-secondary space-y-1.5">
                     <p>
-                      • Lavar a máquina con agua fría del revés para proteger estampados y números
-                      oficiales.
+                      • Lavar a máquina con agua fría del revés para proteger estampados y números.
                     </p>
                     <p>• No utilizar blanqueadores ni suavizantes agresivos.</p>
                     <p>• No secar en máquina secadora; secar a la sombra en percha.</p>
@@ -722,17 +762,17 @@ export function ProductDetailView({
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <div>
               <span className="text-xs text-primary font-semibold">
-                Pack de Juego Oficial AUF
+                Seguí explorando
               </span>
               <h2 className="font-display text-[32px] uppercase text-text-primary font-bold leading-none mt-1">
-                Completá la Indumentaria Celeste
+                También te puede interesar
               </h2>
             </div>
             <Link
-              href="/catalogo?comp=seleccion-uruguaya"
+              href="/catalogo?coleccion=selecciones&equipo=uruguay"
               className="inline-flex items-center gap-1.5 text-xs text-primary-container hover:underline font-semibold"
             >
-              <span>Ver colección Celeste 2024 completa</span>
+              <span>Ver colección completa</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -812,7 +852,7 @@ export function ProductDetailView({
               </span>
             </div>
             <h2 className="font-display text-[32px] uppercase text-text-primary font-bold mt-1">
-              Opiniones Verificadas de Hinchas
+              Lo que dicen nuestros clientes
             </h2>
           </div>
 
@@ -869,7 +909,7 @@ export function ProductDetailView({
           className="fixed inset-0 z-50 bg-pitch-deep/90 backdrop-blur-md flex items-center justify-center p-5"
           role="dialog"
           aria-modal="true"
-          aria-label="Guía oficial de talles"
+          aria-label="Guía de talles"
         >
           <div
             onClick={(e) => e.stopPropagation()}
@@ -878,7 +918,7 @@ export function ProductDetailView({
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="font-display text-[30px] uppercase text-text-primary font-bold leading-none">
-                  Guía Oficial de Talles Match Pro
+                  Guía de Talles
                 </h3>
                 <p className="text-[13px] text-text-secondary mt-1">
                   Medidas tomadas con la prenda extendida sobre una superficie plana.
@@ -937,7 +977,7 @@ export function ProductDetailView({
               <Info className="w-5 h-5 text-primary-container shrink-0" />
               <span>
                 Recomendación: Si preferís un corte más holgado para el día a día, te sugerimos
-                solicitar un talle más en la edición Match Pro.
+                solicitar un talle más en la Versión Jugador.
               </span>
             </div>
           </div>

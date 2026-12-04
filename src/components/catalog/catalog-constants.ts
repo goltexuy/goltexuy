@@ -1,4 +1,10 @@
-import { CompetitionId, EditionType, JerseySize } from '@/lib/catalog';
+import {
+  CollectionId,
+  EditionType,
+  JerseySize,
+  ProductType,
+  SportId,
+} from '@/lib/catalog';
 
 export type SortOption =
   | 'popular'
@@ -7,30 +13,44 @@ export type SortOption =
   | 'newest'
   | 'retro';
 
-export const COMPETITION_OPTIONS: { id: CompetitionId; label: string }[] = [
-  { id: 'seleccion-uruguaya', label: 'Selección Uruguaya' },
-  { id: 'auf-clausura', label: 'Torneo AUF Clausura' },
-  { id: 'champions-league', label: 'UEFA Champions League' },
-  { id: 'libertadores', label: 'Conmebol Libertadores' },
-  { id: 'retro-clasicas', label: 'Ediciones Retro Clásicas' },
-  { id: 'mls-america', label: 'MLS & América' },
-  { id: 'conjuntos', label: 'Conjuntos, Shorts & Medias' },
+export const PRODUCT_TYPE_OPTIONS: { id: ProductType; label: string }[] = [
+  { id: 'camiseta', label: 'Camisetas' },
+  { id: 'short', label: 'Shorts' },
+  { id: 'conjunto', label: 'Conjuntos' },
+  { id: 'campera', label: 'Camperas' },
+  { id: 'accesorio', label: 'Accesorios' },
+];
+
+export const SPORT_OPTIONS: { id: SportId; label: string }[] = [
+  { id: 'futbol', label: 'Fútbol' },
+  { id: 'basquet', label: 'Básquetbol' },
+  { id: 'rugby', label: 'Rugby' },
+  { id: 'voley', label: 'Vóley' },
+  { id: 'otro', label: 'Otros' },
+];
+
+export const COLLECTION_OPTIONS: { id: CollectionId; label: string }[] = [
+  { id: 'selecciones', label: 'Selecciones' },
+  { id: 'clubes-uy', label: 'Clubes uruguayos' },
+  { id: 'clubes-int', label: 'Clubes internacionales' },
+  { id: 'retro', label: 'Retro' },
+  { id: 'actual', label: 'Colección actual' },
 ];
 
 export const TRENDING_TAGS = [
   { label: 'Selección Uruguaya', query: 'Uruguay' },
-  { label: 'Peñarol 1891', query: 'Peñarol' },
-  { label: 'Nacional 2024', query: 'Nacional' },
+  { label: 'Peñarol', query: 'Peñarol' },
+  { label: 'Nacional', query: 'Nacional' },
   { label: 'Real Madrid', query: 'Real Madrid' },
   { label: 'Retro 2010 Forlán', query: 'Forlán' },
-  { label: 'Messi 10 Rosa', query: 'Messi' },
+  { label: 'Messi 10', query: 'Messi' },
   { label: 'Darwin Núñez', query: 'Darwin' },
 ];
 
 export const EDITION_OPTIONS: { id: EditionType; label: string }[] = [
-  { id: 'Match Pro', label: 'Jugador Match Pro (Ajuste Atlético)' },
-  { id: 'Fan Edition', label: 'Hincha Fan Edition (Corte Cómodo)' },
-  { id: 'Retro Histórica', label: 'Retro Histórica de Época' },
+  { id: 'Versión Jugador', label: 'Versión Jugador (Corte Atlético)' },
+  { id: 'Versión Hincha', label: 'Versión Hincha (Calce Clásico)' },
+  { id: 'Retro Histórica', label: 'Retro Histórica' },
   { id: 'Conjunto', label: 'Conjunto / Short / Campera' },
 ];
 

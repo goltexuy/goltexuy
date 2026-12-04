@@ -50,7 +50,8 @@ export type ProductMinAggregateOutputType = {
   team: string | null
   season: string | null
   player_number: string | null
-  category: string | null
+  collection: string | null
+  product_type: string | null
   sport: string | null
   kit_version: string | null
   delivery_mode: string | null
@@ -96,7 +97,8 @@ export type ProductMaxAggregateOutputType = {
   team: string | null
   season: string | null
   player_number: string | null
-  category: string | null
+  collection: string | null
+  product_type: string | null
   sport: string | null
   kit_version: string | null
   delivery_mode: string | null
@@ -142,7 +144,8 @@ export type ProductCountAggregateOutputType = {
   team: number
   season: number
   player_number: number
-  category: number
+  collection: number
+  product_type: number
   sport: number
   kit_version: number
   delivery_mode: number
@@ -199,7 +202,8 @@ export type ProductMinAggregateInputType = {
   team?: true
   season?: true
   player_number?: true
-  category?: true
+  collection?: true
+  product_type?: true
   sport?: true
   kit_version?: true
   delivery_mode?: true
@@ -245,7 +249,8 @@ export type ProductMaxAggregateInputType = {
   team?: true
   season?: true
   player_number?: true
-  category?: true
+  collection?: true
+  product_type?: true
   sport?: true
   kit_version?: true
   delivery_mode?: true
@@ -291,7 +296,8 @@ export type ProductCountAggregateInputType = {
   team?: true
   season?: true
   player_number?: true
-  category?: true
+  collection?: true
+  product_type?: true
   sport?: true
   kit_version?: true
   delivery_mode?: true
@@ -425,7 +431,8 @@ export type ProductGroupByOutputType = {
   team: string
   season: string
   player_number: string
-  category: string
+  collection: string
+  product_type: string
   sport: string
   kit_version: string
   delivery_mode: string
@@ -495,7 +502,8 @@ export type ProductWhereInput = {
   team?: Prisma.StringFilter<"Product"> | string
   season?: Prisma.StringFilter<"Product"> | string
   player_number?: Prisma.StringFilter<"Product"> | string
-  category?: Prisma.StringFilter<"Product"> | string
+  collection?: Prisma.StringFilter<"Product"> | string
+  product_type?: Prisma.StringFilter<"Product"> | string
   sport?: Prisma.StringFilter<"Product"> | string
   kit_version?: Prisma.StringFilter<"Product"> | string
   delivery_mode?: Prisma.StringFilter<"Product"> | string
@@ -543,7 +551,8 @@ export type ProductOrderByWithRelationInput = {
   team?: Prisma.SortOrder
   season?: Prisma.SortOrder
   player_number?: Prisma.SortOrder
-  category?: Prisma.SortOrder
+  collection?: Prisma.SortOrder
+  product_type?: Prisma.SortOrder
   sport?: Prisma.SortOrder
   kit_version?: Prisma.SortOrder
   delivery_mode?: Prisma.SortOrder
@@ -594,7 +603,8 @@ export type ProductWhereUniqueInput = Prisma.AtLeast<{
   team?: Prisma.StringFilter<"Product"> | string
   season?: Prisma.StringFilter<"Product"> | string
   player_number?: Prisma.StringFilter<"Product"> | string
-  category?: Prisma.StringFilter<"Product"> | string
+  collection?: Prisma.StringFilter<"Product"> | string
+  product_type?: Prisma.StringFilter<"Product"> | string
   sport?: Prisma.StringFilter<"Product"> | string
   kit_version?: Prisma.StringFilter<"Product"> | string
   delivery_mode?: Prisma.StringFilter<"Product"> | string
@@ -642,7 +652,8 @@ export type ProductOrderByWithAggregationInput = {
   team?: Prisma.SortOrder
   season?: Prisma.SortOrder
   player_number?: Prisma.SortOrder
-  category?: Prisma.SortOrder
+  collection?: Prisma.SortOrder
+  product_type?: Prisma.SortOrder
   sport?: Prisma.SortOrder
   kit_version?: Prisma.SortOrder
   delivery_mode?: Prisma.SortOrder
@@ -697,7 +708,8 @@ export type ProductScalarWhereWithAggregatesInput = {
   team?: Prisma.StringWithAggregatesFilter<"Product"> | string
   season?: Prisma.StringWithAggregatesFilter<"Product"> | string
   player_number?: Prisma.StringWithAggregatesFilter<"Product"> | string
-  category?: Prisma.StringWithAggregatesFilter<"Product"> | string
+  collection?: Prisma.StringWithAggregatesFilter<"Product"> | string
+  product_type?: Prisma.StringWithAggregatesFilter<"Product"> | string
   sport?: Prisma.StringWithAggregatesFilter<"Product"> | string
   kit_version?: Prisma.StringWithAggregatesFilter<"Product"> | string
   delivery_mode?: Prisma.StringWithAggregatesFilter<"Product"> | string
@@ -744,7 +756,8 @@ export type ProductCreateInput = {
   team?: string
   season?: string
   player_number?: string
-  category?: string
+  collection?: string
+  product_type?: string
   sport?: string
   kit_version?: string
   delivery_mode?: string
@@ -792,7 +805,8 @@ export type ProductUncheckedCreateInput = {
   team?: string
   season?: string
   player_number?: string
-  category?: string
+  collection?: string
+  product_type?: string
   sport?: string
   kit_version?: string
   delivery_mode?: string
@@ -840,7 +854,8 @@ export type ProductUpdateInput = {
   team?: Prisma.StringFieldUpdateOperationsInput | string
   season?: Prisma.StringFieldUpdateOperationsInput | string
   player_number?: Prisma.StringFieldUpdateOperationsInput | string
-  category?: Prisma.StringFieldUpdateOperationsInput | string
+  collection?: Prisma.StringFieldUpdateOperationsInput | string
+  product_type?: Prisma.StringFieldUpdateOperationsInput | string
   sport?: Prisma.StringFieldUpdateOperationsInput | string
   kit_version?: Prisma.StringFieldUpdateOperationsInput | string
   delivery_mode?: Prisma.StringFieldUpdateOperationsInput | string
@@ -888,7 +903,8 @@ export type ProductUncheckedUpdateInput = {
   team?: Prisma.StringFieldUpdateOperationsInput | string
   season?: Prisma.StringFieldUpdateOperationsInput | string
   player_number?: Prisma.StringFieldUpdateOperationsInput | string
-  category?: Prisma.StringFieldUpdateOperationsInput | string
+  collection?: Prisma.StringFieldUpdateOperationsInput | string
+  product_type?: Prisma.StringFieldUpdateOperationsInput | string
   sport?: Prisma.StringFieldUpdateOperationsInput | string
   kit_version?: Prisma.StringFieldUpdateOperationsInput | string
   delivery_mode?: Prisma.StringFieldUpdateOperationsInput | string
@@ -936,7 +952,8 @@ export type ProductCreateManyInput = {
   team?: string
   season?: string
   player_number?: string
-  category?: string
+  collection?: string
+  product_type?: string
   sport?: string
   kit_version?: string
   delivery_mode?: string
@@ -983,7 +1000,8 @@ export type ProductUpdateManyMutationInput = {
   team?: Prisma.StringFieldUpdateOperationsInput | string
   season?: Prisma.StringFieldUpdateOperationsInput | string
   player_number?: Prisma.StringFieldUpdateOperationsInput | string
-  category?: Prisma.StringFieldUpdateOperationsInput | string
+  collection?: Prisma.StringFieldUpdateOperationsInput | string
+  product_type?: Prisma.StringFieldUpdateOperationsInput | string
   sport?: Prisma.StringFieldUpdateOperationsInput | string
   kit_version?: Prisma.StringFieldUpdateOperationsInput | string
   delivery_mode?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1030,7 +1048,8 @@ export type ProductUncheckedUpdateManyInput = {
   team?: Prisma.StringFieldUpdateOperationsInput | string
   season?: Prisma.StringFieldUpdateOperationsInput | string
   player_number?: Prisma.StringFieldUpdateOperationsInput | string
-  category?: Prisma.StringFieldUpdateOperationsInput | string
+  collection?: Prisma.StringFieldUpdateOperationsInput | string
+  product_type?: Prisma.StringFieldUpdateOperationsInput | string
   sport?: Prisma.StringFieldUpdateOperationsInput | string
   kit_version?: Prisma.StringFieldUpdateOperationsInput | string
   delivery_mode?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1085,7 +1104,8 @@ export type ProductCountOrderByAggregateInput = {
   team?: Prisma.SortOrder
   season?: Prisma.SortOrder
   player_number?: Prisma.SortOrder
-  category?: Prisma.SortOrder
+  collection?: Prisma.SortOrder
+  product_type?: Prisma.SortOrder
   sport?: Prisma.SortOrder
   kit_version?: Prisma.SortOrder
   delivery_mode?: Prisma.SortOrder
@@ -1136,7 +1156,8 @@ export type ProductMaxOrderByAggregateInput = {
   team?: Prisma.SortOrder
   season?: Prisma.SortOrder
   player_number?: Prisma.SortOrder
-  category?: Prisma.SortOrder
+  collection?: Prisma.SortOrder
+  product_type?: Prisma.SortOrder
   sport?: Prisma.SortOrder
   kit_version?: Prisma.SortOrder
   delivery_mode?: Prisma.SortOrder
@@ -1182,7 +1203,8 @@ export type ProductMinOrderByAggregateInput = {
   team?: Prisma.SortOrder
   season?: Prisma.SortOrder
   player_number?: Prisma.SortOrder
-  category?: Prisma.SortOrder
+  collection?: Prisma.SortOrder
+  product_type?: Prisma.SortOrder
   sport?: Prisma.SortOrder
   kit_version?: Prisma.SortOrder
   delivery_mode?: Prisma.SortOrder
@@ -1284,7 +1306,8 @@ export type ProductCreateWithoutImagesInput = {
   team?: string
   season?: string
   player_number?: string
-  category?: string
+  collection?: string
+  product_type?: string
   sport?: string
   kit_version?: string
   delivery_mode?: string
@@ -1331,7 +1354,8 @@ export type ProductUncheckedCreateWithoutImagesInput = {
   team?: string
   season?: string
   player_number?: string
-  category?: string
+  collection?: string
+  product_type?: string
   sport?: string
   kit_version?: string
   delivery_mode?: string
@@ -1394,7 +1418,8 @@ export type ProductUpdateWithoutImagesInput = {
   team?: Prisma.StringFieldUpdateOperationsInput | string
   season?: Prisma.StringFieldUpdateOperationsInput | string
   player_number?: Prisma.StringFieldUpdateOperationsInput | string
-  category?: Prisma.StringFieldUpdateOperationsInput | string
+  collection?: Prisma.StringFieldUpdateOperationsInput | string
+  product_type?: Prisma.StringFieldUpdateOperationsInput | string
   sport?: Prisma.StringFieldUpdateOperationsInput | string
   kit_version?: Prisma.StringFieldUpdateOperationsInput | string
   delivery_mode?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1441,7 +1466,8 @@ export type ProductUncheckedUpdateWithoutImagesInput = {
   team?: Prisma.StringFieldUpdateOperationsInput | string
   season?: Prisma.StringFieldUpdateOperationsInput | string
   player_number?: Prisma.StringFieldUpdateOperationsInput | string
-  category?: Prisma.StringFieldUpdateOperationsInput | string
+  collection?: Prisma.StringFieldUpdateOperationsInput | string
+  product_type?: Prisma.StringFieldUpdateOperationsInput | string
   sport?: Prisma.StringFieldUpdateOperationsInput | string
   kit_version?: Prisma.StringFieldUpdateOperationsInput | string
   delivery_mode?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1519,7 +1545,8 @@ export type ProductSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   team?: boolean
   season?: boolean
   player_number?: boolean
-  category?: boolean
+  collection?: boolean
+  product_type?: boolean
   sport?: boolean
   kit_version?: boolean
   delivery_mode?: boolean
@@ -1568,7 +1595,8 @@ export type ProductSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   team?: boolean
   season?: boolean
   player_number?: boolean
-  category?: boolean
+  collection?: boolean
+  product_type?: boolean
   sport?: boolean
   kit_version?: boolean
   delivery_mode?: boolean
@@ -1615,7 +1643,8 @@ export type ProductSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   team?: boolean
   season?: boolean
   player_number?: boolean
-  category?: boolean
+  collection?: boolean
+  product_type?: boolean
   sport?: boolean
   kit_version?: boolean
   delivery_mode?: boolean
@@ -1662,7 +1691,8 @@ export type ProductSelectScalar = {
   team?: boolean
   season?: boolean
   player_number?: boolean
-  category?: boolean
+  collection?: boolean
+  product_type?: boolean
   sport?: boolean
   kit_version?: boolean
   delivery_mode?: boolean
@@ -1693,7 +1723,7 @@ export type ProductSelectScalar = {
   updatedAt?: boolean
 }
 
-export type ProductOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"uid" | "id" | "slug" | "title" | "description" | "availability" | "condition" | "price" | "price_uyu" | "link" | "image_link" | "brand" | "team" | "season" | "player_number" | "category" | "sport" | "kit_version" | "delivery_mode" | "active" | "source_ref" | "google_product_category" | "fb_product_category" | "quantity_to_sell_on_facebook" | "sale_price" | "sale_price_effective_date" | "item_group_id" | "gender" | "color" | "size" | "age_group" | "material" | "pattern" | "shipping" | "shipping_weight" | "offer_disclaimer" | "offer_disclaimer_url" | "video_url" | "video_tag" | "gtin" | "product_tags" | "style" | "createdAt" | "updatedAt", ExtArgs["result"]["product"]>
+export type ProductOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"uid" | "id" | "slug" | "title" | "description" | "availability" | "condition" | "price" | "price_uyu" | "link" | "image_link" | "brand" | "team" | "season" | "player_number" | "collection" | "product_type" | "sport" | "kit_version" | "delivery_mode" | "active" | "source_ref" | "google_product_category" | "fb_product_category" | "quantity_to_sell_on_facebook" | "sale_price" | "sale_price_effective_date" | "item_group_id" | "gender" | "color" | "size" | "age_group" | "material" | "pattern" | "shipping" | "shipping_weight" | "offer_disclaimer" | "offer_disclaimer_url" | "video_url" | "video_tag" | "gtin" | "product_tags" | "style" | "createdAt" | "updatedAt", ExtArgs["result"]["product"]>
 export type ProductInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   images?: boolean | Prisma.Product$imagesArgs<ExtArgs>
   _count?: boolean | Prisma.ProductCountOutputTypeDefaultArgs<ExtArgs>
@@ -1722,7 +1752,8 @@ export type $ProductPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     team: string
     season: string
     player_number: string
-    category: string
+    collection: string
+    product_type: string
     sport: string
     kit_version: string
     delivery_mode: string
@@ -2190,7 +2221,8 @@ export interface ProductFieldRefs {
   readonly team: Prisma.FieldRef<"Product", 'String'>
   readonly season: Prisma.FieldRef<"Product", 'String'>
   readonly player_number: Prisma.FieldRef<"Product", 'String'>
-  readonly category: Prisma.FieldRef<"Product", 'String'>
+  readonly collection: Prisma.FieldRef<"Product", 'String'>
+  readonly product_type: Prisma.FieldRef<"Product", 'String'>
   readonly sport: Prisma.FieldRef<"Product", 'String'>
   readonly kit_version: Prisma.FieldRef<"Product", 'String'>
   readonly delivery_mode: Prisma.FieldRef<"Product", 'String'>

@@ -18,7 +18,7 @@ export default function TermsOfServicePage() {
           Condiciones del Servicio
         </h1>
         <p className="text-sm text-text-secondary">
-          Última actualización: 1 de diciembre de 2026 • Sitio oficial:{' '}
+          Última actualización: 4 de diciembre de 2026 • Sitio web:{' '}
           <Link href="/" className="text-primary-container hover:underline">
             https://goltexuy.vercel.app/
           </Link>
@@ -44,6 +44,10 @@ export default function TermsOfServicePage() {
         <h2 className="font-display text-2xl uppercase font-bold text-text-primary">
           2. Modalidad de compra y confirmación de stock
         </h2>
+        <p>
+          Los productos comercializados por Goltex.uy no son oficiales ni licenciados por clubes,
+          selecciones ni marcas.
+        </p>
         <p>
           Todos los precios publicados en el sitio están expresados en pesos uruguayos (UYU). El
           envío de un carrito genera una solicitud de pedido cuyo stock, talle, promociones vigentes

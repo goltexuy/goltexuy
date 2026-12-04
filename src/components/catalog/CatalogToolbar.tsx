@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { LayoutGrid, List, SlidersHorizontal } from 'lucide-react';
-import { CompetitionId, JerseySize } from '@/lib/catalog';
+import { CollectionId, JerseySize, ProductType, SportId } from '@/lib/catalog';
 import { type SortOption } from './catalog-constants';
 import { CatalogActiveChips } from './CatalogActiveChips';
 
@@ -10,8 +10,12 @@ interface CatalogToolbarProps {
   totalFiltered: number;
   searchQuery: string;
   onClearSearch: () => void;
-  selectedComps: CompetitionId[];
-  onToggleComp: (comp: CompetitionId) => void;
+  selectedTypes: ProductType[];
+  onToggleType: (t: ProductType) => void;
+  selectedSports: SportId[];
+  onToggleSport: (s: SportId) => void;
+  selectedCollections: CollectionId[];
+  onToggleCollection: (c: CollectionId) => void;
   selectedSize: JerseySize | null;
   onClearSize: () => void;
   selectedClubs: string[];
@@ -29,8 +33,12 @@ export function CatalogToolbar({
   totalFiltered,
   searchQuery,
   onClearSearch,
-  selectedComps,
-  onToggleComp,
+  selectedTypes,
+  onToggleType,
+  selectedSports,
+  onToggleSport,
+  selectedCollections,
+  onToggleCollection,
   selectedSize,
   onClearSize,
   selectedClubs,
@@ -50,8 +58,12 @@ export function CatalogToolbar({
           totalFiltered={totalFiltered}
           searchQuery={searchQuery}
           onClearSearch={onClearSearch}
-          selectedComps={selectedComps}
-          onToggleComp={onToggleComp}
+          selectedTypes={selectedTypes}
+          onToggleType={onToggleType}
+          selectedSports={selectedSports}
+          onToggleSport={onToggleSport}
+          selectedCollections={selectedCollections}
+          onToggleCollection={onToggleCollection}
           selectedSize={selectedSize}
           onClearSize={onClearSize}
           selectedClubs={selectedClubs}

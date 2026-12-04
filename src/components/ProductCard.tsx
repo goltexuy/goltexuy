@@ -191,7 +191,7 @@ export function ProductCard({
                 href={`/producto/${product.slug}`}
                 onClick={() => recordRecentlyViewed(product.id)}
                 aria-label={`Ver detalles de ${product.shortName}`}
-                title="Ver Detalles Oficiales"
+                title="Ver detalles"
                 className="w-10 h-10 rounded-xl bg-surface-container-high hover:bg-surface-container-highest text-text-secondary hover:text-text-primary flex items-center justify-center transition-colors shrink-0"
               >
                 <Eye className="w-5 h-5" aria-hidden="true" />
@@ -354,7 +354,7 @@ export function ProductCard({
                 href={`/producto/${product.slug}`}
                 onClick={() => recordRecentlyViewed(product.id)}
                 aria-label={`Ver detalles de ${product.shortName}`}
-                title="Ver Detalles Oficiales"
+                title="Ver detalles"
                 className="w-11 h-11 rounded-xl bg-surface-container-high hover:bg-surface-container-highest text-text-secondary hover:text-text-primary flex items-center justify-center transition-colors shrink-0"
               >
                 <Eye className="w-5 h-5" aria-hidden="true" />

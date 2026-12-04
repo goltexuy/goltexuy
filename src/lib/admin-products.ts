@@ -33,7 +33,8 @@ export interface AdminProductDTO {
   team: string;
   season: string;
   player_number: string;
-  category: string;
+  collection: string;
+  product_type: string;
   sport: string;
   kit_version: string;
   delivery_mode: string;
@@ -90,7 +91,8 @@ export interface AdminProductInput {
   team?: string;
   season?: string;
   player_number?: string;
-  category?: string;
+  collection?: string;
+  product_type?: string;
   sport?: string;
   kit_version?: string;
   delivery_mode?: string;
@@ -144,7 +146,8 @@ const adminProductSelect = {
   team: true,
   season: true,
   player_number: true,
-  category: true,
+  collection: true,
+  product_type: true,
   sport: true,
   kit_version: true,
   delivery_mode: true,
@@ -249,7 +252,8 @@ function normalizeProductInput(input: AdminProductInput) {
     team: input.team?.trim() ?? "",
     season: input.season?.trim() ?? "",
     player_number: input.player_number?.trim() ?? "",
-    category: input.category?.trim() || "clubes",
+    collection: input.collection?.trim() || "actual",
+    product_type: input.product_type?.trim() || "camiseta",
     sport: input.sport?.trim() || "futbol",
     kit_version: input.kit_version?.trim() || "A confirmar",
     delivery_mode: input.delivery_mode?.trim() || "entrega_inmediata",

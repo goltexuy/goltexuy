@@ -38,7 +38,7 @@ export function CheckoutSuccessView({
           <CheckCircle2 className="w-9 h-9" />
         </div>
         <span className="px-3 py-1 rounded bg-gold-edition/15 text-gold-edition text-xs font-semibold">
-          Orden Verificada • Goltex.uy
+          ¡Pedido recibido! • Goltex.uy
         </span>
         <h2 className="font-display text-[36px] uppercase text-text-primary leading-none font-bold">
           ¡Solicitud lista, {firstName}!

@@ -13,6 +13,7 @@ import {
   X,
   Sun,
   Moon,
+  ChevronDown,
 } from 'lucide-react';
 import { useStore } from '@/context/StoreContext';
 import { useTheme } from '@/context/ThemeContext';
@@ -29,12 +30,18 @@ function useIsClient() {
   );
 }
 
+const SPORT_DROPDOWN_ITEMS = [
+  { label: 'Fútbol', href: '/catalogo?deporte=futbol', key: 'futbol' },
+  { label: 'Básquetbol', href: '/catalogo?deporte=basquet', key: 'basquet' },
+  { label: 'Otros', href: '/catalogo?deporte=otro', key: 'otro' },
+];
+
 const NAV_ITEMS = [
   { label: 'Inicio', href: '/', matchKey: 'inicio' },
-  { label: 'Catálogo', href: '/catalogo', matchKey: 'catalogo' },
-  { label: 'La Celeste', href: '/catalogo?comp=seleccion-uruguaya', matchKey: 'seleccion-uruguaya' },
-  { label: 'Clubes', href: '/catalogo?comp=auf-clausura', matchKey: 'auf-clausura' },
-  { label: 'Retros', href: '/catalogo?comp=retro-clasicas', matchKey: 'retro-clasicas' },
+  { label: 'Camisetas', href: '/catalogo?tipo=camiseta', matchKey: 'camiseta' },
+  { label: 'Shorts y conjuntos', href: '/catalogo?tipo=short,conjunto', matchKey: 'short,conjunto' },
+  { label: 'Por deporte', href: '/catalogo', matchKey: 'deporte', dropdown: SPORT_DROPDOWN_ITEMS },
+  { label: 'Retro', href: '/catalogo?coleccion=retro', matchKey: 'retro' },
   { label: 'Talles', href: '/#guia-talles', matchKey: 'guia-talles' },
   { label: 'Contacto', href: '/contacto', matchKey: 'contacto' },
 ];
@@ -56,27 +63,33 @@ export function Header() {
   const [searchValue, setSearchValue] = useState('');
   const [searchOpen, setSearchOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [sportMenuOpen, setSportMenuOpen] = useState(false);
 
-  const currentComp = searchParams.get('comp');
+  const currentTipo = searchParams.get('tipo');
+  const currentDeporte = searchParams.get('deporte');
+  const currentColeccion = searchParams.get('coleccion');
 
   useEffect(() => {
-    if (!searchOpen && !mobileMenuOpen) return;
+    if (!searchOpen && !mobileMenuOpen && !sportMenuOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setSearchOpen(false);
         setMobileMenuOpen(false);
+        setSportMenuOpen(false);
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [searchOpen, mobileMenuOpen]);
+  }, [searchOpen, mobileMenuOpen, sportMenuOpen]);
 
   const isNavActive = (matchKey: string) => {
     if (matchKey === 'inicio') return pathname === '/';
     if (matchKey === 'contacto') return pathname === '/contacto';
-    if (matchKey === 'destacada') return pathname.startsWith('/producto');
-    if (matchKey === 'catalogo') return pathname === '/catalogo' && !currentComp;
-    if (pathname === '/catalogo' && currentComp === matchKey) return true;
+    if (pathname !== '/catalogo') return false;
+    if (matchKey === 'camiseta') return currentTipo === 'camiseta';
+    if (matchKey === 'short,conjunto') return currentTipo === 'short,conjunto';
+    if (matchKey === 'deporte') return Boolean(currentDeporte);
+    if (matchKey === 'retro') return currentColeccion === 'retro';
     return false;
   };
 
@@ -120,6 +133,60 @@ export function Header() {
         >
           {NAV_ITEMS.map((item) => {
             const active = isNavActive(item.matchKey);
+            if (item.dropdown) {
+              return (
+                <div
+                  key={item.matchKey}
+                  className="relative"
+                  onMouseEnter={() => setSportMenuOpen(true)}
+                  onMouseLeave={() => setSportMenuOpen(false)}
+                >
+                  <button
+                    type="button"
+                    onClick={() => setSportMenuOpen((prev) => !prev)}
+                    aria-expanded={sportMenuOpen}
+                    aria-haspopup="menu"
+                    className={`relative py-1 inline-flex items-center gap-1 transition-colors whitespace-nowrap group ${
+                      active
+                        ? 'text-primary-container'
+                        : 'text-text-secondary hover:text-text-primary'
+                    }`}
+                  >
+                    <span className="ds-trim-both">{item.label}</span>
+                    <ChevronDown
+                      className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                        sportMenuOpen ? 'rotate-180' : ''
+                      }`}
+                      aria-hidden="true"
+                    />
+                  </button>
+                  {sportMenuOpen && (
+                    <div
+                      role="menu"
+                      className="absolute left-0 top-full pt-2 z-50 min-w-[170px]"
+                    >
+                      <div className="rounded-xl border border-border-subtle bg-surface-container-low shadow-xl py-1.5 backdrop-blur-md">
+                        {item.dropdown.map((sub) => (
+                          <Link
+                            key={sub.key}
+                            href={sub.href}
+                            role="menuitem"
+                            onClick={() => setSportMenuOpen(false)}
+                            className={`block px-4 py-2 text-xs font-semibold transition-colors ${
+                              pathname === '/catalogo' && currentDeporte === sub.key
+                                ? 'text-primary-container bg-primary-container/10'
+                                : 'text-text-secondary hover:text-text-primary hover:bg-surface-container'
+                            }`}
+                          >
+                            {sub.label}
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            }
             return (
               <Link
                 key={item.matchKey}
@@ -237,8 +304,8 @@ export function Header() {
               type="text"
               value={searchValue}
               onChange={(e) => setSearchValue(e.target.value)}
-              placeholder="Buscar por club, selección, jugador, talle..."
-              aria-label="Buscar camisetas"
+              placeholder="Buscá por equipo, jugador, deporte o prenda"
+              aria-label="Buscar productos"
               autoFocus
               className="w-full bg-surface-container-low text-text-primary placeholder:text-text-secondary/80 text-[13px] px-4 py-2.5 rounded-lg pl-10 pr-20 border border-border-subtle focus:outline-none focus:ring-1 focus:ring-primary-container focus:border-primary-container transition-colors"
             />
@@ -261,14 +328,38 @@ export function Header() {
               type="text"
               value={searchValue}
               onChange={(e) => setSearchValue(e.target.value)}
-              placeholder="Buscar club, selección, jugador..."
-              aria-label="Buscar camisetas"
+              placeholder="Buscá por equipo, jugador, deporte o prenda"
+              aria-label="Buscar productos"
               className="w-full min-h-11 bg-surface-container-low text-text-primary placeholder:text-text-secondary/80 text-base sm:text-[13px] px-4 py-2.5 rounded-lg pl-10 border border-border-subtle focus:outline-none focus:ring-1 focus:ring-primary-container"
             />
             <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary" aria-hidden="true" />
           </form>
           <div className="flex flex-wrap gap-2">
             {NAV_ITEMS.map((item) => {
+              if (item.dropdown) {
+                return (
+                  <React.Fragment key={item.matchKey}>
+                    {item.dropdown.map((sub) => {
+                      const subActive =
+                        pathname === '/catalogo' && currentDeporte === sub.key;
+                      return (
+                        <Link
+                          key={sub.key}
+                          href={sub.href}
+                          onClick={() => setMobileMenuOpen(false)}
+                          className={`min-h-11 inline-flex items-center text-xs px-3.5 py-2 rounded-lg whitespace-nowrap ${
+                            subActive
+                              ? 'bg-primary-container text-on-primary font-bold'
+                              : 'bg-surface-container text-text-secondary hover:text-text-primary font-semibold'
+                          }`}
+                        >
+                          {sub.label}
+                        </Link>
+                      );
+                    })}
+                  </React.Fragment>
+                );
+              }
               const active = isNavActive(item.matchKey);
               return (
                 <Link

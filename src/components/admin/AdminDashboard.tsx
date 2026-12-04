@@ -25,12 +25,13 @@ import { GoltexLogo } from '@/components/GoltexLogo';
 import { AdminOrdersPanel } from '@/components/admin/AdminOrdersPanel';
 import { UserAccountMenu } from '@/components/auth/UserAccountMenu';
 
-const CATEGORY_LABELS: Record<string, string> = {
-  todas: 'Todas las categorías',
-  clubes: 'Clubes',
-  actuales: 'Actuales',
-  retros: 'Retros',
-  uruguay: 'Uruguay',
+const COLLECTION_LABELS: Record<string, string> = {
+  todas: 'Todas las colecciones',
+  selecciones: 'Selecciones',
+  'clubes-uy': 'Clubes uruguayos',
+  'clubes-int': 'Clubes internacionales',
+  retro: 'Retro',
+  actual: 'Actual',
 };
 
 export function AdminDashboard({
@@ -43,7 +44,7 @@ export function AdminDashboard({
   const [activeTab, setActiveTab] = useState<'products' | 'orders'>('products');
   const [products, setProducts] = useState<AdminProductDTO[]>(initialProducts);
   const [search, setSearch] = useState('');
-  const [categoryFilter, setCategoryFilter] = useState('todas');
+  const [collectionFilter, setCollectionFilter] = useState('todas');
   const [statusFilter, setStatusFilter] = useState<'all' | 'active' | 'inactive'>('all');
   const [busyUid, setBusyUid] = useState<string | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<AdminProductDTO | null>(null);
@@ -84,7 +85,7 @@ export function AdminDashboard({
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
     return products.filter((p) => {
-      if (categoryFilter !== 'todas' && p.category !== categoryFilter) return false;
+      if (collectionFilter !== 'todas' && p.collection !== collectionFilter) return false;
       if (statusFilter === 'active' && !p.active) return false;
       if (statusFilter === 'inactive' && p.active) return false;
       if (q) {
@@ -93,7 +94,7 @@ export function AdminDashboard({
       }
       return true;
     });
-  }, [products, search, categoryFilter, statusFilter]);
+  }, [products, search, collectionFilter, statusFilter]);
 
   const handleToggleActive = async (product: AdminProductDTO) => {
     setBusyUid(product.uid);
@@ -198,6 +199,13 @@ export function AdminDashboard({
               Órdenes ({initialOrders.length})
             </button>
           </div>
+          <a
+            href="/api/admin/subscribers?format=csv"
+            download="suscriptores-club-goltex.csv"
+            className="px-4 py-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-text-secondary hover:text-text-primary text-[13px] font-semibold transition-colors inline-flex items-center gap-2"
+          >
+            Exportar suscriptores CSV
+          </a>
           <Link
             href="/catalogo"
             className="px-4 py-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-text-secondary hover:text-text-primary text-[13px] font-semibold transition-colors inline-flex items-center gap-2"
@@ -351,11 +359,11 @@ export function AdminDashboard({
         </div>
         <div className="flex flex-wrap items-center gap-2.5">
           <select
-            value={categoryFilter}
-            onChange={(e) => setCategoryFilter(e.target.value)}
+            value={collectionFilter}
+            onChange={(e) => setCollectionFilter(e.target.value)}
             className="bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2.5 rounded-lg border border-border-subtle focus:outline-none focus:ring-1 focus:ring-primary-container"
           >
-            {Object.entries(CATEGORY_LABELS).map(([val, label]) => (
+            {Object.entries(COLLECTION_LABELS).map(([val, label]) => (
               <option key={val} value={val}>
                 {label}
               </option>
@@ -430,9 +438,14 @@ export function AdminDashboard({
                       </div>
                     </td>
                     <td className="py-3 px-4">
-                      <span className="inline-flex items-center px-2 py-0.5 rounded bg-surface-container text-[11px] font-semibold uppercase text-text-secondary">
-                        {product.category || 'sin cat.'}
-                      </span>
+                      <div className="flex flex-wrap items-center gap-1">
+                        <span className="inline-flex items-center px-2 py-0.5 rounded bg-surface-container text-[11px] font-semibold uppercase text-text-secondary">
+                          {product.collection || 'actual'}
+                        </span>
+                        <span className="inline-flex items-center px-2 py-0.5 rounded bg-surface-container-lowest text-[11px] font-medium text-text-muted">
+                          {product.product_type || 'camiseta'} • {product.sport || 'futbol'}
+                        </span>
+                      </div>
                       <p className="text-[12px] text-text-primary mt-1">
                         {product.team || '—'}{' '}
                         {product.season ? (

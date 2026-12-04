@@ -7,7 +7,32 @@ import {
   getRecommendedSizeByHeight,
 } from '@/lib/commerce';
 
+type SizeTab = 'camisetas' | 'shorts' | 'basquet';
+
+const SIZE_TABS: { id: SizeTab; label: string }[] = [
+  { id: 'camisetas', label: 'Camisetas' },
+  { id: 'shorts', label: 'Shorts' },
+  { id: 'basquet', label: 'Básquet' },
+];
+
+// TODO: Mauri completar medidas reales de Shorts
+const SHORTS_PLACEHOLDER_SPECS = [
+  { size: 'S', waist: 'TODO cm', length: 'TODO cm' },
+  { size: 'M', waist: 'TODO cm', length: 'TODO cm' },
+  { size: 'L', waist: 'TODO cm', length: 'TODO cm' },
+  { size: 'XL', waist: 'TODO cm', length: 'TODO cm' },
+] as const;
+
+// TODO: Mauri completar medidas reales de Básquet
+const BASQUET_PLACEHOLDER_SPECS = [
+  { size: 'S', width: 'TODO cm', length: 'TODO cm' },
+  { size: 'M', width: 'TODO cm', length: 'TODO cm' },
+  { size: 'L', width: 'TODO cm', length: 'TODO cm' },
+  { size: 'XL', width: 'TODO cm', length: 'TODO cm' },
+] as const;
+
 export function NuevaSizeGuide() {
+  const [activeTab, setActiveTab] = useState<SizeTab>('camisetas');
   const [heightCm, setHeightCm] = useState(176);
   const { size, nextSize } = getRecommendedSizeByHeight(heightCm);
   const heightMetersLabel = (heightCm / 100).toFixed(2).replace('.', ',');
@@ -30,10 +55,42 @@ export function NuevaSizeGuide() {
                   ¿Qué talle te va?
                 </h2>
                 <p className="text-[13px] text-text-secondary mt-1">
-                  Mové la barra hasta tu altura orientativa.
+                  Mové la barra hasta tu altura. Si estás entre dos, pedí el más grande.
                 </p>
               </div>
             </div>
+
+            <div
+              role="tablist"
+              aria-label="Tipo de prenda para guía de talles"
+              className="flex items-center gap-2 overflow-x-auto no-scrollbar"
+            >
+              {SIZE_TABS.map((tab) => {
+                const isActive = activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setActiveTab(tab.id)}
+                    className={`min-h-10 px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-colors ${
+                      isActive
+                        ? 'bg-primary-container text-pitch-deep'
+                        : 'bg-surface-container text-text-secondary hover:text-text-primary'
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            {activeTab === 'basquet' && (
+              <p className="text-xs font-semibold text-primary-container bg-primary-container/10 border border-primary-container/30 px-3 py-2 rounded-lg">
+                Calce más largo y holgado
+              </p>
+            )}
 
             <div className="space-y-3">
               <div className="flex items-baseline justify-between gap-2">
@@ -86,55 +143,117 @@ export function NuevaSizeGuide() {
             </div>
 
             <p className="text-[13px] text-text-secondary leading-relaxed text-pretty">
-              Las medidas son aproximadas y en plano; por encargo hacemos todos los talles y te pasamos las medidas exactas por WhatsApp.
+              Por encargo conseguimos todos los talles.
             </p>
           </div>
 
           {/* Approximate Measurements Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {SIZE_GUIDE_SPECS.map((row) => {
-              const isMatched = row.size === size;
-              return (
+          {activeTab === 'camisetas' && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {SIZE_GUIDE_SPECS.map((row) => {
+                const isMatched = row.size === size;
+                return (
+                  <div
+                    key={row.size}
+                    className={`p-5 rounded-2xl border transition-colors ${
+                      isMatched
+                        ? 'bg-surface-container border-primary-container shadow-lg'
+                        : 'bg-surface-container-low border-border-subtle/50'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                      <span className="font-display text-xl font-bold tracking-tight text-text-primary leading-none">
+                        Talle {row.size}
+                      </span>
+                      <span
+                        className={`px-2.5 py-1 rounded-md text-[11px] font-semibold tabular-nums ${
+                          isMatched
+                            ? 'bg-primary-container text-pitch-deep'
+                            : 'bg-surface-container text-text-secondary'
+                        }`}
+                      >
+                        {row.heightLabel}
+                      </span>
+                    </div>
+                    <dl className="space-y-1.5 text-[13px]">
+                      <div className="flex items-center justify-between gap-2">
+                        <dt className="text-text-secondary">Ancho (axila a axila)</dt>
+                        <dd className="font-semibold text-text-primary tabular-nums">
+                          {row.widthCm}
+                        </dd>
+                      </div>
+                      <div className="flex items-center justify-between gap-2">
+                        <dt className="text-text-secondary">Largo</dt>
+                        <dd className="font-semibold text-text-primary tabular-nums">
+                          {row.lengthCm}
+                        </dd>
+                      </div>
+                    </dl>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+
+          {activeTab === 'shorts' && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {SHORTS_PLACEHOLDER_SPECS.map((row) => (
                 <div
                   key={row.size}
-                  className={`p-5 rounded-2xl border transition-colors ${
-                    isMatched
-                      ? 'bg-surface-container border-primary-container shadow-lg'
-                      : 'bg-surface-container-low border-border-subtle/50'
-                  }`}
+                  className="p-5 rounded-2xl border bg-surface-container-low border-border-subtle/50"
                 >
                   <div className="flex items-center justify-between gap-2 mb-3">
                     <span className="font-display text-xl font-bold tracking-tight text-text-primary leading-none">
                       Talle {row.size}
                     </span>
-                    <span
-                      className={`px-2.5 py-1 rounded-md text-[11px] font-semibold tabular-nums ${
-                        isMatched
-                          ? 'bg-primary-container text-pitch-deep'
-                          : 'bg-surface-container text-text-secondary'
-                      }`}
-                    >
-                      {row.heightLabel}
+                    <span className="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-surface-container text-text-secondary">
+                      Shorts
                     </span>
                   </div>
                   <dl className="space-y-1.5 text-[13px]">
                     <div className="flex items-center justify-between gap-2">
-                      <dt className="text-text-secondary">Ancho (axila a axila)</dt>
-                      <dd className="font-semibold text-text-primary tabular-nums">
-                        {row.widthCm}
-                      </dd>
+                      <dt className="text-text-secondary">Cintura</dt>
+                      <dd className="font-semibold text-text-primary tabular-nums">{row.waist}</dd>
                     </div>
                     <div className="flex items-center justify-between gap-2">
                       <dt className="text-text-secondary">Largo</dt>
-                      <dd className="font-semibold text-text-primary tabular-nums">
-                        {row.lengthCm}
-                      </dd>
+                      <dd className="font-semibold text-text-primary tabular-nums">{row.length}</dd>
                     </div>
                   </dl>
                 </div>
-              );
-            })}
-          </div>
+              ))}
+            </div>
+          )}
+
+          {activeTab === 'basquet' && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {BASQUET_PLACEHOLDER_SPECS.map((row) => (
+                <div
+                  key={row.size}
+                  className="p-5 rounded-2xl border bg-surface-container-low border-border-subtle/50"
+                >
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <span className="font-display text-xl font-bold tracking-tight text-text-primary leading-none">
+                      Talle {row.size}
+                    </span>
+                    <span className="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-surface-container text-text-secondary">
+                      Calce más largo y holgado
+                    </span>
+                  </div>
+                  <dl className="space-y-1.5 text-[13px]">
+                    <div className="flex items-center justify-between gap-2">
+                      <dt className="text-text-secondary">Ancho</dt>
+                      <dd className="font-semibold text-text-primary tabular-nums">{row.width}</dd>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <dt className="text-text-secondary">Largo</dt>
+                      <dd className="font-semibold text-text-primary tabular-nums">{row.length}</dd>
+                    </div>
+                  </dl>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </section>

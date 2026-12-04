@@ -78,7 +78,7 @@ export function buildWhatsAppOrderUrl(params: {
     ...(params.orderCode ? [`Pedido: #${params.orderCode}`] : []),
     ...(params.buyerName ? [`Nombre: ${params.buyerName}`] : []),
     '',
-    'Camisetas:',
+    'Productos:',
     ...params.itemsSummary.map((line) => `- ${line}`),
     '',
     `Zona / Depto: ${params.departmentName}${params.locality ? ` (${params.locality})` : ''}`,
@@ -98,7 +98,7 @@ export function buildWhatsAppInquiryUrl(params: {
 }): string {
   const lines = [
     'Hola Goltex.uy! Quiero consultar disponibilidad:',
-    `Camiseta: ${params.model.trim()}`,
+    `Producto: ${params.model.trim()}`,
     `Talle: ${params.size}`,
     `Entrega: ${params.zone}`,
     '',
@@ -121,19 +121,19 @@ export const JERSEY_VERSIONS: JerseyVersionSpec[] = [
   {
     id: 'jugador',
     title: 'Versión Jugador',
-    subtitle: 'Match Pro • Corte Atlético',
+    subtitle: 'Corte Atlético',
     description:
-      'Corte entallado en pecho y cintura, tela técnica respirable y escudo termosellado.',
+      'Corte entallado en pecho y cintura, tela liviana y respirable, inspirada en la de cancha.',
     tip: 'Si dudás entre dos talles o la preferís holgada, pedí un talle más.',
     priceHint: 'Desde $ 2.690',
     href: '/catalogo',
   },
   {
     id: 'fan',
-    title: 'Versión Fan',
-    subtitle: 'Fan Edition • Calce Clásico',
+    title: 'Versión Hincha',
+    subtitle: 'Calce Clásico',
     description:
-      'Calce clásico, igual a una remera de todos los días. Tela resistente para la calle o la tribuna y escudo bordado.',
+      'Calce clásico, más suelto y resistente, ideal para el día a día, la calle o la tribuna.',
     priceHint: 'Desde $ 2.190',
     href: '/catalogo',
   },
@@ -144,7 +144,53 @@ export const JERSEY_VERSIONS: JerseyVersionSpec[] = [
     description:
       'Clásicos de época con etiquetas, cuellos y dorsales históricos que marcaron el fútbol uruguayo y mundial.',
     priceHint: 'Desde $ 2.490',
-    href: '/catalogo?comp=retro-clasicas',
+    href: '/catalogo?coleccion=retro',
+  },
+];
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+export const FAQ_ITEMS: FaqItem[] = [
+  {
+    question: '¿Son camisetas oficiales?',
+    answer:
+      'No, y preferimos decírtelo de frente. No son productos oficiales ni licenciados por los clubes. Son camisetas de muy buena calidad, con escudo y número bien terminados, a una fracción del precio de una oficial. Antes de pagar te mandamos fotos y video reales de la tuya, así sabés exactamente qué recibís.',
+  },
+  {
+    question: '¿Qué diferencia hay entre Versión Jugador y Versión Hincha?',
+    answer:
+      'El corte y la tela. La Versión Jugador tiene calce ajustado y tela liviana, inspirada en la de cancha. La Versión Hincha es más suelta y resistente, ideal para el día a día. Si dudás, escribinos y te asesoramos.',
+  },
+  {
+    question: '¿Cómo sé que la calidad es buena?',
+    answer:
+      'No te pedimos que confíes a ciegas: ves la tuya en fotos reales antes de pagar, y si llega con falla o error nuestro, el cambio no tiene costo de envío. Mirá también las reseñas de nuestros clientes en Google.',
+  },
+  {
+    question: '¿Por qué son más accesibles que en una tienda oficial?',
+    answer:
+      'Porque no pagás licencia ni marca. Pagás la camiseta, la pasión y una atención directa por WhatsApp.',
+  },
+  {
+    question: '¿La puedo personalizar?',
+    answer: 'Sí: nombre y número +$ 450, parche +$ 250.',
+  },
+  {
+    question: '¿Hacen envíos al Interior?',
+    answer:
+      'A los 19 departamentos por DAC, Mirtrans o Correo Uruguayo, con seguimiento. El plazo depende de la agencia.',
+  },
+  {
+    question: '¿Cómo pago?',
+    answer: 'Transferencia, Mercado Pago o efectivo a coordinar.',
+  },
+  {
+    question: '¿Tienen otros deportes?',
+    answer:
+      'Sí, además de fútbol trabajamos básquet y otros deportes según stock. Consultanos.',
   },
 ];
 

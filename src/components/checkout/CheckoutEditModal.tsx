@@ -70,7 +70,7 @@ export function CheckoutEditModal({
                   id="edit-custom-modal-title"
                   className="font-display text-[22px] uppercase text-text-primary font-bold"
                 >
-                  Editar Estampado Oficial
+                  Editar Estampado
                 </h3>
               </div>
               <button
@@ -137,7 +137,7 @@ export function CheckoutEditModal({
 
               <label className="flex items-center justify-between p-3 rounded-lg bg-surface-container-low cursor-pointer">
                 <span className="text-[13px] font-semibold text-text-primary">
-                  Parche Oficial CONMEBOL (+{formatUYUShort(PATCH_PRICE)} UYU)
+                  Parche (+{formatUYUShort(PATCH_PRICE)} UYU)
                 </span>
                 <input
                   type="checkbox"

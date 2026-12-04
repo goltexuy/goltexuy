@@ -58,7 +58,8 @@ export const ModelName = {
   Account: 'Account',
   Session: 'Session',
   VerificationToken: 'VerificationToken',
-  PasswordResetToken: 'PasswordResetToken'
+  PasswordResetToken: 'PasswordResetToken',
+  Subscriber: 'Subscriber'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -93,7 +94,8 @@ export const ProductScalarFieldEnum = {
   team: 'team',
   season: 'season',
   player_number: 'player_number',
-  category: 'category',
+  collection: 'collection',
+  product_type: 'product_type',
   sport: 'sport',
   kit_version: 'kit_version',
   delivery_mode: 'delivery_mode',
@@ -241,6 +243,23 @@ export const PasswordResetTokenScalarFieldEnum = {
 } as const
 
 export type PasswordResetTokenScalarFieldEnum = (typeof PasswordResetTokenScalarFieldEnum)[keyof typeof PasswordResetTokenScalarFieldEnum]
+
+
+export const SubscriberScalarFieldEnum = {
+  id: 'id',
+  nombre: 'nombre',
+  email: 'email',
+  whatsapp: 'whatsapp',
+  favorito: 'favorito',
+  consentimiento: 'consentimiento',
+  consentAt: 'consentAt',
+  origen: 'origen',
+  unsubscribedAt: 'unsubscribedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SubscriberScalarFieldEnum = (typeof SubscriberScalarFieldEnum)[keyof typeof SubscriberScalarFieldEnum]
 
 
 export const SortOrder = {
