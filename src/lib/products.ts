@@ -36,8 +36,42 @@ const URUGUAY_CLUB_KEYWORDS = [
   "river plate uy",
 ];
 
+const productPublicSelect = {
+  uid: true,
+  id: true,
+  slug: true,
+  title: true,
+  description: true,
+  availability: true,
+  price: true,
+  price_uyu: true,
+  image_link: true,
+  brand: true,
+  team: true,
+  season: true,
+  player_number: true,
+  collection: true,
+  product_type: true,
+  sport: true,
+  kit_version: true,
+  delivery_mode: true,
+  active: true,
+  size: true,
+  material: true,
+  style: true,
+  images: {
+    select: {
+      url: true,
+      fileName: true,
+      position: true,
+      isCover: true,
+    },
+    orderBy: { position: "asc" as const },
+  },
+} satisfies Prisma.ProductSelect;
+
 export type PrismaProductWithImages = Prisma.ProductGetPayload<{
-  include: { images: true };
+  select: typeof productPublicSelect;
 }>;
 
 export interface ProductDTO extends Product {
@@ -49,12 +83,6 @@ export interface ProductDTO extends Product {
   availability: string;
   hasPrice: boolean;
 }
-
-const productWithImagesInclude = {
-  images: {
-    orderBy: { position: "asc" as const },
-  },
-} satisfies Prisma.ProductInclude;
 
 /**
  * Parses a comma-separated size string (e.g. "M, L, XL") into validated JerseySize[].
@@ -362,25 +390,61 @@ export function mapPrismaProductToDTO(
   };
 }
 
+export interface ActiveProductsQueryOptions {
+  take?: number;
+  skip?: number;
+  collection?: string;
+  productType?: string;
+  sport?: string;
+}
+
 /**
- * Fetches all active products from PostgreSQL ordered by most recently updated.
+ * Fetches active products from PostgreSQL ordered by most recently updated,
+ * selecting only storefront-required fields (never `ProductImage.data` bytes).
  */
-export async function getActiveProducts(): Promise<ProductDTO[]> {
+export async function getActiveProducts(
+  options: ActiveProductsQueryOptions = {}
+): Promise<ProductDTO[]> {
+  const { take, skip, collection, productType, sport } = options;
   const rows = await prisma.product.findMany({
-    where: { active: true },
-    include: productWithImagesInclude,
+    where: {
+      active: true,
+      ...(collection ? { collection } : {}),
+      ...(productType ? { product_type: productType } : {}),
+      ...(sport ? { sport } : {}),
+    },
+    select: productPublicSelect,
     orderBy: [{ updatedAt: "desc" }, { uid: "asc" }],
+    ...(typeof take === "number" ? { take } : {}),
+    ...(typeof skip === "number" ? { skip } : {}),
   });
   return rows.map(mapPrismaProductToDTO);
 }
 
 /**
- * Fetches all products (including inactive) from PostgreSQL.
+ * Fetches only `slug` values for active products (lightweight query for sitemap).
  */
-export async function getAllProducts(): Promise<ProductDTO[]> {
+export async function getActiveProductSlugs(): Promise<string[]> {
   const rows = await prisma.product.findMany({
-    include: productWithImagesInclude,
+    where: { active: true, slug: { not: null } },
+    select: { slug: true },
     orderBy: [{ updatedAt: "desc" }, { uid: "asc" }],
+  });
+  return rows.map((r) => r.slug).filter((s): s is string => Boolean(s));
+}
+
+/**
+ * Fetches all products (including inactive) from PostgreSQL with optional pagination.
+ */
+export async function getAllProducts(options: {
+  take?: number;
+  skip?: number;
+} = {}): Promise<ProductDTO[]> {
+  const rows = await prisma.product.findMany({
+    select: productPublicSelect,
+    orderBy: [{ updatedAt: "desc" }, { uid: "asc" }],
+    ...(typeof options.take === "number" ? { take: options.take } : {}),
+    ...(typeof options.skip === "number" ? { skip: options.skip } : {}),
   });
   return rows.map(mapPrismaProductToDTO);
 }
@@ -393,7 +457,7 @@ export async function getProductBySlugFromDB(
 ): Promise<ProductDTO | null> {
   const row = await prisma.product.findUnique({
     where: { slug },
-    include: productWithImagesInclude,
+    select: productPublicSelect,
   });
   return row ? mapPrismaProductToDTO(row) : null;
 }
@@ -402,12 +466,15 @@ export async function getProductBySlugFromDB(
  * Fetches active products filtered by DB `collection` (`selecciones`, `clubes-uy`, `clubes-int`, `retro`, `actual`).
  */
 export async function getProductsByCollectionFromDB(
-  collection: string
+  collection: string,
+  options: { take?: number; skip?: number } = {}
 ): Promise<ProductDTO[]> {
   const rows = await prisma.product.findMany({
     where: { active: true, collection },
-    include: productWithImagesInclude,
+    select: productPublicSelect,
     orderBy: [{ updatedAt: "desc" }, { uid: "asc" }],
+    ...(typeof options.take === "number" ? { take: options.take } : {}),
+    ...(typeof options.skip === "number" ? { skip: options.skip } : {}),
   });
   return rows.map(mapPrismaProductToDTO);
 }
@@ -422,7 +489,7 @@ export async function getProductByIdentifierFromDB(
     where: {
       OR: [{ uid: identifier }, { id: identifier }, { slug: identifier }],
     },
-    include: productWithImagesInclude,
+    select: productPublicSelect,
   });
   return row ? mapPrismaProductToDTO(row) : null;
 }

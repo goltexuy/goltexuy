@@ -187,10 +187,18 @@ export async function createOrderInquiry(input: CreateOrderInput): Promise<Order
   }
 }
 
-export async function listOrders(status?: OrderStatus): Promise<OrderDTO[]> {
+export async function listOrders(
+  status?: OrderStatus,
+  options: { take?: number; skip?: number } = {},
+): Promise<OrderDTO[]> {
+  const take = typeof options.take === "number" ? Math.min(Math.max(options.take, 1), 200) : 100;
+  const skip = typeof options.skip === "number" ? Math.max(options.skip, 0) : 0;
+
   const rows = await prisma.order.findMany({
     where: status ? { status } : undefined,
     orderBy: { createdAt: "desc" },
+    take,
+    skip,
   });
   return rows.map(toOrderDTO);
 }
