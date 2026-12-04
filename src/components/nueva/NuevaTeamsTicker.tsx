@@ -55,10 +55,18 @@ export function NuevaTeamsTicker({ products }: NuevaTeamsTickerProps) {
 
   return (
     <section
-      aria-label="Carrusel de camisetas destacadas en el catálogo"
-      className="goltex-ticker bg-surface-container-lowest border-y border-border-subtle/50 py-3.5 select-none"
-      style={{ '--ticker-duration': `${durationSeconds.toFixed(1)}s` } as React.CSSProperties}
+      aria-label="Lo más pedido esta semana"
+      className="bg-surface-container-lowest border-y border-border-subtle/50 pt-3 pb-3.5 select-none"
     >
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-5 lg:px-14 mb-2">
+        <p className="font-display text-xs sm:text-sm font-bold uppercase tracking-wider text-primary-container">
+          Lo más pedido esta semana
+        </p>
+      </div>
+      <div
+        className="goltex-ticker"
+        style={{ '--ticker-duration': `${durationSeconds.toFixed(1)}s` } as React.CSSProperties}
+      >
       <div className="goltex-ticker-track">
         <ul className="flex shrink-0 items-center gap-3 pr-3">
           {carouselProducts.map((product) => (
@@ -83,6 +91,7 @@ export function NuevaTeamsTicker({ products }: NuevaTeamsTickerProps) {
             </li>
           ))}
         </ul>
+      </div>
       </div>
     </section>
   );

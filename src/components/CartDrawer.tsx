@@ -152,11 +152,11 @@ export function CartDrawer() {
                     <Truck className="w-4 h-4 text-primary-container shrink-0" />
                     {remainingForFreeShipping > 0 ? (
                       <span className="text-text-secondary font-medium">
-                        ¡Estás a solo{' '}
+                        Te faltan{' '}
                         <strong className="text-primary-container font-bold tabular-nums">
-                          {formatUYUShort(remainingForFreeShipping)} UYU
+                          {formatUYUShort(remainingForFreeShipping)}
                         </strong>{' '}
-                        de ENVÍO GRATIS!
+                        para envío gratis
                       </span>
                     ) : (
                       <span className="text-primary-container font-bold">

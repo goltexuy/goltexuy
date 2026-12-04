@@ -12,23 +12,31 @@ import {
   Zap,
 } from 'lucide-react';
 import {
-  CompetitionId,
+  CollectionId,
   EditionType,
   JerseySize,
   Product,
+  ProductType,
+  SportId,
   formatUYUShort,
 } from '@/lib/catalog';
 import {
-  COMPETITION_OPTIONS,
+  COLLECTION_OPTIONS,
   EDITION_OPTIONS,
+  PRODUCT_TYPE_OPTIONS,
   SIZE_OPTIONS,
+  SPORT_OPTIONS,
 } from './catalog-constants';
 
 interface CatalogFiltersProps {
   products: Product[];
   activeFilterCount: number;
-  selectedComps: CompetitionId[];
-  onToggleComp: (comp: CompetitionId) => void;
+  selectedTypes: ProductType[];
+  onToggleType: (t: ProductType) => void;
+  selectedSports: SportId[];
+  onToggleSport: (s: SportId) => void;
+  selectedCollections: CollectionId[];
+  onToggleCollection: (c: CollectionId) => void;
   clubSearch: string;
   onClubSearchChange: (value: string) => void;
   filteredClubOptions: string[];
@@ -53,8 +61,12 @@ interface CatalogFiltersProps {
 function FilterStackContent({
   products,
   activeFilterCount,
-  selectedComps,
-  onToggleComp,
+  selectedTypes,
+  onToggleType,
+  selectedSports,
+  onToggleSport,
+  selectedCollections,
+  onToggleCollection,
   clubSearch,
   onClubSearchChange,
   filteredClubOptions,
@@ -78,7 +90,7 @@ function FilterStackContent({
         <div className="flex items-center gap-2">
           <SlidersHorizontal className="w-4 h-4 text-primary-container" aria-hidden="true" />
           <span className="font-display text-[20px] uppercase text-text-primary font-semibold">
-            Filtros de Juego
+            Filtros
           </span>
         </div>
         <span className="text-[11px] font-bold text-text-secondary tabular-nums">
@@ -86,19 +98,18 @@ function FilterStackContent({
         </span>
       </div>
 
-      {/* 1. Competiciones */}
+      {/* 1. Tipo de prenda */}
       <div className="bg-pitch-card border border-border-subtle/40 rounded-xl p-4 flex flex-col gap-2.5">
         <h3 className="font-display text-[20px] uppercase text-text-primary font-semibold flex items-center justify-between">
-          <span>Competiciones</span>
-          <Trophy className="w-4 h-4 text-text-secondary" aria-hidden="true" />
+          <span>Tipo de prenda</span>
         </h3>
         <div className="space-y-1 text-[13px]">
-          {COMPETITION_OPTIONS.map((comp) => {
-            const checked = selectedComps.includes(comp.id);
-            const count = products.filter((p) => p.competition === comp.id).length;
+          {PRODUCT_TYPE_OPTIONS.map((opt) => {
+            const checked = selectedTypes.includes(opt.id);
+            const count = products.filter((p) => p.productType === opt.id).length;
             return (
               <label
-                key={comp.id}
+                key={opt.id}
                 className={`min-h-10 flex items-center justify-between px-2 py-1.5 rounded-lg cursor-pointer transition-colors ${
                   checked
                     ? 'bg-surface-container-high/70 text-text-primary'
@@ -109,11 +120,11 @@ function FilterStackContent({
                   <input
                     type="checkbox"
                     checked={checked}
-                    onChange={() => onToggleComp(comp.id)}
+                    onChange={() => onToggleType(opt.id)}
                     className="accent-primary-container w-4 h-4 rounded"
                   />
                   <span className={checked ? 'font-semibold text-primary' : ''}>
-                    {comp.label}
+                    {opt.label}
                   </span>
                 </span>
                 <span className="text-[11px] font-bold text-text-secondary bg-surface-container-lowest px-1.5 py-0.5 rounded tabular-nums">
@@ -125,10 +136,87 @@ function FilterStackContent({
         </div>
       </div>
 
-      {/* 2. Clubes & Países */}
+      {/* 2. Deporte */}
       <div className="bg-pitch-card border border-border-subtle/40 rounded-xl p-4 flex flex-col gap-2.5">
         <h3 className="font-display text-[20px] uppercase text-text-primary font-semibold flex items-center justify-between">
-          <span>Clubes &amp; Países</span>
+          <span>Deporte</span>
+        </h3>
+        <div className="space-y-1 text-[13px]">
+          {SPORT_OPTIONS.map((opt) => {
+            const checked = selectedSports.includes(opt.id);
+            const count = products.filter((p) => p.sport === opt.id).length;
+            return (
+              <label
+                key={opt.id}
+                className={`min-h-10 flex items-center justify-between px-2 py-1.5 rounded-lg cursor-pointer transition-colors ${
+                  checked
+                    ? 'bg-surface-container-high/70 text-text-primary'
+                    : 'text-text-secondary hover:bg-surface-container hover:text-text-primary'
+                }`}
+              >
+                <span className="flex items-center gap-2.5">
+                  <input
+                    type="checkbox"
+                    checked={checked}
+                    onChange={() => onToggleSport(opt.id)}
+                    className="accent-primary-container w-4 h-4 rounded"
+                  />
+                  <span className={checked ? 'font-semibold text-primary' : ''}>
+                    {opt.label}
+                  </span>
+                </span>
+                <span className="text-[11px] font-bold text-text-secondary bg-surface-container-lowest px-1.5 py-0.5 rounded tabular-nums">
+                  {count}
+                </span>
+              </label>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* 3. Colección */}
+      <div className="bg-pitch-card border border-border-subtle/40 rounded-xl p-4 flex flex-col gap-2.5">
+        <h3 className="font-display text-[20px] uppercase text-text-primary font-semibold flex items-center justify-between">
+          <span>Colección</span>
+          <Trophy className="w-4 h-4 text-text-secondary" aria-hidden="true" />
+        </h3>
+        <div className="space-y-1 text-[13px]">
+          {COLLECTION_OPTIONS.map((col) => {
+            const checked = selectedCollections.includes(col.id);
+            const count = products.filter((p) => p.collection === col.id).length;
+            return (
+              <label
+                key={col.id}
+                className={`min-h-10 flex items-center justify-between px-2 py-1.5 rounded-lg cursor-pointer transition-colors ${
+                  checked
+                    ? 'bg-surface-container-high/70 text-text-primary'
+                    : 'text-text-secondary hover:bg-surface-container hover:text-text-primary'
+                }`}
+              >
+                <span className="flex items-center gap-2.5">
+                  <input
+                    type="checkbox"
+                    checked={checked}
+                    onChange={() => onToggleCollection(col.id)}
+                    className="accent-primary-container w-4 h-4 rounded"
+                  />
+                  <span className={checked ? 'font-semibold text-primary' : ''}>
+                    {col.label}
+                  </span>
+                </span>
+                <span className="text-[11px] font-bold text-text-secondary bg-surface-container-lowest px-1.5 py-0.5 rounded tabular-nums">
+                  {count}
+                </span>
+              </label>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* 4. Equipo */}
+      <div className="bg-pitch-card border border-border-subtle/40 rounded-xl p-4 flex flex-col gap-2.5">
+        <h3 className="font-display text-[20px] uppercase text-text-primary font-semibold flex items-center justify-between">
+          <span>Equipo</span>
           <Shield className="w-4 h-4 text-text-secondary" aria-hidden="true" />
         </h3>
         <input

@@ -82,7 +82,7 @@ export function NuevaCustomizerStudio({
                 Personalizá tu camiseta
               </h2>
               <p className="text-[16px] text-text-secondary mb-6 leading-relaxed text-pretty">
-                Estampado en vinilo termo-transferible de alta densidad con la tipografía oficial del club o selección.
+                Estampado en vinilo termo-transferible de alta densidad con la tipografía tipo competición del club o selección.
               </p>
 
               {/* Quick presets */}

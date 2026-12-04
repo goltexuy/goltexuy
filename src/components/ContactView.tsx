@@ -17,6 +17,7 @@ import {
   CONTACT_EMAIL,
   CONTACT_SUBJECTS,
   ContactSubject,
+  FAQ_ITEMS,
   WHATSAPP_DISPLAY,
   WHATSAPP_PHONE,
   buildMailtoContactUrl,
@@ -26,32 +27,10 @@ import {
 import { identifyZernioUser, trackZernioEvent } from '@/lib/zernio-client';
 import { useStore } from '@/context/StoreContext';
 
-const CONTACT_FAQS = [
-  {
-    id: 'faq-stock',
-    question: '¿Cómo confirmo stock, talle y promociones vigentes?',
-    answer:
-      'Antes de pagar, siempre confirmamos stock real, talle disponible y promociones vigentes por WhatsApp. Si tenés dudas entre dos talles, te pasamos medidas exactas en centímetros y fotos reales.',
-  },
-  {
-    id: 'faq-pagos',
-    question: '¿Cuáles son los medios de pago aceptados?',
-    answer:
-      'Aceptamos Transferencia bancaria, Mercado Pago y Efectivo (a coordinar según modalidad de entrega). Te compartimos los datos o link recién cuando confirmamos tu camiseta.',
-  },
-  {
-    id: 'faq-envios',
-    question: '¿Cómo funcionan los envíos en Montevideo y al Interior?',
-    answer:
-      'En Montevideo coordinamos entrega, retiro o cadetería/agencia. Al Interior (19 departamentos) despachamos por DAC, Mirtrans o Correo Uruguayo y compartimos el número de seguimiento y comprobante apenas sale el paquete.',
-  },
-  {
-    id: 'faq-cambios',
-    question: '¿Puedo cambiar de talle si me queda chica o grande?',
-    answer:
-      'Sí. Tenés hasta 30 días para gestionar el cambio con la prenda sin uso y con etiqueta. Si hubo una falla o error de nuestra parte, el envío del cambio corre por cuenta nuestra.',
-  },
-] as const;
+const CONTACT_FAQS = FAQ_ITEMS.map((item, idx) => ({
+  id: `faq-${idx}`,
+  ...item,
+}));
 
 export function ContactView() {
   const { showToast } = useStore();
@@ -61,7 +40,7 @@ export function ContactView() {
   const [message, setMessage] = useState('');
   const [errors, setErrors] = useState<{ name?: string; message?: string }>({});
   const [copiedField, setCopiedField] = useState<'whatsapp' | 'email' | 'message' | null>(null);
-  const [openFaqId, setOpenFaqId] = useState<string>('faq-stock');
+  const [openFaqId, setOpenFaqId] = useState<string>('faq-0');
 
   const copyText = async (
     text: string,
@@ -165,7 +144,7 @@ export function ContactView() {
                 </div>
                 <div>
                   <h2 className="font-display text-[24px] font-bold text-text-primary leading-none">
-                    WhatsApp Oficial
+                    WhatsApp
                   </h2>
                   <p className="text-[13px] text-text-secondary mt-1 tabular-nums">
                     {WHATSAPP_DISPLAY}

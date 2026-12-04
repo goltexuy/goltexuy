@@ -1,8 +1,8 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import {
   Home,
   Search,
@@ -19,10 +19,12 @@ import {
   ArrowLeftRight,
 } from 'lucide-react';
 import {
-  Product,
-  CompetitionId,
+  CollectionId,
   EditionType,
   JerseySize,
+  Product,
+  ProductType,
+  SportId,
 } from '@/lib/catalog';
 import { useStore } from '@/context/StoreContext';
 import { ProductCard } from './ProductCard';
@@ -34,21 +36,55 @@ import { CatalogToolbar } from './catalog/CatalogToolbar';
 import { CatalogFilters } from './catalog/CatalogFilters';
 import { CatalogPagination } from './catalog/CatalogPagination';
 
+function mapLegacyCompRedirect(comp: string | null): string | null {
+  if (!comp) return null;
+  if (comp === 'seleccion-uruguaya') return '/catalogo?coleccion=selecciones&equipo=uruguay';
+  if (comp === 'auf-clausura' || comp === 'libertadores') return '/catalogo?coleccion=clubes-uy';
+  if (comp === 'champions-league' || comp === 'mls-america') return '/catalogo?coleccion=clubes-int';
+  if (comp === 'retro-clasicas') return '/catalogo?coleccion=retro';
+  if (comp === 'conjuntos') return '/catalogo?tipo=conjunto';
+  return null;
+}
+
 export function CatalogView({ products: productsProp }: { products?: Product[] } = {}) {
+  const router = useRouter();
   const searchParams = useSearchParams();
   const { products: storeProducts, showToast } = useStore();
   const products = productsProp ?? storeProducts;
 
+  const legacyComp = searchParams.get('comp');
+  const legacyRedirectUrl = mapLegacyCompRedirect(legacyComp);
+
+  useEffect(() => {
+    if (legacyRedirectUrl) {
+      router.replace(legacyRedirectUrl);
+    }
+  }, [legacyRedirectUrl, router]);
+
   const searchKey = searchParams.toString();
   const initialQuery = searchParams.get('q') ?? '';
-  const initialComp = searchParams.get('comp') as CompetitionId | null;
+  const initialTipos = (searchParams.get('tipo') ?? '')
+    .split(',')
+    .map((v) => v.trim())
+    .filter(Boolean) as ProductType[];
+  const initialDeportes = (searchParams.get('deporte') ?? '')
+    .split(',')
+    .map((v) => v.trim())
+    .filter(Boolean) as SportId[];
+  const initialColecciones = (searchParams.get('coleccion') ?? '')
+    .split(',')
+    .map((v) => v.trim())
+    .filter(Boolean) as CollectionId[];
+  const initialEquipo = searchParams.get('equipo') ?? '';
 
   return (
     <CatalogViewInner
       key={searchKey}
       products={products}
-      initialQuery={initialQuery}
-      initialComp={initialComp}
+      initialQuery={initialQuery || initialEquipo}
+      initialTipos={initialTipos}
+      initialDeportes={initialDeportes}
+      initialColecciones={initialColecciones}
       showToast={showToast}
     />
   );
@@ -57,12 +93,16 @@ export function CatalogView({ products: productsProp }: { products?: Product[] }
 function CatalogViewInner({
   products,
   initialQuery,
-  initialComp,
+  initialTipos,
+  initialDeportes,
+  initialColecciones,
   showToast,
 }: {
   products: Product[];
   initialQuery: string;
-  initialComp: CompetitionId | null;
+  initialTipos: ProductType[];
+  initialDeportes: SportId[];
+  initialColecciones: CollectionId[];
   showToast: (msg: string) => void;
 }) {
   const maxCatalogPrice = useMemo(
@@ -71,9 +111,10 @@ function CatalogViewInner({
   );
 
   const [searchQuery, setSearchQuery] = useState(initialQuery);
-  const [selectedComps, setSelectedComps] = useState<CompetitionId[]>(
-    initialComp ? [initialComp] : []
-  );
+  const [selectedTypes, setSelectedTypes] = useState<ProductType[]>(initialTipos);
+  const [selectedSports, setSelectedSports] = useState<SportId[]>(initialDeportes);
+  const [selectedCollections, setSelectedCollections] =
+    useState<CollectionId[]>(initialColecciones);
   const [clubSearch, setClubSearch] = useState('');
   const [selectedClubs, setSelectedClubs] = useState<string[]>([]);
   const [maxPriceDraft, setMaxPriceDraft] = useState(maxCatalogPrice);
@@ -86,9 +127,21 @@ function CatalogViewInner({
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [visibleLimit, setVisibleLimit] = useState(9);
 
-  const toggleComp = (id: CompetitionId) => {
-    setSelectedComps((prev) =>
-      prev.includes(id) ? prev.filter((c) => c !== id) : [...prev, id]
+  const toggleType = (id: ProductType) => {
+    setSelectedTypes((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
+  };
+
+  const toggleSport = (id: SportId) => {
+    setSelectedSports((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
+  };
+
+  const toggleCollection = (id: CollectionId) => {
+    setSelectedCollections((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
     );
   };
 
@@ -106,7 +159,9 @@ function CatalogViewInner({
 
   const clearAllFilters = () => {
     setSearchQuery('');
-    setSelectedComps([]);
+    setSelectedTypes([]);
+    setSelectedSports([]);
+    setSelectedCollections([]);
     setSelectedClubs([]);
     setMaxPriceDraft(maxCatalogPrice);
     setAppliedMaxPrice(maxCatalogPrice);
@@ -120,10 +175,13 @@ function CatalogViewInner({
     const list = products.filter((p) => {
       if (q) {
         const haystack =
-          `${p.name} ${p.shortName} ${p.club} ${p.leagueLabel} ${p.description} ${p.edition} ${p.playerPreset?.name ?? ''}`.toLowerCase();
+          `${p.name} ${p.shortName} ${p.club} ${p.leagueLabel} ${p.description} ${p.edition} ${p.productType} ${p.sport} ${p.playerPreset?.name ?? ''}`.toLowerCase();
         if (!haystack.includes(q)) return false;
       }
-      if (selectedComps.length > 0 && !selectedComps.includes(p.competition)) return false;
+      if (selectedTypes.length > 0 && !selectedTypes.includes(p.productType)) return false;
+      if (selectedSports.length > 0 && !selectedSports.includes(p.sport)) return false;
+      if (selectedCollections.length > 0 && !selectedCollections.includes(p.collection))
+        return false;
       if (selectedClubs.length > 0 && !selectedClubs.includes(p.club)) return false;
       if (p.priceUYU > appliedMaxPrice) return false;
       if (selectedSize && !p.sizes.includes(selectedSize)) return false;
@@ -148,7 +206,9 @@ function CatalogViewInner({
   }, [
     products,
     searchQuery,
-    selectedComps,
+    selectedTypes,
+    selectedSports,
+    selectedCollections,
     selectedClubs,
     appliedMaxPrice,
     selectedSize,
@@ -159,9 +219,11 @@ function CatalogViewInner({
 
   const activeFilterCount =
     (searchQuery.trim() ? 1 : 0) +
-    selectedComps.length +
+    selectedTypes.length +
+    selectedSports.length +
+    selectedCollections.length +
     selectedClubs.length +
-    (appliedMaxPrice < 4500 ? 1 : 0) +
+    (appliedMaxPrice < maxCatalogPrice ? 1 : 0) +
     (selectedSize ? 1 : 0) +
     selectedEditions.length +
     (onlyImmediate ? 1 : 0);
@@ -205,14 +267,11 @@ function CatalogViewInner({
           {/* Headline Block + Stat Bar */}
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 pt-1">
             <div>
-              <span className="inline-block px-2.5 py-0.5 rounded bg-surface-container-high text-primary-container text-xs font-semibold mb-1.5">
-                Manto Sagrado • Stock Oficial 2024 / 2025
-              </span>
               <h1 className="font-display text-[32px] sm:text-[48px] font-bold uppercase text-text-primary tracking-tight leading-none text-balance break-words min-w-0">
-                CATÁLOGO DE CAMISETAS OFICIALES &amp; RETRO
+                Catálogo
               </h1>
               <p className="text-[14px] sm:text-[15px] text-text-secondary mt-1.5 text-pretty tabular-nums">
-                {products.length} modelos disponibles con envío inmediato a todo el país (Montevideo &amp;
+                {products.length} productos disponibles con envío a todo el país (Montevideo y
                 19 departamentos).
               </p>
             </div>
@@ -298,8 +357,12 @@ function CatalogViewInner({
         totalFiltered={filteredProducts.length}
         searchQuery={searchQuery}
         onClearSearch={() => setSearchQuery('')}
-        selectedComps={selectedComps}
-        onToggleComp={toggleComp}
+        selectedTypes={selectedTypes}
+        onToggleType={toggleType}
+        selectedSports={selectedSports}
+        onToggleSport={toggleSport}
+        selectedCollections={selectedCollections}
+        onToggleCollection={toggleCollection}
         selectedSize={selectedSize}
         onClearSize={() => setSelectedSize(null)}
         selectedClubs={selectedClubs}
@@ -319,8 +382,12 @@ function CatalogViewInner({
           <CatalogFilters
             products={products}
             activeFilterCount={activeFilterCount}
-            selectedComps={selectedComps}
-            onToggleComp={toggleComp}
+            selectedTypes={selectedTypes}
+            onToggleType={toggleType}
+            selectedSports={selectedSports}
+            onToggleSport={toggleSport}
+            selectedCollections={selectedCollections}
+            onToggleCollection={toggleCollection}
             clubSearch={clubSearch}
             onClubSearchChange={setClubSearch}
             filteredClubOptions={filteredClubOptions}

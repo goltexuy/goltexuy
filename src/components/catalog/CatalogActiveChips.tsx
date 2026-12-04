@@ -2,15 +2,23 @@
 
 import React from 'react';
 import { X } from 'lucide-react';
-import { CompetitionId, JerseySize } from '@/lib/catalog';
-import { COMPETITION_OPTIONS } from './catalog-constants';
+import { CollectionId, JerseySize, ProductType, SportId } from '@/lib/catalog';
+import {
+  COLLECTION_OPTIONS,
+  PRODUCT_TYPE_OPTIONS,
+  SPORT_OPTIONS,
+} from './catalog-constants';
 
 interface CatalogActiveChipsProps {
   totalFiltered: number;
   searchQuery: string;
   onClearSearch: () => void;
-  selectedComps: CompetitionId[];
-  onToggleComp: (comp: CompetitionId) => void;
+  selectedTypes: ProductType[];
+  onToggleType: (t: ProductType) => void;
+  selectedSports: SportId[];
+  onToggleSport: (s: SportId) => void;
+  selectedCollections: CollectionId[];
+  onToggleCollection: (c: CollectionId) => void;
   selectedSize: JerseySize | null;
   onClearSize: () => void;
   selectedClubs: string[];
@@ -23,8 +31,12 @@ export function CatalogActiveChips({
   totalFiltered,
   searchQuery,
   onClearSearch,
-  selectedComps,
-  onToggleComp,
+  selectedTypes,
+  onToggleType,
+  selectedSports,
+  onToggleSport,
+  selectedCollections,
+  onToggleCollection,
   selectedSize,
   onClearSize,
   selectedClubs,
@@ -36,7 +48,7 @@ export function CatalogActiveChips({
     <div className="flex flex-wrap items-center gap-2">
       <div className="font-display text-[20px] uppercase text-text-primary mr-2 flex items-center gap-1.5 tabular-nums">
         <span className="text-primary-container font-bold">{totalFiltered}</span>{' '}
-        camisetas encontradas
+        productos encontrados
       </div>
 
       {searchQuery.trim() && (
@@ -53,17 +65,57 @@ export function CatalogActiveChips({
         </span>
       )}
 
-      {selectedComps.map((comp) => {
-        const label = COMPETITION_OPTIONS.find((c) => c.id === comp)?.label ?? comp;
+      {selectedTypes.map((t) => {
+        const label = PRODUCT_TYPE_OPTIONS.find((o) => o.id === t)?.label ?? t;
         return (
           <span
-            key={comp}
+            key={t}
             className="inline-flex items-center gap-1 bg-surface-container-high border border-border-subtle/50 text-primary-container pl-2.5 pr-1 py-1 rounded-md text-[11px] font-bold"
           >
             <span>{label}</span>
             <button
               type="button"
-              onClick={() => onToggleComp(comp)}
+              onClick={() => onToggleType(t)}
+              aria-label={`Quitar filtro ${label}`}
+              className="min-w-6 min-h-6 rounded flex items-center justify-center hover:text-text-primary hover:bg-surface-container-highest transition-colors"
+            >
+              <X className="w-3.5 h-3.5" aria-hidden="true" />
+            </button>
+          </span>
+        );
+      })}
+
+      {selectedSports.map((s) => {
+        const label = SPORT_OPTIONS.find((o) => o.id === s)?.label ?? s;
+        return (
+          <span
+            key={s}
+            className="inline-flex items-center gap-1 bg-surface-container-high border border-border-subtle/50 text-primary-container pl-2.5 pr-1 py-1 rounded-md text-[11px] font-bold"
+          >
+            <span>{label}</span>
+            <button
+              type="button"
+              onClick={() => onToggleSport(s)}
+              aria-label={`Quitar filtro ${label}`}
+              className="min-w-6 min-h-6 rounded flex items-center justify-center hover:text-text-primary hover:bg-surface-container-highest transition-colors"
+            >
+              <X className="w-3.5 h-3.5" aria-hidden="true" />
+            </button>
+          </span>
+        );
+      })}
+
+      {selectedCollections.map((c) => {
+        const label = COLLECTION_OPTIONS.find((o) => o.id === c)?.label ?? c;
+        return (
+          <span
+            key={c}
+            className="inline-flex items-center gap-1 bg-surface-container-high border border-border-subtle/50 text-primary-container pl-2.5 pr-1 py-1 rounded-md text-[11px] font-bold"
+          >
+            <span>{label}</span>
+            <button
+              type="button"
+              onClick={() => onToggleCollection(c)}
               aria-label={`Quitar filtro ${label}`}
               className="min-w-6 min-h-6 rounded flex items-center justify-center hover:text-text-primary hover:bg-surface-container-highest transition-colors"
             >

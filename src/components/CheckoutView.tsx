@@ -65,7 +65,7 @@ type CheckoutStep = 1 | 2 | 3 | 4;
 
 const UPSELL_IDS = [
   'short-uruguay-2024',
-  'medias-oficiales-auf-2024',
+  'medias-uruguay-2024',
   'gorro-lana-celeste',
 ] as const;
 
@@ -462,7 +462,7 @@ export function CheckoutView() {
                             Tu bolsa de compras está vacía
                           </h2>
                           <p className="text-[14px] text-text-secondary mt-1">
-                            Explorá nuestras camisetas oficiales de La Celeste, Peñarol, Nacional y reliquias retro.
+                            Explorá nuestros productos de La Celeste, Peñarol, Nacional y reliquias retro.
                           </p>
                         </div>
                         <Link
@@ -550,7 +550,7 @@ export function CheckoutView() {
                                     {item.customization?.copaPatch && (
                                       <span className="px-2 py-1 rounded bg-primary-container/15 text-[11px] font-bold text-primary-container flex items-center gap-1">
                                         <Trophy className="w-3.5 h-3.5" />
-                                        Parche Oficial CONMEBOL Copa América 2024
+                                        Parche
                                       </span>
                                     )}
                                   </div>
@@ -561,7 +561,7 @@ export function CheckoutView() {
                                       <div className="flex items-center gap-2">
                                         <Paintbrush className="w-4 h-4 text-primary-container shrink-0" />
                                         <div className="text-[13px] text-on-surface">
-                                          Estampado Oficial:{' '}
+                                          Estampado:{' '}
                                           <span className="font-display text-[19px] text-primary-container tracking-wider font-bold">
                                             {item.customization.playerName} #
                                             {item.customization.playerNumber}
@@ -628,7 +628,7 @@ export function CheckoutView() {
                                     <span className="text-[10px] text-text-secondary block tabular-nums">
                                       {extraPerUnit > 0
                                         ? `(${formatUYUShort(item.unitBasePrice)} manto + ${formatUYUShort(extraPerUnit)} estampado)`
-                                        : 'Edición Especial Oficial'}
+                                        : 'Edición especial'}
                                     </span>
                                   </div>
                                 </div>
@@ -824,7 +824,7 @@ export function CheckoutView() {
                     <div className="flex items-center justify-between gap-2">
                       <div>
                         <span className="text-xs font-semibold text-primary-container block">
-                          Accesorios &amp; Complementos Oficiales
+                          Accesorios y complementos
                         </span>
                         <h3 className="font-display text-[22px] uppercase text-text-primary font-semibold">
                           Completá tu Armadura Celeste antes de Pagar
@@ -1174,7 +1174,7 @@ export function CheckoutView() {
                   {customizationTotal > 0 && (
                     <div className="flex items-center justify-between text-text-secondary">
                       <span className="flex items-center gap-1">
-                        Estampado Oficial &amp; Parches
+                        Estampado y parches
                         <HelpCircle className="w-3.5 h-3.5 text-text-secondary" />
                       </span>
                       <span className="text-text-primary font-semibold tabular-nums">

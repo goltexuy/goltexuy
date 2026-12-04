@@ -32,7 +32,9 @@ interface ExportProduct {
   team: string;
   season: string;
   player_number: string;
-  category: string;
+  category?: string;
+  collection?: string;
+  product_type?: string;
   sport: string;
   kit_version: string;
   delivery_mode: string;
@@ -98,7 +100,8 @@ function toProductData(p: ExportProduct) {
     team: p.team ?? "",
     season: p.season ?? "",
     player_number: p.player_number ?? "",
-    category: p.category ?? "",
+    collection: p.collection ?? (p.category === "uruguay" ? "selecciones" : p.category === "retros" ? "retro" : p.category === "clubes" ? "clubes-uy" : "actual"),
+    product_type: p.product_type ?? "camiseta",
     sport: p.sport ?? "futbol",
     kit_version: p.kit_version ?? "",
     delivery_mode: p.delivery_mode ?? "",

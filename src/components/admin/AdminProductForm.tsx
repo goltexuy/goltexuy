@@ -72,7 +72,8 @@ export function AdminProductForm({
     initialProduct?.quantity_to_sell_on_facebook ?? ''
   );
 
-  const [category, setCategory] = useState(initialProduct?.category ?? 'clubes');
+  const [collection, setCollection] = useState(initialProduct?.collection ?? 'actual');
+  const [productType, setProductType] = useState(initialProduct?.product_type ?? 'camiseta');
   const [team, setTeam] = useState(initialProduct?.team ?? '');
   const [season, setSeason] = useState(initialProduct?.season ?? '');
   const [brand, setBrand] = useState(initialProduct?.brand ?? '');
@@ -334,7 +335,7 @@ export function AdminProductForm({
           team,
           season,
           brand,
-          category,
+          collection,
           kit_version: kitVersion,
           style,
           color,
@@ -438,7 +439,8 @@ export function AdminProductForm({
       team,
       season,
       player_number: playerNumber,
-      category,
+      collection,
+      product_type: productType,
       sport,
       kit_version: kitVersion,
       delivery_mode: deliveryMode,
@@ -735,17 +737,34 @@ export function AdminProductForm({
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           <div>
             <label className="block text-[12px] font-semibold text-text-secondary mb-1">
-              Categoría (`category`)
+              Colección (`collection`)
             </label>
             <select
-              value={category}
-              onChange={(e) => setCategory(e.target.value)}
+              value={collection}
+              onChange={(e) => setCollection(e.target.value)}
               className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle"
             >
-              <option value="clubes">clubes</option>
-              <option value="actuales">actuales</option>
-              <option value="retros">retros</option>
-              <option value="uruguay">uruguay</option>
+              <option value="selecciones">selecciones</option>
+              <option value="clubes-uy">clubes-uy</option>
+              <option value="clubes-int">clubes-int</option>
+              <option value="retro">retro</option>
+              <option value="actual">actual</option>
+            </select>
+          </div>
+          <div>
+            <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+              Tipo de prenda (`product_type`)
+            </label>
+            <select
+              value={productType}
+              onChange={(e) => setProductType(e.target.value)}
+              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle"
+            >
+              <option value="camiseta">camiseta</option>
+              <option value="short">short</option>
+              <option value="conjunto">conjunto</option>
+              <option value="campera">campera</option>
+              <option value="accesorio">accesorio</option>
             </select>
           </div>
           <div>
@@ -780,7 +799,7 @@ export function AdminProductForm({
               type="text"
               value={brand}
               onChange={(e) => setBrand(e.target.value)}
-              placeholder="Adidas, Nike, Puma, Umbro..."
+              placeholder="Marca interna (no se muestra al cliente)"
               className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle"
             />
           </div>
@@ -1154,12 +1173,17 @@ export function AdminProductForm({
               <label className="block text-[12px] font-semibold text-text-secondary mb-1">
                 Deporte (`sport`) {renderSourceBadge('sport')}
               </label>
-              <input
-                type="text"
+              <select
                 value={sport}
                 onChange={(e) => setSport(e.target.value)}
                 className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle"
-              />
+              >
+                <option value="futbol">futbol</option>
+                <option value="basquet">basquet</option>
+                <option value="rugby">rugby</option>
+                <option value="voley">voley</option>
+                <option value="otro">otro</option>
+              </select>
             </div>
             <div>
               <label className="block text-[12px] font-semibold text-text-secondary mb-1">

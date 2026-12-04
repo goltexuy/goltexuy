@@ -18,7 +18,7 @@ export default function PrivacyPolicyPage() {
           Política de Privacidad
         </h1>
         <p className="text-sm text-text-secondary">
-          Última actualización: 1 de diciembre de 2026 • Sitio oficial:{' '}
+          Última actualización: 4 de diciembre de 2026 • Sitio web:{' '}
           <Link href="/" className="text-primary-container hover:underline">
             https://goltexuy.vercel.app/
           </Link>
@@ -34,7 +34,7 @@ export default function PrivacyPolicyPage() {
           protegemos tus datos personales conforme a la legislación vigente en la República Oriental
           del Uruguay (Ley N.º 18.331 de Protección de Datos Personales y su decreto reglamentario).
           Esta política aplica al uso de nuestro sitio web y a las consultas o compras coordinadas a
-          través de nuestros canales oficiales.
+          través de nuestros canales de atención.
         </p>
       </section>
 
@@ -86,7 +86,28 @@ export default function PrivacyPolicyPage() {
 
       <section className="space-y-3">
         <h2 className="font-display text-2xl uppercase font-bold text-text-primary">
-          4. Conservación, seguridad y tus derechos
+          4. Club Goltex (suscriptores)
+        </h2>
+        <p>
+          Si te registrás voluntariamente en el <strong className="text-text-primary">Club Goltex</strong>,
+          guardamos tu nombre, correo electrónico, número de WhatsApp (si lo ingresás), equipo o deporte
+          favorito, la fecha y hora de tu consentimiento expreso y el origen de la suscripción.
+        </p>
+        <p>
+          Usamos estos datos únicamente para avisarte primero de nuevos ingresos, lanzamientos retro y
+          descuentos para socios, en cumplimiento de la{' '}
+          <strong className="text-text-primary">Ley N.º 18.331</strong> de Protección de Datos Personales.
+          Podés darte de baja o solicitar la eliminación de tus datos en cualquier momento escribiéndonos
+          por WhatsApp al <strong className="text-text-primary">+598 92 864 559</strong> o mediante{' '}
+          <Link href="/contacto" className="text-primary-container hover:underline">
+            nuestro formulario de contacto
+          </Link>.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="font-display text-2xl uppercase font-bold text-text-primary">
+          5. Conservación, seguridad y tus derechos
         </h2>
         <p>
           Podés actualizar tus datos de envío en cualquier momento desde{' '}

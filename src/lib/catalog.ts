@@ -1,21 +1,28 @@
 export type JerseySize = 'S' | 'M' | 'L' | 'XL' | 'XXL' | '3XL' | 'Kids';
 
+export type ProductType =
+  | 'camiseta'
+  | 'short'
+  | 'conjunto'
+  | 'campera'
+  | 'accesorio';
+
+export type SportId = 'futbol' | 'basquet' | 'rugby' | 'voley' | 'otro';
+
+export type CollectionId =
+  | 'selecciones'
+  | 'clubes-uy'
+  | 'clubes-int'
+  | 'retro'
+  | 'actual';
+
 export type EditionType =
-  | 'Match Pro'
-  | 'Fan Edition'
+  | 'Versión Jugador'
+  | 'Versión Hincha'
   | 'Retro Histórica'
   | 'Manga Larga'
   | 'Conjunto'
   | 'Accesorios';
-
-export type CompetitionId =
-  | 'seleccion-uruguaya'
-  | 'auf-clausura'
-  | 'champions-league'
-  | 'libertadores'
-  | 'retro-clasicas'
-  | 'mls-america'
-  | 'conjuntos';
 
 export interface ProductGalleryItem {
   url: string;
@@ -31,8 +38,10 @@ export interface Product {
   shortName: string;
   club: string;
   leagueLabel: string;
-  competition: CompetitionId;
-  categoryTab: 'la-celeste' | 'futbol-uruguayo' | 'internacionales' | 'retro';
+  collection: CollectionId;
+  productType: ProductType;
+  sport: SportId;
+  categoryTab: 'la-celeste' | 'clubes-uy' | 'internacionales' | 'retro';
   edition: EditionType;
   badge?: {
     text: string;
@@ -99,52 +108,42 @@ export const PLAYER_PRESETS = [
 
 export const CATEGORY_BENTO = [
   {
-    id: 'seleccion-uruguaya',
+    id: 'la-celeste',
     kicker: 'Manto Sagrado',
-    title: 'Selección Uruguaya',
-    subtitle: 'Explorar Mantos',
+    title: 'La Celeste',
+    subtitle: 'Selección Uruguaya',
     goldKicker: false,
-    filterCompetition: 'seleccion-uruguaya' as CompetitionId,
+    href: '/catalogo?coleccion=selecciones&equipo=uruguay',
     image:
       'https://lh3.googleusercontent.com/aida-public/AB6AXuCUvv2tB_MeWh-JzYh_bUTSBMPW57eP1ojOvKUG2O3H7_n1ziqPyKXQithbFzfArJxddvP1LsolTsVZ2VM49UJTNzkWTsWVWDiavYhi-KasHf6SU3jsu-tpBRp-Q9iVCA0u8Jx-2u1fOixgd03VpNar5qnZrZriXuketkUaa-OGEs56MQ38SnXkNbuDY_cV7iPVFsdn2VKUPjs-e2tMY_4l4pzVuOGHynoJx_bitw',
   },
   {
     id: 'clubes-uruguayos',
     kicker: 'Fútbol Local',
-    title: 'Clubes Uruguayos',
-    subtitle: 'Peñarol, Nacional & más',
+    title: 'Clubes uruguayos',
+    subtitle: 'Peñarol, Nacional y más',
     goldKicker: false,
-    filterCompetition: 'auf-clausura' as CompetitionId,
+    href: '/catalogo?coleccion=clubes-uy',
     image:
       'https://lh3.googleusercontent.com/aida-public/AB6AXuC6wf2hcCwcagNX-s3tCmgjhG35j3XKKAZtN78dbUC6y9fJiOL3fwJEYABXWmGr0urYe0c7o23d2UqiekAzrbLMpGV0UQJFnCCDGGfNQf80ixXcn5v5ck29za79Mc8BDTej9cNWX-9q4uZpnhPJ5PO1wKYUtK5azG1I0xxqLVmgnbemUVCb2W3nKqzoyDy8I8RVCowngAFMMV_VrjonpE3xS63_pGmpkP75MBYoZg',
   },
   {
-    id: 'ligas-europeas',
+    id: 'clubes-internacionales',
     kicker: 'Internacional',
-    title: 'Ligas Europeas',
-    subtitle: 'Premier, LaLiga, Serie A',
+    title: 'Clubes internacionales',
+    subtitle: 'Europa, América y más',
     goldKicker: false,
-    filterCompetition: 'champions-league' as CompetitionId,
+    href: '/catalogo?coleccion=clubes-int',
     image:
       'https://lh3.googleusercontent.com/aida-public/AB6AXuArpxTX0q1ax0KOCsox79zrTVsYljcnZm9tbd6NLmAmTEz4oEM1r3FUspRB5g-AmHz7jkgLAiDiCr2cklkWVNaVx_ERGFnA7f4Sf5F8WGucr1GWJB5I2Hv_HssJU7WHODuoAU8pMIWbVwEkfKKQ8IgjgcUu7hIz9dZvDG4bOU9Gz0txOAp3P6z0AJOXoHqlahRO-Tegb3vkoUhgYzZRYurESY8GMBUqTOTAtY0xgg',
   },
   {
-    id: 'ediciones-retro',
-    kicker: 'Reliquias Inmortales',
-    title: 'Ediciones Retro',
-    subtitle: '1950, 1995, Sudáfrica 2010',
-    goldKicker: true,
-    filterCompetition: 'retro-clasicas' as CompetitionId,
-    image:
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuAlOpH7MlnwRHJx_bFKu7TnW39zymQvA-oRlhUDcpxXjvZhwaDfUVeKAYgRRuc4Ywn3IL91eX9tFqrcFZg_5Ie4Ep4CNQyuBsmgfD-JSkdEbD7P3loYDTceth50W3_hMR4FIhBWaztKqgnI4pfedVp9J0tK9irEgyl0pNfEuTplCd78f_0kwSr_ob_KJsy8sDQjQVCIORHSdg6k2yUdlt0vMb5brjtZdfjEV2joNw',
-  },
-  {
-    id: 'conjuntos-shorts',
-    kicker: 'Indumentaria',
-    title: 'Shorts & Conjuntos',
-    subtitle: 'Pantalones y Camperas',
+    id: 'basquetbol',
+    kicker: 'Tablero',
+    title: 'Básquetbol',
+    subtitle: 'Camisetas y shorts',
     goldKicker: false,
-    filterCompetition: 'conjuntos' as CompetitionId,
+    href: '/catalogo?deporte=basquet',
     image:
       'https://lh3.googleusercontent.com/aida-public/AB6AXuC32P-RXfnKQoohP9bioHCshGjK1Zm_W1GcuB3FjUkwayHPkrJtrMq9FXS7T-L-vR7eryv4gIId0dZqWllAeRim6IOgdnTN5ntkQcATN_OA-Yjt-orMNe93ujT94n1zNWF6XmeOitNCcrgYrYLRNZ5W-xFmbtqJ2qmSgiaUaDF0NyMiNjAKmPzjdqRFVmdl3N3fkpxujo9RCgZ5Ad6U1n_4PZ1mKqfHhHdi8cJcwQ',
   },
@@ -155,15 +154,17 @@ export const PRODUCTS: Product[] = [
     id: 'uruguay-titular-2024',
     slug: 'uruguay-titular-2024',
     sku: 'GLTX-URU-2401',
-    name: 'Camiseta Selección Uruguay Titular 2024/25 Match Pro',
+    name: 'Camiseta Selección Uruguay Titular 2024/25 Versión Jugador',
     shortName: 'Camiseta Uruguay Titular Celeste 2024',
     club: 'Selección Uruguaya',
-    leagueLabel: 'SELECCIÓN URUGUAYA • OFICIAL 2024',
-    competition: 'seleccion-uruguaya',
+    leagueLabel: 'SELECCIÓN URUGUAYA • 2024',
+    collection: 'selecciones',
+    productType: 'camiseta',
+    sport: 'futbol',
     categoryTab: 'la-celeste',
-    edition: 'Match Pro',
-    badge: { text: 'OFICIAL AUF', variant: 'celeste' },
-    secondaryBadge: '-12% OFF MATCH PRO',
+    edition: 'Versión Jugador',
+    badge: { text: 'SELECCIÓN', variant: 'celeste' },
+    secondaryBadge: '-12% OFF VERSIÓN JUGADOR',
     priceUYU: 3490,
     fanPriceUYU: 2890,
     originalPriceUYU: 3990,
@@ -199,14 +200,14 @@ export const PRODUCTS: Product[] = [
       {
         url: 'https://lh3.googleusercontent.com/aida-public/AB6AXuC_uBRkoFih32i9wgw5MaUZDHoxiv67bQuh8Hz7VM0QtiZwHzrj6o6xA5Op-g9TNNL_PaT6znkHD7dLTFjx3l3DEnaiTEY0Zu4GjuFKDsIoVC90LqgPR7YCWN_iHAw1BoaHYg148b-LDEBkxb_vlKKzlWuYSrr14s8Zmb7ehjfVSPOcbMb7UNSz34wZc2EX5lEwCUbOJqD-7pKNzC5yU-FJiF-OYWiMWIbaHYwGyQ',
         label: 'Etiqueta',
-        caption: 'Sello Oficial de Autenticidad',
+        caption: 'Detalle de Escudo y Etiqueta',
       },
     ],
     description:
-      'El manto oficial de La Celeste para la temporada 2024/25 y Copa América. Tejido microperforado Ultraweave de alto rendimiento con las cuatro estrellas doradas bordadas sobre el escudo AUF.',
+      'El manto de La Celeste para la temporada 2024/25 y Copa América. Tejido microperforado Ultraweave de alto rendimiento con las cuatro estrellas doradas bordadas sobre el escudo AUF.',
     techSpecs: [
       'Tejido Ultraweave Match: Microfibra ultra ligera de alto rendimiento con ingeniería de ventilación por zonas.',
-      'Escudo AUF 3D: Emblema de la Asociación Uruguaya de Fútbol con las 4 estrellas doradas oficiales termoaplicadas en relieve táctil.',
+      'Escudo AUF 3D: Emblema de la Asociación Uruguaya de Fútbol con las 4 estrellas doradas termoaplicadas en relieve táctil.',
       'Detalles Celestes: Cuello en V elástico ergonómico con remates blancos y costuras reforzadas.',
     ],
     supportsCustomization: true,
@@ -215,11 +216,13 @@ export const PRODUCTS: Product[] = [
     id: 'retro-uruguay-2010-forlan',
     slug: 'retro-uruguay-2010-forlan',
     sku: 'GLTX-RET-1010',
-    name: 'Camiseta Retro Uruguay 2010 Forlán #10 Oficial',
+    name: 'Camiseta Retro Uruguay 2010 Forlán #10 ',
     shortName: 'Camiseta Retro Uruguay 2010 Forlán #10',
     club: 'Selección Uruguaya',
     leagueLabel: 'COPA DEL MUNDO 2010 • BALÓN DE ORO',
-    competition: 'retro-clasicas',
+    collection: 'retro',
+    productType: 'camiseta',
+    sport: 'futbol',
     categoryTab: 'retro',
     edition: 'Retro Histórica',
     badge: { text: 'EDICIÓN ESPECIAL', variant: 'gold' },
@@ -235,9 +238,9 @@ export const PRODUCTS: Product[] = [
     image:
       'https://lh3.googleusercontent.com/aida-public/AB6AXuBDSt0aeNY2eIjJjWAgjIsykaNeOfrvkXJEQOhtIE4mPLmhgxI7o5BXH-gjgfaSEdG3YbNl8BWy2KdRr6CJrT1pf-4EU16zSlbwtiBpV-39ZxqLxI3zugk7ifAzknfnSLOKHPxsb3kLFgwE25l8NAprndll6ryDYeMd4vfK7P7_E6oxeZg3V4ntv46MQM0kJn34AcWqXe5erj3XdHfZ3dp-Btogw_y3Us7rbkyWwQ',
     description:
-      'Reliquia histórica de Sudáfrica 2010 con el mítico Sol de Mayo sublimado en el pecho y la tipografía dorada oficial del Balón de Oro del torneo.',
+      'Reliquia histórica de Sudáfrica 2010 con el mítico Sol de Mayo sublimado en el pecho y la tipografía dorada del Balón de Oro del torneo.',
     techSpecs: [
-      'Estampado oficial dorado FORLÁN #10 incluido en espalda y pecho.',
+      'Estampado dorado FORLÁN #10 incluido en espalda y pecho.',
       'Sol de Mayo integrado en relieve sutil sobre la tela celeste.',
       'Cuello clásico de competencia con ribete blanco y escudo bordado.',
     ],
@@ -248,13 +251,15 @@ export const PRODUCTS: Product[] = [
     id: 'penarol-titular-2024',
     slug: 'penarol-titular-2024',
     sku: 'GLTX-CAP-2401',
-    name: 'Camiseta Oficial Peñarol Titular 2024/25',
-    shortName: 'Camiseta Oficial Peñarol Titular 2024/25',
+    name: 'Camiseta Peñarol Titular 2024/25',
+    shortName: 'Camiseta Peñarol Titular 2024/25',
     club: 'C.A. Peñarol',
     leagueLabel: 'CAMPEONATO URUGUAYO • AUF',
-    competition: 'auf-clausura',
-    categoryTab: 'futbol-uruguayo',
-    edition: 'Fan Edition',
+    collection: 'clubes-uy',
+    productType: 'camiseta',
+    sport: 'futbol',
+    categoryTab: 'clubes-uy',
+    edition: 'Versión Hincha',
     badge: { text: 'NUEVA TEMPORADA', variant: 'dark' },
     priceUYU: 3290,
     fanPriceUYU: 2990,
@@ -268,11 +273,11 @@ export const PRODUCTS: Product[] = [
     image:
       'https://lh3.googleusercontent.com/aida-public/AB6AXuCmdJ6PQe_sfMxMLIlQFJf41k9mCI6e3_54wcuObegRS2yGr7nB2KLq3TrGM8QK7DNLSkNl9Xmt_4CEvOPuXpnc8ULXH-3UKabhuzG8nmPGeihGaDhUUw8wLFyZzcV7jsTcQjrYa4FTNPpNxdXLVe3-pv-D-ZTFtMtitdZGIKnbPsDZBwRS85IG0w0Fczs5pljER_VzZCtr97XLr6M0CLJo89Yeu5OY5KpxcEVEnw',
     description:
-      'La armadura aurinegra de la temporada 2024/25 con bastones verticales en amarillo y negro intenso, tejido respirable y escudo oficial del Campeón del Siglo.',
+      'La armadura aurinegra de la temporada 2024/25 con bastones verticales en amarillo y negro intenso, tejido respirable y escudo del Campeón del Siglo.',
     techSpecs: [
       'Tejido Dry-Cell con control térmico de humedad.',
-      'Escudo oficial de C.A. Peñarol con las 11 estrellas bordadas.',
-      'Apta para estampado oficial AUF y parche Libertadores.',
+      'Escudo de C.A. Peñarol con las 11 estrellas bordadas.',
+      'Apta para estampado AUF y parche de copa.',
     ],
     supportsCustomization: true,
   },
@@ -280,14 +285,16 @@ export const PRODUCTS: Product[] = [
     id: 'nacional-titular-2024',
     slug: 'nacional-titular-2024',
     sku: 'GLTX-CNF-2401',
-    name: 'Camiseta Oficial Nacional Titular 2024/25',
-    shortName: 'Camiseta Oficial Nacional Titular 2024/25',
+    name: 'Camiseta Nacional Titular 2024/25',
+    shortName: 'Camiseta Nacional Titular 2024/25',
     club: 'C. Nacional de Football',
     leagueLabel: 'CAMPEONATO URUGUAYO • AUF',
-    competition: 'auf-clausura',
-    categoryTab: 'futbol-uruguayo',
-    edition: 'Fan Edition',
-    badge: { text: 'OFICIAL AUF', variant: 'dark' },
+    collection: 'clubes-uy',
+    productType: 'camiseta',
+    sport: 'futbol',
+    categoryTab: 'clubes-uy',
+    edition: 'Versión Hincha',
+    badge: { text: 'SELECCIÓN', variant: 'dark' },
     priceUYU: 3290,
     fanPriceUYU: 2990,
     originalPriceUYU: 3690,
@@ -316,9 +323,11 @@ export const PRODUCTS: Product[] = [
     shortName: 'Camiseta Real Madrid 24/25 Valverde #8',
     club: 'Real Madrid C.F.',
     leagueLabel: 'LALIGA • FEDE VALVERDE #8',
-    competition: 'champions-league',
+    collection: 'clubes-int',
+    productType: 'camiseta',
+    sport: 'futbol',
     categoryTab: 'internacionales',
-    edition: 'Match Pro',
+    edition: 'Versión Jugador',
     badge: { text: 'CHAMPIONS LEAGUE', variant: 'dark' },
     priceUYU: 3190,
     fanPriceUYU: 2790,
@@ -332,10 +341,10 @@ export const PRODUCTS: Product[] = [
     image:
       'https://lh3.googleusercontent.com/aida-public/AB6AXuDp3fDjpIlWgXiXueVpjaAqglHldjAKg46jHYgDUAMs1HFgjvZmwjBrkufpXIQ-4-SMXO983n4ZPuwPdZTdBNrhCW8oHi1ccylW0D7URaFGN-GRSLf1jqsyN1zXMCYKZ46sxo7gBmws8lHo0xqeFNjYy3Lzqkb_mWCIYVeNPwOeN1UFsiC5EeOgOIzUdh4HmQdE-sIGM2wIkrAWwQVuKCb36uF3mHyWL0kI8s8eSg',
     description:
-      'Camiseta blanca oficial del Real Madrid 24/25 con el mítico dorsal #8 heredado por el Halcón uruguayo Federico Valverde.',
+      'Camiseta blanca del Real Madrid 24/25 con el mítico dorsal #8 heredado por el Halcón uruguayo Federico Valverde.',
     techSpecs: [
       'Trama pata de gallo sutil tejida en la tela Heat.Rdy.',
-      'Dorsal oficial VALVERDE #8 en tipografía Champions League.',
+      'Dorsal VALVERDE #8 en tipografía de competición.',
       'Parche de 15 Copas de Europa disponible.',
     ],
     playerPreset: { name: 'VALVERDE', number: '8' },
@@ -349,9 +358,11 @@ export const PRODUCTS: Product[] = [
     shortName: 'Camiseta Inter Miami Messi #10 Rosa 2024',
     club: 'Inter Miami',
     leagueLabel: 'MLS • LIONEL MESSI #10',
-    competition: 'mls-america',
+    collection: 'clubes-int',
+    productType: 'camiseta',
+    sport: 'futbol',
     categoryTab: 'internacionales',
-    edition: 'Fan Edition',
+    edition: 'Versión Hincha',
     badge: { text: 'TOP TENDENCIA', variant: 'sale' },
     priceUYU: 2990,
     fanPriceUYU: 2790,
@@ -367,9 +378,9 @@ export const PRODUCTS: Product[] = [
     description:
       'El icónico modelo rosa de Inter Miami CF 2024 compartido por Lionel Messi y Luis Suárez, con cuello central y escudo termosellado.',
     techSpecs: [
-      'Tejido ligero Aeroready en tono rosa pastel oficial.',
+      'Tejido ligero Aeroready en tono rosa pastel.',
       'Estampado disponible MESSI #10 o SUÁREZ #9.',
-      'Corte cómodo Fan Edition apto para uso urbano y deportivo.',
+      'Corte cómodo Versión Hincha apto para uso urbano y deportivo.',
     ],
     playerPreset: { name: 'MESSI', number: '10' },
     supportsCustomization: true,
@@ -382,9 +393,11 @@ export const PRODUCTS: Product[] = [
     shortName: 'Camiseta Liverpool FC Darwin Núñez #9',
     club: 'Liverpool FC',
     leagueLabel: 'PREMIER LEAGUE • DARWIN NÚÑEZ #9',
-    competition: 'champions-league',
+    collection: 'clubes-int',
+    productType: 'camiseta',
+    sport: 'futbol',
     categoryTab: 'internacionales',
-    edition: 'Match Pro',
+    edition: 'Versión Jugador',
     badge: { text: 'GARRA CHARRÚA', variant: 'sale' },
     priceUYU: 3190,
     fanPriceUYU: 2890,
@@ -402,7 +415,7 @@ export const PRODUCTS: Product[] = [
     techSpecs: [
       'Tecnología Dri-FIT ADV de microventilación atlética.',
       'Cuello retro amarillo y blanco con detalle del 97 en nuca.',
-      'Dorsal oficial Premier League disponible.',
+      'Dorsal Premier League disponible.',
     ],
     playerPreset: { name: 'DARWIN', number: '9' },
     supportsCustomization: true,
@@ -415,7 +428,9 @@ export const PRODUCTS: Product[] = [
     shortName: 'Camiseta Retro Campeón Libertadores 1987/1988',
     club: 'C.A. Peñarol',
     leagueLabel: 'COPA LIBERTADORES • EDICIÓN HISTÓRICA',
-    competition: 'libertadores',
+    collection: 'retro',
+    productType: 'camiseta',
+    sport: 'futbol',
     categoryTab: 'retro',
     edition: 'Retro Histórica',
     badge: { text: 'COPA LIBERTADORES', variant: 'gold' },
@@ -446,7 +461,9 @@ export const PRODUCTS: Product[] = [
     shortName: 'Camiseta Retro Peñarol Aniversario 1891',
     club: 'C.A. Peñarol',
     leagueLabel: 'C.A. PEÑAROL • MANTO SAGRADO',
-    competition: 'retro-clasicas',
+    collection: 'retro',
+    productType: 'camiseta',
+    sport: 'futbol',
     categoryTab: 'retro',
     edition: 'Retro Histórica',
     badge: { text: 'EDICIÓN LIMITADA', variant: 'gold' },
@@ -476,9 +493,11 @@ export const PRODUCTS: Product[] = [
     shortName: 'Camiseta Real Madrid Titular Bellingham #5',
     club: 'Real Madrid C.F.',
     leagueLabel: 'REAL MADRID C.F. • UCL 15',
-    competition: 'champions-league',
+    collection: 'clubes-int',
+    productType: 'camiseta',
+    sport: 'futbol',
     categoryTab: 'internacionales',
-    edition: 'Fan Edition',
+    edition: 'Versión Hincha',
     badge: { text: 'CHAMPIONS LEAGUE', variant: 'celeste' },
     priceUYU: 3690,
     rating: 5.0,
@@ -490,9 +509,9 @@ export const PRODUCTS: Product[] = [
     image:
       'https://lh3.googleusercontent.com/aida-public/AB6AXuBYRjlOJgeXsGwBYeIhNM0YQFtZ7BElsihjPW0zK-xNCvmfXr4RP8H993BNLKRy0EV8SRbv29Aakjy7SIVqBInL5aPi-6uwhvBD0xY33nSiTI9e4k7n3aOB3Yoc0OaNSEa5AZn0hIXXsuBUF01gJ7DEf5tpAF0Jv4IWtrY1OB5_OQJQcUKwl_c6CoGOngapAdkMcrR1JMh8YB7CkxwaqTL2dvOadnBNW_cNZcUCRw',
     description:
-      'Versión Champions League de la camiseta blanca merengue con dorsal oficial BELLINGHAM #5.',
+      'Versión competición europea de la camiseta blanca merengue con dorsal BELLINGHAM #5.',
     techSpecs: [
-      'Estampado térmico oficial LaLiga / UCL incluido.',
+      'Estampado térmico competición incluido.',
       'Escudo bordado de alta densidad.',
       'Envío inmediato en 24hs desde Montevideo.',
     ],
@@ -507,7 +526,9 @@ export const PRODUCTS: Product[] = [
     shortName: 'Uruguay 1950 Campeón del Mundo',
     club: 'Selección Uruguaya',
     leagueLabel: 'RELIQUIA CLÁSICA • CAMPEÓN DEL MUNDO',
-    competition: 'retro-clasicas',
+    collection: 'retro',
+    productType: 'camiseta',
+    sport: 'futbol',
     categoryTab: 'retro',
     edition: 'Retro Histórica',
     badge: { text: 'MARACANAZO 1950', variant: 'gold' },
@@ -538,7 +559,9 @@ export const PRODUCTS: Product[] = [
     shortName: 'Uruguay Copa América 1995',
     club: 'Selección Uruguaya',
     leagueLabel: 'ESTADIO CENTENARIO • ENZO FRANCESCOLI',
-    competition: 'retro-clasicas',
+    collection: 'retro',
+    productType: 'camiseta',
+    sport: 'futbol',
     categoryTab: 'retro',
     edition: 'Retro Histórica',
     badge: { text: 'CAMPEÓN AMÉRICA 1995', variant: 'celeste' },
@@ -568,10 +591,12 @@ export const PRODUCTS: Product[] = [
     shortName: 'Camiseta Suplente Blanca AUF 2024',
     club: 'Selección Uruguaya',
     leagueLabel: 'SELECCIÓN URUGUAYA • VISITA',
-    competition: 'seleccion-uruguaya',
+    collection: 'selecciones',
+    productType: 'camiseta',
+    sport: 'futbol',
     categoryTab: 'la-celeste',
-    edition: 'Fan Edition',
-    badge: { text: 'OFICIAL AUF', variant: 'celeste' },
+    edition: 'Versión Hincha',
+    badge: { text: 'SELECCIÓN', variant: 'celeste' },
     priceUYU: 3490,
     fanPriceUYU: 2890,
     rating: 4.8,
@@ -587,7 +612,7 @@ export const PRODUCTS: Product[] = [
     techSpecs: [
       'Tejido transpirable DryCELL de última generación.',
       'Escudo AUF termosellado con estrellas doradas.',
-      'Compatible con estampado oficial AUF.',
+      'Compatible con estampado AUF.',
     ],
     supportsCustomization: true,
   },
@@ -595,14 +620,16 @@ export const PRODUCTS: Product[] = [
     id: 'short-uruguay-2024',
     slug: 'short-uruguay-2024',
     sku: 'GLTX-SH-2401',
-    name: 'Short Oficial Titular Uruguay 2024',
-    shortName: 'Short Oficial Uruguay',
+    name: 'Short Titular Uruguay 2024',
+    shortName: 'Short Uruguay',
     club: 'Selección Uruguaya',
     leagueLabel: 'AUF 2024 • SHORT DE JUEGO',
-    competition: 'conjuntos',
+    collection: 'selecciones',
+    productType: 'short',
+    sport: 'futbol',
     categoryTab: 'la-celeste',
     edition: 'Conjunto',
-    badge: { text: 'JUEGO OFICIAL', variant: 'celeste' },
+    badge: { text: 'JUEGO', variant: 'celeste' },
     priceUYU: 1890,
     rating: 4.9,
     reviewCount: 18,
@@ -613,7 +640,7 @@ export const PRODUCTS: Product[] = [
     image:
       'https://lh3.googleusercontent.com/aida-public/AB6AXuCcS9b3MrufSaPsqU6c4Xi3XlWWs8Qo1ihAXbGuaAlPN4IOFu4d2g5LIVWUr0T57vgPUTVDNiUkIaObtIL7u-q0AG-B1xcL1qnM9JfyT41fSab8eVwVc5Ji5sNXoJSkmeVch2sJySiJpgOS83W6I0k2mc239N-hDTeAJD237bHRoTjqS-zISsz9zjXl0yEuQwAM78LqrInKNqw2qWMFTpnbTSGaBBfvzKP1ZdJN0w',
     description:
-      'Short oficial de juego negro de la Selección Uruguaya con escudo bordado de cuatro estrellas y vivos celestes laterales.',
+      'Short de juego negro de la Selección Uruguaya con escudo bordado de cuatro estrellas y vivos celestes laterales.',
     techSpecs: [
       'Cintura elástica con cordón interior regulable.',
       'Paneles laterales aero-mesh respirables.',
@@ -622,14 +649,16 @@ export const PRODUCTS: Product[] = [
     supportsCustomization: false,
   },
   {
-    id: 'medias-oficiales-auf-2024',
-    slug: 'medias-oficiales-auf-2024',
+    id: 'medias-uruguay-2024',
+    slug: 'medias-uruguay-2024',
     sku: 'GLTX-ACC-2401',
-    name: 'Medias Oficiales de Juego AUF 2024',
-    shortName: 'Medias Oficiales AUF',
+    name: 'Medias de Juego Uruguay 2024',
+    shortName: 'Medias Uruguay',
     club: 'Selección Uruguaya',
     leagueLabel: 'AUF PRO • ACCESORIOS',
-    competition: 'conjuntos',
+    collection: 'selecciones',
+    productType: 'accesorio',
+    sport: 'futbol',
     categoryTab: 'la-celeste',
     edition: 'Accesorios',
     badge: { text: 'MATCH GRIP', variant: 'dark' },
@@ -658,7 +687,9 @@ export const PRODUCTS: Product[] = [
     shortName: 'Campera de Salida AUF',
     club: 'Selección Uruguaya',
     leagueLabel: 'CONCENTRACIÓN & VIAJE • ABRIGO AUF',
-    competition: 'conjuntos',
+    collection: 'selecciones',
+    productType: 'campera',
+    sport: 'futbol',
     categoryTab: 'la-celeste',
     edition: 'Conjunto',
     badge: { text: 'ABRIGO AUF', variant: 'celeste' },
@@ -672,7 +703,7 @@ export const PRODUCTS: Product[] = [
     image:
       'https://lh3.googleusercontent.com/aida-public/AB6AXuA8oxY5rq2LG8Tqoiv8ktLPKs0mUFi1mVx7caoWC8lHHwfHYdyubVafPOlC6leerNakzWSp35ptui6EuJ_aVfldwhAFhW3mnBqcoL9FpnQDTrz90exG94HtweX1uEWPNPK2Q_cAEauPQPIzMLfU3f48xuVBVIxbSmOKVCOf1lU7CZgu4eklgpxf18Z0WgrUcc5vtKCkJGSh9MDjodnBzpUWzg76xkW-wEZbM7cvJQ',
     description:
-      'Campera oficial de concentración y salida al campo de la Selección Uruguaya en azul noche con cierres celestes y escudo AUF.',
+      'Campera de concentración y salida al campo de la Selección Uruguaya en azul noche con cierres celestes y escudo AUF.',
     techSpecs: [
       'Tejido rompeviento repelente al agua.',
       'Bolsillos laterales con cierre termosellado.',
@@ -688,7 +719,9 @@ export const PRODUCTS: Product[] = [
     shortName: 'Gorro de Lana La Celeste',
     club: 'Selección Uruguaya',
     leagueLabel: 'ACCESORIOS • HINCHA',
-    competition: 'conjuntos',
+    collection: 'selecciones',
+    productType: 'accesorio',
+    sport: 'futbol',
     categoryTab: 'la-celeste',
     edition: 'Accesorios',
     badge: { text: 'HINCHA', variant: 'dark' },
@@ -717,8 +750,8 @@ export const HOME_REVIEWS: ReviewItem[] = [
     author: 'Martín Silveira',
     location: 'Paysandú, Uruguay',
     rating: 5,
-    dateLabel: 'Compra verificada',
-    title: 'Calidad Match Pro impecable',
+    dateLabel: 'TODO: Reseña Google',
+    title: 'Calidad Versión Jugador impecable',
     comment:
       'Me llegó a Paysandú en menos de 36 horas por DAC. La calidad de la tela de Uruguay 2024 es tremenda, los escudos impecables y el estampado con mi apellido quedó de 10. ¡Muy recomendable!',
     avatar:
@@ -729,7 +762,7 @@ export const HOME_REVIEWS: ReviewItem[] = [
     author: 'Gonzalo Cabrera',
     location: 'Pocitos, Montevideo',
     rating: 5,
-    dateLabel: 'Compra verificada',
+    dateLabel: 'TODO: Reseña Google',
     title: 'La retro de 2010 es una locura',
     comment:
       'La retro de Sudáfrica 2010 de Forlán es una locura total, piel de gallina cuando la abrí. La tabla de talles es súper exacta. Ya encargué la de Peñarol para el clásico.',
@@ -741,8 +774,8 @@ export const HOME_REVIEWS: ReviewItem[] = [
     author: 'Federico Méndez',
     location: 'Las Piedras, Canelones',
     rating: 5,
-    dateLabel: 'Compra verificada',
-    title: 'Atención y financiación en cuotas',
+    dateLabel: 'TODO: Reseña Google',
+    title: 'Atención rápida por WhatsApp',
     comment:
       'Atención por WhatsApp de 10 puntos, confirmaron el stock al toque y coordinamos el pago por Mercado Pago. La camiseta de Nacional titular es una joya. Repetiré seguro.',
     avatar:
@@ -759,7 +792,7 @@ export const PRODUCT_REVIEWS: ReviewItem[] = [
     dateLabel: 'Hace 3 días',
     title: '"La calidad del estampado es una locura"',
     comment:
-      'Pedí con el número 15 de Fede Valverde y el parche oficial. Llegó por DAC al día siguiente a Paysandú intacta en caja rígida de Goltex. La tela Ultraweave es super liviana, calce impecable.',
+      'Pedí con el número 15 de Fede Valverde y el parche. Llegó por DAC al día siguiente a Paysandú intacta en caja rígida de Goltex. La tela Ultraweave es super liviana, calce impecable.',
   },
   {
     id: 'prev-2',
@@ -769,7 +802,7 @@ export const PRODUCT_REVIEWS: ReviewItem[] = [
     dateLabel: 'Hace 1 semana',
     title: '"Retiré en Pocitos sin esperas"',
     comment:
-      'Confirmé talle por WhatsApp, aboné por transferencia bancaria y coordinamos el retiro en Montevideo esa misma tarde. El escudo en relieve 3D con las 4 estrellas doradas es 100% auténtico.',
+      'Confirmé talle por WhatsApp, aboné por transferencia bancaria y coordinamos el retiro en Montevideo esa misma tarde. El escudo en relieve 3D con las 4 estrellas doradas es impecable.',
   },
   {
     id: 'prev-3',
@@ -779,7 +812,7 @@ export const PRODUCT_REVIEWS: ReviewItem[] = [
     dateLabel: 'Hace 2 semanas',
     title: '"Manto sagrado para alentar"',
     comment:
-      'Tenía dudas con el talle por ser corte Match Pro atleta, pero me asesoraron por WhatsApp y en L me quedó perfecta. Me pasaron el seguimiento de DAC apenas salió el paquete. 10 puntos.',
+      'Tenía dudas con el talle por ser corte Versión Jugador atleta, pero me asesoraron por WhatsApp y en L me quedó perfecta. Me pasaron el seguimiento de DAC apenas salió el paquete. 10 puntos.',
   },
 ];
 

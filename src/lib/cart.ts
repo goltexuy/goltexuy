@@ -7,6 +7,12 @@ export interface CartCustomization {
   copaPatch: boolean;
 }
 
+export type CartProductVersion =
+  | 'Versión Jugador'
+  | 'Versión Hincha'
+  | 'Retro Histórica'
+  | 'Estándar';
+
 export interface CartItem {
   cartItemId: string;
   productId: string;
@@ -16,7 +22,7 @@ export interface CartItem {
   badgeLabel: string;
   badgeVariant: 'celeste' | 'gold' | 'sale' | 'dark';
   image: string;
-  version: 'Match Pro' | 'Fan Edition' | 'Retro Histórica' | 'Oficial';
+  version: CartProductVersion;
   size: JerseySize;
   unitBasePrice: number;
   originalPrice?: number;
@@ -64,7 +70,7 @@ export interface AddToCartPayload {
   productId: string;
   product?: Product;
   size: JerseySize;
-  version?: 'Match Pro' | 'Fan Edition' | 'Retro Histórica' | 'Oficial';
+  version?: CartProductVersion;
   unitBasePrice?: number;
   customization?: CartCustomization;
   quantity?: number;
@@ -94,9 +100,9 @@ export function resolveProductVersion(
 ): CartItem['version'] {
   if (override) return override;
   if (product.edition === 'Retro Histórica') return 'Retro Histórica';
-  if (product.edition === 'Match Pro') return 'Match Pro';
-  if (product.edition === 'Fan Edition') return 'Fan Edition';
-  return 'Oficial';
+  if (product.edition === 'Versión Jugador') return 'Versión Jugador';
+  if (product.edition === 'Versión Hincha') return 'Versión Hincha';
+  return 'Estándar';
 }
 
 /** Builds a deterministic composite key for a cart line item. */
@@ -144,7 +150,7 @@ export function addOrMergeCartItem(
       productId: product.id,
       slug: product.slug,
       name: product.shortName,
-      clubLabel: `${product.club} • ${product.edition === 'Retro Histórica' ? 'Leyendas' : 'Oficial'}`,
+      clubLabel: `${product.club} • ${product.edition === 'Retro Histórica' ? 'Leyendas' : resolvedVersion}`,
       badgeLabel: product.badge?.text ?? resolvedVersion,
       badgeVariant: product.badge?.variant ?? 'celeste',
       image: product.image,

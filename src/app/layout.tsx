@@ -38,17 +38,17 @@ export const metadata: Metadata = {
   alternates: {
     canonical: '/',
   },
-  title: 'Goltex.uy — Tienda Oficial de Camisetas de Fútbol en Uruguay',
+  title: 'Goltex.uy · Indumentaria deportiva con envío a todo Uruguay',
   description:
-    'Camisetas oficiales de La Celeste, clubes uruguayos (Peñarol, Nacional), ediciones retro históricas y potencias de Europa con envíos a los 19 departamentos.',
+    'Camisetas, shorts y conjuntos de fútbol, básquet y más. Selecciones, clubes y retro. Fotos reales, atención por WhatsApp y envío a los 19 departamentos.',
   icons: {
     icon: '/logos/01_Circular/circular_celeste_blanco.webp',
     apple: '/logos/01_Circular/circular_celeste_blanco.webp',
   },
   openGraph: {
-    title: 'Goltex.uy — Tienda Oficial de Camisetas de Fútbol en Uruguay',
+    title: 'Goltex.uy · Indumentaria deportiva con envío a todo Uruguay',
     description:
-      'Camisetas oficiales de La Celeste, clubes uruguayos (Peñarol, Nacional), ediciones retro históricas y potencias de Europa con envíos a los 19 departamentos.',
+      'Camisetas, shorts y conjuntos de fútbol, básquet y más. Selecciones, clubes y retro. Fotos reales, atención por WhatsApp y envío a los 19 departamentos.',
     url: 'https://goltexuy.vercel.app',
     siteName: 'Goltex.uy',
     locale: 'es_UY',
@@ -58,22 +58,22 @@ export const metadata: Metadata = {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Goltex.uy — Tienda Oficial de Camisetas de Fútbol en Uruguay',
+        alt: 'Goltex.uy · Indumentaria deportiva con envío a todo Uruguay',
         type: 'image/png',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Goltex.uy — Tienda Oficial de Camisetas de Fútbol en Uruguay',
+    title: 'Goltex.uy · Indumentaria deportiva con envío a todo Uruguay',
     description:
-      'Camisetas oficiales de La Celeste, clubes uruguayos (Peñarol, Nacional), ediciones retro históricas y potencias de Europa.',
+      'Camisetas, shorts y conjuntos de fútbol, básquet y más. Selecciones, clubes y retro. Fotos reales, atención por WhatsApp y envío a los 19 departamentos.',
     images: [
       {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Goltex.uy — Tienda Oficial de Camisetas de Fútbol en Uruguay',
+        alt: 'Goltex.uy · Indumentaria deportiva con envío a todo Uruguay',
       },
     ],
   },

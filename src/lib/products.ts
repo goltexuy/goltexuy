@@ -1,10 +1,12 @@
 import type { Prisma } from "@/generated/prisma/client";
 import type {
-  CompetitionId,
+  CollectionId,
   EditionType,
   JerseySize,
   Product,
   ProductGalleryItem,
+  ProductType,
+  SportId,
 } from "@/lib/catalog";
 import { prisma } from "@/lib/prisma";
 import { PLACEHOLDER_IMAGE_SRC } from "@/lib/image-utils";
@@ -40,7 +42,7 @@ export type PrismaProductWithImages = Prisma.ProductGetPayload<{
 
 export interface ProductDTO extends Product {
   uid: string;
-  dbCategory: string;
+  dbCollection: string;
   brand: string;
   season: string;
   active: boolean;
@@ -90,82 +92,118 @@ function parsePriceUYU(
   return { priceUYU: DEFAULT_FALLBACK_PRICE_UYU, hasPrice: false };
 }
 
+function normalizeProductType(raw: string): ProductType {
+  const val = raw.trim().toLowerCase();
+  if (val === "short") return "short";
+  if (val === "conjunto") return "conjunto";
+  if (val === "campera") return "campera";
+  if (val === "accesorio") return "accesorio";
+  return "camiseta";
+}
+
+function normalizeSport(raw: string): SportId {
+  const val = raw.trim().toLowerCase();
+  if (val === "basquet" || val === "básquet" || val === "basquetbol") return "basquet";
+  if (val === "rugby") return "rugby";
+  if (val === "voley" || val === "vóley") return "voley";
+  if (val === "otro") return "otro";
+  return "futbol";
+}
+
+function normalizeCollection(raw: string, team: string): CollectionId {
+  const val = raw.trim().toLowerCase();
+  if (val === "selecciones" || val === "uruguay") return "selecciones";
+  if (val === "clubes-uy") return "clubes-uy";
+  if (val === "clubes-int") return "clubes-int";
+  if (val === "retro" || val === "retros") return "retro";
+  if (val === "clubes") {
+    const normalizedTeam = team.trim().toLowerCase();
+    const isUy = URUGUAY_CLUB_KEYWORDS.some((kw) => normalizedTeam.includes(kw));
+    return isUy ? "clubes-uy" : "clubes-int";
+  }
+  return "actual";
+}
+
 /**
- * Maps DB `category` + `team` to frontend CompetitionId, categoryTab, and leagueLabel.
+ * Maps DB `collection` + `team` to frontend categoryTab and leagueLabel.
  */
-function mapCategoryToUI(
-  category: string,
+function mapCollectionToUI(
+  collection: CollectionId,
   team: string,
   season: string
 ): {
-  competition: CompetitionId;
   categoryTab: Product["categoryTab"];
   leagueLabel: string;
 } {
-  const normalizedCategory = category.trim().toLowerCase();
   const normalizedTeam = team.trim().toLowerCase();
 
-  if (normalizedCategory === "retros") {
+  if (collection === "retro") {
     return {
-      competition: "retro-clasicas",
       categoryTab: "retro",
       leagueLabel: season ? `Retro ${season}` : "Edición Retro",
     };
   }
 
-  if (normalizedCategory === "uruguay") {
+  if (collection === "selecciones") {
     const isUruguayClub = URUGUAY_CLUB_KEYWORDS.some((kw) =>
       normalizedTeam.includes(kw)
     );
     if (isUruguayClub) {
       return {
-        competition: "auf-clausura",
-        categoryTab: "futbol-uruguayo",
-        leagueLabel: "Fútbol Uruguayo • AUF",
+        categoryTab: "clubes-uy",
+        leagueLabel: "Clubes Uruguayos",
+      };
+    }
+    if (normalizedTeam.includes("uruguay")) {
+      return {
+        categoryTab: "la-celeste",
+        leagueLabel: season ? `Selección Uruguaya ${season}` : "Selección Uruguaya",
       };
     }
     return {
-      competition: "seleccion-uruguaya",
-      categoryTab: "la-celeste",
-      leagueLabel: "Selección Uruguaya • AUF",
+      categoryTab: "internacionales",
+      leagueLabel: season ? `Selecciones ${season}` : "Selecciones",
     };
   }
 
-  if (normalizedCategory === "clubes") {
+  if (collection === "clubes-uy") {
     return {
-      competition: "champions-league",
+      categoryTab: "clubes-uy",
+      leagueLabel: "Clubes Uruguayos",
+    };
+  }
+
+  if (collection === "clubes-int") {
+    return {
       categoryTab: "internacionales",
       leagueLabel: season ? `Clubes ${season}` : "Clubes Internacionales",
     };
   }
 
-  // 'actuales' or any other category
   return {
-    competition: "champions-league",
-    categoryTab: "internacionales",
-    leagueLabel: season ? `Temporada ${season}` : "Selecciones & Clubes",
+    categoryTab: normalizedTeam.includes("uruguay") ? "la-celeste" : "internacionales",
+    leagueLabel: season ? `Temporada ${season}` : "Selecciones y Clubes",
   };
 }
 
 /**
- * Maps DB `kit_version`, `style`, and `category` to frontend EditionType.
+ * Maps DB `kit_version`, `style`, and `collection` to frontend EditionType.
  */
 function mapEdition(
   kitVersion: string,
   style: string,
-  category: string
+  collection: CollectionId
 ): EditionType {
   const version = kitVersion.trim().toLowerCase();
   const normalizedStyle = style.trim().toLowerCase();
-  const normalizedCategory = category.trim().toLowerCase();
 
-  if (normalizedCategory === "retros" || version === "retro" || normalizedStyle === "retro") {
+  if (collection === "retro" || version === "retro" || normalizedStyle === "retro") {
     return "Retro Histórica";
   }
-  if (version === "jugador" || normalizedStyle === "jugador") {
-    return "Match Pro";
+  if (version === "jugador" || normalizedStyle === "jugador" || version === "match pro") {
+    return "Versión Jugador";
   }
-  return "Fan Edition";
+  return "Versión Hincha";
 }
 
 /**
@@ -228,10 +266,15 @@ function resolveImages(row: PrismaProductWithImages): {
  */
 function buildTechSpecs(row: PrismaProductWithImages): string[] {
   const specs: string[] = [];
-  if (row.brand) specs.push(`Marca: ${row.brand}`);
   if (row.material) specs.push(`Material: ${row.material}`);
   if (row.kit_version && row.kit_version !== "A confirmar") {
-    specs.push(`Versión: ${row.kit_version}`);
+    const versionLabel =
+      row.kit_version.toLowerCase() === "jugador"
+        ? "Versión Jugador"
+        : row.kit_version.toLowerCase() === "hincha" || row.kit_version.toLowerCase() === "fan"
+          ? "Versión Hincha"
+          : row.kit_version;
+    specs.push(`Versión: ${versionLabel}`);
   }
   if (row.style) specs.push(`Diseño: ${row.style}`);
   if (row.delivery_mode === "entrega_inmediata") {
@@ -249,18 +292,21 @@ export function mapPrismaProductToDTO(
 ): ProductDTO {
   const sizes = parseSizes(row.size);
   const { priceUYU, hasPrice } = parsePriceUYU(row.price_uyu, row.price);
-  const { competition, categoryTab, leagueLabel } = mapCategoryToUI(
-    row.category,
+  const productType = normalizeProductType(row.product_type);
+  const sport = normalizeSport(row.sport);
+  const collection = normalizeCollection(row.collection, row.team);
+  const { categoryTab, leagueLabel } = mapCollectionToUI(
+    collection,
     row.team,
     row.season
   );
-  const edition = mapEdition(row.kit_version, row.style, row.category);
+  const edition = mapEdition(row.kit_version, row.style, collection);
   const { image, gallery } = resolveImages(row);
 
   const badgeVariant: NonNullable<Product["badge"]>["variant"] =
     edition === "Retro Histórica"
       ? "gold"
-      : edition === "Match Pro"
+      : edition === "Versión Jugador"
         ? "celeste"
         : "dark";
 
@@ -278,9 +324,11 @@ export function mapPrismaProductToDTO(
     sku: row.id,
     name: row.title || row.team || row.id,
     shortName: row.title || row.team || row.id,
-    club: row.team || row.brand || "Goltex",
+    club: row.team || "Goltex",
     leagueLabel,
-    competition,
+    collection,
+    productType,
+    sport,
     categoryTab,
     edition,
     badge: {
@@ -305,7 +353,7 @@ export function mapPrismaProductToDTO(
     techSpecs: buildTechSpecs(row),
     playerPreset: parsePlayerPreset(row.player_number),
     supportsCustomization: edition !== "Retro Histórica",
-    dbCategory: row.category,
+    dbCollection: row.collection,
     brand: row.brand,
     season: row.season,
     active: row.active,
@@ -351,13 +399,13 @@ export async function getProductBySlugFromDB(
 }
 
 /**
- * Fetches active products filtered by DB `category` (`retros`, `actuales`, `clubes`, `uruguay`).
+ * Fetches active products filtered by DB `collection` (`selecciones`, `clubes-uy`, `clubes-int`, `retro`, `actual`).
  */
-export async function getProductsByCategoryFromDB(
-  category: string
+export async function getProductsByCollectionFromDB(
+  collection: string
 ): Promise<ProductDTO[]> {
   const rows = await prisma.product.findMany({
-    where: { active: true, category },
+    where: { active: true, collection },
     include: productWithImagesInclude,
     orderBy: [{ updatedAt: "desc" }, { uid: "asc" }],
   });
