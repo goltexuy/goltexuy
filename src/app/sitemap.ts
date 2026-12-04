@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { getActiveProducts } from '@/lib/products';
+import { getActiveProductSlugs } from '@/lib/products';
 
 export const dynamic = 'force-dynamic';
 
@@ -13,9 +13,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
 
   try {
-    const products = await getActiveProducts();
-    const productRoutes: MetadataRoute.Sitemap = products.map((product) => ({
-      url: `${BASE_URL}/producto/${product.slug}`,
+    const slugs = await getActiveProductSlugs();
+    const productRoutes: MetadataRoute.Sitemap = slugs.map((slug) => ({
+      url: `${BASE_URL}/producto/${slug}`,
       changeFrequency: 'weekly',
       priority: 0.8,
     }));
