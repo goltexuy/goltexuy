@@ -35,6 +35,9 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://goltexuy.vercel.app'),
+  alternates: {
+    canonical: '/',
+  },
   title: 'Goltex.uy — Tienda Oficial de Camisetas de Fútbol en Uruguay',
   description:
     'Camisetas oficiales de La Celeste, clubes uruguayos (Peñarol, Nacional), ediciones retro históricas y potencias de Europa con envíos a los 19 departamentos.',
@@ -84,7 +87,7 @@ export const metadata: Metadata = {
     capable: true,
   },
   verification: {
-    google: 'OKTIBzYqmct6YnDgiIgyZ7R4FiO2qZRnXTeEwm93ofA',
+    google: 'GX3lOQyXUbdprZcKHUTxf8rM1bsfPDdYUQpZlrLXcBc',
   },
 };
 
