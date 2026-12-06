@@ -1,0 +1,12 @@
+allowBuilds:
+  '@prisma/engines': true
+  esbuild: true
+  prisma: true
+  protobufjs: true
+
+peerDependencyRules:
+  allowedVersions:
+    eslint: '10'
+
+overrides:
+  node-domexception: 'npm:@nolyfill/domexception@^1.0.28'
