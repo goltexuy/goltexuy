@@ -110,10 +110,10 @@ export function NuevaCategoryBento() {
                       <Icon className="w-4 h-4 text-primary-container" aria-hidden="true" />
                     </div>
                     <div className="min-w-0">
-                      <h3 className="font-bold text-sm leading-none text-on-primary truncate">
+                      <h3 className="font-bold text-base leading-none text-on-primary truncate">
                         {cat.title}
                       </h3>
-                      <p className="text-[11px] font-medium text-on-primary/85 mt-1 leading-none truncate">
+                      <p className="text-[13px] font-medium text-on-primary/85 mt-1.5 leading-none truncate">
                         {cat.subtitle}
                       </p>
                     </div>

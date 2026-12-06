@@ -5,12 +5,7 @@ import Link from 'next/link';
 import { useReducedMotion } from 'motion/react';
 import {
   ArrowRight,
-  Truck,
-  Palette,
-  BadgeCheck,
-  RefreshCw,
   ShoppingCart,
-  Zap,
   Gift,
   Shirt,
 } from 'lucide-react';
@@ -119,12 +114,12 @@ export function NuevaHeroStage({
               <span className="block text-primary-container">se lleva puesta</span>
             </h1>
 
-            <p className="text-on-surface text-sm sm:text-base font-normal max-w-sm mb-6 sm:mb-8 leading-relaxed text-pretty">
-              Camisetas, shorts y conjuntos para hinchas de todos los deportes. Selecciones, clubes y retro, con fotos reales y atención directa por WhatsApp.
+            <p className="text-on-surface text-[15px] sm:text-base font-normal max-w-sm mb-6 sm:mb-7 leading-relaxed text-pretty">
+              Camisetas, shorts y conjuntos con fotos reales y envío a los 19 departamentos.
             </p>
 
-            {/* Call to Action Buttons */}
-            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-3.5 mb-7 sm:mb-9">
+            {/* Primary CTA + Quiet WhatsApp Link */}
+            <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-6">
               <a
                 href="#destacados"
                 className="btn-shop-glow group w-full sm:w-auto min-h-12 inline-flex items-center justify-center gap-2 bg-primary-container text-on-primary font-bold text-sm px-7 py-3.5 rounded-md whitespace-nowrap"
@@ -139,34 +134,27 @@ export function NuevaHeroStage({
                 href={WHATSAPP_HERO_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-explore-glow w-full sm:w-auto min-h-12 inline-flex items-center justify-center border border-border-subtle bg-surface-container-low/70 text-primary font-bold text-sm px-7 py-3.5 rounded-md whitespace-nowrap"
+                className="min-h-10 inline-flex items-center justify-center text-sm font-semibold text-primary hover:text-primary-container transition-colors whitespace-nowrap"
               >
-                <span className="ds-trim-both">Consultar por WhatsApp</span>
+                Consultar por WhatsApp
               </a>
             </div>
 
-            {/* Trust Strip & Catalog Counter */}
-            <div className="space-y-2.5 pt-1">
-              <p className="text-xs font-medium text-text-secondary leading-relaxed">
-                📦 Envío a los 19 departamentos · 💳 Transferencia, Mercado Pago o efectivo · 🔄 Cambio sin costo si hay falla
-              </p>
-              <div className="text-xs leading-tight tabular-nums">
-                {typeof immediateCount === 'number' && typeof totalCount === 'number' ? (
-                  <span className="block text-text-primary font-bold text-sm tracking-tight">
-                    {totalCount} productos ·{' '}
-                    <strong className="text-primary-container">
-                      {immediateCount} con entrega inmediata
-                    </strong>
-                  </span>
-                ) : (
-                  <span className="block text-text-primary font-bold text-sm tracking-tight">
-                    <strong className="text-primary-container">Stock confirmado por WhatsApp</strong> con envíos a todo el país
-                  </span>
-                )}
-                <span className="block text-text-secondary font-medium text-xs mt-0.5">
-                  Atención directa por WhatsApp en el acto
-                </span>
-              </div>
+            {/* Catalog Summary */}
+            <div className="text-[13px] leading-snug tabular-nums">
+              {typeof immediateCount === 'number' && typeof totalCount === 'number' ? (
+                <p className="text-text-secondary font-medium">
+                  <strong className="text-text-primary">{totalCount} productos</strong> ·{' '}
+                  <strong className="text-primary-container">
+                    {immediateCount} con entrega inmediata
+                  </strong>
+                </p>
+              ) : (
+                <p className="text-text-secondary font-medium">
+                  <strong className="text-primary-container">Stock confirmado por WhatsApp</strong>{' '}
+                  con envíos a todo Uruguay
+                </p>
+              )}
             </div>
           </div>
 
@@ -182,7 +170,7 @@ export function NuevaHeroStage({
                 role="tab"
                 aria-selected={heroMode === 'sorteo'}
                 onClick={() => setHeroMode('sorteo')}
-                className={`min-h-10 px-4 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-2 border transition-colors cursor-pointer ${
+                className={`min-h-10 px-4 py-2 rounded-xl text-[13px] font-bold inline-flex items-center gap-2 border transition-colors cursor-pointer ${
                   heroMode === 'sorteo'
                     ? 'bg-primary-container text-on-primary border-primary-container'
                     : 'bg-surface-container text-text-secondary border-border-subtle hover:text-text-primary'
@@ -197,7 +185,7 @@ export function NuevaHeroStage({
                   role="tab"
                   aria-selected={heroMode === 'productos'}
                   onClick={() => setHeroMode('productos')}
-                  className={`min-h-10 px-4 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-2 border transition-colors cursor-pointer ${
+                  className={`min-h-10 px-4 py-2 rounded-xl text-[13px] font-bold inline-flex items-center gap-2 border transition-colors cursor-pointer ${
                     heroMode === 'productos'
                       ? 'bg-primary-container text-on-primary border-primary-container'
                       : 'bg-surface-container text-text-secondary border-border-subtle hover:text-text-primary'
@@ -230,20 +218,6 @@ export function NuevaHeroStage({
                 className="relative hero-perspective-stage min-w-0"
                 aria-label="Producto destacado"
               >
-              {/* Floating Shipping Badge */}
-              <aside
-                aria-label="Envíos a todo el país"
-                className="ds-liquid-glass hidden sm:flex absolute top-3 right-3 md:top-5 md:right-5 z-20 text-center flex-col items-center bg-pitch-deep/85 backdrop-blur-md p-3 rounded-lg"
-              >
-                <Zap className="w-4 h-4 text-primary-container fill-current mb-0.5" aria-hidden="true" />
-                <span className="text-[11px] font-semibold text-on-surface block">
-                  Envíos a todo el país
-                </span>
-                <span className="font-display text-2xl font-bold tracking-tight text-primary-container leading-none my-1 block">
-                  19 departamentos
-                </span>
-              </aside>
-
               {/* Framed 3D Tilt Stage */}
               <div
                 ref={tiltCardRef}
@@ -255,13 +229,13 @@ export function NuevaHeroStage({
                   className="absolute inset-0 bg-gradient-to-tr from-pitch-deep via-pitch-card to-primary-container/20 z-0"
                 />
 
-                {/* Top Club & Edition Pill */}
-                <div className="relative z-10 flex items-center gap-2 pr-0 sm:pr-44">
-                  <span className="px-3 py-1 rounded-md bg-pitch-deep/85 border border-border-subtle text-primary-container text-xs font-semibold backdrop-blur-md truncate">
+                {/* Top Club & Edition Metadata */}
+                <div className="relative z-10 flex items-center justify-between gap-2 text-[13px] font-semibold">
+                  <span className="text-primary-container truncate">
                     {featuredProduct.club}
                   </span>
                   {featuredProduct.badge && (
-                    <span className="px-2.5 py-1 rounded-md bg-gold-edition/15 border border-gold-edition/30 text-gold-edition text-[11px] font-bold shrink-0">
+                    <span className="text-gold-edition shrink-0">
                       {featuredProduct.badge.text}
                     </span>
                   )}
@@ -319,7 +293,7 @@ export function NuevaHeroStage({
                       onClick={() => recordRecentlyViewed(featuredProduct.id)}
                       className="min-w-0 group"
                     >
-                      <p className="text-xs font-medium text-primary truncate">
+                      <p className="text-[13px] font-medium text-primary truncate">
                         {featuredProduct.leagueLabel}
                       </p>
                       <h2 className="font-display text-xl sm:text-2xl text-text-primary font-bold tracking-tight truncate group-hover:text-primary-container transition-colors">
@@ -335,7 +309,7 @@ export function NuevaHeroStage({
                         type="button"
                         onClick={() => handleHeroAddToCart(featuredProduct)}
                         aria-label={`Agregar ${featuredProduct.shortName} al carrito`}
-                        className="min-h-11 px-4 rounded-lg bg-primary-container text-on-primary font-bold text-xs flex items-center gap-2 hover:bg-surface-tint transition-colors whitespace-nowrap"
+                        className="min-h-11 px-4 rounded-lg bg-primary-container text-on-primary font-bold text-[13px] flex items-center gap-2 hover:bg-surface-tint transition-colors whitespace-nowrap"
                       >
                         <ShoppingCart className="w-4 h-4" aria-hidden="true" />
                         <span className="hidden sm:inline">Comprar</span>
@@ -346,69 +320,6 @@ export function NuevaHeroStage({
               </div>
               </div>
             )}
-          </div>
-        </div>
-
-        {/* Bottom 4-Column Trust Bar */}
-        <div className="mt-10 pt-6 border-t border-border-subtle grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
-          <div className="group flex items-center gap-3.5 p-3 rounded-lg transition-colors duration-200 hover:bg-surface-container">
-            <Truck
-              className="w-7 h-7 text-primary-container shrink-0"
-              aria-hidden="true"
-            />
-            <div>
-              <p className="text-xs font-bold text-text-primary leading-tight">
-                Envíos a todo el país
-              </p>
-              <p className="text-xs text-text-secondary mt-0.5">
-                Montevideo e Interior (19 deptos)
-              </p>
-            </div>
-          </div>
-
-          <div className="group flex items-center gap-3.5 p-3 rounded-lg transition-colors duration-200 hover:bg-surface-container">
-            <Palette
-              className="w-7 h-7 text-primary-container shrink-0"
-              aria-hidden="true"
-            />
-            <div>
-              <p className="text-xs font-bold text-text-primary leading-tight">
-                Atención directa
-              </p>
-              <p className="text-xs text-text-secondary mt-0.5">
-                Confirmamos stock y talles por WhatsApp
-              </p>
-            </div>
-          </div>
-
-          <div className="group flex items-center gap-3.5 p-3 rounded-lg transition-colors duration-200 hover:bg-surface-container">
-            <BadgeCheck
-              className="w-7 h-7 text-primary-container shrink-0"
-              aria-hidden="true"
-            />
-            <div>
-              <p className="text-xs font-bold text-text-primary leading-tight">
-                Pagos flexibles
-              </p>
-              <p className="text-xs text-text-secondary mt-0.5">
-                Transferencia, Mercado Pago o Efectivo
-              </p>
-            </div>
-          </div>
-
-          <div className="group flex items-center gap-3.5 p-3 rounded-lg transition-colors duration-200 hover:bg-surface-container">
-            <RefreshCw
-              className="w-7 h-7 text-primary-container shrink-0"
-              aria-hidden="true"
-            />
-            <div>
-              <p className="text-xs font-bold text-text-primary leading-tight">
-                Stock confirmado por WhatsApp
-              </p>
-              <p className="text-xs text-text-secondary mt-0.5">
-                Validamos talle por WhatsApp primero
-              </p>
-            </div>
           </div>
         </div>
       </div>

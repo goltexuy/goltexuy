@@ -16,16 +16,17 @@ export function NuevaReviewsSection() {
           <h2 className="font-display text-3xl sm:text-4xl font-bold uppercase tracking-tight text-text-primary leading-none text-balance">
             Lo que dicen nuestros clientes
           </h2>
-          {/* TODO: Mauri reemplazar GOOGLE_REVIEWS_URL por el enlace real de Google */}
-          <a
-            href={GOOGLE_REVIEWS_URL}
-            target={GOOGLE_REVIEWS_URL.startsWith('http') ? '_blank' : undefined}
-            rel={GOOGLE_REVIEWS_URL.startsWith('http') ? 'noopener noreferrer' : undefined}
-            className="min-h-10 font-display text-sm text-primary-container hover:text-surface-tint transition-colors inline-flex items-center gap-1.5 font-bold"
-          >
-            <span>Ver todas en Google</span>
-            <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-          </a>
+          {GOOGLE_REVIEWS_URL.startsWith('http') && (
+            <a
+              href={GOOGLE_REVIEWS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="min-h-10 font-display text-sm text-primary-container hover:text-surface-tint transition-colors inline-flex items-center gap-1.5 font-bold"
+            >
+              <span>Ver todas en Google</span>
+              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+            </a>
+          )}
         </div>
 
         {/* TODO: Mauri reemplazar estas 3 reseñas actuales por reseñas reales de Google */}
