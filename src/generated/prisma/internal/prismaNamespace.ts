@@ -405,7 +405,8 @@ export const ModelName = {
   Session: 'Session',
   VerificationToken: 'VerificationToken',
   PasswordResetToken: 'PasswordResetToken',
-  Subscriber: 'Subscriber'
+  Subscriber: 'Subscriber',
+  GiveawayEntry: 'GiveawayEntry'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -421,7 +422,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "product" | "productImage" | "order" | "user" | "account" | "session" | "verificationToken" | "passwordResetToken" | "subscriber"
+    modelProps: "product" | "productImage" | "order" | "user" | "account" | "session" | "verificationToken" | "passwordResetToken" | "subscriber" | "giveawayEntry"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1091,6 +1092,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    GiveawayEntry: {
+      payload: Prisma.$GiveawayEntryPayload<ExtArgs>
+      fields: Prisma.GiveawayEntryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.GiveawayEntryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GiveawayEntryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.GiveawayEntryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GiveawayEntryPayload>
+        }
+        findFirst: {
+          args: Prisma.GiveawayEntryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GiveawayEntryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.GiveawayEntryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GiveawayEntryPayload>
+        }
+        findMany: {
+          args: Prisma.GiveawayEntryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GiveawayEntryPayload>[]
+        }
+        create: {
+          args: Prisma.GiveawayEntryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GiveawayEntryPayload>
+        }
+        createMany: {
+          args: Prisma.GiveawayEntryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.GiveawayEntryCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GiveawayEntryPayload>[]
+        }
+        delete: {
+          args: Prisma.GiveawayEntryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GiveawayEntryPayload>
+        }
+        update: {
+          args: Prisma.GiveawayEntryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GiveawayEntryPayload>
+        }
+        deleteMany: {
+          args: Prisma.GiveawayEntryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.GiveawayEntryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.GiveawayEntryUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GiveawayEntryPayload>[]
+        }
+        upsert: {
+          args: Prisma.GiveawayEntryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GiveawayEntryPayload>
+        }
+        aggregate: {
+          args: Prisma.GiveawayEntryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateGiveawayEntry>
+        }
+        groupBy: {
+          args: Prisma.GiveawayEntryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GiveawayEntryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.GiveawayEntryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GiveawayEntryCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1312,6 +1387,30 @@ export const SubscriberScalarFieldEnum = {
 } as const
 
 export type SubscriberScalarFieldEnum = (typeof SubscriberScalarFieldEnum)[keyof typeof SubscriberScalarFieldEnum]
+
+
+export const GiveawayEntryScalarFieldEnum = {
+  id: 'id',
+  campaignSlug: 'campaignSlug',
+  nombre: 'nombre',
+  email: 'email',
+  whatsapp: 'whatsapp',
+  favorito: 'favorito',
+  referralCode: 'referralCode',
+  referredByCode: 'referredByCode',
+  ipHash: 'ipHash',
+  utmSource: 'utmSource',
+  utmMedium: 'utmMedium',
+  utmCampaign: 'utmCampaign',
+  utmContent: 'utmContent',
+  mayor18: 'mayor18',
+  consentimiento: 'consentimiento',
+  consentAt: 'consentAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type GiveawayEntryScalarFieldEnum = (typeof GiveawayEntryScalarFieldEnum)[keyof typeof GiveawayEntryScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1638,6 +1737,7 @@ export type GlobalOmitConfig = {
   verificationToken?: Prisma.VerificationTokenOmit
   passwordResetToken?: Prisma.PasswordResetTokenOmit
   subscriber?: Prisma.SubscriberOmit
+  giveawayEntry?: Prisma.GiveawayEntryOmit
 }
 
 /* Types for Logging */

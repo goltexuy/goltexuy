@@ -224,3 +224,29 @@ model Subscriber {
   @@index([createdAt(sort: Desc)])
   @@map("subscribers")
 }
+
+model GiveawayEntry {
+  id             String   @id @default(cuid())
+  campaignSlug   String   @default("sorteo-goltex-2026") @db.VarChar(80)
+  nombre         String   @db.VarChar(160)
+  email          String   @db.VarChar(200)
+  whatsapp       String   @db.VarChar(60)
+  favorito       String?  @db.VarChar(160)
+  referralCode   String   @unique @db.VarChar(24)
+  referredByCode String?  @db.VarChar(24)
+  ipHash         String?  @db.VarChar(64)
+  utmSource      String?  @db.VarChar(80)
+  utmMedium      String?  @db.VarChar(80)
+  utmCampaign    String?  @db.VarChar(80)
+  utmContent     String?  @db.VarChar(80)
+  mayor18        Boolean  @default(false)
+  consentimiento Boolean  @default(false)
+  consentAt      DateTime
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@unique([campaignSlug, email])
+  @@index([campaignSlug, createdAt(sort: Desc)])
+  @@index([referredByCode])
+  @@map("giveaway_entries")
+}

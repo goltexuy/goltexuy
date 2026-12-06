@@ -59,7 +59,8 @@ export const ModelName = {
   Session: 'Session',
   VerificationToken: 'VerificationToken',
   PasswordResetToken: 'PasswordResetToken',
-  Subscriber: 'Subscriber'
+  Subscriber: 'Subscriber',
+  GiveawayEntry: 'GiveawayEntry'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -260,6 +261,30 @@ export const SubscriberScalarFieldEnum = {
 } as const
 
 export type SubscriberScalarFieldEnum = (typeof SubscriberScalarFieldEnum)[keyof typeof SubscriberScalarFieldEnum]
+
+
+export const GiveawayEntryScalarFieldEnum = {
+  id: 'id',
+  campaignSlug: 'campaignSlug',
+  nombre: 'nombre',
+  email: 'email',
+  whatsapp: 'whatsapp',
+  favorito: 'favorito',
+  referralCode: 'referralCode',
+  referredByCode: 'referredByCode',
+  ipHash: 'ipHash',
+  utmSource: 'utmSource',
+  utmMedium: 'utmMedium',
+  utmCampaign: 'utmCampaign',
+  utmContent: 'utmContent',
+  mayor18: 'mayor18',
+  consentimiento: 'consentimiento',
+  consentAt: 'consentAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type GiveawayEntryScalarFieldEnum = (typeof GiveawayEntryScalarFieldEnum)[keyof typeof GiveawayEntryScalarFieldEnum]
 
 
 export const SortOrder = {
