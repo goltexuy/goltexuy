@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { GoltexLogo } from '@/components/GoltexLogo';
+import { trackMetaLead } from '@/lib/meta-pixel';
 
 export function NuevaClubGoltexSection() {
   const [nombre, setNombre] = useState('');
@@ -54,6 +55,7 @@ export function NuevaClubGoltexSection() {
         return;
       }
       setSavedOk(true);
+      trackMetaLead({ contentName: 'club-goltex-home' });
       setNombre('');
       setEmail('');
       setWhatsapp('');

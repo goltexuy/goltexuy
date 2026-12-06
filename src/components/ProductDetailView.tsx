@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
+import { trackMetaViewContent } from '@/lib/meta-pixel';
 import {
   ChevronRight,
   BadgeCheck,
@@ -113,6 +114,14 @@ export function ProductDetailView({
   const savings = product.originalPriceUYU
     ? Math.max(0, product.originalPriceUYU - baseUnitPrice)
     : 500;
+
+  useEffect(() => {
+    trackMetaViewContent({
+      id: product.id,
+      name: product.name,
+      priceUyu: product.priceUYU,
+    });
+  }, [product.id, product.name, product.priceUYU]);
 
   const productSeason = (product as Product & { season?: string }).season?.trim() ?? '';
   const prendaLabel =

@@ -108,8 +108,8 @@ export default function SorteoBasesPage() {
         <ul className="list-disc list-inside space-y-2">
           <li>Personas mayores de 18 años, residentes en la República Oriental del Uruguay.</li>
           <li>
-            Una sola inscripción por persona y por dirección de correo electrónico. Las
-            inscripciones repetidas no suman chances adicionales.
+            Una sola inscripción válida por persona (por email en la web o por cuenta de Instagram).
+            Las inscripciones repetidas no suman chances adicionales.
           </li>
           <li>Se descartan las inscripciones con datos falsos o realizadas de forma automatizada.</li>
         </ul>
@@ -121,11 +121,22 @@ export default function SorteoBasesPage() {
         </h2>
         <p>
           Participar es <strong className="text-text-primary">gratis y sin obligación de compra</strong>.
-          Alcanza con completar el formulario de inscripción en{' '}
+          Podés inscribirte completando el formulario web en{' '}
           <Link href="/sorteo" className="text-primary-container hover:underline">
             /sorteo
-          </Link>
-          .
+          </Link>{' '}
+          (o desde la portada del sitio), o participando directamente en las publicaciones del sorteo
+          en nuestra cuenta oficial de Instagram{' '}
+          <a
+            href={SORTEO_CONFIG.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-primary-container hover:underline font-semibold"
+          >
+            {SORTEO_CONFIG.instagramHandle}
+          </a>{' '}
+          (comentarios y/o mensajes directos habilitados para la campaña). Todas las inscripciones
+          válidas de ambos canales ingresan en la misma base del sorteo.
         </p>
       </section>
 
@@ -172,8 +183,9 @@ export default function SorteoBasesPage() {
           8. Contacto con el ganador y plazo para reclamar el premio
         </h2>
         <p>
-          Contactamos al ganador por WhatsApp y por email, a los datos ingresados en la inscripción,
-          dentro de las 48 horas posteriores al sorteo. El ganador dispone de{' '}
+          Contactamos al ganador por WhatsApp y por email (o por mensaje directo en Instagram si su
+          participación se registró desde esa red social), dentro de las 48 horas posteriores al
+          sorteo. El ganador dispone de{' '}
           <strong className="text-text-primary">7 días corridos</strong> desde ese contacto para
           responder, elegir su camiseta/talle y confirmar los datos de envío; si no lo hace, el
           premio pasa al primer suplente, y así sucesivamente.{' '}
@@ -225,7 +237,10 @@ export default function SorteoBasesPage() {
           10. Otros
         </h2>
         <ul className="list-disc list-inside space-y-2">
-          <li>Instagram y Meta no patrocinan, avalan ni administran este sorteo.</li>
+          <li>
+            Instagram y Meta no patrocinan, avalan, administran ni están asociados de forma alguna a
+            este sorteo.
+          </li>
           <li>La participación implica la aceptación íntegra de estas bases y condiciones.</li>
         </ul>
       </section>

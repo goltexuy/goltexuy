@@ -1,8 +1,9 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'motion/react';
+import { trackMetaInitiateCheckout, trackMetaPurchase } from '@/lib/meta-pixel';
 import {
   Flame,
   Timer,
@@ -120,6 +121,17 @@ export function CheckoutView() {
 
   // Step 4: Confirmed order snapshot
   const [confirmedOrder, setConfirmedOrder] = useState<ConfirmedOrderSnapshot | null>(null);
+  const checkoutTrackedRef = useRef(false);
+
+  useEffect(() => {
+    if (checkoutTrackedRef.current || cartItems.length === 0) return;
+    checkoutTrackedRef.current = true;
+    trackMetaInitiateCheckout({
+      contentIds: cartItems.map((i) => i.productId),
+      numItems: totalItemCount,
+      valueUyu: grandTotal,
+    });
+  }, [cartItems, totalItemCount, grandTotal]);
 
   // Stock countdown timer
   useEffect(() => {
@@ -228,6 +240,12 @@ export function CheckoutView() {
       value: grandTotal,
       currency: 'UYU',
       orderId: randomCode,
+    });
+    trackMetaPurchase({
+      orderCode: randomCode,
+      contentIds: cartItems.map((i) => i.productId),
+      numItems: totalItemCount,
+      valueUyu: grandTotal,
     });
 
     // Registra la orden en Prisma en estado inicial "Consulta" (INQUIRY) sin bloquear el flujo WhatsApp.

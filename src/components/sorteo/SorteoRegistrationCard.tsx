@@ -19,6 +19,7 @@ import {
   normalizeUyWhatsapp,
   suggestEmailTypo,
 } from '@/lib/sorteo';
+import { trackMetaLead } from '@/lib/meta-pixel';
 
 export interface SorteoRegistrationCardProps {
   initialCount: number;
@@ -231,6 +232,10 @@ export function SorteoRegistrationCard({
         });
         if (!data.alreadyRegistered) {
           setParticipantCount((prev) => prev + 1);
+          trackMetaLead({
+            contentName: SORTEO_CONFIG.campaignSlug,
+            eventId: `sorteo_${data.entry.referralCode}`,
+          });
         }
         setLiveAnnouncement(
           `Inscripción confirmada para ${data.entry.nombre}. Tenés ${data.entry.totalChances} chances.`

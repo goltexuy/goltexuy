@@ -17,6 +17,7 @@ import {
   getCustomizationExtra,
   updateCartItemQuantity,
 } from '@/lib/cart';
+import { trackMetaAddToCart } from '@/lib/meta-pixel';
 
 export type { CartCustomization, CartItem, ShippingMethodId };
 export {
@@ -225,6 +226,13 @@ export function StoreProvider({
           quantity,
         })
       );
+
+      trackMetaAddToCart({
+        id: product.id,
+        name: product.name,
+        priceUyu: unitBasePrice ?? product.priceUYU,
+        quantity,
+      });
 
       showToast(`${product.shortName} (Talle ${size}) agregada al carrito`);
       if (openDrawer) setIsCartOpen(true);

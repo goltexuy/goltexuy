@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import React, { Suspense } from 'react';
-import Script from 'next/script';
 import {
   Barlow_Condensed,
   Plus_Jakarta_Sans,
@@ -14,6 +13,7 @@ import { Footer } from '@/components/Footer';
 import { StoreOverlays } from '@/components/StoreOverlays';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { ScrollToTop } from '@/components/ScrollToTop';
+import { MetaPixelTracker } from '@/components/MetaPixelTracker';
 
 const barlowCondensed = Barlow_Condensed({
   subsets: ['latin'],
@@ -124,28 +124,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </StoreProvider>
           </ThemeProvider>
         </AuthProvider>
-        <Script id="meta-pixel" strategy="afterInteractive">
-          {`!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1156234380097867');
-fbq('track', 'PageView');`}
-        </Script>
-        <noscript>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            height="1"
-            width="1"
-            style={{ display: 'none' }}
-            src="https://www.facebook.com/tr?id=1156234380097867&ev=PageView&noscript=1"
-            alt=""
-          />
-        </noscript>
+        <Suspense fallback={null}>
+          <MetaPixelTracker />
+        </Suspense>
       </body>
     </html>
   );
