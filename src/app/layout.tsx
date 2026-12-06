@@ -3,7 +3,6 @@ import React, { Suspense } from 'react';
 import {
   Barlow_Condensed,
   Plus_Jakarta_Sans,
-  JetBrains_Mono,
 } from 'next/font/google';
 import './globals.css';
 import { StoreProvider } from '@/context/StoreContext';
@@ -25,12 +24,6 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
   variable: '--font-plus-jakarta',
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-jetbrains-mono',
 });
 
 export const metadata: Metadata = {
@@ -100,7 +93,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="es"
       data-theme="dark"
       suppressHydrationWarning
-      className={`dark ${barlowCondensed.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
+      className={`dark ${barlowCondensed.variable} ${plusJakartaSans.variable}`}
     >
       <head>
         <meta name="color-scheme" content="dark light" />

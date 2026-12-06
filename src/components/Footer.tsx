@@ -16,7 +16,6 @@ import { GoltexLogo } from './GoltexLogo';
 interface FooterLink {
   label: string;
   href: string;
-  badge?: string;
   external?: boolean;
 }
 
@@ -37,13 +36,13 @@ const FOOTER_COLUMNS: FooterColumn[] = [
       { label: 'Shorts y conjuntos', href: '/catalogo?tipo=short,conjunto' },
       { label: 'Fútbol', href: '/catalogo?deporte=futbol' },
       { label: 'Básquetbol', href: '/catalogo?deporte=basquet' },
-      { label: 'Retro', href: '/catalogo?coleccion=retro', badge: 'Clásicos' },
+      { label: 'Retro', href: '/catalogo?coleccion=retro' },
     ],
   },
   {
     title: 'Cómo comprar',
     links: [
-      { label: 'Sorteo Goltex', href: '/sorteo', badge: 'Gratis' },
+      { label: 'Sorteo Goltex', href: '/sorteo' },
       { label: 'Pedir por WhatsApp', href: '/#como-comprar' },
       { label: 'Guía de talles', href: '/#guia-talles' },
       { label: 'Finalizar pedido', href: '/checkout' },
@@ -56,7 +55,7 @@ const FOOTER_COLUMNS: FooterColumn[] = [
       { label: 'Mi perfil y envíos', href: '/cuenta' },
       { label: 'Mis pedidos', href: '/cuenta#account-orders-heading' },
       { label: 'Iniciar sesión', href: '/login' },
-      { label: 'Crear cuenta', href: '/registro', badge: 'Nuevo' },
+      { label: 'Crear cuenta', href: '/registro' },
     ],
   },
   {
@@ -116,9 +115,9 @@ export function Footer() {
               <Truck className="w-6 h-6 text-primary-container" aria-hidden="true" />
             </div>
             <div>
-              <h4 className="font-display text-[20px] uppercase text-text-primary font-semibold leading-tight">
+              <p className="font-display text-[20px] uppercase text-text-primary font-semibold leading-tight">
                 Montevideo e Interior
-              </h4>
+              </p>
               <p className="text-[13px] text-text-secondary leading-snug">
                 Retiro o cadetería en Montevideo; envíos a los 19 departamentos por{' '}
                 {LOGISTICS_AGENCIES.join(', ')}.
@@ -225,16 +224,9 @@ export function Footer() {
               ))}
             </ul>
 
-            <div className="mt-5 flex flex-wrap gap-1.5">
-              {[...PAYMENT_TRUST_LABELS, ...LOGISTICS_AGENCIES].map((badge) => (
-                <span
-                  key={badge}
-                  className="px-2.5 py-1 rounded-md bg-surface-container border border-border-subtle/60 text-[11px] font-semibold text-text-secondary"
-                >
-                  {badge}
-                </span>
-              ))}
-            </div>
+            <p className="mt-5 text-[13px] leading-relaxed text-text-secondary">
+              {[...PAYMENT_TRUST_LABELS, ...LOGISTICS_AGENCIES].join(' · ')}
+            </p>
           </div>
 
           {/* Right Columns */}
@@ -249,7 +241,7 @@ export function Footer() {
                 </h3>
                 <ul className="mt-4 space-y-2.5 text-sm">
                   {column.links.map((link) => (
-                    <li key={link.label} className="flex items-center gap-2">
+                    <li key={link.label}>
                       {link.external ? (
                         <a
                           href={link.href}
@@ -266,11 +258,6 @@ export function Footer() {
                         >
                           {link.label}
                         </Link>
-                      )}
-                      {link.badge && (
-                        <span className="inline-flex items-center h-5 rounded-full bg-primary-container/15 px-2 text-[11px] font-bold text-primary-container">
-                          {link.badge}
-                        </span>
                       )}
                     </li>
                   ))}

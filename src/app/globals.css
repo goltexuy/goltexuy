@@ -115,7 +115,7 @@
   --font-space: var(--font-barlow-condensed), "Barlow Condensed", sans-serif;
   --font-brush: var(--font-barlow-condensed), "Barlow Condensed", sans-serif;
   --font-sans: var(--font-plus-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
+  --font-mono: var(--font-plus-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
 }
 
 @layer base {
