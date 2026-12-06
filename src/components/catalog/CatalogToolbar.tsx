@@ -99,7 +99,7 @@ export function CatalogToolbar({
               id="catalog-sort"
               value={sortBy}
               onChange={(e) => onSortChange(e.target.value as SortOption)}
-              className="min-h-10 bg-pitch-card border border-border-subtle/50 text-text-primary text-[13px] py-1.5 px-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-primary-container cursor-pointer"
+              className="min-h-10 bg-pitch-card border border-border-subtle/50 text-text-primary text-[13px] py-1.5 px-3 rounded-lg focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-container cursor-pointer"
             >
               <option value="popular">Más populares</option>
               <option value="price-asc">Precio: menor a mayor</option>

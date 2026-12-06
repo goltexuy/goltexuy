@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import Link from 'next/link';
 import { GoltexLogo } from '@/components/GoltexLogo';
 import { trackMetaLead } from '@/lib/meta-pixel';
@@ -12,26 +12,38 @@ export function NuevaClubGoltexSection() {
   const [favorito, setFavorito] = useState('');
   const [consentimiento, setConsentimiento] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [fieldError, setFieldError] = useState<{
+    field: 'nombre' | 'email' | 'consentimiento';
+    message: string;
+  } | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [savedOk, setSavedOk] = useState(false);
+  const nombreRef = useRef<HTMLInputElement>(null);
+  const emailRef = useRef<HTMLInputElement>(null);
+  const consentRef = useRef<HTMLInputElement>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setFieldError(null);
     setErrorMsg(null);
     setSavedOk(false);
 
     if (!nombre.trim() || nombre.trim().length < 2) {
-      setErrorMsg('Ingresá tu nombre.');
+      setFieldError({ field: 'nombre', message: 'Ingresá tu nombre.' });
+      nombreRef.current?.focus();
       return;
     }
     if (!email.trim()) {
-      setErrorMsg('Ingresá tu email.');
+      setFieldError({ field: 'email', message: 'Ingresá tu email.' });
+      emailRef.current?.focus();
       return;
     }
     if (!consentimiento) {
-      setErrorMsg(
-        'Tenés que aceptar recibir novedades de Goltex.uy y la Política de Privacidad.'
-      );
+      setFieldError({
+        field: 'consentimiento',
+        message: 'Tenés que aceptar recibir novedades de Goltex.uy y la Política de Privacidad.',
+      });
+      consentRef.current?.focus();
       return;
     }
 
@@ -99,28 +111,55 @@ export function NuevaClubGoltexSection() {
                   Nombre *
                 </label>
                 <input
+                  ref={nombreRef}
                   id="club-nombre"
+                  name="nombre"
                   type="text"
+                  autoComplete="name"
                   required
+                  aria-invalid={fieldError?.field === 'nombre'}
+                  aria-describedby={fieldError?.field === 'nombre' ? 'club-nombre-error' : undefined}
                   value={nombre}
-                  onChange={(e) => setNombre(e.target.value)}
-                  placeholder="Tu nombre"
+                  onChange={(e) => {
+                    setNombre(e.target.value);
+                    if (fieldError?.field === 'nombre') setFieldError(null);
+                  }}
+                  placeholder="Tu nombre…"
                   className="w-full min-h-11 bg-surface-container-lowest text-text-primary placeholder:text-text-secondary/75 text-base sm:text-[14px] px-4 py-2.5 rounded-xl border border-border-subtle/60"
                 />
+                {fieldError?.field === 'nombre' && (
+                  <p id="club-nombre-error" role="alert" className="text-xs font-medium text-favorite-accent mt-1">
+                    {fieldError.message}
+                  </p>
+                )}
               </div>
               <div>
                 <label htmlFor="club-email" className="block text-xs font-semibold text-text-secondary mb-1">
                   Email *
                 </label>
                 <input
+                  ref={emailRef}
                   id="club-email"
+                  name="email"
                   type="email"
+                  autoComplete="email"
+                  spellCheck={false}
                   required
+                  aria-invalid={fieldError?.field === 'email'}
+                  aria-describedby={fieldError?.field === 'email' ? 'club-email-error' : undefined}
                   value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="tu@email.com"
+                  onChange={(e) => {
+                    setEmail(e.target.value);
+                    if (fieldError?.field === 'email') setFieldError(null);
+                  }}
+                  placeholder="tu@email.com…"
                   className="w-full min-h-11 bg-surface-container-lowest text-text-primary placeholder:text-text-secondary/75 text-base sm:text-[14px] px-4 py-2.5 rounded-xl border border-border-subtle/60"
                 />
+                {fieldError?.field === 'email' && (
+                  <p id="club-email-error" role="alert" className="text-xs font-medium text-favorite-accent mt-1">
+                    {fieldError.message}
+                  </p>
+                )}
               </div>
               <div>
                 <label htmlFor="club-whatsapp" className="block text-xs font-semibold text-text-secondary mb-1">
@@ -128,10 +167,13 @@ export function NuevaClubGoltexSection() {
                 </label>
                 <input
                   id="club-whatsapp"
+                  name="whatsapp"
                   type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
                   value={whatsapp}
                   onChange={(e) => setWhatsapp(e.target.value)}
-                  placeholder="Ej. 099 123 456"
+                  placeholder="Ej. 099 123 456…"
                   className="w-full min-h-11 bg-surface-container-lowest text-text-primary placeholder:text-text-secondary/75 text-base sm:text-[14px] px-4 py-2.5 rounded-xl border border-border-subtle/60"
                 />
               </div>
@@ -141,36 +183,56 @@ export function NuevaClubGoltexSection() {
                 </label>
                 <input
                   id="club-favorito"
+                  name="favorito"
                   type="text"
+                  autoComplete="off"
                   value={favorito}
                   onChange={(e) => setFavorito(e.target.value)}
-                  placeholder="Ej. Peñarol, La Celeste, Básquet..."
+                  placeholder="Ej. Peñarol, La Celeste, Básquet…"
                   className="w-full min-h-11 bg-surface-container-lowest text-text-primary placeholder:text-text-secondary/75 text-base sm:text-[14px] px-4 py-2.5 rounded-xl border border-border-subtle/60"
                 />
               </div>
             </div>
 
-            <label className="flex items-start gap-2.5 pt-1 cursor-pointer select-none text-xs sm:text-[13px] text-text-secondary">
-              <input
-                type="checkbox"
-                checked={consentimiento}
-                onChange={(e) => {
-                  setConsentimiento(e.target.checked);
-                  if (errorMsg) setErrorMsg(null);
-                }}
-                className="mt-0.5 h-4 w-4 rounded border-border-subtle accent-primary-container shrink-0"
-              />
-              <span>
-                Acepto recibir novedades de Goltex.uy y la{' '}
-                <Link
-                  href="/privacidad"
-                  className="text-primary-container underline hover:text-surface-tint"
+            <div>
+              <label className="flex items-start gap-2.5 pt-1 cursor-pointer select-none text-xs sm:text-[13px] text-text-secondary">
+                <input
+                  ref={consentRef}
+                  name="consentimiento"
+                  type="checkbox"
+                  checked={consentimiento}
+                  aria-invalid={fieldError?.field === 'consentimiento'}
+                  aria-describedby={
+                    fieldError?.field === 'consentimiento' ? 'club-consentimiento-error' : undefined
+                  }
+                  onChange={(e) => {
+                    setConsentimiento(e.target.checked);
+                    if (fieldError?.field === 'consentimiento') setFieldError(null);
+                    if (errorMsg) setErrorMsg(null);
+                  }}
+                  className="mt-0.5 h-4 w-4 rounded border-border-subtle accent-primary-container shrink-0"
+                />
+                <span>
+                  Acepto recibir novedades de Goltex.uy y la{' '}
+                  <Link
+                    href="/privacidad"
+                    className="text-primary-container underline hover:text-surface-tint"
+                  >
+                    Política de Privacidad
+                  </Link>
+                  .
+                </span>
+              </label>
+              {fieldError?.field === 'consentimiento' && (
+                <p
+                  id="club-consentimiento-error"
+                  role="alert"
+                  className="text-xs font-medium text-favorite-accent mt-1.5"
                 >
-                  Política de Privacidad
-                </Link>
-                .
-              </span>
-            </label>
+                  {fieldError.message}
+                </p>
+              )}
+            </div>
 
             {errorMsg && (
               <p role="alert" className="text-xs font-medium text-favorite-accent">
@@ -184,7 +246,7 @@ export function NuevaClubGoltexSection() {
                 disabled={submitting}
                 className="min-h-12 px-7 py-3 bg-primary-container text-pitch-deep font-display text-sm font-bold rounded-xl hover:bg-surface-tint transition-colors disabled:opacity-60"
               >
-                {submitting ? 'Guardando...' : 'Quiero sumarme'}
+                {submitting ? 'Guardando…' : 'Quiero sumarme'}
               </button>
               <span className="text-xs text-text-secondary">
                 Podés darte de baja cuando quieras.

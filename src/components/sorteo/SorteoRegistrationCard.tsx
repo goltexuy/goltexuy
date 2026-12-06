@@ -8,6 +8,7 @@ import {
   CheckCircle2,
   Copy,
   Gift,
+  Loader2,
   Share2,
   Sparkles,
 } from 'lucide-react';
@@ -417,7 +418,9 @@ export function SorteoRegistrationCard({
             <div className="flex gap-2">
               <input
                 id={referralInputId}
+                name="referralLink"
                 type="text"
+                autoComplete="off"
                 readOnly
                 value={referralUrl}
                 onFocus={(e) => e.currentTarget.select()}
@@ -676,11 +679,12 @@ export function SorteoRegistrationCard({
               id={favoritoId}
               name="favorito"
               type="text"
+              autoComplete="off"
               enterKeyHint="done"
               maxLength={160}
               value={favorito}
               onChange={(e) => setFavorito(e.target.value)}
-              placeholder="Ej. Uruguay, Peñarol, Nacional, Real Madrid..."
+              placeholder="Ej. Uruguay, Peñarol, Nacional, Real Madrid…"
               className="w-full min-h-12 px-3.5 rounded-xl bg-pitch-deep border border-border-subtle text-base text-text-primary placeholder:text-text-muted focus:outline-none focus-visible:outline-2 focus-visible:outline-primary-container focus:border-primary-container"
             />
           </div>
@@ -786,9 +790,16 @@ export function SorteoRegistrationCard({
           <button
             type="submit"
             disabled={submitting}
-            className="w-full min-h-12 rounded-xl bg-primary-container hover:bg-primary text-on-primary-container font-bold text-base transition-colors cursor-pointer disabled:opacity-60"
+            className="w-full min-h-12 rounded-xl bg-primary-container hover:bg-primary text-on-primary-container font-bold text-base transition-colors cursor-pointer disabled:opacity-60 inline-flex items-center justify-center gap-2"
           >
-            {submitting ? 'Anotándote...' : 'Quiero participar gratis'}
+            {submitting ? (
+              <>
+                <Loader2 className="w-4 h-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />
+                <span>Anotándote…</span>
+              </>
+            ) : (
+              'Quiero participar gratis'
+            )}
           </button>
           <p className="text-[11px] text-center text-text-secondary">
             Sin obligación de compra.

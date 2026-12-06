@@ -1,10 +1,10 @@
 'use client';
 
-import React, { useRef, useState } from 'react';
+import React, { useRef, useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { signOut, useSession } from 'next-auth/react';
-import { LogOut, Package, ShieldCheck, ShoppingBag, CheckCircle2, User as UserIcon } from 'lucide-react';
+import { LogOut, Package, ShieldCheck, ShoppingBag, CheckCircle2, User as UserIcon, Loader2 } from 'lucide-react';
 import { formatUYU } from '@/lib/catalog';
 import { useAccessibleFormValidation } from './useAccessibleFormValidation';
 
@@ -53,7 +53,17 @@ const ORDER_STATUS_BADGES: Record<string, { label: string; className: string }> 
   },
 };
 
+const emptySubscribe = () => () => {};
+function useIsClient() {
+  return useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
+}
+
 export function AccountDashboard({ initialProfile }: { initialProfile: AccountProfileData }) {
+  const isClient = useIsClient();
   const { update } = useSession();
   const formRef = useRef<HTMLFormElement | null>(null);
   useAccessibleFormValidation(formRef);
@@ -138,7 +148,7 @@ export function AccountDashboard({ initialProfile }: { initialProfile: AccountPr
           )}
           <div>
             <div className="flex items-center gap-2 flex-wrap">
-              <h1 className="font-display text-3xl uppercase font-bold text-text-primary leading-none">
+              <h1 className="font-display text-3xl uppercase font-bold text-text-primary leading-none text-balance">
                 {name || 'Mi Cuenta'}
               </h1>
               {initialProfile.role === 'ADMIN' && (
@@ -156,7 +166,7 @@ export function AccountDashboard({ initialProfile }: { initialProfile: AccountPr
           {initialProfile.role === 'ADMIN' && (
             <Link
               href="/admin"
-              className="min-h-11 px-4 py-2 rounded-xl bg-surface-container border border-border-subtle text-sm font-semibold text-text-primary hover:border-primary-container transition-colors inline-flex items-center gap-2"
+              className="min-h-11 px-4 py-2 rounded-xl bg-surface-container border border-border-subtle text-sm font-semibold text-text-primary hover:border-primary-container transition-colors inline-flex items-center gap-2 focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
             >
               <ShieldCheck className="w-4 h-4 text-primary-container" aria-hidden="true" />
               Panel Admin
@@ -165,7 +175,7 @@ export function AccountDashboard({ initialProfile }: { initialProfile: AccountPr
           <button
             type="button"
             onClick={() => signOut({ callbackUrl: '/' })}
-            className="min-h-11 px-4 py-2 rounded-xl bg-surface-container border border-border-subtle text-sm font-semibold text-text-primary hover:border-sale-badge/60 hover:text-sale-badge transition-colors inline-flex items-center gap-2 cursor-pointer"
+            className="min-h-11 px-4 py-2 rounded-xl bg-surface-container border border-border-subtle text-sm font-semibold text-text-primary hover:border-sale-badge/60 hover:text-sale-badge transition-colors inline-flex items-center gap-2 cursor-pointer focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
           >
             <LogOut className="w-4 h-4" aria-hidden="true" />
             Cerrar sesión
@@ -268,6 +278,7 @@ export function AccountDashboard({ initialProfile }: { initialProfile: AccountPr
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
+                placeholder="Tu nombre completo…"
                 autoComplete="name"
                 minLength={2}
                 maxLength={160}
@@ -294,6 +305,7 @@ export function AccountDashboard({ initialProfile }: { initialProfile: AccountPr
                   type="tel"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
+                  placeholder="099 123 456…"
                   autoComplete="tel"
                   className="w-full min-h-12 px-3.5 py-2.5 rounded-xl bg-surface-container-lowest border border-border-subtle text-text-primary text-base focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
                 />
@@ -313,6 +325,8 @@ export function AccountDashboard({ initialProfile }: { initialProfile: AccountPr
                   inputMode="numeric"
                   value={docCi}
                   onChange={(e) => setDocCi(e.target.value)}
+                  placeholder="4.123.456-7…"
+                  autoComplete="off"
                   className="w-full min-h-12 px-3.5 py-2.5 rounded-xl bg-surface-container-lowest border border-border-subtle text-text-primary text-base focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
                 />
               </div>
@@ -332,6 +346,7 @@ export function AccountDashboard({ initialProfile }: { initialProfile: AccountPr
                   type="text"
                   value={department}
                   onChange={(e) => setDepartment(e.target.value)}
+                  placeholder="Montevideo, Canelones…"
                   autoComplete="address-level1"
                   className="w-full min-h-12 px-3.5 py-2.5 rounded-xl bg-surface-container-lowest border border-border-subtle text-text-primary text-base focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
                 />
@@ -350,6 +365,7 @@ export function AccountDashboard({ initialProfile }: { initialProfile: AccountPr
                   type="text"
                   value={locality}
                   onChange={(e) => setLocality(e.target.value)}
+                  placeholder="Pocitos, Centro…"
                   autoComplete="address-level2"
                   className="w-full min-h-12 px-3.5 py-2.5 rounded-xl bg-surface-container-lowest border border-border-subtle text-text-primary text-base focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
                 />
@@ -369,6 +385,7 @@ export function AccountDashboard({ initialProfile }: { initialProfile: AccountPr
                 rows={2}
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
+                placeholder="Calle, número, esquina y apartamento…"
                 autoComplete="street-address"
                 className="w-full px-3.5 py-2.5 rounded-xl bg-surface-container-lowest border border-border-subtle text-text-primary text-base focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
               />
@@ -377,9 +394,12 @@ export function AccountDashboard({ initialProfile }: { initialProfile: AccountPr
             <button
               type="submit"
               disabled={isSaving}
-              className="w-full min-h-12 px-5 py-3 rounded-xl bg-primary-container text-pitch-deep font-display text-xl uppercase font-bold tracking-wide hover:bg-surface-tint transition-colors disabled:opacity-60 cursor-pointer"
+              className="w-full min-h-12 px-5 py-3 rounded-xl bg-primary-container text-pitch-deep font-display text-xl uppercase font-bold tracking-wide hover:bg-surface-tint transition-colors disabled:opacity-60 cursor-pointer inline-flex items-center justify-center gap-2 focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
             >
-              {isSaving ? 'Guardando…' : 'Guardar cambios'}
+              {isSaving && (
+                <Loader2 className="w-5 h-5 animate-spin motion-reduce:animate-none" aria-hidden="true" />
+              )}
+              <span>{isSaving ? 'Guardando…' : 'Guardar cambios'}</span>
             </button>
           </form>
         </section>
@@ -393,7 +413,7 @@ export function AccountDashboard({ initialProfile }: { initialProfile: AccountPr
             <div>
               <h2
                 id="account-orders-heading"
-                className="font-display text-2xl uppercase font-bold text-text-primary"
+                className="font-display text-2xl uppercase font-bold text-text-primary scroll-mt-[116px] sm:scroll-mt-[152px]"
               >
                 Mis pedidos
               </h2>
@@ -411,7 +431,7 @@ export function AccountDashboard({ initialProfile }: { initialProfile: AccountPr
               </p>
               <Link
                 href="/catalogo"
-                className="inline-flex items-center justify-center min-h-11 px-4 py-2 rounded-xl bg-primary-container text-pitch-deep font-display text-lg uppercase font-bold hover:bg-surface-tint transition-colors"
+                className="inline-flex items-center justify-center min-h-11 px-4 py-2 rounded-xl bg-primary-container text-pitch-deep font-display text-lg uppercase font-bold hover:bg-surface-tint transition-colors focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
               >
                 Explorar catálogo
               </Link>
@@ -437,17 +457,19 @@ export function AccountDashboard({ initialProfile }: { initialProfile: AccountPr
                         </span>
                       </div>
                       <p className="text-xs text-text-secondary">
-                        {new Date(order.createdAt).toLocaleDateString('es-UY', {
-                          day: '2-digit',
-                          month: 'short',
-                          year: 'numeric',
-                        })}{' '}
+                        {isClient
+                          ? new Intl.DateTimeFormat('es-UY', {
+                              day: '2-digit',
+                              month: 'short',
+                              year: 'numeric',
+                            }).format(new Date(order.createdAt))
+                          : order.createdAt.slice(0, 10)}{' '}
                         • {order.itemsCount} {order.itemsCount === 1 ? 'camiseta' : 'camisetas'}
                         {order.department ? ` • ${order.department}` : ''}
                       </p>
                     </div>
                     <div className="text-left sm:text-right">
-                      <p className="font-display text-xl font-bold text-text-primary">
+                      <p className="font-display text-xl font-bold text-text-primary tabular-nums">
                         {formatUYU(order.totalUyu)}
                       </p>
                     </div>

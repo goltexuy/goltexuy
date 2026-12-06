@@ -130,9 +130,9 @@ export function Footer() {
               <CreditCard className="w-6 h-6 text-primary-container" aria-hidden="true" />
             </div>
             <div>
-              <h4 className="font-display text-[20px] uppercase text-text-primary font-semibold leading-tight">
+              <p className="font-display text-[20px] uppercase text-text-primary font-semibold leading-tight">
                 Medios de Pago Flexibles
-              </h4>
+              </p>
               <p className="text-[13px] text-text-secondary leading-snug">
                 {PAYMENT_TRUST_LABELS.join(', ')}.
               </p>
@@ -144,9 +144,9 @@ export function Footer() {
               <ShieldCheck className="w-6 h-6 text-primary-container" aria-hidden="true" />
             </div>
             <div>
-              <h4 className="font-display text-[20px] uppercase text-text-primary font-semibold leading-tight">
+              <p className="font-display text-[20px] uppercase text-text-primary font-semibold leading-tight">
                 Confirmación por WhatsApp
-              </h4>
+              </p>
               <p className="text-[13px] text-text-secondary leading-snug">
                 Primero confirmamos stock, talle y promociones vigentes; luego coordinamos el pago y envío.
               </p>

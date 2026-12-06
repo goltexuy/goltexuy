@@ -36,7 +36,7 @@ export default function SorteoBasesPage() {
         <p className="text-xs font-bold uppercase tracking-widest text-primary-container">
           Documento legal • Goltex.uy
         </p>
-        <h1 className="font-display text-4xl sm:text-5xl font-bold uppercase text-text-primary leading-none">
+        <h1 className="font-display text-4xl sm:text-5xl font-bold uppercase text-text-primary leading-none text-balance">
           Bases del sorteo
         </h1>
         <p className="text-sm text-text-secondary">

@@ -22,7 +22,7 @@ export function AuthCard({ title, subtitle, children, footer }: AuthCardProps) {
           <Link
             href="/"
             aria-label="Volver al inicio de Goltex.uy"
-            className="inline-flex items-center gap-2.5 group"
+            className="inline-flex items-center gap-2.5 group rounded-full focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
           >
             <GoltexLogo
               variant="circular"
@@ -32,7 +32,7 @@ export function AuthCard({ title, subtitle, children, footer }: AuthCardProps) {
             />
           </Link>
           <div>
-            <h1 className="font-display text-3xl sm:text-4xl font-bold uppercase tracking-wide text-text-primary leading-none">
+            <h1 className="font-display text-3xl sm:text-4xl font-bold uppercase tracking-wide text-text-primary leading-none text-balance">
               {title}
             </h1>
             <p className="text-sm text-text-secondary mt-2">{subtitle}</p>
@@ -46,11 +46,17 @@ export function AuthCard({ title, subtitle, children, footer }: AuthCardProps) {
             <div>{footer}</div>
             <p className="text-xs text-text-secondary">
               Al continuar aceptás nuestras{' '}
-              <Link href="/condiciones" className="text-primary-container hover:underline">
+              <Link
+                href="/condiciones"
+                className="text-primary-container hover:underline rounded focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
+              >
                 Condiciones del Servicio
               </Link>{' '}
               y la{' '}
-              <Link href="/privacidad" className="text-primary-container hover:underline">
+              <Link
+                href="/privacidad"
+                className="text-primary-container hover:underline rounded focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
+              >
                 Política de Privacidad
               </Link>
               .

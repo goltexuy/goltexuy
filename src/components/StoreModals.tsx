@@ -1,8 +1,8 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { X, Heart, ShoppingBag, CheckCircle2, Trash2, MapPin, Package } from 'lucide-react';
 import { useStore } from '@/context/StoreContext';
 import { formatUYU } from '@/lib/catalog';
@@ -22,9 +22,22 @@ export function StoreModals() {
     toastMessage,
   } = useStore();
 
+  const shouldReduceMotion = useReducedMotion();
   const [accountName, setAccountName] = useState('Martín Silveira');
   const [accountEmail, setAccountEmail] = useState('goltexuy@gmail.com');
   const [accountDept, setAccountDept] = useState('Montevideo • Pocitos');
+
+  useEffect(() => {
+    if (!isFavoritesOpen && !isAccountOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        if (isFavoritesOpen) setIsFavoritesOpen(false);
+        if (isAccountOpen) setIsAccountOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isFavoritesOpen, isAccountOpen, setIsFavoritesOpen, setIsAccountOpen]);
 
   const favProducts = products.filter((p) => favorites.includes(p.id));
 
@@ -34,13 +47,15 @@ export function StoreModals() {
       <AnimatePresence>
         {toastMessage && (
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            role="status"
+            aria-live="polite"
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 12 }}
-            transition={{ duration: 0.18 }}
+            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
+            transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.18 }}
             className="fixed bottom-5 right-5 z-[60] max-w-sm bg-pitch-card border border-primary-container/50 text-text-primary px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5"
           >
-            <CheckCircle2 className="w-5 h-5 text-primary-container shrink-0" />
+            <CheckCircle2 className="w-5 h-5 text-primary-container shrink-0" aria-hidden="true" />
             <span className="text-[13px] font-medium">{toastMessage}</span>
           </motion.div>
         )}
@@ -56,36 +71,38 @@ export function StoreModals() {
             aria-label="Tus Favoritos"
           >
             <motion.div
-              initial={{ opacity: 0 }}
+              initial={shouldReduceMotion ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
+              transition={shouldReduceMotion ? { duration: 0 } : undefined}
               onClick={() => setIsFavoritesOpen(false)}
               className="fixed inset-0 bg-pitch-deep/85 backdrop-blur-md"
             />
             <motion.div
-              initial={{ opacity: 0, scale: 0.96 }}
+              initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.96 }}
-              transition={{ duration: 0.18 }}
-              className="relative z-10 w-full max-w-xl bg-pitch-card rounded-xl shadow-2xl border border-border-subtle p-6 space-y-4 max-h-[85vh] flex flex-col"
+              exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
+              transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.18 }}
+              className="relative z-10 w-full max-w-xl bg-pitch-card rounded-xl shadow-2xl border border-border-subtle p-6 space-y-4 max-h-[85vh] overscroll-contain flex flex-col"
             >
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <Heart className="w-5 h-5 text-sale-badge fill-sale-badge" />
-                  <h3 className="font-display text-[26px] uppercase text-text-primary font-bold">
+                  <Heart className="w-5 h-5 text-sale-badge fill-sale-badge" aria-hidden="true" />
+                  <h2 className="font-display text-[26px] uppercase text-text-primary font-bold">
                     Tus Camisetas Favoritas ({favProducts.length})
-                  </h3>
+                  </h2>
                 </div>
                 <button
                   type="button"
                   onClick={() => setIsFavoritesOpen(false)}
+                  aria-label="Cerrar favoritos"
                   className="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-text-secondary hover:text-text-primary"
                 >
-                  <X className="w-4 h-4" />
+                  <X className="w-4 h-4" aria-hidden="true" />
                 </button>
               </div>
 
-              <div className="flex-1 overflow-y-auto space-y-3 no-scrollbar">
+              <div className="flex-1 overflow-y-auto overscroll-contain space-y-3 no-scrollbar">
                 {favProducts.length === 0 ? (
                   <p className="text-[14px] text-text-secondary py-8 text-center">
                     Todavía no guardaste camisetas en favoritos. Tocá el corazón en cualquier prenda
@@ -133,7 +150,7 @@ export function StoreModals() {
                           }}
                           className="px-3 py-2 rounded bg-primary-container text-pitch-deep text-xs font-semibold flex items-center gap-1 hover:bg-surface-tint transition-colors"
                         >
-                          <ShoppingBag className="w-3.5 h-3.5" />
+                          <ShoppingBag className="w-3.5 h-3.5" aria-hidden="true" />
                           <span>Agregar</span>
                         </button>
                         <button
@@ -142,7 +159,7 @@ export function StoreModals() {
                           aria-label="Quitar de favoritos"
                           className="p-2 rounded bg-surface-container-high text-text-muted hover:text-sale-badge transition-colors"
                         >
-                          <Trash2 className="w-4 h-4" />
+                          <Trash2 className="w-4 h-4" aria-hidden="true" />
                         </button>
                       </div>
                     </div>
@@ -164,18 +181,19 @@ export function StoreModals() {
             aria-label="Mi Cuenta Goltex.uy"
           >
             <motion.div
-              initial={{ opacity: 0 }}
+              initial={shouldReduceMotion ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
+              transition={shouldReduceMotion ? { duration: 0 } : undefined}
               onClick={() => setIsAccountOpen(false)}
               className="fixed inset-0 bg-pitch-deep/85 backdrop-blur-md"
             />
             <motion.div
-              initial={{ opacity: 0, scale: 0.96 }}
+              initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.96 }}
-              transition={{ duration: 0.18 }}
-              className="relative z-10 w-full max-w-md bg-pitch-card rounded-xl shadow-2xl border border-border-subtle p-6 space-y-5"
+              exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
+              transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.18 }}
+              className="relative z-10 w-full max-w-md bg-pitch-card rounded-xl shadow-2xl border border-border-subtle p-6 space-y-5 overscroll-contain"
             >
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
@@ -186,9 +204,9 @@ export function StoreModals() {
                     className="w-11 h-11 ring-2 ring-primary-container/30"
                   />
                   <div>
-                    <h3 className="font-display text-[24px] uppercase text-text-primary font-bold leading-none">
+                    <h2 className="font-display text-[24px] uppercase text-text-primary font-bold leading-none">
                       Club Goltex • Mi Cuenta
-                    </h3>
+                    </h2>
                     <p className="text-[12px] text-primary-container font-semibold mt-0.5">
                       Atención preferencial y promos por WhatsApp
                     </p>
@@ -197,54 +215,65 @@ export function StoreModals() {
                 <button
                   type="button"
                   onClick={() => setIsAccountOpen(false)}
+                  aria-label="Cerrar mi cuenta"
                   className="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-text-secondary hover:text-text-primary"
                 >
-                  <X className="w-4 h-4" />
+                  <X className="w-4 h-4" aria-hidden="true" />
                 </button>
               </div>
 
               <div className="space-y-3 text-[13px]">
                 <div>
-                  <label className="text-xs font-semibold text-text-secondary block mb-1">
+                  <label htmlFor="account-name" className="text-xs font-semibold text-text-secondary block mb-1">
                     Nombre completo
                   </label>
                   <input
+                    id="account-name"
+                    name="name"
                     type="text"
+                    autoComplete="name"
                     value={accountName}
                     onChange={(e) => setAccountName(e.target.value)}
-                    className="w-full bg-surface-container-lowest text-text-primary px-3 py-2 rounded-lg focus:outline-none focus:ring-1 focus:ring-primary-container"
+                    className="w-full bg-surface-container-lowest text-text-primary px-3 py-2 rounded-lg focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-container"
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-text-secondary block mb-1">
+                  <label htmlFor="account-email" className="text-xs font-semibold text-text-secondary block mb-1">
                     Correo electrónico
                   </label>
                   <input
+                    id="account-email"
+                    name="email"
                     type="email"
+                    autoComplete="email"
+                    spellCheck={false}
                     value={accountEmail}
                     onChange={(e) => setAccountEmail(e.target.value)}
-                    className="w-full bg-surface-container-lowest text-text-primary px-3 py-2 rounded-lg focus:outline-none focus:ring-1 focus:ring-primary-container"
+                    className="w-full bg-surface-container-lowest text-text-primary px-3 py-2 rounded-lg focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-container"
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-text-secondary block mb-1">
+                  <label htmlFor="account-address" className="text-xs font-semibold text-text-secondary block mb-1">
                     Dirección de envío habitual
                   </label>
                   <div className="relative">
                     <input
+                      id="account-address"
+                      name="street-address"
                       type="text"
+                      autoComplete="street-address"
                       value={accountDept}
                       onChange={(e) => setAccountDept(e.target.value)}
-                      className="w-full bg-surface-container-lowest text-text-primary pl-9 pr-3 py-2 rounded-lg focus:outline-none focus:ring-1 focus:ring-primary-container"
+                      className="w-full bg-surface-container-lowest text-text-primary pl-9 pr-3 py-2 rounded-lg focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-container"
                     />
-                    <MapPin className="w-4 h-4 text-primary-container absolute left-3 top-1/2 -translate-y-1/2" />
+                    <MapPin className="w-4 h-4 text-primary-container absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
                   </div>
                 </div>
               </div>
 
               <div className="bg-surface-container-low rounded-lg p-3 flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <Package className="w-5 h-5 text-gold-edition shrink-0" />
+                  <Package className="w-5 h-5 text-gold-edition shrink-0" aria-hidden="true" />
                   <div className="text-[12px]">
                     <p className="text-text-primary font-semibold">Tus pedidos y envíos</p>
                     <p className="text-text-secondary">Ingresá a tu cuenta para ver tu historial real</p>

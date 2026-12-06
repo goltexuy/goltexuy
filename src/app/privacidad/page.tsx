@@ -14,7 +14,7 @@ export default function PrivacyPolicyPage() {
         <p className="text-xs font-bold uppercase tracking-widest text-primary-container">
           Documento legal • Goltex.uy
         </p>
-        <h1 className="font-display text-4xl sm:text-5xl font-bold uppercase text-text-primary leading-none">
+        <h1 className="font-display text-4xl sm:text-5xl font-bold uppercase text-text-primary leading-none text-balance">
           Política de Privacidad
         </h1>
         <p className="text-sm text-text-secondary">
@@ -61,7 +61,7 @@ export default function PrivacyPolicyPage() {
           </li>
           <li>
             <strong className="text-text-primary">Preferencias locales y cookies:</strong>{' '}
-            utilizamos cookies de sesión seguras (<code className="text-text-primary">HttpOnly</code>)
+            utilizamos cookies de sesión seguras (<code translate="no" className="text-text-primary">HttpOnly</code>)
             para mantener tu sesión iniciada y almacenamiento local del navegador para conservar tu
             carrito y favoritos.
           </li>

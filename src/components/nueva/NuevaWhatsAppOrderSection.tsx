@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, MessageCircle, ShieldCheck } from 'lucide-react';
 import { buildWhatsAppInquiryUrl } from '@/lib/commerce';
@@ -13,11 +13,13 @@ export function NuevaWhatsAppOrderSection() {
   const [selectedSize, setSelectedSize] = useState<string>('M');
   const [zone, setZone] = useState<'Montevideo' | 'Interior'>('Montevideo');
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const modelInputRef = useRef<HTMLInputElement>(null);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!modelQuery.trim()) {
       setErrorMsg('Escribí qué camiseta estás buscando para armar tu consulta.');
+      modelInputRef.current?.focus();
       return;
     }
     setErrorMsg(null);
@@ -121,18 +123,27 @@ export function NuevaWhatsAppOrderSection() {
                 ¿Qué estás buscando?
               </label>
               <input
+                ref={modelInputRef}
                 id="nueva-wa-model"
+                name="model"
                 type="text"
+                autoComplete="off"
+                aria-invalid={Boolean(errorMsg)}
+                aria-describedby={errorMsg ? 'nueva-wa-model-error' : undefined}
                 value={modelQuery}
                 onChange={(e) => {
                   setModelQuery(e.target.value);
                   if (errorMsg) setErrorMsg(null);
                 }}
-                placeholder="Ej. Uruguay 2024 Valverde #15, Peñarol retro..."
+                placeholder="Ej. Uruguay 2024 Valverde #15, Peñarol retro…"
                 className="w-full min-h-11 bg-surface-container-low text-text-primary placeholder:text-text-secondary/75 text-base sm:text-[14px] px-3.5 py-2.5 rounded-xl border border-border-subtle/60"
               />
               {errorMsg && (
-                <p role="alert" className="text-[12px] text-favorite-accent mt-1.5 font-medium">
+                <p
+                  id="nueva-wa-model-error"
+                  role="alert"
+                  className="text-[12px] text-favorite-accent mt-1.5 font-medium"
+                >
                   {errorMsg}
                 </p>
               )}

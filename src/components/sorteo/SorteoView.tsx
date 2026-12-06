@@ -52,6 +52,8 @@ function computeCountdown(closeMs: number, nowMs: number): CountdownParts {
   return { days, hours, minutes, seconds, urgent, closed: false };
 }
 
+const priceFormatter = new Intl.NumberFormat('es-UY');
+
 export function SorteoView({
   initialCount,
   initialClosed,
@@ -196,15 +198,15 @@ export function SorteoView({
                           src={product.image}
                           alt={product.title}
                           sizes="(min-width: 1024px) 200px, 33vw"
-                          className="object-cover group-hover:scale-105 transition-transform duration-300"
+                          className="object-cover group-hover:scale-105 transition-transform duration-300 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                         />
                       </div>
                       <div className="p-2.5">
                         <p className="text-xs font-bold text-text-primary line-clamp-1">
                           {product.team || product.title}
                         </p>
-                        <p className="text-[11px] text-text-secondary line-clamp-1">
-                          ${product.priceUYU.toLocaleString('es-UY')} UYU
+                        <p className="text-[11px] text-text-secondary line-clamp-1 tabular-nums">
+                          ${priceFormatter.format(product.priceUYU)} UYU
                         </p>
                       </div>
                     </Link>

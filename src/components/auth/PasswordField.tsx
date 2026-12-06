@@ -10,6 +10,7 @@ interface PasswordFieldProps {
   value: string;
   onChange: (value: string) => void;
   autoComplete: 'current-password' | 'new-password';
+  placeholder?: string;
   enterKeyHint?: 'done' | 'next' | 'go';
   required?: boolean;
   minLength?: number;
@@ -27,6 +28,7 @@ export function PasswordField({
   value,
   onChange,
   autoComplete,
+  placeholder = '••••••••…',
   enterKeyHint = 'done',
   required = true,
   minLength,
@@ -51,7 +53,7 @@ export function PasswordField({
           onClick={() => setVisible((prev) => !prev)}
           aria-pressed={visible}
           aria-describedby={warningId}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary-container hover:text-text-primary transition-colors py-1 px-2 rounded-md focus-visible:outline-2 focus-visible:outline-primary-container cursor-pointer"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary-container hover:text-text-primary transition-colors py-1 px-2 rounded-md focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none cursor-pointer"
         >
           {visible ? (
             <>
@@ -79,7 +81,9 @@ export function PasswordField({
         type={visible ? 'text' : 'password'}
         value={value}
         onChange={(e) => onChange(e.target.value)}
+        placeholder={placeholder}
         autoComplete={autoComplete}
+        spellCheck={false}
         enterKeyHint={enterKeyHint}
         required={required}
         minLength={minLength}

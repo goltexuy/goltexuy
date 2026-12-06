@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState, useSyncExternalStore } from 'react';
+import React, { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useSession } from 'next-auth/react';
@@ -65,6 +65,13 @@ export function Header() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [sportMenuOpen, setSportMenuOpen] = useState(false);
+  const desktopSearchRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (searchOpen) {
+      desktopSearchRef.current?.focus();
+    }
+  }, [searchOpen]);
 
   const currentTipo = searchParams.get('tipo');
   const currentDeporte = searchParams.get('deporte');
@@ -292,7 +299,11 @@ export function Header() {
             aria-label="Abrir menú"
             aria-expanded={mobileMenuOpen}
           >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {mobileMenuOpen ? (
+              <X className="w-6 h-6" aria-hidden="true" />
+            ) : (
+              <Menu className="w-6 h-6" aria-hidden="true" />
+            )}
           </button>
         </div>
       </div>
@@ -302,13 +313,15 @@ export function Header() {
         <div className="hidden md:block max-w-[1440px] mx-auto pt-3 pb-1 border-t border-border-subtle/50 mt-3">
           <form onSubmit={handleSearchSubmit} className="relative max-w-xl mx-auto">
             <input
+              ref={desktopSearchRef}
               type="text"
+              name="q"
+              autoComplete="off"
               value={searchValue}
               onChange={(e) => setSearchValue(e.target.value)}
-              placeholder="Buscá por equipo, jugador, deporte o prenda"
+              placeholder="Buscá por equipo, jugador, deporte o prenda…"
               aria-label="Buscar productos"
-              autoFocus
-              className="w-full bg-surface-container-low text-text-primary placeholder:text-text-secondary/80 text-[13px] px-4 py-2.5 rounded-lg pl-10 pr-20 border border-border-subtle focus:outline-none focus:ring-1 focus:ring-primary-container focus:border-primary-container transition-colors"
+              className="w-full bg-surface-container-low text-text-primary placeholder:text-text-secondary/80 text-[13px] px-4 py-2.5 rounded-lg pl-10 pr-20 border border-border-subtle focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-container focus-visible:border-primary-container transition-colors"
             />
             <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-text-secondary" aria-hidden="true" />
             <button
@@ -327,11 +340,13 @@ export function Header() {
           <form onSubmit={handleSearchSubmit} className="relative w-full">
             <input
               type="text"
+              name="q"
+              autoComplete="off"
               value={searchValue}
               onChange={(e) => setSearchValue(e.target.value)}
-              placeholder="Buscá por equipo, jugador, deporte o prenda"
+              placeholder="Buscá por equipo, jugador, deporte o prenda…"
               aria-label="Buscar productos"
-              className="w-full min-h-11 bg-surface-container-low text-text-primary placeholder:text-text-secondary/80 text-base sm:text-[13px] px-4 py-2.5 rounded-lg pl-10 border border-border-subtle focus:outline-none focus:ring-1 focus:ring-primary-container"
+              className="w-full min-h-11 bg-surface-container-low text-text-primary placeholder:text-text-secondary/80 text-base sm:text-[13px] px-4 py-2.5 rounded-lg pl-10 border border-border-subtle focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-container"
             />
             <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary" aria-hidden="true" />
           </form>

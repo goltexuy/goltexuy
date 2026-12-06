@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
+import { Pause, Play } from 'lucide-react';
 import { Product, formatUYU } from '@/lib/catalog';
 import { useStore } from '@/context/StoreContext';
 import { JerseyImage } from '@/components/JerseyImage';
@@ -40,6 +41,7 @@ function TickerCardContent({ product }: { product: Product }) {
 
 export function NuevaTeamsTicker({ products }: NuevaTeamsTickerProps) {
   const { recordRecentlyViewed } = useStore();
+  const [isPaused, setIsPaused] = useState(false);
 
   const carouselProducts = useMemo(() => {
     const withImages = products.filter(
@@ -58,16 +60,38 @@ export function NuevaTeamsTicker({ products }: NuevaTeamsTickerProps) {
       aria-label="Lo más pedido esta semana"
       className="bg-surface-container-lowest border-y border-border-subtle/50 pt-3 pb-3.5 select-none"
     >
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-5 lg:px-14 mb-2">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-5 lg:px-14 mb-2 flex items-center justify-between gap-3">
         <p className="font-display text-xs sm:text-sm font-bold uppercase tracking-wider text-primary-container">
           Lo más pedido esta semana
         </p>
+        <button
+          type="button"
+          onClick={() => setIsPaused((p) => !p)}
+          aria-pressed={isPaused}
+          aria-label={isPaused ? 'Reanudar carrusel de productos' : 'Pausar carrusel de productos'}
+          className="min-h-10 px-3 py-1.5 rounded-lg bg-pitch-card border border-border-subtle/60 hover:border-primary-container/60 text-xs font-semibold text-text-secondary hover:text-text-primary inline-flex items-center gap-1.5 transition-colors"
+        >
+          {isPaused ? (
+            <>
+              <Play className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Reanudar</span>
+            </>
+          ) : (
+            <>
+              <Pause className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Pausar</span>
+            </>
+          )}
+        </button>
       </div>
       <div
         className="goltex-ticker"
         style={{ '--ticker-duration': `${durationSeconds.toFixed(1)}s` } as React.CSSProperties}
       >
-      <div className="goltex-ticker-track">
+      <div
+        className="goltex-ticker-track"
+        style={isPaused ? { animationPlayState: 'paused' } : undefined}
+      >
         <ul className="flex shrink-0 items-center gap-3 pr-3">
           {carouselProducts.map((product) => (
             <li key={product.id} className="shrink-0">

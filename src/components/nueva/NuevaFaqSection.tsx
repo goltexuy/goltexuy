@@ -42,7 +42,7 @@ export function NuevaFaqSection() {
                     {faq.question}
                   </span>
                   <ChevronDown
-                    className={`w-5 h-5 text-primary-container shrink-0 transition-transform duration-200 ${
+                    className={`w-5 h-5 text-primary-container shrink-0 transition-transform duration-200 motion-reduce:transition-none ${
                       isOpen ? 'rotate-180' : ''
                     }`}
                     aria-hidden="true"

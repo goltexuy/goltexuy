@@ -76,6 +76,34 @@ export function CatalogView({ products: productsProp }: { products?: Product[] }
     .map((v) => v.trim())
     .filter(Boolean) as CollectionId[];
   const initialEquipo = searchParams.get('equipo') ?? '';
+  const initialClubs = (searchParams.get('club') ?? '')
+    .split(',')
+    .map((v) => v.trim())
+    .filter(Boolean);
+  const initialMaxPriceParam = Number(searchParams.get('maxPrecio'));
+  const initialMaxPrice =
+    Number.isFinite(initialMaxPriceParam) && initialMaxPriceParam > 0
+      ? initialMaxPriceParam
+      : null;
+  const initialSize = (searchParams.get('talle') as JerseySize | null) || null;
+  const initialEditions = (searchParams.get('edicion') ?? '')
+    .split(',')
+    .map((v) => v.trim())
+    .filter(Boolean) as EditionType[];
+  const initialOnlyImmediate = searchParams.get('inmediato') === '1';
+  const rawSort = searchParams.get('orden');
+  const initialSortBy: SortOption =
+    rawSort === 'price-asc' ||
+    rawSort === 'price-desc' ||
+    rawSort === 'newest' ||
+    rawSort === 'retro'
+      ? rawSort
+      : 'popular';
+  const initialViewMode: 'grid' | 'list' =
+    searchParams.get('vista') === 'list' ? 'list' : 'grid';
+  const rawLimit = Number(searchParams.get('limite'));
+  const initialVisibleLimit =
+    Number.isFinite(rawLimit) && rawLimit >= 9 ? rawLimit : 9;
 
   return (
     <CatalogViewInner
@@ -85,6 +113,14 @@ export function CatalogView({ products: productsProp }: { products?: Product[] }
       initialTipos={initialTipos}
       initialDeportes={initialDeportes}
       initialColecciones={initialColecciones}
+      initialClubs={initialClubs}
+      initialMaxPrice={initialMaxPrice}
+      initialSize={initialSize}
+      initialEditions={initialEditions}
+      initialOnlyImmediate={initialOnlyImmediate}
+      initialSortBy={initialSortBy}
+      initialViewMode={initialViewMode}
+      initialVisibleLimit={initialVisibleLimit}
       showToast={showToast}
     />
   );
@@ -96,6 +132,14 @@ function CatalogViewInner({
   initialTipos,
   initialDeportes,
   initialColecciones,
+  initialClubs,
+  initialMaxPrice,
+  initialSize,
+  initialEditions,
+  initialOnlyImmediate,
+  initialSortBy,
+  initialViewMode,
+  initialVisibleLimit,
   showToast,
 }: {
   products: Product[];
@@ -103,12 +147,22 @@ function CatalogViewInner({
   initialTipos: ProductType[];
   initialDeportes: SportId[];
   initialColecciones: CollectionId[];
+  initialClubs: string[];
+  initialMaxPrice: number | null;
+  initialSize: JerseySize | null;
+  initialEditions: EditionType[];
+  initialOnlyImmediate: boolean;
+  initialSortBy: SortOption;
+  initialViewMode: 'grid' | 'list';
+  initialVisibleLimit: number;
   showToast: (msg: string) => void;
 }) {
   const maxCatalogPrice = useMemo(
     () => Math.max(4500, ...products.map((p) => p.priceUYU)),
     [products]
   );
+  const resolvedInitialMaxPrice =
+    initialMaxPrice !== null ? Math.min(initialMaxPrice, maxCatalogPrice) : maxCatalogPrice;
 
   const [searchQuery, setSearchQuery] = useState(initialQuery);
   const [selectedTypes, setSelectedTypes] = useState<ProductType[]>(initialTipos);
@@ -116,45 +170,106 @@ function CatalogViewInner({
   const [selectedCollections, setSelectedCollections] =
     useState<CollectionId[]>(initialColecciones);
   const [clubSearch, setClubSearch] = useState('');
-  const [selectedClubs, setSelectedClubs] = useState<string[]>([]);
-  const [maxPriceDraft, setMaxPriceDraft] = useState(maxCatalogPrice);
-  const [appliedMaxPrice, setAppliedMaxPrice] = useState(maxCatalogPrice);
-  const [selectedSize, setSelectedSize] = useState<JerseySize | null>(null);
-  const [selectedEditions, setSelectedEditions] = useState<EditionType[]>([]);
-  const [onlyImmediate, setOnlyImmediate] = useState(false);
+  const [selectedClubs, setSelectedClubs] = useState<string[]>(initialClubs);
+  const [maxPriceDraft, setMaxPriceDraft] = useState(resolvedInitialMaxPrice);
+  const [appliedMaxPrice, setAppliedMaxPrice] = useState(resolvedInitialMaxPrice);
+  const [selectedSize, setSelectedSize] = useState<JerseySize | null>(initialSize);
+  const [selectedEditions, setSelectedEditions] = useState<EditionType[]>(initialEditions);
+  const [onlyImmediate, setOnlyImmediate] = useState(initialOnlyImmediate);
   const [isMobileFiltersOpen, setIsMobileFiltersOpen] = useState(false);
-  const [sortBy, setSortBy] = useState<SortOption>('popular');
-  const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
-  const [visibleLimit, setVisibleLimit] = useState(9);
+  const [sortBy, setSortBy] = useState<SortOption>(initialSortBy);
+  const [viewMode, setViewMode] = useState<'grid' | 'list'>(initialViewMode);
+  const [visibleLimit, setVisibleLimit] = useState(initialVisibleLimit);
+
+  const syncUrlParams = (overrides: {
+    q?: string;
+    tipo?: ProductType[];
+    deporte?: SportId[];
+    coleccion?: CollectionId[];
+    club?: string[];
+    maxPrecio?: number;
+    talle?: JerseySize | null;
+    edicion?: EditionType[];
+    inmediato?: boolean;
+    orden?: SortOption;
+    vista?: 'grid' | 'list';
+    limite?: number;
+  }) => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams();
+    const qVal = (overrides.q ?? searchQuery).trim();
+    const tipoVal = overrides.tipo ?? selectedTypes;
+    const deporteVal = overrides.deporte ?? selectedSports;
+    const coleccionVal = overrides.coleccion ?? selectedCollections;
+    const clubVal = overrides.club ?? selectedClubs;
+    const maxPrecioVal = overrides.maxPrecio ?? appliedMaxPrice;
+    const talleVal = overrides.talle !== undefined ? overrides.talle : selectedSize;
+    const edicionVal = overrides.edicion ?? selectedEditions;
+    const inmediatoVal = overrides.inmediato ?? onlyImmediate;
+    const ordenVal = overrides.orden ?? sortBy;
+    const vistaVal = overrides.vista ?? viewMode;
+    const limiteVal = overrides.limite ?? visibleLimit;
+
+    if (qVal) params.set('q', qVal);
+    if (tipoVal.length > 0) params.set('tipo', tipoVal.join(','));
+    if (deporteVal.length > 0) params.set('deporte', deporteVal.join(','));
+    if (coleccionVal.length > 0) params.set('coleccion', coleccionVal.join(','));
+    if (clubVal.length > 0) params.set('club', clubVal.join(','));
+    if (maxPrecioVal < maxCatalogPrice) params.set('maxPrecio', String(maxPrecioVal));
+    if (talleVal) params.set('talle', talleVal);
+    if (edicionVal.length > 0) params.set('edicion', edicionVal.join(','));
+    if (inmediatoVal) params.set('inmediato', '1');
+    if (ordenVal !== 'popular') params.set('orden', ordenVal);
+    if (vistaVal !== 'grid') params.set('vista', vistaVal);
+    if (limiteVal !== 9) params.set('limite', String(limiteVal));
+
+    const qs = params.toString();
+    window.history.replaceState(null, '', qs ? `/catalogo?${qs}` : '/catalogo');
+  };
+
+  const handleSearchChange = (value: string) => {
+    setSearchQuery(value);
+    syncUrlParams({ q: value });
+  };
 
   const toggleType = (id: ProductType) => {
-    setSelectedTypes((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
-    );
+    const next = selectedTypes.includes(id)
+      ? selectedTypes.filter((item) => item !== id)
+      : [...selectedTypes, id];
+    setSelectedTypes(next);
+    syncUrlParams({ tipo: next });
   };
 
   const toggleSport = (id: SportId) => {
-    setSelectedSports((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
-    );
+    const next = selectedSports.includes(id)
+      ? selectedSports.filter((item) => item !== id)
+      : [...selectedSports, id];
+    setSelectedSports(next);
+    syncUrlParams({ deporte: next });
   };
 
   const toggleCollection = (id: CollectionId) => {
-    setSelectedCollections((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
-    );
+    const next = selectedCollections.includes(id)
+      ? selectedCollections.filter((item) => item !== id)
+      : [...selectedCollections, id];
+    setSelectedCollections(next);
+    syncUrlParams({ coleccion: next });
   };
 
   const toggleClub = (club: string) => {
-    setSelectedClubs((prev) =>
-      prev.includes(club) ? prev.filter((c) => c !== club) : [...prev, club]
-    );
+    const next = selectedClubs.includes(club)
+      ? selectedClubs.filter((c) => c !== club)
+      : [...selectedClubs, club];
+    setSelectedClubs(next);
+    syncUrlParams({ club: next });
   };
 
   const toggleEdition = (ed: EditionType) => {
-    setSelectedEditions((prev) =>
-      prev.includes(ed) ? prev.filter((e) => e !== ed) : [...prev, ed]
-    );
+    const next = selectedEditions.includes(ed)
+      ? selectedEditions.filter((e) => e !== ed)
+      : [...selectedEditions, ed];
+    setSelectedEditions(next);
+    syncUrlParams({ edicion: next });
   };
 
   const clearAllFilters = () => {
@@ -168,6 +283,17 @@ function CatalogViewInner({
     setSelectedSize(null);
     setSelectedEditions([]);
     setOnlyImmediate(false);
+    syncUrlParams({
+      q: '',
+      tipo: [],
+      deporte: [],
+      coleccion: [],
+      club: [],
+      maxPrecio: maxCatalogPrice,
+      talle: null,
+      edicion: [],
+      inmediato: false,
+    });
   };
 
   const filteredProducts = useMemo(() => {
@@ -257,10 +383,10 @@ function CatalogViewInner({
             className="flex items-center gap-2 text-[12px] font-semibold text-text-secondary"
           >
             <Link href="/" className="hover:text-primary-container transition-colors flex items-center gap-1">
-              <Home className="w-3.5 h-3.5" />
+              <Home className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Inicio</span>
             </Link>
-            <span>/</span>
+            <span aria-hidden="true">/</span>
             <span className="text-primary-container">Catálogo de Camisetas</span>
           </nav>
 
@@ -311,16 +437,18 @@ function CatalogViewInner({
               <Search className="w-5 h-5 absolute left-4 text-text-secondary pointer-events-none" aria-hidden="true" />
               <input
                 id="catalog-search-input"
+                name="q"
                 type="text"
+                autoComplete="off"
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Buscar por equipo, jugador, dorsal, año o selección (ej. Forlán 2010, Peñarol 1891, Valverde)..."
-                className="w-full min-h-12 bg-surface-container-lowest text-text-primary placeholder:text-text-secondary/80 text-base sm:text-[14px] pl-12 pr-14 sm:pr-28 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-container"
+                onChange={(e) => handleSearchChange(e.target.value)}
+                placeholder="Buscar por equipo, jugador, dorsal, año o selección (ej. Forlán 2010, Peñarol 1891, Valverde)…"
+                className="w-full min-h-12 bg-surface-container-lowest text-text-primary placeholder:text-text-secondary/80 text-base sm:text-[14px] pl-12 pr-14 sm:pr-28 py-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
               />
               {searchQuery && (
                 <button
                   type="button"
-                  onClick={() => setSearchQuery('')}
+                  onClick={() => handleSearchChange('')}
                   aria-label="Limpiar búsqueda"
                   className="absolute right-2 min-h-10 px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-text-secondary hover:text-text-primary text-[11px] font-bold transition-colors flex items-center gap-1"
                 >
@@ -339,7 +467,7 @@ function CatalogViewInner({
                 <button
                   key={tag.label}
                   type="button"
-                  onClick={() => setSearchQuery(tag.query)}
+                  onClick={() => handleSearchChange(tag.query)}
                   className={`min-h-10 px-3 py-1.5 rounded-lg text-[11px] font-bold transition-colors shrink-0 whitespace-nowrap ${searchQuery.toLowerCase() === tag.query.toLowerCase()
                       ? 'bg-primary-container text-pitch-deep'
                       : 'bg-surface-container hover:bg-pitch-card-hover text-text-secondary hover:text-text-primary'
@@ -356,7 +484,7 @@ function CatalogViewInner({
       <CatalogToolbar
         totalFiltered={filteredProducts.length}
         searchQuery={searchQuery}
-        onClearSearch={() => setSearchQuery('')}
+        onClearSearch={() => handleSearchChange('')}
         selectedTypes={selectedTypes}
         onToggleType={toggleType}
         selectedSports={selectedSports}
@@ -364,15 +492,24 @@ function CatalogViewInner({
         selectedCollections={selectedCollections}
         onToggleCollection={toggleCollection}
         selectedSize={selectedSize}
-        onClearSize={() => setSelectedSize(null)}
+        onClearSize={() => {
+          setSelectedSize(null);
+          syncUrlParams({ talle: null });
+        }}
         selectedClubs={selectedClubs}
         onToggleClub={toggleClub}
         activeFilterCount={activeFilterCount}
         onClearAll={clearAllFilters}
         sortBy={sortBy}
-        onSortChange={setSortBy}
+        onSortChange={(nextSort) => {
+          setSortBy(nextSort);
+          syncUrlParams({ orden: nextSort });
+        }}
         viewMode={viewMode}
-        onViewModeChange={setViewMode}
+        onViewModeChange={(nextView) => {
+          setViewMode(nextView);
+          syncUrlParams({ vista: nextView });
+        }}
         onOpenMobileFilters={() => setIsMobileFiltersOpen(true)}
       />
 
@@ -396,13 +533,22 @@ function CatalogViewInner({
             maxCatalogPrice={maxCatalogPrice}
             maxPriceDraft={maxPriceDraft}
             onMaxPriceDraftChange={setMaxPriceDraft}
-            onApplyMaxPrice={() => setAppliedMaxPrice(maxPriceDraft)}
+            onApplyMaxPrice={() => {
+              setAppliedMaxPrice(maxPriceDraft);
+              syncUrlParams({ maxPrecio: maxPriceDraft });
+            }}
             selectedSize={selectedSize}
-            onSelectSize={setSelectedSize}
+            onSelectSize={(size) => {
+              setSelectedSize(size);
+              syncUrlParams({ talle: size });
+            }}
             selectedEditions={selectedEditions}
             onToggleEdition={toggleEdition}
             onlyImmediate={onlyImmediate}
-            onToggleOnlyImmediate={setOnlyImmediate}
+            onToggleOnlyImmediate={(checked) => {
+              setOnlyImmediate(checked);
+              syncUrlParams({ inmediato: checked });
+            }}
             onQuickHelp={() =>
               showToast('Escribinos por WhatsApp al +598 92 864 559 y te conseguimos tu modelo')
             }
@@ -475,8 +621,15 @@ function CatalogViewInner({
                   visibleCount={visibleProducts.length}
                   totalFiltered={filteredProducts.length}
                   visibleLimit={visibleLimit}
-                  onShowAll={() => setVisibleLimit(products.length)}
-                  onLoadMore={() => setVisibleLimit((n) => n + 6)}
+                  onShowAll={() => {
+                    setVisibleLimit(products.length);
+                    syncUrlParams({ limite: products.length });
+                  }}
+                  onLoadMore={() => {
+                    const nextLimit = visibleLimit + 6;
+                    setVisibleLimit(nextLimit);
+                    syncUrlParams({ limite: nextLimit });
+                  }}
                 />
               </>
             )}
@@ -492,16 +645,16 @@ function CatalogViewInner({
               <span className="text-xs text-primary-container font-semibold">
                 COMPROMISO GOLTEX URUGUAY
               </span>
-              <h4 className="font-display text-[32px] uppercase text-text-primary font-bold leading-none mt-1">
+              <h2 className="font-display text-[32px] uppercase text-text-primary font-bold leading-none mt-1">
                 Llegamos a cada rincón del fútbol uruguayo
-              </h4>
+              </h2>
             </div>
             <div className="flex flex-wrap items-center gap-4 text-text-secondary text-[13px]">
               <span className="flex items-center gap-1.5">
-                <BadgeCheck className="w-4 h-4 text-primary-container" /> Prendas 100% Controladas
+                <BadgeCheck className="w-4 h-4 text-primary-container" aria-hidden="true" /> Prendas 100% Controladas
               </span>
               <span className="flex items-center gap-1.5">
-                <ArrowLeftRight className="w-4 h-4 text-primary-container" /> Cambio Gratis en
+                <ArrowLeftRight className="w-4 h-4 text-primary-container" aria-hidden="true" /> Cambio Gratis en
                 Montevideo
               </span>
             </div>
@@ -509,7 +662,7 @@ function CatalogViewInner({
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
             <div className="bg-pitch-card p-4 rounded-lg flex flex-col items-center justify-center text-center gap-1 hover:bg-surface-container-high transition-colors">
-              <Truck className="w-7 h-7 text-primary-container" />
+              <Truck className="w-7 h-7 text-primary-container" aria-hidden="true" />
               <span className="font-display text-[19px] uppercase text-text-primary font-semibold">
                 DAC &amp; Mirtrans
               </span>
@@ -517,7 +670,7 @@ function CatalogViewInner({
             </div>
 
             <div className="bg-pitch-card p-4 rounded-lg flex flex-col items-center justify-center text-center gap-1 hover:bg-surface-container-high transition-colors">
-              <Mailbox className="w-7 h-7 text-primary-container" />
+              <Mailbox className="w-7 h-7 text-primary-container" aria-hidden="true" />
               <span className="font-display text-[19px] uppercase text-text-primary font-semibold">
                 Correo Uruguayo
               </span>
@@ -525,7 +678,7 @@ function CatalogViewInner({
             </div>
 
             <div className="bg-pitch-card p-4 rounded-lg flex flex-col items-center justify-center text-center gap-1 hover:bg-surface-container-high transition-colors">
-              <Store className="w-7 h-7 text-gold-edition" />
+              <Store className="w-7 h-7 text-gold-edition" aria-hidden="true" />
               <span className="font-display text-[19px] uppercase text-text-primary font-semibold">
                 Montevideo
               </span>
@@ -533,7 +686,7 @@ function CatalogViewInner({
             </div>
 
             <div className="bg-pitch-card p-4 rounded-lg flex flex-col items-center justify-center text-center gap-1 hover:bg-surface-container-high transition-colors">
-              <CreditCard className="w-7 h-7 text-primary" />
+              <CreditCard className="w-7 h-7 text-primary" aria-hidden="true" />
               <span className="font-display text-[19px] uppercase text-text-primary font-semibold">
                 Transferencia
               </span>
@@ -541,7 +694,7 @@ function CatalogViewInner({
             </div>
 
             <div className="bg-pitch-card p-4 rounded-lg flex flex-col items-center justify-center text-center gap-1 hover:bg-surface-container-high transition-colors">
-              <Lock className="w-7 h-7 text-primary-container" />
+              <Lock className="w-7 h-7 text-primary-container" aria-hidden="true" />
               <span className="font-display text-[19px] uppercase text-text-primary font-semibold">
                 Mercado Pago
               </span>
@@ -549,7 +702,7 @@ function CatalogViewInner({
             </div>
 
             <div className="bg-pitch-card p-4 rounded-lg flex flex-col items-center justify-center text-center gap-1 hover:bg-surface-container-high transition-colors">
-              <Wallet className="w-7 h-7 text-gold-edition" />
+              <Wallet className="w-7 h-7 text-gold-edition" aria-hidden="true" />
               <span className="font-display text-[19px] uppercase text-text-primary font-semibold">
                 Efectivo
               </span>

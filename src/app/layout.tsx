@@ -72,7 +72,7 @@ export const metadata: Metadata = {
     ],
   },
   other: {
-    'theme-color': '#38b6ff',
+    'theme-color': '#081423',
     'msapplication-TileColor': '#050a14',
   },
   appleWebApp: {
@@ -105,8 +105,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body
         className="bg-background font-sans text-on-surface antialiased min-h-[100dvh] flex flex-col selection:bg-primary-container selection:text-on-primary"
-        suppressHydrationWarning
       >
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-primary-container focus:text-on-primary focus:font-bold focus:text-sm focus:shadow-lg"
+        >
+          Saltar al contenido principal
+        </a>
         <AuthProvider>
           <ThemeProvider>
             <StoreProvider>
@@ -117,7 +122,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <Header />
               </Suspense>
               <div className="ds-scroll-progress" aria-hidden="true" />
-              <main className="w-full pt-[68px] bg-background flex-1">{children}</main>
+              <main id="main-content" className="w-full pt-[68px] bg-background flex-1">{children}</main>
               <Footer />
               <StoreOverlays />
               <MobileBottomNav />

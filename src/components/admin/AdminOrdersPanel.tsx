@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useState, useSyncExternalStore } from 'react';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { CheckCircle2, Clock, MessageCircle, XCircle } from 'lucide-react';
 import type { OrderDTO, OrderStatus } from '@/lib/order-types';
 import { ORDER_STATUS_LABELS } from '@/lib/order-types';
@@ -38,17 +39,51 @@ const TRANSITION_BUTTON_META: Record<
   },
 };
 
+const emptySubscribe = () => () => {};
+function useIsClient() {
+  return useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
+}
+
+const VALID_ORDER_STATUSES = new Set<string>([
+  'ALL',
+  'INQUIRY',
+  'PENDING_PAYMENT',
+  'CONFIRMED',
+  'NOT_COMPLETED',
+]);
+
 export function AdminOrdersPanel({
   initialOrders,
 }: {
   initialOrders: OrderDTO[];
 }) {
+  const isClient = useIsClient();
+  const searchParams = useSearchParams();
+  const pathname = usePathname();
+  const router = useRouter();
+
   const [orders, setOrders] = useState<OrderDTO[]>(initialOrders);
-  const [statusFilter, setStatusFilter] = useState<'ALL' | OrderStatus>('ALL');
+  const [statusFilter, setStatusFilter] = useState<'ALL' | OrderStatus>(() => {
+    const raw = searchParams.get('orderStatus');
+    return raw && VALID_ORDER_STATUSES.has(raw) ? (raw as 'ALL' | OrderStatus) : 'ALL';
+  });
   const [busyId, setBusyId] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<{ type: 'ok' | 'err'; text: string } | null>(
     null,
   );
+
+  const handleSelectStatusFilter = (nextFilter: 'ALL' | OrderStatus) => {
+    setStatusFilter(nextFilter);
+    const params = new URLSearchParams(searchParams.toString());
+    if (nextFilter === 'ALL') params.delete('orderStatus');
+    else params.set('orderStatus', nextFilter);
+    const qs = params.toString();
+    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+  };
 
   const counts = useMemo(() => {
     const map: Record<OrderStatus, number> = {
@@ -105,36 +140,36 @@ export function AdminOrdersPanel({
         <div className="bg-pitch-card border border-border-subtle rounded-xl p-4">
           <div className="flex items-center justify-between text-xs text-text-secondary uppercase tracking-wider font-semibold">
             <span>Consultas</span>
-            <MessageCircle className="w-4 h-4 text-sky-400" />
+            <MessageCircle className="w-4 h-4 text-sky-400" aria-hidden="true" />
           </div>
-          <p className="font-display text-3xl font-bold text-text-primary mt-2">
+          <p className="font-display text-3xl font-bold text-text-primary mt-2 tabular-nums">
             {counts.INQUIRY}
           </p>
         </div>
         <div className="bg-pitch-card border border-border-subtle rounded-xl p-4">
           <div className="flex items-center justify-between text-xs text-text-secondary uppercase tracking-wider font-semibold">
             <span>Pendiente de pago</span>
-            <Clock className="w-4 h-4 text-amber-400" />
+            <Clock className="w-4 h-4 text-amber-400" aria-hidden="true" />
           </div>
-          <p className="font-display text-3xl font-bold text-text-primary mt-2">
+          <p className="font-display text-3xl font-bold text-text-primary mt-2 tabular-nums">
             {counts.PENDING_PAYMENT}
           </p>
         </div>
         <div className="bg-pitch-card border border-border-subtle rounded-xl p-4">
           <div className="flex items-center justify-between text-xs text-text-secondary uppercase tracking-wider font-semibold">
             <span>Confirmadas</span>
-            <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+            <CheckCircle2 className="w-4 h-4 text-emerald-400" aria-hidden="true" />
           </div>
-          <p className="font-display text-3xl font-bold text-text-primary mt-2">
+          <p className="font-display text-3xl font-bold text-text-primary mt-2 tabular-nums">
             {counts.CONFIRMED}
           </p>
         </div>
         <div className="bg-pitch-card border border-border-subtle rounded-xl p-4">
           <div className="flex items-center justify-between text-xs text-text-secondary uppercase tracking-wider font-semibold">
             <span>No realizadas</span>
-            <XCircle className="w-4 h-4 text-rose-400" />
+            <XCircle className="w-4 h-4 text-rose-400" aria-hidden="true" />
           </div>
-          <p className="font-display text-3xl font-bold text-text-primary mt-2">
+          <p className="font-display text-3xl font-bold text-text-primary mt-2 tabular-nums">
             {counts.NOT_COMPLETED}
           </p>
         </div>
@@ -154,8 +189,9 @@ export function AdminOrdersPanel({
           <button
             key={tab.key}
             type="button"
-            onClick={() => setStatusFilter(tab.key)}
-            className={`min-h-10 px-4 py-2 rounded-lg text-[13px] font-semibold transition-colors ${
+            aria-pressed={statusFilter === tab.key}
+            onClick={() => handleSelectStatusFilter(tab.key)}
+            className={`min-h-10 px-4 py-2 rounded-lg text-[13px] font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none ${
               statusFilter === tab.key
                 ? 'bg-primary-container text-on-primary-container'
                 : 'bg-surface-container text-text-secondary hover:text-text-primary hover:bg-surface-container-high'
@@ -168,6 +204,8 @@ export function AdminOrdersPanel({
 
       {feedback && (
         <div
+          role={feedback.type === 'err' ? 'alert' : 'status'}
+          aria-live="polite"
           className={`rounded-xl px-4 py-3 text-sm border ${
             feedback.type === 'ok'
               ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-200'
@@ -188,7 +226,7 @@ export function AdminOrdersPanel({
           {filteredOrders.map((order) => (
             <div
               key={order.id}
-              className="bg-pitch-card border border-border-subtle rounded-xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4"
+              className="bg-pitch-card border border-border-subtle rounded-xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 [content-visibility:auto] [contain-intrinsic-size:auto_120px]"
             >
               <div className="space-y-1.5">
                 <div className="flex flex-wrap items-center gap-2.5">
@@ -201,7 +239,12 @@ export function AdminOrdersPanel({
                     {ORDER_STATUS_LABELS[order.status]}
                   </span>
                   <span className="text-xs text-text-secondary">
-                    {new Date(order.createdAt).toLocaleString('es-UY')}
+                    {isClient
+                      ? new Intl.DateTimeFormat('es-UY', {
+                          dateStyle: 'short',
+                          timeStyle: 'short',
+                        }).format(new Date(order.createdAt))
+                      : order.createdAt.slice(0, 16).replace('T', ' ')}
                   </span>
                 </div>
 
@@ -222,7 +265,7 @@ export function AdminOrdersPanel({
                   {order.items
                     .map((item) => `${item.quantity}x ${item.name} (${item.size})`)
                     .join(', ')}{' '}
-                  — <strong className="text-text-primary">{formatUYUShort(order.totalUyu)}</strong>
+                  — <strong className="text-text-primary tabular-nums">{formatUYUShort(order.totalUyu)}</strong>
                 </p>
               </div>
 
@@ -240,7 +283,7 @@ export function AdminOrdersPanel({
                         type="button"
                         disabled={busyId === order.id}
                         onClick={() => handleTransition(order.id, nextStatus)}
-                        className={`min-h-10 px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors disabled:opacity-50 ${meta.className}`}
+                        className={`min-h-10 px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none ${meta.className}`}
                       >
                         {meta.label}
                       </button>

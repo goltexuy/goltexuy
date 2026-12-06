@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { JerseyImage } from '@/components/JerseyImage';
@@ -18,6 +18,7 @@ import {
   Wand2,
   Sparkles,
   FolderOpen,
+  Loader2,
 } from 'lucide-react';
 import type {
   AdminProductDTO,
@@ -149,11 +150,22 @@ export function AdminProductForm({
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [autofilling, setAutofilling] = useState(false);
+  const [isDirty, setIsDirty] = useState(false);
   const [overwriteAdvanced, setOverwriteAdvanced] = useState(false);
   const [fieldSources, setFieldSources] = useState<Record<string, 'ai' | 'rule'>>({});
   const [autofillSummary, setAutofillSummary] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!isDirty) return;
+    const handleBeforeUnload = (e: BeforeUnloadEvent) => {
+      e.preventDefault();
+      e.returnValue = '';
+    };
+    window.addEventListener('beforeunload', handleBeforeUnload);
+    return () => window.removeEventListener('beforeunload', handleBeforeUnload);
+  }, [isDirty]);
 
   const selectedSizeSet = new Set(
     size
@@ -171,6 +183,7 @@ export function AdminProductForm({
       (s) => !ALL_SIZES.includes(s as (typeof ALL_SIZES)[number])
     );
     setSize([...ordered, ...extras].join(', '));
+    setIsDirty(true);
   };
 
   const buildIdentifiers = (rawTitle: string) => {
@@ -207,6 +220,7 @@ export function AdminProductForm({
     setId(generated.generatedSku);
     setSlugTouched(false);
     setSkuTouched(false);
+    setIsDirty(true);
   };
 
   const handleAddImageUrl = () => {
@@ -225,6 +239,7 @@ export function AdminProductForm({
     }
     setNewImageUrl('');
     setNewImageFileName('');
+    setIsDirty(true);
   };
 
   const handleAddNuevasImage = (asset: NuevasImageAsset) => {
@@ -241,6 +256,7 @@ export function AdminProductForm({
     if (!imageLink.trim()) {
       setImageLink(asset.url);
     }
+    setIsDirty(true);
   };
 
   const handleSetCover = (idx: number) => {
@@ -252,6 +268,7 @@ export function AdminProductForm({
     );
     const chosen = images[idx];
     if (chosen) setImageLink(chosen.url);
+    setIsDirty(true);
   };
 
   const handleMoveImage = (idx: number, dir: -1 | 1) => {
@@ -263,6 +280,7 @@ export function AdminProductForm({
       copy.splice(target, 0, moved);
       return copy.map((img, i) => ({ ...img, position: i }));
     });
+    setIsDirty(true);
   };
 
   const handleRemoveImage = (idx: number) => {
@@ -273,6 +291,7 @@ export function AdminProductForm({
       }
       return filtered.map((img, i) => ({ ...img, position: i }));
     });
+    setIsDirty(true);
   };
 
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -382,6 +401,9 @@ export function AdminProductForm({
       applyField('shipping', shipping, setShipping);
       applyField('offer_disclaimer', offerDisclaimer, setOfferDisclaimer);
 
+      if (updatedCount > 0) {
+        setIsDirty(true);
+      }
       setFieldSources((prev) => ({ ...prev, ...appliedSources }));
       setAutofillSummary(
         updatedCount > 0
@@ -490,6 +512,7 @@ export function AdminProductForm({
         throw new Error(json.error || 'No se pudo guardar el producto.');
       }
 
+      setIsDirty(false);
       if (mode === 'create') {
         router.push(`/admin/productos/${json.product.uid}`);
         router.refresh();
@@ -509,6 +532,7 @@ export function AdminProductForm({
   return (
     <form
       onSubmit={handleSubmit}
+      onChange={() => setIsDirty(true)}
       className="max-w-[1100px] mx-auto px-5 py-8 space-y-6"
     >
       {/* Top Bar */}
@@ -516,12 +540,12 @@ export function AdminProductForm({
         <div className="space-y-1">
           <Link
             href="/admin"
-            className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-text-secondary hover:text-primary-container transition-colors"
+            className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-text-secondary hover:text-primary-container transition-colors rounded focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
           >
-            <ArrowLeft className="w-4 h-4" />
+            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             Volver al listado de productos
           </Link>
-          <h1 className="font-display text-3xl font-bold uppercase tracking-tight text-text-primary">
+          <h1 className="font-display text-3xl font-bold uppercase tracking-tight text-text-primary text-balance">
             {mode === 'create'
               ? 'Nuevo Producto en Prisma'
               : `Editar: ${initialProduct?.title}`}
@@ -538,34 +562,49 @@ export function AdminProductForm({
             <Link
               href={`/producto/${slug}`}
               target="_blank"
-              className="px-4 py-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-text-secondary hover:text-text-primary text-[13px] font-semibold inline-flex items-center gap-2"
+              rel="noopener noreferrer"
+              className="px-4 py-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-text-secondary hover:text-text-primary text-[13px] font-semibold inline-flex items-center gap-2 focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
             >
-              <ExternalLink className="w-4 h-4" />
+              <ExternalLink className="w-4 h-4" aria-hidden="true" />
               Ver en tienda
             </Link>
           )}
           <button
             type="submit"
             disabled={saving}
-            className="px-6 py-2.5 rounded-lg bg-primary-container hover:bg-primary text-on-primary-container text-[13px] font-bold uppercase tracking-wider inline-flex items-center gap-2 shadow disabled:opacity-50"
+            className="px-6 py-2.5 rounded-lg bg-primary-container hover:bg-primary text-on-primary-container text-[13px] font-bold uppercase tracking-wider inline-flex items-center gap-2 shadow disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
           >
-            <Save className="w-4 h-4" />
-            {saving
-              ? 'Guardando...'
-              : mode === 'create'
-                ? 'Crear Producto'
-                : 'Guardar Cambios'}
+            {saving ? (
+              <Loader2 className="w-4 h-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />
+            ) : (
+              <Save className="w-4 h-4" aria-hidden="true" />
+            )}
+            <span>
+              {saving
+                ? 'Guardando…'
+                : mode === 'create'
+                  ? 'Crear Producto'
+                  : 'Guardar Cambios'}
+            </span>
           </button>
         </div>
       </div>
 
       {errorMsg && (
-        <div className="px-4 py-3 rounded-xl bg-rose-950/60 border border-rose-500/40 text-rose-200 text-[13px] font-medium">
+        <div
+          role="alert"
+          aria-live="polite"
+          className="px-4 py-3 rounded-xl bg-rose-950/60 border border-rose-500/40 text-rose-200 text-[13px] font-medium"
+        >
           {errorMsg}
         </div>
       )}
       {successMsg && (
-        <div className="px-4 py-3 rounded-xl bg-emerald-950/60 border border-emerald-500/40 text-emerald-200 text-[13px] font-medium">
+        <div
+          role="status"
+          aria-live="polite"
+          className="px-4 py-3 rounded-xl bg-emerald-950/60 border border-emerald-500/40 text-emerald-200 text-[13px] font-medium"
+        >
           {successMsg}
         </div>
       )}
@@ -579,34 +618,40 @@ export function AdminProductForm({
           <button
             type="button"
             onClick={handleAutoIdentifiers}
-            className="text-[12px] font-semibold text-primary-container hover:underline inline-flex items-center gap-1"
+            className="text-[12px] font-semibold text-primary-container hover:underline inline-flex items-center gap-1 rounded focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
           >
-            <Wand2 className="w-3.5 h-3.5" />
+            <Wand2 className="w-3.5 h-3.5" aria-hidden="true" />
             Autogenerar SKU y Slug
           </button>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="md:col-span-2">
-            <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+            <label htmlFor="product-title" className="block text-[12px] font-semibold text-text-secondary mb-1">
               Título (`title`) *
             </label>
             <input
+              id="product-title"
+              name="title"
               type="text"
+              autoComplete="off"
               required
               value={title}
               onChange={(e) => handleTitleChange(e.target.value)}
-              placeholder="Ej. Camiseta Uruguay 2026 Valverde #15"
-              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus:outline-none focus:ring-1 focus:ring-primary-container"
+              placeholder="Ej. Camiseta Uruguay 2026 Valverde #15…"
+              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
             />
           </div>
 
           <div>
-            <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+            <label htmlFor="product-sku" className="block text-[12px] font-semibold text-text-secondary mb-1">
               SKU / ID (`id`) *
             </label>
             <input
+              id="product-sku"
+              name="id"
               type="text"
+              autoComplete="off"
               required
               value={id}
               onChange={(e) => {
@@ -614,16 +659,19 @@ export function AdminProductForm({
                 setSkuTouched(true);
               }}
               placeholder="CAM-URUGUAY-2026-VALVERDE-15"
-              className="w-full bg-surface-container-lowest text-text-primary font-mono text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus:outline-none focus:ring-1 focus:ring-primary-container"
+              className="w-full bg-surface-container-lowest text-text-primary font-mono text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
             />
           </div>
 
           <div>
-            <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+            <label htmlFor="product-slug" className="block text-[12px] font-semibold text-text-secondary mb-1">
               Slug URL (`slug`) *
             </label>
             <input
+              id="product-slug"
+              name="slug"
               type="text"
+              autoComplete="off"
               required
               value={slug}
               onChange={(e) => {
@@ -631,18 +679,20 @@ export function AdminProductForm({
                 setSlugTouched(true);
               }}
               placeholder="uruguay-2026-valverde-15"
-              className="w-full bg-surface-container-lowest text-text-primary font-mono text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus:outline-none focus:ring-1 focus:ring-primary-container"
+              className="w-full bg-surface-container-lowest text-text-primary font-mono text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
             />
           </div>
 
           <div>
-            <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+            <label htmlFor="product-availability" className="block text-[12px] font-semibold text-text-secondary mb-1">
               Disponibilidad (`availability`)
             </label>
             <select
+              id="product-availability"
+              name="availability"
               value={availability}
               onChange={(e) => setAvailability(e.target.value)}
-              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle"
+              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
             >
               <option value="in stock">in stock</option>
               <option value="out of stock">out of stock</option>
@@ -651,13 +701,15 @@ export function AdminProductForm({
           </div>
 
           <div>
-            <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+            <label htmlFor="product-delivery-mode" className="block text-[12px] font-semibold text-text-secondary mb-1">
               Modo de entrega (`delivery_mode`)
             </label>
             <select
+              id="product-delivery-mode"
+              name="delivery_mode"
               value={deliveryMode}
               onChange={(e) => setDeliveryMode(e.target.value)}
-              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle"
+              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
             >
               <option value="entrega_inmediata">entrega_inmediata</option>
               <option value="pendiente_verificacion">pendiente_verificacion</option>
@@ -668,10 +720,11 @@ export function AdminProductForm({
           <div className="flex items-center gap-3 pt-2">
             <input
               id="active-toggle"
+              name="active"
               type="checkbox"
               checked={active}
               onChange={(e) => setActive(e.target.checked)}
-              className="w-4 h-4 accent-primary-container"
+              className="w-4 h-4 accent-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
             />
             <label
               htmlFor="active-toggle"
@@ -690,40 +743,50 @@ export function AdminProductForm({
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
-            <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+            <label htmlFor="product-price-uyu" className="block text-[12px] font-semibold text-text-secondary mb-1">
               Precio numérico (`price_uyu`)
             </label>
             <input
+              id="product-price-uyu"
+              name="price_uyu"
               type="number"
+              inputMode="numeric"
+              autoComplete="off"
               min={0}
               value={priceUyu}
               onChange={(e) => setPriceUyu(e.target.value)}
               placeholder="2300"
-              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle"
+              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
             />
           </div>
           <div>
-            <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+            <label htmlFor="product-price-text" className="block text-[12px] font-semibold text-text-secondary mb-1">
               Texto precio (`price`)
             </label>
             <input
+              id="product-price-text"
+              name="price"
               type="text"
+              autoComplete="off"
               value={price}
               onChange={(e) => setPrice(e.target.value)}
               placeholder="2300 UYU"
-              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle"
+              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
             />
           </div>
           <div>
-            <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+            <label htmlFor="product-sale-price" className="block text-[12px] font-semibold text-text-secondary mb-1">
               Precio oferta (`sale_price`)
             </label>
             <input
+              id="product-sale-price"
+              name="sale_price"
               type="text"
+              autoComplete="off"
               value={salePrice}
               onChange={(e) => setSalePrice(e.target.value)}
               placeholder="1990 UYU"
-              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle"
+              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
             />
           </div>
         </div>
@@ -736,13 +799,15 @@ export function AdminProductForm({
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           <div>
-            <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+            <label htmlFor="product-collection" className="block text-[12px] font-semibold text-text-secondary mb-1">
               Colección (`collection`)
             </label>
             <select
+              id="product-collection"
+              name="collection"
               value={collection}
               onChange={(e) => setCollection(e.target.value)}
-              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle"
+              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
             >
               <option value="selecciones">selecciones</option>
               <option value="clubes-uy">clubes-uy</option>
@@ -752,13 +817,15 @@ export function AdminProductForm({
             </select>
           </div>
           <div>
-            <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+            <label htmlFor="product-type" className="block text-[12px] font-semibold text-text-secondary mb-1">
               Tipo de prenda (`product_type`)
             </label>
             <select
+              id="product-type"
+              name="product_type"
               value={productType}
               onChange={(e) => setProductType(e.target.value)}
-              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle"
+              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
             >
               <option value="camiseta">camiseta</option>
               <option value="short">short</option>
@@ -768,61 +835,75 @@ export function AdminProductForm({
             </select>
           </div>
           <div>
-            <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+            <label htmlFor="product-team" className="block text-[12px] font-semibold text-text-secondary mb-1">
               Equipo / Selección (`team`)
             </label>
             <input
+              id="product-team"
+              name="team"
               type="text"
+              autoComplete="off"
               value={team}
               onChange={(e) => setTeam(e.target.value)}
-              placeholder="Uruguay, Peñarol, Real Madrid..."
-              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle"
+              placeholder="Uruguay, Peñarol, Real Madrid…"
+              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
             />
           </div>
           <div>
-            <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+            <label htmlFor="product-season" className="block text-[12px] font-semibold text-text-secondary mb-1">
               Temporada (`season`)
             </label>
             <input
+              id="product-season"
+              name="season"
               type="text"
+              autoComplete="off"
               value={season}
               onChange={(e) => setSeason(e.target.value)}
-              placeholder="2026, 1993/1995..."
-              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle"
+              placeholder="2026, 1993/1995…"
+              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
             />
           </div>
           <div>
-            <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+            <label htmlFor="product-brand" className="block text-[12px] font-semibold text-text-secondary mb-1">
               Marca (`brand`)
             </label>
             <input
+              id="product-brand"
+              name="brand"
               type="text"
+              autoComplete="off"
               value={brand}
               onChange={(e) => setBrand(e.target.value)}
-              placeholder="Marca interna (no se muestra al cliente)"
-              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle"
+              placeholder="Marca interna (no se muestra al cliente)…"
+              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
             />
           </div>
           <div>
-            <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+            <label htmlFor="product-player-number" className="block text-[12px] font-semibold text-text-secondary mb-1">
               Dorsal / Jugador (`player_number`)
             </label>
             <input
+              id="product-player-number"
+              name="player_number"
               type="text"
+              autoComplete="off"
               value={playerNumber}
               onChange={(e) => setPlayerNumber(e.target.value)}
               placeholder="Valverde #15"
-              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle"
+              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
             />
           </div>
           <div>
-            <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+            <label htmlFor="product-kit-version" className="block text-[12px] font-semibold text-text-secondary mb-1">
               Versión (`kit_version`)
             </label>
             <select
+              id="product-kit-version"
+              name="kit_version"
               value={kitVersion}
               onChange={(e) => setKitVersion(e.target.value)}
-              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle"
+              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
             >
               <option value="Jugador">Jugador</option>
               <option value="Fan">Fan</option>
@@ -831,45 +912,55 @@ export function AdminProductForm({
             </select>
           </div>
           <div>
-            <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+            <label htmlFor="product-style" className="block text-[12px] font-semibold text-text-secondary mb-1">
               Estilo (`style`)
             </label>
             <input
+              id="product-style"
+              name="style"
               type="text"
+              autoComplete="off"
               value={style}
               onChange={(e) => setStyle(e.target.value)}
-              placeholder="Titular, Alternativa, Retro, Golero..."
-              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle"
+              placeholder="Titular, Alternativa, Retro, Golero…"
+              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
             />
           </div>
           <div>
-            <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+            <label htmlFor="product-color" className="block text-[12px] font-semibold text-text-secondary mb-1">
               Color (`color`)
             </label>
             <input
+              id="product-color"
+              name="color"
               type="text"
+              autoComplete="off"
               value={color}
               onChange={(e) => setColor(e.target.value)}
-              placeholder="Celeste, Negra, Blanca..."
-              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle"
+              placeholder="Celeste, Negra, Blanca…"
+              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
             />
           </div>
           <div>
-            <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+            <label htmlFor="product-material" className="block text-[12px] font-semibold text-text-secondary mb-1">
               Material (`material`)
             </label>
             <input
+              id="product-material"
+              name="material"
               type="text"
+              autoComplete="off"
               value={material}
               onChange={(e) => setMaterial(e.target.value)}
-              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle"
+              placeholder="Poliéster deportivo…"
+              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
             />
           </div>
         </div>
 
         {/* Sizes */}
         <div className="space-y-2 pt-2">
-          <label className="block text-[12px] font-semibold text-text-secondary">
+          <label htmlFor="product-size" className="block text-[12px] font-semibold text-text-secondary">
             Talles disponibles (`size`)
           </label>
           <div className="flex flex-wrap gap-2">
@@ -879,8 +970,9 @@ export function AdminProductForm({
                 <button
                   key={sz}
                   type="button"
+                  aria-pressed={activeChip}
                   onClick={() => toggleSizeChip(sz)}
-                  className={`px-3 py-1.5 rounded-lg text-[12px] font-bold border transition-colors ${
+                  className={`px-3 py-1.5 rounded-lg text-[12px] font-bold border transition-colors focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none ${
                     activeChip
                       ? 'bg-primary-container text-on-primary-container border-primary-container'
                       : 'bg-surface-container-lowest text-text-secondary border-border-subtle hover:text-text-primary'
@@ -892,37 +984,46 @@ export function AdminProductForm({
             })}
           </div>
           <input
+            id="product-size"
+            name="size"
             type="text"
+            autoComplete="off"
             value={size}
             onChange={(e) => setSize(e.target.value)}
             placeholder="M, L, XL"
-            className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2 rounded-lg border border-border-subtle"
+            className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
           />
         </div>
 
         {/* Description & Tags */}
         <div className="grid grid-cols-1 gap-4 pt-2">
           <div>
-            <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+            <label htmlFor="product-description" className="block text-[12px] font-semibold text-text-secondary mb-1">
               Descripción (`description`)
             </label>
             <textarea
+              id="product-description"
+              name="description"
               rows={3}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle"
+              placeholder="Descripción detallada de la camiseta…"
+              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
             />
           </div>
           <div>
-            <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+            <label htmlFor="product-tags" className="block text-[12px] font-semibold text-text-secondary mb-1">
               Etiquetas (`product_tags`, separadas por coma)
             </label>
             <input
+              id="product-tags"
+              name="product_tags"
               type="text"
+              autoComplete="off"
               value={tagsText}
               onChange={(e) => setTagsText(e.target.value)}
               placeholder="camiseta futbol, uruguay, 2026, entrega inmediata"
-              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle"
+              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
             />
           </div>
         </div>
@@ -938,29 +1039,39 @@ export function AdminProductForm({
             {availableNuevasImages.length > 0 && (
               <button
                 type="button"
+                aria-expanded={showNuevasPicker}
                 onClick={() => setShowNuevasPicker((v) => !v)}
-                className={`min-h-10 inline-flex items-center gap-2 px-4 py-2 rounded-lg text-[12px] font-bold transition-colors ${
+                className={`min-h-10 inline-flex items-center gap-2 px-4 py-2 rounded-lg text-[12px] font-bold transition-colors focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none ${
                   showNuevasPicker
                     ? 'bg-primary-container text-pitch-deep'
                     : 'bg-surface-container hover:bg-surface-container-high text-primary-container border border-primary-container/35'
                 }`}
               >
-                <FolderOpen className="w-4 h-4" />
+                <FolderOpen className="w-4 h-4" aria-hidden="true" />
                 {showNuevasPicker
                   ? 'Ocultar galería public/nuevas'
                   : `Elegir de public/nuevas (${availableNuevasImages.length})`}
               </button>
             )}
             {mode === 'edit' && (
-              <label className="min-h-10 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-primary-container text-[12px] font-bold cursor-pointer">
-                <Upload className="w-4 h-4" />
-                {uploading ? 'Subiendo...' : 'Subir archivo a PostgreSQL'}
+              <label
+                htmlFor="product-file-upload"
+                className="min-h-10 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-primary-container text-[12px] font-bold cursor-pointer focus-within:ring-2 focus-within:ring-primary-container"
+              >
+                {uploading ? (
+                  <Loader2 className="w-4 h-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />
+                ) : (
+                  <Upload className="w-4 h-4" aria-hidden="true" />
+                )}
+                <span>{uploading ? 'Subiendo…' : 'Subir archivo a PostgreSQL'}</span>
                 <input
+                  id="product-file-upload"
+                  name="file"
                   type="file"
                   accept="image/*"
                   disabled={uploading}
                   onChange={handleFileUpload}
-                  className="hidden"
+                  className="sr-only"
                 />
               </label>
             )}
@@ -977,50 +1088,59 @@ export function AdminProductForm({
         )}
 
         <div>
-          <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+          <label htmlFor="product-image-link" className="block text-[12px] font-semibold text-text-secondary mb-1">
             Imagen principal (`image_link`)
           </label>
           <input
+            id="product-image-link"
+            name="image_link"
             type="text"
+            autoComplete="off"
             value={imageLink}
             onChange={(e) => setImageLink(e.target.value)}
-            placeholder="/api/images/... o https://..."
-            className="w-full bg-surface-container-lowest text-text-primary font-mono text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle"
+            placeholder="/api/images/… o https://…"
+            className="w-full bg-surface-container-lowest text-text-primary font-mono text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
           />
         </div>
 
         {/* Add image by URL */}
         <div className="grid grid-cols-1 sm:grid-cols-[1fr_200px_auto] gap-2.5 items-end">
           <div>
-            <label className="block text-[11px] font-semibold text-text-muted mb-1">
+            <label htmlFor="product-new-image-url" className="block text-[11px] font-semibold text-text-muted mb-1">
               Agregar imagen por URL
             </label>
             <input
+              id="product-new-image-url"
+              name="newImageUrl"
               type="text"
+              autoComplete="off"
               value={newImageUrl}
               onChange={(e) => setNewImageUrl(e.target.value)}
-              placeholder="https://... o /db-uploads/..."
-              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle"
+              placeholder="https://… o /db-uploads/…"
+              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
             />
           </div>
           <div>
-            <label className="block text-[11px] font-semibold text-text-muted mb-1">
+            <label htmlFor="product-new-image-filename" className="block text-[11px] font-semibold text-text-muted mb-1">
               Nombre archivo
             </label>
             <input
+              id="product-new-image-filename"
+              name="newImageFileName"
               type="text"
+              autoComplete="off"
               value={newImageFileName}
               onChange={(e) => setNewImageFileName(e.target.value)}
               placeholder="frente.webp"
-              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle"
+              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
             />
           </div>
           <button
             type="button"
             onClick={handleAddImageUrl}
-            className="px-4 py-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-text-primary text-[13px] font-semibold inline-flex items-center gap-1.5"
+            className="px-4 py-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-text-primary text-[13px] font-semibold inline-flex items-center gap-1.5 focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
           >
-            <Plus className="w-4 h-4" />
+            <Plus className="w-4 h-4" aria-hidden="true" />
             Agregar
           </button>
         </div>
@@ -1056,37 +1176,40 @@ export function AdminProductForm({
                   <button
                     type="button"
                     onClick={() => handleSetCover(idx)}
-                    className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold inline-flex items-center gap-1 ${
+                    className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold inline-flex items-center gap-1 focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none ${
                       img.isCover
                         ? 'bg-amber-500/20 text-amber-300'
                         : 'bg-surface-container text-text-secondary hover:text-text-primary'
                     }`}
                   >
-                    <Star className="w-3.5 h-3.5" />
+                    <Star className="w-3.5 h-3.5" aria-hidden="true" />
                     {img.isCover ? 'Portada' : 'Hacer portada'}
                   </button>
                   <button
                     type="button"
                     onClick={() => handleMoveImage(idx, -1)}
                     disabled={idx === 0}
-                    className="p-1.5 rounded-lg bg-surface-container text-text-secondary hover:text-text-primary disabled:opacity-30"
+                    aria-label={`Subir imagen ${img.fileName || idx + 1}`}
+                    className="p-1.5 rounded-lg bg-surface-container text-text-secondary hover:text-text-primary disabled:opacity-30 focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
                   >
-                    <ArrowUp className="w-3.5 h-3.5" />
+                    <ArrowUp className="w-3.5 h-3.5" aria-hidden="true" />
                   </button>
                   <button
                     type="button"
                     onClick={() => handleMoveImage(idx, 1)}
                     disabled={idx === images.length - 1}
-                    className="p-1.5 rounded-lg bg-surface-container text-text-secondary hover:text-text-primary disabled:opacity-30"
+                    aria-label={`Bajar imagen ${img.fileName || idx + 1}`}
+                    className="p-1.5 rounded-lg bg-surface-container text-text-secondary hover:text-text-primary disabled:opacity-30 focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
                   >
-                    <ArrowDown className="w-3.5 h-3.5" />
+                    <ArrowDown className="w-3.5 h-3.5" aria-hidden="true" />
                   </button>
                   <button
                     type="button"
                     onClick={() => handleRemoveImage(idx)}
-                    className="p-1.5 rounded-lg bg-surface-container text-rose-400 hover:bg-rose-600 hover:text-white"
+                    aria-label={`Eliminar imagen ${img.fileName || idx + 1}`}
+                    className="p-1.5 rounded-lg bg-surface-container text-rose-400 hover:bg-rose-600 hover:text-white focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
                   >
-                    <Trash2 className="w-3.5 h-3.5" />
+                    <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                   </button>
                 </div>
               </div>
@@ -1104,8 +1227,9 @@ export function AdminProductForm({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <button
             type="button"
+            aria-expanded={showAdvanced}
             onClick={() => setShowAdvanced((v) => !v)}
-            className="flex items-center gap-2 text-left"
+            className="flex items-center gap-2 text-left rounded focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
           >
             <span className="font-display text-xl font-bold uppercase text-text-primary">
               5. Campos Avanzados (Feed Meta / Google / Envío)
@@ -1114,16 +1238,22 @@ export function AdminProductForm({
               className={`w-5 h-5 text-text-muted transition-transform ${
                 showAdvanced ? 'rotate-180' : ''
               }`}
+              aria-hidden="true"
             />
           </button>
 
           <div className="flex flex-wrap items-center gap-3">
-            <label className="inline-flex items-center gap-1.5 text-[12px] text-text-secondary cursor-pointer">
+            <label
+              htmlFor="product-overwrite-advanced"
+              className="inline-flex items-center gap-1.5 text-[12px] text-text-secondary cursor-pointer"
+            >
               <input
+                id="product-overwrite-advanced"
+                name="overwriteAdvanced"
                 type="checkbox"
                 checked={overwriteAdvanced}
                 onChange={(e) => setOverwriteAdvanced(e.target.checked)}
-                className="w-3.5 h-3.5 accent-primary-container"
+                className="w-3.5 h-3.5 accent-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
               />
               Sobrescribir existentes
             </label>
@@ -1131,16 +1261,24 @@ export function AdminProductForm({
               type="button"
               disabled={autofilling}
               onClick={handleAutofillAdvanced}
-              className="px-4 py-2 rounded-lg bg-surface-container hover:bg-primary-container hover:text-on-primary-container text-primary-container text-[12px] font-bold inline-flex items-center gap-1.5 transition-colors disabled:opacity-50"
+              className="px-4 py-2 rounded-lg bg-surface-container hover:bg-primary-container hover:text-on-primary-container text-primary-container text-[12px] font-bold inline-flex items-center gap-1.5 transition-colors disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
             >
-              <Sparkles className="w-4 h-4" />
-              {autofilling ? 'Generando...' : 'Autocompletar con IA'}
+              {autofilling ? (
+                <Loader2 className="w-4 h-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />
+              ) : (
+                <Sparkles className="w-4 h-4" aria-hidden="true" />
+              )}
+              <span>{autofilling ? 'Generando…' : 'Autocompletar con IA'}</span>
             </button>
           </div>
         </div>
 
         {autofillSummary && (
-          <div className="mt-3 px-3.5 py-2.5 rounded-lg bg-primary-container/10 border border-primary-container/30 text-[12px] text-primary">
+          <div
+            role="status"
+            aria-live="polite"
+            className="mt-3 px-3.5 py-2.5 rounded-lg bg-primary-container/10 border border-primary-container/30 text-[12px] text-primary"
+          >
             {autofillSummary}
           </div>
         )}
@@ -1148,35 +1286,43 @@ export function AdminProductForm({
         {showAdvanced && (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 mt-4 border-t border-border-subtle">
             <div>
-              <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+              <label htmlFor="product-item-group-id" className="block text-[12px] font-semibold text-text-secondary mb-1">
                 Grupo (`item_group_id`) {renderSourceBadge('item_group_id')}
               </label>
               <input
+                id="product-item-group-id"
+                name="item_group_id"
                 type="text"
+                autoComplete="off"
                 value={itemGroupId}
                 onChange={(e) => setItemGroupId(e.target.value)}
-                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle"
+                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
               />
             </div>
             <div>
-              <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+              <label htmlFor="product-shipping-weight" className="block text-[12px] font-semibold text-text-secondary mb-1">
                 Peso envío (`shipping_weight`) {renderSourceBadge('shipping_weight')}
               </label>
               <input
+                id="product-shipping-weight"
+                name="shipping_weight"
                 type="text"
+                autoComplete="off"
                 value={shippingWeight}
                 onChange={(e) => setShippingWeight(e.target.value)}
-                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle"
+                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
               />
             </div>
             <div>
-              <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+              <label htmlFor="product-sport" className="block text-[12px] font-semibold text-text-secondary mb-1">
                 Deporte (`sport`) {renderSourceBadge('sport')}
               </label>
               <select
+                id="product-sport"
+                name="sport"
                 value={sport}
                 onChange={(e) => setSport(e.target.value)}
-                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle"
+                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
               >
                 <option value="futbol">futbol</option>
                 <option value="basquet">basquet</option>
@@ -1186,179 +1332,232 @@ export function AdminProductForm({
               </select>
             </div>
             <div>
-              <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+              <label htmlFor="product-condition" className="block text-[12px] font-semibold text-text-secondary mb-1">
                 Condición (`condition`) {renderSourceBadge('condition')}
               </label>
               <input
+                id="product-condition"
+                name="condition"
                 type="text"
+                autoComplete="off"
                 value={condition}
                 onChange={(e) => setCondition(e.target.value)}
-                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle"
+                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
               />
             </div>
             <div>
-              <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+              <label htmlFor="product-gender" className="block text-[12px] font-semibold text-text-secondary mb-1">
                 Género (`gender`) {renderSourceBadge('gender')}
               </label>
               <input
+                id="product-gender"
+                name="gender"
                 type="text"
+                autoComplete="off"
                 value={gender}
                 onChange={(e) => setGender(e.target.value)}
-                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle"
+                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
               />
             </div>
             <div>
-              <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+              <label htmlFor="product-age-group" className="block text-[12px] font-semibold text-text-secondary mb-1">
                 Grupo edad (`age_group`) {renderSourceBadge('age_group')}
               </label>
               <input
+                id="product-age-group"
+                name="age_group"
                 type="text"
+                autoComplete="off"
                 value={ageGroup}
                 onChange={(e) => setAgeGroup(e.target.value)}
-                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle"
+                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
               />
             </div>
             <div>
-              <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+              <label htmlFor="product-google-category" className="block text-[12px] font-semibold text-text-secondary mb-1">
                 Google Product Category {renderSourceBadge('google_product_category')}
               </label>
               <input
+                id="product-google-category"
+                name="google_product_category"
                 type="text"
+                autoComplete="off"
                 value={googleCategory}
                 onChange={(e) => setGoogleCategory(e.target.value)}
-                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle"
+                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
               />
             </div>
             <div>
-              <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+              <label htmlFor="product-fb-category" className="block text-[12px] font-semibold text-text-secondary mb-1">
                 FB Product Category {renderSourceBadge('fb_product_category')}
               </label>
               <input
+                id="product-fb-category"
+                name="fb_product_category"
                 type="text"
+                autoComplete="off"
                 value={fbCategory}
                 onChange={(e) => setFbCategory(e.target.value)}
-                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle"
+                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
               />
             </div>
             <div>
-              <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+              <label htmlFor="product-qty-fb" className="block text-[12px] font-semibold text-text-secondary mb-1">
                 Cantidad FB (`quantity_to_sell_on_facebook`)
               </label>
               <input
-                type="text"
+                id="product-qty-fb"
+                name="quantity_to_sell_on_facebook"
+                type="number"
+                inputMode="numeric"
+                autoComplete="off"
+                min={0}
                 value={qtyFb}
                 onChange={(e) => setQtyFb(e.target.value)}
-                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle"
+                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
               />
             </div>
             <div>
-              <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+              <label htmlFor="product-source-ref" className="block text-[12px] font-semibold text-text-secondary mb-1">
                 Referencia origen (`source_ref`)
               </label>
               <input
+                id="product-source-ref"
+                name="source_ref"
                 type="text"
+                autoComplete="off"
                 value={sourceRef}
                 onChange={(e) => setSourceRef(e.target.value)}
-                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle"
+                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
               />
             </div>
             <div>
-              <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+              <label htmlFor="product-link" className="block text-[12px] font-semibold text-text-secondary mb-1">
                 Link externo (`link`) {renderSourceBadge('link')}
               </label>
               <input
-                type="text"
+                id="product-link"
+                name="link"
+                type="url"
+                autoComplete="off"
                 value={link}
                 onChange={(e) => setLink(e.target.value)}
-                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle"
+                placeholder="https://…"
+                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
               />
             </div>
             <div>
-              <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+              <label htmlFor="product-gtin" className="block text-[12px] font-semibold text-text-secondary mb-1">
                 GTIN (`gtin`)
               </label>
               <input
+                id="product-gtin"
+                name="gtin"
                 type="text"
+                autoComplete="off"
                 value={gtin}
                 onChange={(e) => setGtin(e.target.value)}
-                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle"
+                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
               />
             </div>
             <div>
-              <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+              <label htmlFor="product-pattern" className="block text-[12px] font-semibold text-text-secondary mb-1">
                 Patrón (`pattern`) {renderSourceBadge('pattern')}
               </label>
               <input
+                id="product-pattern"
+                name="pattern"
                 type="text"
+                autoComplete="off"
                 value={pattern}
                 onChange={(e) => setPattern(e.target.value)}
-                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle"
+                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
               />
             </div>
             <div>
-              <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+              <label htmlFor="product-shipping" className="block text-[12px] font-semibold text-text-secondary mb-1">
                 Envío (`shipping`) {renderSourceBadge('shipping')}
               </label>
               <input
+                id="product-shipping"
+                name="shipping"
                 type="text"
+                autoComplete="off"
                 value={shipping}
                 onChange={(e) => setShipping(e.target.value)}
-                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle"
+                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
               />
             </div>
             <div>
-              <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+              <label htmlFor="product-sale-price-date" className="block text-[12px] font-semibold text-text-secondary mb-1">
                 Fecha oferta (`sale_price_effective_date`)
               </label>
               <input
+                id="product-sale-price-date"
+                name="sale_price_effective_date"
                 type="text"
+                autoComplete="off"
                 value={salePriceDate}
                 onChange={(e) => setSalePriceDate(e.target.value)}
-                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle"
+                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
               />
             </div>
             <div>
-              <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+              <label htmlFor="product-video-url" className="block text-[12px] font-semibold text-text-secondary mb-1">
                 Video URL (`video_url`)
               </label>
               <input
-                type="text"
+                id="product-video-url"
+                name="video_url"
+                type="url"
+                autoComplete="off"
                 value={videoUrl}
                 onChange={(e) => setVideoUrl(e.target.value)}
-                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle"
+                placeholder="https://…"
+                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
               />
             </div>
             <div>
-              <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+              <label htmlFor="product-video-tag" className="block text-[12px] font-semibold text-text-secondary mb-1">
                 Video Tag (`video_tag`)
               </label>
               <input
+                id="product-video-tag"
+                name="video_tag"
                 type="text"
+                autoComplete="off"
                 value={videoTag}
                 onChange={(e) => setVideoTag(e.target.value)}
-                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle"
+                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
               />
             </div>
             <div>
-              <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+              <label htmlFor="product-offer-disclaimer" className="block text-[12px] font-semibold text-text-secondary mb-1">
                 Offer Disclaimer (`offer_disclaimer`) {renderSourceBadge('offer_disclaimer')}
               </label>
               <input
+                id="product-offer-disclaimer"
+                name="offer_disclaimer"
                 type="text"
+                autoComplete="off"
                 value={offerDisclaimer}
                 onChange={(e) => setOfferDisclaimer(e.target.value)}
-                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle"
+                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
               />
             </div>
             <div className="sm:col-span-2">
-              <label className="block text-[12px] font-semibold text-text-secondary mb-1">
+              <label htmlFor="product-offer-disclaimer-url" className="block text-[12px] font-semibold text-text-secondary mb-1">
                 Offer Disclaimer URL (`offer_disclaimer_url`)
               </label>
               <input
-                type="text"
+                id="product-offer-disclaimer-url"
+                name="offer_disclaimer_url"
+                type="url"
+                autoComplete="off"
                 value={offerDisclaimerUrl}
                 onChange={(e) => setOfferDisclaimerUrl(e.target.value)}
-                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle"
+                placeholder="https://…"
+                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
               />
             </div>
           </div>

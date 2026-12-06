@@ -108,7 +108,7 @@ export function CartDrawer() {
             animate={{ x: 0 }}
             exit={shouldReduceMotion ? { opacity: 0 } : { x: '100%' }}
             transition={shouldReduceMotion ? { duration: 0 } : MOTION_SPRING_DRAWER}
-            className="relative z-10 h-dvh w-full max-w-[490px] bg-pitch-deep shadow-2xl flex flex-col justify-between overflow-hidden border-l border-border-subtle/60"
+            className="relative z-10 h-dvh w-full max-w-[490px] bg-pitch-deep shadow-2xl flex flex-col justify-between overflow-hidden overscroll-contain border-l border-border-subtle/60"
           >
             {/* Ambient radial glow */}
             <div className="absolute -top-32 -right-32 w-80 h-80 rounded-full bg-celeste-glow blur-3xl pointer-events-none" />
@@ -129,7 +129,7 @@ export function CartDrawer() {
                   aria-label="Cerrar carrito"
                   className="w-11 h-11 rounded-full bg-surface-container hover:bg-surface-container-highest text-on-surface hover:text-text-primary flex items-center justify-center transition-colors group"
                 >
-                  <X className="w-5 h-5 transition-transform group-hover:rotate-90" />
+                  <X className="w-5 h-5 transition-transform group-hover:rotate-90" aria-hidden="true" />
                 </button>
               </div>
 
@@ -141,7 +141,7 @@ export function CartDrawer() {
                   className="text-xs font-semibold text-primary hover:text-primary-container transition-colors inline-flex items-center gap-1 group"
                 >
                   <span>Seguir comprando</span>
-                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
                 </button>
               </div>
 
@@ -149,7 +149,7 @@ export function CartDrawer() {
               <div className="bg-surface-container-low rounded-xl p-3 space-y-2">
                 <div className="flex items-center justify-between text-[11px] font-bold">
                   <div className="flex items-center gap-1.5 text-text-primary">
-                    <Truck className="w-4 h-4 text-primary-container shrink-0" />
+                    <Truck className="w-4 h-4 text-primary-container shrink-0" aria-hidden="true" />
                     {remainingForFreeShipping > 0 ? (
                       <span className="text-text-secondary font-medium">
                         Te faltan{' '}
@@ -184,7 +184,7 @@ export function CartDrawer() {
             </div>
 
             {/* Scrollable Body */}
-            <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-4 space-y-5 no-scrollbar">
+            <div className="flex-1 overflow-y-auto overscroll-contain px-4 sm:px-6 py-4 space-y-5 no-scrollbar">
               {cartItems.length === 0 ? (
                 <div className="my-4 py-10 px-6 bg-surface-container-low border border-border-subtle/50 rounded-2xl text-center space-y-4">
                   <div className="w-16 h-16 rounded-full bg-surface-container mx-auto flex items-center justify-center text-primary-container">
@@ -262,7 +262,7 @@ export function CartDrawer() {
                                 aria-label={`Eliminar ${item.name}`}
                                 className="text-text-secondary hover:text-sale-badge transition-colors p-1 shrink-0"
                               >
-                                <Trash2 className="w-4 h-4" />
+                                <Trash2 className="w-4 h-4" aria-hidden="true" />
                               </button>
                             </div>
 
@@ -300,7 +300,7 @@ export function CartDrawer() {
                                 aria-label="Restar"
                                 className="min-w-11 min-h-11 flex items-center justify-center text-text-secondary hover:text-primary-container hover:bg-surface-container-high rounded transition-colors"
                               >
-                                <Minus className="w-3.5 h-3.5" />
+                                <Minus className="w-3.5 h-3.5" aria-hidden="true" />
                               </button>
                               <span className="w-8 text-center font-display text-[18px] text-text-primary font-bold tabular-nums">
                                 {item.quantity}
@@ -311,7 +311,7 @@ export function CartDrawer() {
                                 aria-label="Sumar"
                                 className="min-w-11 min-h-11 flex items-center justify-center text-text-secondary hover:text-primary-container hover:bg-surface-container-high rounded transition-colors"
                               >
-                                <Plus className="w-3.5 h-3.5" />
+                                <Plus className="w-3.5 h-3.5" aria-hidden="true" />
                               </button>
                             </div>
 
@@ -333,7 +333,7 @@ export function CartDrawer() {
               <div className="bg-surface-container-low rounded-xl p-4 space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-1.5">
-                    <PlusCircle className="w-4 h-4 text-primary-container" />
+                    <PlusCircle className="w-4 h-4 text-primary-container" aria-hidden="true" />
                     <span className="font-display text-[18px] uppercase text-text-primary font-semibold tracking-wide">
                       Completá tu conjunto
                     </span>
@@ -359,9 +359,9 @@ export function CartDrawer() {
                           />
                         </div>
                         <div className="min-w-0 flex-1">
-                          <h4 className="text-[12px] font-semibold text-text-primary truncate">
+                          <h3 className="text-[12px] font-semibold text-text-primary truncate">
                             {prod.shortName}
-                          </h4>
+                          </h3>
                           <div className="font-display text-[18px] leading-tight text-primary-container font-bold tabular-nums">
                             {formatUYUShort(prod.priceUYU)}{' '}
                             <span className="text-[10px] font-sans text-text-secondary">UYU</span>
@@ -398,7 +398,7 @@ export function CartDrawer() {
                   />
                   <div className="text-[12px] text-text-secondary leading-snug">
                     <span className="text-text-primary font-semibold flex items-center gap-1.5">
-                      <Gift className="w-4 h-4 text-gold-edition" />
+                      <Gift className="w-4 h-4 text-gold-edition" aria-hidden="true" />
                       <span>¿Es para regalo? (Sin costo extra)</span>
                     </span>
                     <span className="text-[11px] text-text-secondary block mt-0.5">
@@ -426,7 +426,7 @@ export function CartDrawer() {
                   <div className="flex justify-between text-text-secondary">
                     <span className="flex items-center gap-1">
                       <span>Personalización &amp; Parches</span>
-                      <Info className="w-3.5 h-3.5 text-primary-container" />
+                      <Info className="w-3.5 h-3.5 text-primary-container" aria-hidden="true" />
                     </span>
                     <span className="text-primary-container font-semibold tabular-nums">
                       +{formatUYUShort(customizationTotal)} UYU
@@ -435,7 +435,7 @@ export function CartDrawer() {
                 )}
                 <div className="flex justify-between text-text-secondary">
                   <span className="flex items-center gap-1">
-                    <Truck className="w-3.5 h-3.5" />
+                    <Truck className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>Envío estándar (DAC / Mirtrans)</span>
                   </span>
                   <span className="text-text-primary font-semibold tabular-nums">
@@ -473,16 +473,16 @@ export function CartDrawer() {
                   onClick={goToCheckout}
                   className="w-full py-3 px-4 bg-primary-container hover:bg-primary-fixed-dim disabled:opacity-40 text-on-primary-container font-display text-[22px] font-bold rounded-lg transition-colors flex items-center justify-center gap-2 group"
                 >
-                  <Lock className="w-5 h-5" />
+                  <Lock className="w-5 h-5" aria-hidden="true" />
                   <span>Finalizar compra ahora</span>
-                  <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                  <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
                 </button>
                 <button
                   type="button"
                   onClick={goToCheckout}
                   className="w-full py-2 px-4 bg-surface-container hover:bg-surface-container-high text-text-secondary hover:text-text-primary text-xs font-semibold rounded-lg transition-colors flex items-center justify-center gap-1.5"
                 >
-                  <ShoppingCart className="w-4 h-4" />
+                  <ShoppingCart className="w-4 h-4" aria-hidden="true" />
                   <span>Ver Carrito Detallado Completo</span>
                 </button>
               </div>
@@ -491,11 +491,11 @@ export function CartDrawer() {
               <div className="pt-1 space-y-1.5 text-center">
                 <div className="flex items-center justify-center gap-3 text-[11px] font-semibold text-text-secondary">
                   <span className="flex items-center gap-1">
-                    <Shield className="w-3 h-3 text-primary-container" /> Compra 100% Cifrada
+                    <Shield className="w-3 h-3 text-primary-container" aria-hidden="true" /> Compra 100% Cifrada
                   </span>
                   <span>•</span>
                   <span className="flex items-center gap-1">
-                    <RefreshCw className="w-3 h-3 text-primary-container" /> 30 Días para Cambios
+                    <RefreshCw className="w-3 h-3 text-primary-container" aria-hidden="true" /> 30 Días para Cambios
                   </span>
                 </div>
                 <div className="hidden sm:flex flex-wrap items-center justify-center gap-1 opacity-90">

@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import {
   Plus,
   Search,
@@ -16,6 +17,7 @@ import {
   AlertTriangle,
   ShoppingBag,
   TrendingUp,
+  Loader2,
 } from 'lucide-react';
 import type { AdminProductDTO } from '@/lib/admin-products';
 import type { OrderDTO } from '@/lib/order-types';
@@ -41,14 +43,46 @@ export function AdminDashboard({
   initialProducts: AdminProductDTO[];
   initialOrders?: OrderDTO[];
 }) {
-  const [activeTab, setActiveTab] = useState<'products' | 'orders'>('products');
+  const searchParams = useSearchParams();
+  const pathname = usePathname();
+  const router = useRouter();
+
+  const [activeTab, setActiveTab] = useState<'products' | 'orders'>(() =>
+    searchParams.get('tab') === 'orders' ? 'orders' : 'products'
+  );
   const [products, setProducts] = useState<AdminProductDTO[]>(initialProducts);
-  const [search, setSearch] = useState('');
-  const [collectionFilter, setCollectionFilter] = useState('todas');
-  const [statusFilter, setStatusFilter] = useState<'all' | 'active' | 'inactive'>('all');
+  const [search, setSearch] = useState(() => searchParams.get('q') ?? '');
+  const [collectionFilter, setCollectionFilter] = useState(
+    () => searchParams.get('collection') ?? 'todas'
+  );
+  const [statusFilter, setStatusFilter] = useState<'all' | 'active' | 'inactive'>(() => {
+    const raw = searchParams.get('status');
+    return raw === 'active' || raw === 'inactive' ? raw : 'all';
+  });
   const [busyUid, setBusyUid] = useState<string | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<AdminProductDTO | null>(null);
   const [feedback, setFeedback] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
+
+  const updateUrlParams = (updates: Record<string, string | null>) => {
+    const params = new URLSearchParams(searchParams.toString());
+    for (const [key, value] of Object.entries(updates)) {
+      if (!value) params.delete(key);
+      else params.set(key, value);
+    }
+    const qs = params.toString();
+    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+  };
+
+  useEffect(() => {
+    if (!deleteTarget) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setDeleteTarget(null);
+      }
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [deleteTarget]);
 
   const stats = useMemo(() => {
     const active = products.filter((p) => p.active).length;
@@ -175,11 +209,20 @@ export function AdminDashboard({
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-3">
-          <div className="inline-flex rounded-lg bg-surface-container p-1 border border-border-subtle">
+          <div
+            role="tablist"
+            aria-label="Secciones del panel"
+            className="inline-flex rounded-lg bg-surface-container p-1 border border-border-subtle"
+          >
             <button
               type="button"
-              onClick={() => setActiveTab('products')}
-              className={`min-h-10 px-3.5 py-1.5 rounded-md text-[13px] font-semibold transition-colors ${
+              role="tab"
+              aria-selected={activeTab === 'products'}
+              onClick={() => {
+                setActiveTab('products');
+                updateUrlParams({ tab: null });
+              }}
+              className={`min-h-10 px-3.5 py-1.5 rounded-md text-[13px] font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none ${
                 activeTab === 'products'
                   ? 'bg-primary-container text-on-primary-container'
                   : 'text-text-secondary hover:text-text-primary'
@@ -189,8 +232,13 @@ export function AdminDashboard({
             </button>
             <button
               type="button"
-              onClick={() => setActiveTab('orders')}
-              className={`min-h-10 px-3.5 py-1.5 rounded-md text-[13px] font-semibold transition-colors ${
+              role="tab"
+              aria-selected={activeTab === 'orders'}
+              onClick={() => {
+                setActiveTab('orders');
+                updateUrlParams({ tab: 'orders' });
+              }}
+              className={`min-h-10 px-3.5 py-1.5 rounded-md text-[13px] font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none ${
                 activeTab === 'orders'
                   ? 'bg-primary-container text-on-primary-container'
                   : 'text-text-secondary hover:text-text-primary'
@@ -202,22 +250,22 @@ export function AdminDashboard({
           <a
             href="/api/admin/subscribers?format=csv"
             download="suscriptores-club-goltex.csv"
-            className="px-4 py-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-text-secondary hover:text-text-primary text-[13px] font-semibold transition-colors inline-flex items-center gap-2"
+            className="px-4 py-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-text-secondary hover:text-text-primary text-[13px] font-semibold transition-colors inline-flex items-center gap-2 focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
           >
             Exportar suscriptores CSV
           </a>
           <Link
             href="/catalogo"
-            className="px-4 py-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-text-secondary hover:text-text-primary text-[13px] font-semibold transition-colors inline-flex items-center gap-2"
+            className="px-4 py-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-text-secondary hover:text-text-primary text-[13px] font-semibold transition-colors inline-flex items-center gap-2 focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
           >
-            <ExternalLink className="w-4 h-4" />
+            <ExternalLink className="w-4 h-4" aria-hidden="true" />
             Ver Tienda
           </Link>
           <Link
             href="/admin/productos/nuevo"
-            className="min-h-11 px-5 py-2.5 rounded-lg bg-primary-container hover:bg-primary text-on-primary-container text-[13px] font-bold uppercase tracking-wider transition-colors inline-flex items-center gap-2 shadow"
+            className="min-h-11 px-5 py-2.5 rounded-lg bg-primary-container hover:bg-primary text-on-primary-container text-[13px] font-bold uppercase tracking-wider transition-colors inline-flex items-center gap-2 shadow focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
           >
-            <Plus className="w-4 h-4" />
+            <Plus className="w-4 h-4" aria-hidden="true" />
             Nuevo Producto
           </Link>
           <UserAccountMenu compact />
@@ -265,7 +313,7 @@ export function AdminDashboard({
           </div>
           <div className="w-full h-2.5 rounded-full bg-surface-container-lowest overflow-hidden">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-primary-container to-emerald-400 transition-all duration-500"
+              className="h-full rounded-full bg-gradient-to-r from-primary-container to-emerald-400 transition-[width,background-color] duration-500"
               style={{ width: `${orderStats.confirmedPct}%` }}
             />
           </div>
@@ -284,7 +332,7 @@ export function AdminDashboard({
         <div className="bg-pitch-card border border-border-subtle rounded-xl p-4">
           <div className="flex items-center justify-between text-text-muted text-[12px] font-medium">
             <span>Total en DB</span>
-            <Package className="w-4 h-4 text-primary-container" />
+            <Package className="w-4 h-4 text-primary-container" aria-hidden="true" />
           </div>
           <p className="font-display text-3xl font-bold text-text-primary mt-1 tabular-nums">
             {stats.total}
@@ -296,7 +344,7 @@ export function AdminDashboard({
         <div className="bg-pitch-card border border-border-subtle rounded-xl p-4">
           <div className="flex items-center justify-between text-text-muted text-[12px] font-medium">
             <span>Activos en Tienda</span>
-            <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+            <CheckCircle2 className="w-4 h-4 text-emerald-400" aria-hidden="true" />
           </div>
           <p className="font-display text-3xl font-bold text-emerald-400 mt-1 tabular-nums">
             {stats.active}
@@ -306,7 +354,7 @@ export function AdminDashboard({
         <div className="bg-pitch-card border border-border-subtle rounded-xl p-4">
           <div className="flex items-center justify-between text-text-muted text-[12px] font-medium">
             <span>Sin Precio UYU</span>
-            <Tag className="w-4 h-4 text-amber-400" />
+            <Tag className="w-4 h-4 text-amber-400" aria-hidden="true" />
           </div>
           <p className="font-display text-3xl font-bold text-amber-400 mt-1 tabular-nums">
             {stats.noPrice}
@@ -316,7 +364,7 @@ export function AdminDashboard({
         <div className="bg-pitch-card border border-border-subtle rounded-xl p-4">
           <div className="flex items-center justify-between text-text-muted text-[12px] font-medium">
             <span>Sin Imagen</span>
-            <ImageOff className="w-4 h-4 text-rose-400" />
+            <ImageOff className="w-4 h-4 text-rose-400" aria-hidden="true" />
           </div>
           <p className="font-display text-3xl font-bold text-rose-400 mt-1 tabular-nums">
             {stats.noImage}
@@ -328,6 +376,8 @@ export function AdminDashboard({
       {/* Feedback banner */}
       {feedback && (
         <div
+          role={feedback.type === 'err' ? 'alert' : 'status'}
+          aria-live="polite"
           className={`px-4 py-3 rounded-xl border text-[13px] font-medium flex items-center justify-between ${
             feedback.type === 'ok'
               ? 'bg-emerald-950/50 border-emerald-500/40 text-emerald-200'
@@ -338,7 +388,7 @@ export function AdminDashboard({
           <button
             type="button"
             onClick={() => setFeedback(null)}
-            className="text-xs underline opacity-80 hover:opacity-100"
+            className="text-xs underline opacity-80 hover:opacity-100 rounded focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
           >
             Cerrar
           </button>
@@ -348,20 +398,39 @@ export function AdminDashboard({
       {/* Search & Filters */}
       <div className="bg-pitch-card border border-border-subtle rounded-xl p-4 flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
         <div className="relative flex-1">
-          <Search className="w-4 h-4 text-text-muted absolute left-3 top-1/2 -translate-y-1/2" />
+          <label htmlFor="admin-products-search" className="sr-only">
+            Buscar productos
+          </label>
+          <Search className="w-4 h-4 text-text-muted absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
           <input
+            id="admin-products-search"
+            name="q"
             type="text"
+            autoComplete="off"
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Buscar por título, SKU, slug, equipo o marca..."
-            className="w-full bg-surface-container-lowest text-text-primary placeholder:text-text-muted text-[13px] pl-9 pr-4 py-2.5 rounded-lg border border-border-subtle focus:outline-none focus:ring-1 focus:ring-primary-container"
+            onChange={(e) => {
+              const val = e.target.value;
+              setSearch(val);
+              updateUrlParams({ q: val.trim() ? val : null });
+            }}
+            placeholder="Buscar por título, SKU, slug, equipo o marca…"
+            className="w-full bg-surface-container-lowest text-text-primary placeholder:text-text-muted text-[13px] pl-9 pr-4 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
           />
         </div>
         <div className="flex flex-wrap items-center gap-2.5">
+          <label htmlFor="admin-collection-filter" className="sr-only">
+            Filtrar por colección
+          </label>
           <select
+            id="admin-collection-filter"
+            name="collection"
             value={collectionFilter}
-            onChange={(e) => setCollectionFilter(e.target.value)}
-            className="bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2.5 rounded-lg border border-border-subtle focus:outline-none focus:ring-1 focus:ring-primary-container"
+            onChange={(e) => {
+              const val = e.target.value;
+              setCollectionFilter(val);
+              updateUrlParams({ collection: val === 'todas' ? null : val });
+            }}
+            className="bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
           >
             {Object.entries(COLLECTION_LABELS).map(([val, label]) => (
               <option key={val} value={val}>
@@ -369,12 +438,19 @@ export function AdminDashboard({
               </option>
             ))}
           </select>
+          <label htmlFor="admin-status-filter" className="sr-only">
+            Filtrar por estado
+          </label>
           <select
+            id="admin-status-filter"
+            name="status"
             value={statusFilter}
-            onChange={(e) =>
-              setStatusFilter(e.target.value as 'all' | 'active' | 'inactive')
-            }
-            className="bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2.5 rounded-lg border border-border-subtle focus:outline-none focus:ring-1 focus:ring-primary-container"
+            onChange={(e) => {
+              const val = e.target.value as 'all' | 'active' | 'inactive';
+              setStatusFilter(val);
+              updateUrlParams({ status: val === 'all' ? null : val });
+            }}
+            className="bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
           >
             <option value="all">Todos los estados</option>
             <option value="active">Solo activos</option>
@@ -411,7 +487,7 @@ export function AdminDashboard({
                 return (
                   <tr
                     key={product.uid}
-                    className="hover:bg-surface-container/40 transition-colors"
+                    className="hover:bg-surface-container/40 transition-colors [content-visibility:auto] [contain-intrinsic-size:auto_72px]"
                   >
                     <td className="py-3 px-4">
                       <div className="flex items-center gap-3 min-w-[260px]">
@@ -427,7 +503,7 @@ export function AdminDashboard({
                         <div className="min-w-0">
                           <Link
                             href={`/admin/productos/${product.uid}`}
-                            className="font-semibold text-text-primary hover:text-primary-container transition-colors block truncate max-w-[280px]"
+                            className="font-semibold text-text-primary hover:text-primary-container transition-colors block truncate max-w-[280px] rounded focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
                           >
                             {product.title}
                           </Link>
@@ -472,7 +548,7 @@ export function AdminDashboard({
                         type="button"
                         disabled={isBusy}
                         onClick={() => handleToggleActive(product)}
-                        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold transition-colors ${
+                        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold transition-colors focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none ${
                           product.active
                             ? 'bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25'
                             : 'bg-zinc-700/40 text-zinc-400 hover:bg-zinc-700/60'
@@ -480,11 +556,11 @@ export function AdminDashboard({
                       >
                         {product.active ? (
                           <>
-                            <CheckCircle2 className="w-3.5 h-3.5" /> Activo
+                            <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" /> Activo
                           </>
                         ) : (
                           <>
-                            <XCircle className="w-3.5 h-3.5" /> Inactivo
+                            <XCircle className="w-3.5 h-3.5" aria-hidden="true" /> Inactivo
                           </>
                         )}
                       </button>
@@ -493,27 +569,31 @@ export function AdminDashboard({
                       <div className="inline-flex items-center gap-1.5">
                         <Link
                           href={`/admin/productos/${product.uid}`}
-                          className="p-2 rounded-lg bg-surface-container hover:bg-primary-container hover:text-on-primary-container text-text-secondary transition-colors"
+                          aria-label={`Editar ${product.title}`}
+                          className="p-2 rounded-lg bg-surface-container hover:bg-primary-container hover:text-on-primary-container text-text-secondary transition-colors focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
                           title="Editar producto"
                         >
-                          <Pencil className="w-4 h-4" />
+                          <Pencil className="w-4 h-4" aria-hidden="true" />
                         </Link>
                         <Link
                           href={`/producto/${product.slug}`}
                           target="_blank"
-                          className="p-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-text-secondary hover:text-text-primary transition-colors"
+                          rel="noopener noreferrer"
+                          aria-label={`Ver ${product.title} en tienda`}
+                          className="p-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-text-secondary hover:text-text-primary transition-colors focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
                           title="Ver en tienda"
                         >
-                          <ExternalLink className="w-4 h-4" />
+                          <ExternalLink className="w-4 h-4" aria-hidden="true" />
                         </Link>
                         <button
                           type="button"
                           disabled={isBusy}
                           onClick={() => setDeleteTarget(product)}
-                          className="p-2 rounded-lg bg-surface-container hover:bg-rose-600 text-text-secondary hover:text-white transition-colors"
+                          aria-label={`Eliminar ${product.title}`}
+                          className="p-2 rounded-lg bg-surface-container hover:bg-rose-600 text-text-secondary hover:text-white transition-colors focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
                           title="Eliminar producto"
                         >
-                          <Trash2 className="w-4 h-4" />
+                          <Trash2 className="w-4 h-4" aria-hidden="true" />
                         </button>
                       </div>
                     </td>
@@ -536,17 +616,21 @@ export function AdminDashboard({
       {/* Delete confirmation modal */}
       {deleteTarget && (
         <div
-          className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4 overscroll-contain"
           role="dialog"
           aria-modal="true"
+          aria-labelledby="delete-product-dialog-title"
         >
           <div className="bg-pitch-card border border-border-subtle rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
             <div className="flex items-start gap-3">
               <div className="p-2.5 rounded-xl bg-rose-500/15 text-rose-400">
-                <AlertTriangle className="w-5 h-5" />
+                <AlertTriangle className="w-5 h-5" aria-hidden="true" />
               </div>
               <div>
-                <h2 className="font-display text-xl font-bold text-text-primary uppercase">
+                <h2
+                  id="delete-product-dialog-title"
+                  className="font-display text-xl font-bold text-text-primary uppercase"
+                >
                   Eliminar producto
                 </h2>
                 <p className="text-[13px] text-text-secondary mt-1">
@@ -560,7 +644,7 @@ export function AdminDashboard({
               <button
                 type="button"
                 onClick={() => setDeleteTarget(null)}
-                className="px-4 py-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-text-secondary text-[13px] font-semibold"
+                className="px-4 py-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-text-secondary text-[13px] font-semibold focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
               >
                 Cancelar
               </button>
@@ -568,9 +652,12 @@ export function AdminDashboard({
                 type="button"
                 disabled={busyUid === deleteTarget.uid}
                 onClick={handleConfirmDelete}
-                className="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-[13px] font-bold disabled:opacity-50"
+                className="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-[13px] font-bold disabled:opacity-50 inline-flex items-center gap-1.5 focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
               >
-                {busyUid === deleteTarget.uid ? 'Eliminando...' : 'Sí, eliminar'}
+                {busyUid === deleteTarget.uid && (
+                  <Loader2 className="w-4 h-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />
+                )}
+                <span>{busyUid === deleteTarget.uid ? 'Eliminando…' : 'Sí, eliminar'}</span>
               </button>
             </div>
           </div>

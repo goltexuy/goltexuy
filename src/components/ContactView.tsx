@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import Link from 'next/link';
 import {
   Check,
@@ -41,6 +41,8 @@ export function ContactView() {
   const [errors, setErrors] = useState<{ name?: string; message?: string }>({});
   const [copiedField, setCopiedField] = useState<'whatsapp' | 'email' | 'message' | null>(null);
   const [openFaqId, setOpenFaqId] = useState<string>('faq-0');
+  const nameRef = useRef<HTMLInputElement>(null);
+  const messageRef = useRef<HTMLTextAreaElement>(null);
 
   const copyText = async (
     text: string,
@@ -68,6 +70,11 @@ export function ContactView() {
       nextErrors.message = 'Contanos brevemente qué camiseta o consulta tenés.';
     }
     setErrors(nextErrors);
+    if (nextErrors.name) {
+      nameRef.current?.focus();
+    } else if (nextErrors.message) {
+      messageRef.current?.focus();
+    }
     return Object.keys(nextErrors).length === 0;
   };
 
@@ -305,7 +312,9 @@ export function ContactView() {
                   Tu nombre *
                 </label>
                 <input
+                  ref={nameRef}
                   id="contact-name"
+                  name="name"
                   type="text"
                   required
                   minLength={2}
@@ -362,7 +371,10 @@ export function ContactView() {
                 Tu consulta *
               </label>
               <textarea
+                ref={messageRef}
                 id="contact-message"
+                name="message"
+                autoComplete="off"
                 rows={4}
                 required
                 minLength={5}
@@ -373,7 +385,7 @@ export function ContactView() {
                 }}
                 aria-invalid={Boolean(errors.message)}
                 aria-describedby={errors.message ? 'contact-message-error' : undefined}
-                placeholder="Ej. Busco Uruguay Titular 2024 talle L con Valverde #15 para envío a Maldonado..."
+                placeholder="Ej. Busco Uruguay Titular 2024 talle L con Valverde #15 para envío a Maldonado…"
                 className="w-full bg-surface-container-low text-text-primary placeholder:text-text-secondary/75 text-base sm:text-[14px] px-3.5 py-2.5 rounded-xl border border-border-subtle/60"
               />
               {errors.message && (
@@ -451,7 +463,7 @@ export function ContactView() {
                       {faq.question}
                     </span>
                     <ChevronDown
-                      className={`w-5 h-5 text-primary-container shrink-0 transition-transform duration-200 ${
+                      className={`w-5 h-5 text-primary-container shrink-0 transition-transform duration-200 motion-reduce:transition-none ${
                         isOpen ? 'rotate-180' : ''
                       }`}
                       aria-hidden="true"

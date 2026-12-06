@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { motion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import { CheckCircle2, MessageCircle, ShoppingBag } from 'lucide-react';
 import { formatUYUShort } from '@/lib/catalog';
 import { MOTION_DURATION, MOTION_EASE } from '@/lib/motion';
@@ -24,18 +24,23 @@ export function CheckoutSuccessView({
 }: {
   confirmedOrder: ConfirmedOrderSnapshot;
 }) {
+  const shouldReduceMotion = useReducedMotion();
   const firstName = confirmedOrder.buyerName.trim().split(' ')[0] || 'Crack';
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 16 }}
+      initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: MOTION_DURATION.base, ease: MOTION_EASE }}
+      transition={
+        shouldReduceMotion
+          ? { duration: 0 }
+          : { duration: MOTION_DURATION.base, ease: MOTION_EASE }
+      }
       className="max-w-[780px] mx-auto bg-pitch-card border border-primary-container/30 rounded-xl p-6 sm:p-10 shadow-2xl space-y-6"
     >
       <div className="flex flex-col items-center text-center space-y-3">
         <div className="w-16 h-16 rounded-full bg-primary-container/20 text-primary-container flex items-center justify-center">
-          <CheckCircle2 className="w-9 h-9" />
+          <CheckCircle2 className="w-9 h-9" aria-hidden="true" />
         </div>
         <span className="px-3 py-1 rounded bg-gold-edition/15 text-gold-edition text-xs font-semibold">
           ¡Pedido recibido! • Goltex.uy

@@ -44,6 +44,9 @@ export function NuevaHeroStage({
   const stageRef = useRef<HTMLDivElement>(null);
   const tiltCardRef = useRef<HTMLDivElement>(null);
   const rafRef = useRef<number | null>(null);
+  const sorteoTabRef = useRef<HTMLButtonElement>(null);
+  const productosTabRef = useRef<HTMLButtonElement>(null);
+  const productTabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const safeIndex =
     activeIndex >= 0 && activeIndex < showcaseProducts.length ? activeIndex : 0;
@@ -166,10 +169,21 @@ export function NuevaHeroStage({
               aria-label="Modo del hero"
             >
               <button
+                ref={sorteoTabRef}
+                id="hero-mode-tab-sorteo"
                 type="button"
                 role="tab"
                 aria-selected={heroMode === 'sorteo'}
+                aria-controls="hero-mode-panel-sorteo"
                 onClick={() => setHeroMode('sorteo')}
+                onKeyDown={(e) => {
+                  if (!featuredProduct) return;
+                  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    setHeroMode('productos');
+                    productosTabRef.current?.focus();
+                  }
+                }}
                 className={`min-h-10 px-4 py-2 rounded-xl text-[13px] font-bold inline-flex items-center gap-2 border transition-colors cursor-pointer ${
                   heroMode === 'sorteo'
                     ? 'bg-primary-container text-on-primary border-primary-container'
@@ -181,10 +195,20 @@ export function NuevaHeroStage({
               </button>
               {featuredProduct && (
                 <button
+                  ref={productosTabRef}
+                  id="hero-mode-tab-productos"
                   type="button"
                   role="tab"
                   aria-selected={heroMode === 'productos'}
+                  aria-controls="hero-mode-panel-productos"
                   onClick={() => setHeroMode('productos')}
+                  onKeyDown={(e) => {
+                    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+                      e.preventDefault();
+                      setHeroMode('sorteo');
+                      sorteoTabRef.current?.focus();
+                    }
+                  }}
                   className={`min-h-10 px-4 py-2 rounded-xl text-[13px] font-bold inline-flex items-center gap-2 border transition-colors cursor-pointer ${
                     heroMode === 'productos'
                       ? 'bg-primary-container text-on-primary border-primary-container'
@@ -198,22 +222,32 @@ export function NuevaHeroStage({
             </div>
 
             {heroMode === 'sorteo' || !featuredProduct ? (
-              <div id="participar" className="scroll-mt-[116px] sm:scroll-mt-[152px]">
-                <Suspense
-                  fallback={
-                    <div className="rounded-2xl bg-surface-container border border-border-subtle p-6 min-h-[420px]" />
-                  }
-                >
-                  <SorteoRegistrationCard
-                    initialCount={sorteoCount}
-                    isClosed={sorteoClosed}
-                    showOfferHeader={true}
-                    idPrefix="hero-sorteo"
-                  />
-                </Suspense>
+              <div
+                id="hero-mode-panel-sorteo"
+                role="tabpanel"
+                aria-labelledby="hero-mode-tab-sorteo"
+                className="scroll-mt-[116px] sm:scroll-mt-[152px]"
+              >
+                <div id="participar" className="scroll-mt-[116px] sm:scroll-mt-[152px]">
+                  <Suspense
+                    fallback={
+                      <div className="rounded-2xl bg-surface-container border border-border-subtle p-6 min-h-[420px]" />
+                    }
+                  >
+                    <SorteoRegistrationCard
+                      initialCount={sorteoCount}
+                      isClosed={sorteoClosed}
+                      showOfferHeader={true}
+                      idPrefix="hero-sorteo"
+                    />
+                  </Suspense>
+                </div>
               </div>
             ) : (
               <div
+                id="hero-mode-panel-productos"
+                role="tabpanel"
+                aria-labelledby="hero-mode-tab-productos"
                 ref={stageRef}
                 className="relative hero-perspective-stage min-w-0"
                 aria-label="Producto destacado"
@@ -270,10 +304,33 @@ export function NuevaHeroStage({
                         return (
                           <button
                             key={item.id}
+                            ref={(el) => {
+                              productTabRefs.current[idx] = el;
+                            }}
+                            id={`hero-product-tab-${item.id}`}
                             type="button"
                             role="tab"
                             aria-selected={isSelected}
+                            aria-controls="hero-featured-product-panel"
                             onClick={() => setActiveIndex(idx)}
+                            onKeyDown={(e) => {
+                              let nextIdx: number | null = null;
+                              if (e.key === 'ArrowRight') {
+                                nextIdx = (idx + 1) % showcaseProducts.length;
+                              } else if (e.key === 'ArrowLeft') {
+                                nextIdx =
+                                  (idx - 1 + showcaseProducts.length) % showcaseProducts.length;
+                              } else if (e.key === 'Home') {
+                                nextIdx = 0;
+                              } else if (e.key === 'End') {
+                                nextIdx = showcaseProducts.length - 1;
+                              }
+                              if (nextIdx !== null) {
+                                e.preventDefault();
+                                setActiveIndex(nextIdx);
+                                productTabRefs.current[nextIdx]?.focus();
+                              }
+                            }}
                             className={`min-h-9 px-3 py-1.5 rounded-md text-xs font-semibold transition-colors whitespace-nowrap shrink-0 border ${
                               isSelected
                                 ? 'bg-primary-container text-on-primary border-primary-container'
@@ -287,7 +344,12 @@ export function NuevaHeroStage({
                     </div>
                   )}
 
-                  <div className="p-3.5 sm:p-4 rounded-xl bg-pitch-deep/90 border border-border-subtle backdrop-blur-md flex items-center justify-between gap-4">
+                  <div
+                    id="hero-featured-product-panel"
+                    role="tabpanel"
+                    aria-labelledby={`hero-product-tab-${featuredProduct.id}`}
+                    className="p-3.5 sm:p-4 rounded-xl bg-pitch-deep/90 border border-border-subtle backdrop-blur-md flex items-center justify-between gap-4"
+                  >
                     <Link
                       href={`/producto/${featuredProduct.slug}`}
                       onClick={() => recordRecentlyViewed(featuredProduct.id)}

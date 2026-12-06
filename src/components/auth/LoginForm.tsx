@@ -4,6 +4,7 @@ import React, { useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { signIn } from 'next-auth/react';
+import { Loader2 } from 'lucide-react';
 import { GoogleSignInButton } from './GoogleSignInButton';
 import { PasswordField } from './PasswordField';
 import { useAccessibleFormValidation } from './useAccessibleFormValidation';
@@ -109,6 +110,7 @@ export function LoginForm({
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
+            placeholder="vos@ejemplo.com…"
             autoComplete="username"
             spellCheck={false}
             enterKeyHint="next"
@@ -140,7 +142,7 @@ export function LoginForm({
         <div className="flex justify-end">
           <Link
             href="/recuperar-contrasena"
-            className="text-xs font-semibold text-primary-container hover:underline focus-visible:outline-2 focus-visible:outline-primary-container rounded"
+            className="text-xs font-semibold text-primary-container hover:underline focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none rounded"
           >
             ¿Olvidaste tu contraseña?
           </Link>
@@ -149,9 +151,12 @@ export function LoginForm({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full min-h-12 px-5 py-3 rounded-xl bg-primary-container text-pitch-deep font-display text-xl uppercase font-bold tracking-wide hover:bg-surface-tint transition-colors disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+          className="w-full min-h-12 px-5 py-3 rounded-xl bg-primary-container text-pitch-deep font-display text-xl uppercase font-bold tracking-wide hover:bg-surface-tint transition-colors disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer inline-flex items-center justify-center gap-2 focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
         >
-          {isSubmitting ? 'Ingresando…' : 'Iniciar sesión'}
+          {isSubmitting && (
+            <Loader2 className="w-5 h-5 animate-spin motion-reduce:animate-none" aria-hidden="true" />
+          )}
+          <span>{isSubmitting ? 'Ingresando…' : 'Iniciar sesión'}</span>
         </button>
       </form>
     </div>

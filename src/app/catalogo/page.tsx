@@ -21,7 +21,7 @@ export default async function CatalogoPage() {
     <Suspense
       fallback={
         <div className="max-w-[1360px] mx-auto px-5 py-16 text-text-secondary">
-          Cargando catálogo de camisetas...
+          Cargando catálogo de camisetas…
         </div>
       }
     >

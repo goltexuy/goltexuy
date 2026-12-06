@@ -63,7 +63,7 @@ export default async function ProductDetailPage({
     <Suspense
       fallback={
         <div className="max-w-[1360px] mx-auto px-5 py-16 text-text-secondary">
-          Cargando detalle de camiseta...
+          Cargando detalle de camiseta…
         </div>
       }
     >

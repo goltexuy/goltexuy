@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Sparkles, X } from 'lucide-react';
 import { formatUYUShort } from '@/lib/catalog';
 import { CartItem, DORSAL_PRICE, PATCH_PRICE } from '@/context/StoreContext';
@@ -33,6 +33,8 @@ export function CheckoutEditModal({
   onClose,
   onSave,
 }: CheckoutEditModalProps) {
+  const shouldReduceMotion = useReducedMotion();
+
   useEffect(() => {
     if (!editingItem) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -49,23 +51,25 @@ export function CheckoutEditModal({
           role="dialog"
           aria-modal="true"
           aria-labelledby="edit-custom-modal-title"
-          initial={{ opacity: 0 }}
+          initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0 }}
           animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 bg-pitch-deep/80 backdrop-blur-sm flex items-center justify-center p-4"
+          exit={shouldReduceMotion ? { opacity: 1 } : { opacity: 0 }}
+          transition={shouldReduceMotion ? { duration: 0 } : undefined}
+          className="fixed inset-0 z-50 bg-pitch-deep/80 backdrop-blur-sm flex items-center justify-center p-4 overscroll-contain"
           onClick={onClose}
         >
           <motion.form
-            initial={{ scale: 0.96, opacity: 0 }}
+            initial={shouldReduceMotion ? { scale: 1, opacity: 1 } : { scale: 0.96, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            exit={{ scale: 0.96, opacity: 0 }}
+            exit={shouldReduceMotion ? { scale: 1, opacity: 1 } : { scale: 0.96, opacity: 0 }}
+            transition={shouldReduceMotion ? { duration: 0 } : undefined}
             onClick={(e: React.MouseEvent) => e.stopPropagation()}
             onSubmit={onSave}
-            className="w-full max-w-md bg-pitch-card border border-border-subtle rounded-xl p-6 shadow-2xl space-y-5"
+            className="w-full max-w-md max-h-[90dvh] overflow-y-auto overscroll-contain bg-pitch-card border border-border-subtle rounded-xl p-6 shadow-2xl space-y-5"
           >
             <div className="flex items-center justify-between border-b border-border-subtle pb-3">
               <div className="flex items-center gap-2">
-                <Sparkles className="w-5 h-5 text-primary-container" />
+                <Sparkles className="w-5 h-5 text-primary-container" aria-hidden="true" />
                 <h3
                   id="edit-custom-modal-title"
                   className="font-display text-[22px] uppercase text-text-primary font-bold"
@@ -79,7 +83,7 @@ export function CheckoutEditModal({
                 aria-label="Cerrar modal"
                 className="min-w-10 min-h-10 flex items-center justify-center rounded-full hover:bg-surface-container text-text-secondary"
               >
-                <X className="w-5 h-5" />
+                <X className="w-5 h-5" aria-hidden="true" />
               </button>
             </div>
 
@@ -107,12 +111,15 @@ export function CheckoutEditModal({
                     </label>
                     <input
                       id="edit-player-name"
+                      name="playerName"
                       type="text"
+                      autoComplete="off"
+                      spellCheck={false}
                       maxLength={14}
                       value={editPlayerName}
                       onChange={(e) => setEditPlayerName(e.target.value.toUpperCase())}
                       placeholder="VALVERDE"
-                      className="w-full bg-surface-container-low text-text-primary font-display text-[20px] uppercase px-3 py-2 rounded border border-border-subtle focus:outline-none focus:ring-1 focus:ring-primary-container"
+                      className="w-full bg-surface-container-low text-text-primary font-display text-[20px] uppercase px-3 py-2 rounded border border-border-subtle focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-container"
                     />
                   </div>
                   <div>
@@ -124,12 +131,15 @@ export function CheckoutEditModal({
                     </label>
                     <input
                       id="edit-player-number"
+                      name="playerNumber"
                       type="text"
+                      inputMode="numeric"
+                      autoComplete="off"
                       maxLength={2}
                       value={editPlayerNumber}
                       onChange={(e) => setEditPlayerNumber(e.target.value.replace(/\D/g, ''))}
                       placeholder="15"
-                      className="w-full bg-surface-container-low text-text-primary font-display text-[20px] text-center px-3 py-2 rounded border border-border-subtle focus:outline-none focus:ring-1 focus:ring-primary-container"
+                      className="w-full bg-surface-container-low text-text-primary font-display text-[20px] text-center px-3 py-2 rounded border border-border-subtle focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-container"
                     />
                   </div>
                 </div>

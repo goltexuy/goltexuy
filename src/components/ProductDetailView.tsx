@@ -116,6 +116,18 @@ export function ProductDetailView({
     : 500;
 
   useEffect(() => {
+    if (!sizeModalOpen && !reviewModalOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setSizeModalOpen(false);
+        setReviewModalOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [sizeModalOpen, reviewModalOpen]);
+
+  useEffect(() => {
     trackMetaViewContent({
       id: product.id,
       name: product.name,
@@ -211,23 +223,23 @@ export function ProductDetailView({
             <Link href="/" className="hover:text-primary transition-colors">
               Inicio
             </Link>
-            <ChevronRight className="w-3.5 h-3.5" />
+            <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
             <Link href="/catalogo" className="hover:text-primary transition-colors">
               Catálogo
             </Link>
-            <ChevronRight className="w-3.5 h-3.5" />
+            <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
             <Link
               href={`/catalogo?coleccion=${product.collection}`}
               className="hover:text-primary transition-colors"
             >
               {product.club}
             </Link>
-            <ChevronRight className="w-3.5 h-3.5" />
+            <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
             <span className="text-text-primary font-bold">{product.shortName}</span>
           </nav>
 
           <div className="flex items-center gap-2 text-primary-container bg-surface-container-low px-3 py-1 rounded">
-            <BadgeCheck className="w-4 h-4 shrink-0" />
+            <BadgeCheck className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span className="text-xs text-primary font-semibold">
               Stock inmediato en depósito Pocitos, MVD
             </span>
@@ -244,7 +256,7 @@ export function ProductDetailView({
               {/* Visual Badges */}
               <div className="absolute top-4 left-4 z-20 flex flex-col items-start gap-1.5 pointer-events-none">
                 <span className="bg-primary-container text-on-primary-container text-xs font-bold px-2.5 py-1 rounded shadow-md flex items-center gap-1">
-                  <BadgeCheck className="w-3.5 h-3.5" />
+                  <BadgeCheck className="w-3.5 h-3.5" aria-hidden="true" />
                   {product.badge?.text ?? product.edition}
                 </span>
                 <span className="bg-surface-container-highest/95 text-text-primary text-xs font-semibold px-2.5 py-1 rounded">
@@ -262,42 +274,52 @@ export function ProductDetailView({
                 <button
                   type="button"
                   onClick={() => setIsZoomed((z) => !z)}
+                  aria-label={isZoomed ? 'Alejar imagen' : 'Ampliar imagen de tela'}
+                  aria-pressed={isZoomed}
                   title={isZoomed ? 'Alejar imagen' : 'Ampliar imagen de tela'}
                   className={`w-10 h-10 rounded-full flex items-center justify-center shadow-lg transition-colors ${isZoomed
                       ? 'bg-primary-container text-pitch-deep'
                       : 'bg-pitch-card/90 text-text-primary hover:text-primary-container hover:bg-surface-container-high'
                     }`}
                 >
-                  <ZoomIn className="w-5 h-5" />
+                  <ZoomIn className="w-5 h-5" aria-hidden="true" />
                 </button>
                 <button
                   type="button"
                   onClick={() => toggleFavorite(product.id)}
-                  title="Guardar en favoritos"
+                  aria-label={isFav ? 'Quitar de favoritos' : 'Guardar en favoritos'}
+                  aria-pressed={isFav}
+                  title={isFav ? 'Quitar de favoritos' : 'Guardar en favoritos'}
                   className={`w-10 h-10 rounded-full bg-pitch-card/90 hover:bg-surface-container-high transition-colors flex items-center justify-center shadow-lg ${isFav ? 'text-sale-badge' : 'text-text-primary hover:text-sale-badge'
                     }`}
                 >
-                  <Heart className={`w-5 h-5 ${isFav ? 'fill-sale-badge' : ''}`} />
+                  <Heart className={`w-5 h-5 ${isFav ? 'fill-sale-badge' : ''}`} aria-hidden="true" />
                 </button>
               </div>
 
               {/* Main Stage Image */}
-              <div
+              <button
+                type="button"
                 onClick={() => setIsZoomed((z) => !z)}
+                aria-label={
+                  isZoomed
+                    ? 'Restaurar vista completa de la imagen'
+                    : 'Ampliar imagen del producto'
+                }
                 className="relative w-full h-full flex items-center justify-center p-6 overflow-hidden cursor-zoom-in"
               >
                 <JerseyImage
                   src={gallery[activeImageIdx]?.url ?? product.image}
                   alt={gallery[activeImageIdx]?.caption ?? product.name}
                   fallbackTitle={product.shortName}
-                  className={`w-full h-full object-contain [filter:drop-shadow(var(--drop-shadow-hero-cutout))] transition-transform duration-500 ease-out ${isZoomed ? 'scale-150 cursor-zoom-out' : 'group-hover:scale-105'
+                  className={`w-full h-full object-contain [filter:drop-shadow(var(--drop-shadow-hero-cutout))] transition-transform duration-500 ease-out motion-reduce:transition-none motion-reduce:transform-none ${isZoomed ? 'scale-150 cursor-zoom-out' : 'group-hover:scale-105'
                     }`}
                 />
-              </div>
+              </button>
 
               {/* Micro-hint */}
               <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 pointer-events-none bg-pitch-deep/85 backdrop-blur-md px-4 py-1.5 rounded-full text-text-secondary text-[11px] font-semibold flex items-center gap-1.5 shadow-sm whitespace-nowrap">
-                <Hand className="w-4 h-4 text-primary" />
+                <Hand className="w-4 h-4 text-primary" aria-hidden="true" />
                 <span>
                   {isZoomed
                     ? 'Clic para restaurar vista completa'
@@ -345,7 +367,7 @@ export function ProductDetailView({
             {/* Trust Badges Grid Under Gallery */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
               <div className="p-4 rounded-lg bg-surface-container-low flex items-center gap-3">
-                <ShieldCheck className="w-7 h-7 text-primary-container shrink-0" />
+                <ShieldCheck className="w-7 h-7 text-primary-container shrink-0" aria-hidden="true" />
                 <div>
                   <p className="font-display text-[19px] uppercase text-text-primary font-semibold leading-tight">
                     Fotos reales antes de pagar
@@ -354,7 +376,7 @@ export function ProductDetailView({
                 </div>
               </div>
               <div className="p-4 rounded-lg bg-surface-container-low flex items-center gap-3">
-                <RefreshCw className="w-7 h-7 text-primary-container shrink-0" />
+                <RefreshCw className="w-7 h-7 text-primary-container shrink-0" aria-hidden="true" />
                 <div>
                   <p className="font-display text-[19px] uppercase text-text-primary font-semibold leading-tight">
                     Cambio Seguro
@@ -363,7 +385,7 @@ export function ProductDetailView({
                 </div>
               </div>
               <div className="p-4 rounded-lg bg-surface-container-low flex items-center gap-3">
-                <Store className="w-7 h-7 text-primary-container shrink-0" />
+                <Store className="w-7 h-7 text-primary-container shrink-0" aria-hidden="true" />
                 <div>
                   <p className="font-display text-[19px] uppercase text-text-primary font-semibold leading-tight">
                     Retiro Inmediato
@@ -384,7 +406,7 @@ export function ProductDetailView({
                 </span>
                 <span className="text-xs text-text-secondary">SKU: <span className="font-mono">{product.sku}</span></span>
               </div>
-              <h1 className="font-display text-[38px] sm:text-[46px] font-bold uppercase text-text-primary leading-[1.0] tracking-tight">
+              <h1 className="font-display text-[38px] sm:text-[46px] font-bold uppercase text-text-primary leading-[1.0] tracking-tight text-balance">
                 {formattedProductTitle}
               </h1>
               {product.playerPreset && (
@@ -405,9 +427,13 @@ export function ProductDetailView({
                 </p>
               )}
               <div className="flex items-center gap-2 pt-1">
-                <div className="flex text-gold-edition">
+                <div
+                  className="flex text-gold-edition"
+                  role="img"
+                  aria-label={`Calificación ${product.rating.toFixed(1)} de 5 estrellas`}
+                >
                   {[1, 2, 3, 4, 5].map((i) => (
-                    <Star key={i} className="w-4 h-4 fill-gold-edition" />
+                    <Star key={i} className="w-4 h-4 fill-gold-edition" aria-hidden="true" />
                   ))}
                 </div>
                 <a
@@ -439,7 +465,7 @@ export function ProductDetailView({
               </div>
 
               <div className="flex items-start gap-2.5 text-text-secondary text-[13px] bg-surface-container-lowest/60 p-3 rounded-lg">
-                <CreditCard className="w-5 h-5 text-primary-container shrink-0 mt-0.5" />
+                <CreditCard className="w-5 h-5 text-primary-container shrink-0 mt-0.5" aria-hidden="true" />
                 <div>
                   <p className="text-text-primary font-medium">
                     Transferencia bancaria, Mercado Pago o Efectivo (a coordinar)
@@ -511,7 +537,7 @@ export function ProductDetailView({
               )}
 
               {/* 2. Size Selector */}
-              <div className="space-y-2" id="guia-talles">
+              <div className="space-y-2 scroll-mt-[116px] sm:scroll-mt-[152px]" id="guia-talles">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-1.5">
                     <span className="text-xs font-semibold text-text-primary">
@@ -524,9 +550,9 @@ export function ProductDetailView({
                   <button
                     type="button"
                     onClick={() => setSizeModalOpen(true)}
-                    className="text-[11px] font-bold text-primary hover:underline flex items-center gap-1"
+                    className="min-h-10 px-2 text-[11px] font-bold text-primary hover:underline flex items-center gap-1"
                   >
-                    <Ruler className="w-3.5 h-3.5" />
+                    <Ruler className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>Guía de medidas (cm)</span>
                   </button>
                 </div>
@@ -560,7 +586,7 @@ export function ProductDetailView({
                 </div>
 
                 <div className="flex items-center gap-2 text-sale-badge text-[13px] pt-1">
-                  <Flame className="w-4 h-4 shrink-0" />
+                  <Flame className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span>
                     ¡Atención! Quedan{' '}
                     <strong>{product.stockRemaining ?? 4} unidades</strong> disponibles en talle{' '}
@@ -579,7 +605,7 @@ export function ProductDetailView({
                       aria-label="Disminuir cantidad"
                       className="w-11 h-11 flex items-center justify-center text-text-primary hover:text-primary transition-colors"
                     >
-                      <Minus className="w-4 h-4" />
+                      <Minus className="w-4 h-4" aria-hidden="true" />
                     </button>
                     <span className="w-10 text-center font-display text-[20px] font-bold text-text-primary tabular-nums">
                       {quantity}
@@ -590,7 +616,7 @@ export function ProductDetailView({
                       aria-label="Aumentar cantidad"
                       className="w-11 h-11 flex items-center justify-center text-text-primary hover:text-primary transition-colors"
                     >
-                      <Plus className="w-4 h-4" />
+                      <Plus className="w-4 h-4" aria-hidden="true" />
                     </button>
                   </div>
 
@@ -618,16 +644,22 @@ export function ProductDetailView({
             {/* Shipping Calculator */}
             <div className="p-4 rounded-xl bg-pitch-card space-y-3 shadow-sm">
               <div className="flex items-center gap-2 text-text-primary font-display text-[20px] uppercase font-semibold">
-                <Truck className="w-5 h-5 text-primary-container" />
+                <Truck className="w-5 h-5 text-primary-container" aria-hidden="true" />
                 <span>Calculador de Envíos en Uruguay</span>
               </div>
               <form onSubmit={handleShippingCalc} className="flex gap-2">
+                <label htmlFor="product-shipping-dept" className="sr-only">
+                  Departamento o ciudad de destino
+                </label>
                 <input
+                  id="product-shipping-dept"
+                  name="shippingDept"
                   type="text"
+                  autoComplete="off"
                   value={shippingInput}
                   onChange={(e) => setShippingInput(e.target.value)}
-                  placeholder="Ingresá tu departamento o ciudad (ej. Salto, Maldonado...)"
-                  className="flex-1 min-h-10 bg-surface-container-lowest text-text-primary placeholder:text-text-secondary/80 text-[13px] px-3 py-2 rounded focus:outline-none focus:ring-1 focus:ring-primary-container"
+                  placeholder="Ingresá tu departamento o ciudad (ej. Salto, Maldonado…)"
+                  className="flex-1 min-h-10 bg-surface-container-lowest text-text-primary placeholder:text-text-secondary/80 text-[13px] px-3 py-2 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
                 />
                 <button
                   type="submit"
@@ -653,7 +685,7 @@ export function ProductDetailView({
                 ) : (
                   <>
                     <div className="flex items-start gap-2.5 bg-surface-container-lowest/50 p-2.5 rounded">
-                      <Rocket className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                      <Rocket className="w-4 h-4 text-primary shrink-0 mt-0.5" aria-hidden="true" />
                       <div>
                         <p className="text-text-primary font-medium">
                           Envío Express por DAC / Mirtrans a domicilio
@@ -665,7 +697,7 @@ export function ProductDetailView({
                       </div>
                     </div>
                     <div className="flex items-start gap-2.5 bg-surface-container-lowest/50 p-2.5 rounded">
-                      <Store className="w-4 h-4 text-gold-edition shrink-0 mt-0.5" />
+                      <Store className="w-4 h-4 text-gold-edition shrink-0 mt-0.5" aria-hidden="true" />
                       <div>
                         <p className="text-text-primary font-medium">
                           Pick-Up Gratuito en Pocitos, Montevideo
@@ -686,17 +718,20 @@ export function ProductDetailView({
               <div className="rounded-lg bg-pitch-card overflow-hidden">
                 <button
                   type="button"
+                  aria-expanded={openAccordion === 'tech'}
+                  aria-controls="product-accordion-tech"
                   onClick={() => setOpenAccordion((o) => (o === 'tech' ? null : 'tech'))}
                   className="w-full px-4 py-3 flex items-center justify-between text-left font-display text-[19px] uppercase text-text-primary hover:text-primary transition-colors font-semibold"
                 >
                   <span>Tecnología y Detalles de Fabricación</span>
                   <ChevronDown
-                    className={`w-5 h-5 transition-transform duration-200 ${openAccordion === 'tech' ? 'rotate-180' : ''
+                    className={`w-5 h-5 transition-transform duration-200 motion-reduce:transition-none ${openAccordion === 'tech' ? 'rotate-180' : ''
                       }`}
+                    aria-hidden="true"
                   />
                 </button>
                 {openAccordion === 'tech' && (
-                  <div className="px-4 pb-4 text-[13px] text-text-secondary space-y-2">
+                  <div id="product-accordion-tech" className="px-4 pb-4 text-[13px] text-text-secondary space-y-2">
                     {product.techSpecs.map((spec) => (
                       <p key={spec}>• {spec}</p>
                     ))}
@@ -707,17 +742,20 @@ export function ProductDetailView({
               <div className="rounded-lg bg-pitch-card overflow-hidden">
                 <button
                   type="button"
+                  aria-expanded={openAccordion === 'care'}
+                  aria-controls="product-accordion-care"
                   onClick={() => setOpenAccordion((o) => (o === 'care' ? null : 'care'))}
                   className="w-full px-4 py-3 flex items-center justify-between text-left font-display text-[19px] uppercase text-text-primary hover:text-primary transition-colors font-semibold"
                 >
                   <span>Guía de Cuidados de la Prenda</span>
                   <ChevronDown
-                    className={`w-5 h-5 transition-transform duration-200 ${openAccordion === 'care' ? 'rotate-180' : ''
+                    className={`w-5 h-5 transition-transform duration-200 motion-reduce:transition-none ${openAccordion === 'care' ? 'rotate-180' : ''
                       }`}
+                    aria-hidden="true"
                   />
                 </button>
                 {openAccordion === 'care' && (
-                  <div className="px-4 pb-4 text-[13px] text-text-secondary space-y-1.5">
+                  <div id="product-accordion-care" className="px-4 pb-4 text-[13px] text-text-secondary space-y-1.5">
                     <p>
                       • Lavar a máquina con agua fría del revés para proteger estampados y números.
                     </p>
@@ -734,17 +772,20 @@ export function ProductDetailView({
               <div className="rounded-lg bg-pitch-card overflow-hidden">
                 <button
                   type="button"
+                  aria-expanded={openAccordion === 'policy'}
+                  aria-controls="product-accordion-policy"
                   onClick={() => setOpenAccordion((o) => (o === 'policy' ? null : 'policy'))}
                   className="w-full px-4 py-3 flex items-center justify-between text-left font-display text-[19px] uppercase text-text-primary hover:text-primary transition-colors font-semibold"
                 >
                   <span>Garantía y Política de Cambios en Uruguay</span>
                   <ChevronDown
-                    className={`w-5 h-5 transition-transform duration-200 ${openAccordion === 'policy' ? 'rotate-180' : ''
+                    className={`w-5 h-5 transition-transform duration-200 motion-reduce:transition-none ${openAccordion === 'policy' ? 'rotate-180' : ''
                       }`}
+                    aria-hidden="true"
                   />
                 </button>
                 {openAccordion === 'policy' && (
-                  <div className="px-4 pb-4 text-[13px] text-text-secondary space-y-1.5">
+                  <div id="product-accordion-policy" className="px-4 pb-4 text-[13px] text-text-secondary space-y-1.5">
                     <p>
                       • 30 días corridos para solicitar cambio directo de talle sin costo adicional
                       presentando boleta digital.
@@ -773,7 +814,7 @@ export function ProductDetailView({
               <span className="text-xs text-primary font-semibold">
                 Seguí explorando
               </span>
-              <h2 className="font-display text-[32px] uppercase text-text-primary font-bold leading-none mt-1">
+              <h2 className="font-display text-[32px] uppercase text-text-primary font-bold leading-none mt-1 text-balance">
                 También te puede interesar
               </h2>
             </div>
@@ -782,7 +823,7 @@ export function ProductDetailView({
               className="inline-flex items-center gap-1.5 text-xs text-primary-container hover:underline font-semibold"
             >
               <span>Ver colección completa</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
           </div>
 
@@ -808,19 +849,19 @@ export function ProductDetailView({
                     className="w-full h-full object-contain"
                   />
                 </Link>
-                <div className="p-4 flex-1 flex flex-col justify-between">
-                  <div>
+                <div className="p-4 flex-1 flex flex-col justify-between min-w-0">
+                  <div className="min-w-0">
                     <p className="text-xs text-text-secondary font-medium">
                       {rel.leagueLabel}
                     </p>
                     <Link
                       href={`/producto/${rel.slug}`}
-                      className="font-display text-[20px] uppercase text-text-primary leading-tight hover:text-primary-container transition-colors block mt-0.5"
+                      className="font-display text-[20px] uppercase text-text-primary leading-tight hover:text-primary-container transition-colors mt-0.5 line-clamp-2"
                     >
                       {rel.name}
                     </Link>
                   </div>
-                  <div className="pt-3 flex items-center justify-between">
+                  <div className="pt-3 flex items-center justify-between gap-2">
                     <span className="font-display text-[22px] font-bold text-primary-container tabular-nums">
                       {formatUYU(rel.priceUYU)}
                     </span>
@@ -833,7 +874,7 @@ export function ProductDetailView({
                           openDrawer: true,
                         })
                       }
-                      className="px-3 py-1.5 rounded bg-surface-container hover:bg-primary-container hover:text-on-primary-container text-text-primary text-xs font-semibold transition-colors"
+                      className="min-h-10 px-3 py-1.5 rounded bg-surface-container hover:bg-primary-container hover:text-on-primary-container text-text-primary text-xs font-semibold transition-colors shrink-0"
                     >
                       Agregar
                     </button>
@@ -847,20 +888,22 @@ export function ProductDetailView({
 
       {/* Customer Reviews Section */}
       <section
-        className="max-w-[1360px] mx-auto w-full px-5 py-14 space-y-6"
+        className="max-w-[1360px] mx-auto w-full px-5 py-14 space-y-6 scroll-mt-[116px] sm:scroll-mt-[152px]"
         id="opiniones-seccion"
       >
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
             <div className="flex items-center gap-1.5 text-gold-edition">
-              {[1, 2, 3, 4, 5].map((i) => (
-                <Star key={i} className="w-5 h-5 fill-gold-edition" />
-              ))}
+              <div className="flex items-center gap-1" role="img" aria-label="5 de 5 estrellas">
+                {[1, 2, 3, 4, 5].map((i) => (
+                  <Star key={i} className="w-5 h-5 fill-gold-edition" aria-hidden="true" />
+                ))}
+              </div>
               <span className="font-display text-[20px] text-text-primary ml-1 font-semibold">
                 5.0 de 5 estrellas
               </span>
             </div>
-            <h2 className="font-display text-[32px] uppercase text-text-primary font-bold mt-1">
+            <h2 className="font-display text-[32px] uppercase text-text-primary font-bold mt-1 text-balance">
               Lo que dicen nuestros clientes
             </h2>
           </div>
@@ -887,21 +930,25 @@ export function ProductDetailView({
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <div className="flex text-gold-edition">
+                  <div
+                    className="flex text-gold-edition"
+                    role="img"
+                    aria-label={`${rev.rating} de 5 estrellas`}
+                  >
                     {[1, 2, 3, 4, 5].map((i) => (
-                      <Star key={i} className="w-4 h-4 fill-gold-edition" />
+                      <Star key={i} className="w-4 h-4 fill-gold-edition" aria-hidden="true" />
                     ))}
                   </div>
                   <span className="text-[11px] font-bold text-text-secondary">{rev.dateLabel}</span>
                 </div>
-                <h4 className="font-display text-[20px] uppercase text-text-primary font-semibold">
+                <h3 className="font-display text-[20px] uppercase text-text-primary font-semibold">
                   {rev.title}
-                </h4>
+                </h3>
                 <p className="text-[13px] text-text-secondary leading-relaxed">{rev.comment}</p>
               </div>
 
               <div className="pt-2 flex items-center gap-1.5 text-[12px] font-bold text-primary">
-                <BadgeCheck className="w-4 h-4" />
+                <BadgeCheck className="w-4 h-4" aria-hidden="true" />
                 <span>
                   {rev.author} ({rev.location})
                 </span>
@@ -915,18 +962,18 @@ export function ProductDetailView({
       {sizeModalOpen && (
         <div
           onClick={() => setSizeModalOpen(false)}
-          className="fixed inset-0 z-50 bg-pitch-deep/90 backdrop-blur-md flex items-center justify-center p-5"
+          className="fixed inset-0 z-50 bg-pitch-deep/90 backdrop-blur-md flex items-center justify-center p-5 overscroll-contain"
           role="dialog"
           aria-modal="true"
           aria-label="Guía de talles"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-pitch-card rounded-xl max-w-2xl w-full p-6 space-y-4 relative border border-border-subtle"
+            className="bg-pitch-card rounded-xl max-w-2xl w-full p-6 space-y-4 relative border border-border-subtle max-h-[90vh] overflow-y-auto overscroll-contain"
           >
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="font-display text-[30px] uppercase text-text-primary font-bold leading-none">
+                <h3 className="font-display text-[30px] uppercase text-text-primary font-bold leading-none text-balance">
                   Guía de Talles
                 </h3>
                 <p className="text-[13px] text-text-secondary mt-1">
@@ -939,7 +986,7 @@ export function ProductDetailView({
                 aria-label="Cerrar guía de talles"
                 className="w-11 h-11 rounded-full bg-surface-container flex items-center justify-center text-text-secondary hover:text-text-primary shrink-0"
               >
-                <X className="w-4 h-4" />
+                <X className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
 
@@ -983,7 +1030,7 @@ export function ProductDetailView({
             </div>
 
             <div className="flex items-center gap-2.5 bg-surface-container-low p-3 rounded text-[13px] text-text-secondary">
-              <Info className="w-5 h-5 text-primary-container shrink-0" />
+              <Info className="w-5 h-5 text-primary-container shrink-0" aria-hidden="true" />
               <span>
                 Recomendación: Si preferís un corte más holgado para el día a día, te sugerimos
                 solicitar un talle más en la Versión Jugador.
@@ -997,7 +1044,7 @@ export function ProductDetailView({
       {reviewModalOpen && (
         <div
           onClick={() => setReviewModalOpen(false)}
-          className="fixed inset-0 z-50 bg-pitch-deep/90 backdrop-blur-md flex items-center justify-center p-5"
+          className="fixed inset-0 z-50 bg-pitch-deep/90 backdrop-blur-md flex items-center justify-center p-5 overscroll-contain"
           role="dialog"
           aria-modal="true"
           aria-label="Escribir reseña"
@@ -1005,10 +1052,10 @@ export function ProductDetailView({
           <form
             onClick={(e) => e.stopPropagation()}
             onSubmit={handleReviewSubmit}
-            className="bg-pitch-card rounded-xl max-w-md w-full p-6 space-y-4 border border-border-subtle"
+            className="bg-pitch-card rounded-xl max-w-md w-full p-6 space-y-4 border border-border-subtle max-h-[90vh] overflow-y-auto overscroll-contain"
           >
             <div className="flex items-center justify-between">
-              <h3 className="font-display text-[26px] uppercase text-text-primary font-bold">
+              <h3 className="font-display text-[26px] uppercase text-text-primary font-bold text-balance">
                 Contanos tu experiencia
               </h3>
               <button
@@ -1017,40 +1064,72 @@ export function ProductDetailView({
                 aria-label="Cerrar formulario de reseña"
                 className="w-11 h-11 rounded-full bg-surface-container flex items-center justify-center text-text-secondary hover:text-text-primary shrink-0"
               >
-                <X className="w-4 h-4" />
+                <X className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
             <div className="space-y-3 text-[13px]">
-              <input
-                type="text"
-                required
-                value={newRevName}
-                onChange={(e) => setNewRevName(e.target.value)}
-                placeholder="Tu nombre (ej. Sebastián P.)"
-                className="w-full bg-surface-container-lowest text-text-primary px-3 py-2 rounded focus:outline-none focus:ring-1 focus:ring-primary-container"
-              />
-              <input
-                type="text"
-                value={newRevCity}
-                onChange={(e) => setNewRevCity(e.target.value)}
-                placeholder="Departamento / Ciudad"
-                className="w-full bg-surface-container-lowest text-text-primary px-3 py-2 rounded focus:outline-none focus:ring-1 focus:ring-primary-container"
-              />
-              <input
-                type="text"
-                value={newRevTitle}
-                onChange={(e) => setNewRevTitle(e.target.value)}
-                placeholder="Título de tu reseña"
-                className="w-full bg-surface-container-lowest text-text-primary px-3 py-2 rounded focus:outline-none focus:ring-1 focus:ring-primary-container"
-              />
-              <textarea
-                required
-                rows={3}
-                value={newRevComment}
-                onChange={(e) => setNewRevComment(e.target.value)}
-                placeholder="¿Qué te pareció el calce, la tela y el envío?"
-                className="w-full bg-surface-container-lowest text-text-primary px-3 py-2 rounded focus:outline-none focus:ring-1 focus:ring-primary-container"
-              />
+              <div>
+                <label htmlFor="review-author-name" className="sr-only">
+                  Tu nombre
+                </label>
+                <input
+                  id="review-author-name"
+                  name="authorName"
+                  type="text"
+                  autoComplete="name"
+                  required
+                  value={newRevName}
+                  onChange={(e) => setNewRevName(e.target.value)}
+                  placeholder="Tu nombre (ej. Sebastián P.)"
+                  className="w-full bg-surface-container-lowest text-text-primary px-3 py-2 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
+                />
+              </div>
+              <div>
+                <label htmlFor="review-author-city" className="sr-only">
+                  Departamento o ciudad
+                </label>
+                <input
+                  id="review-author-city"
+                  name="authorCity"
+                  type="text"
+                  autoComplete="address-level2"
+                  value={newRevCity}
+                  onChange={(e) => setNewRevCity(e.target.value)}
+                  placeholder="Departamento / Ciudad"
+                  className="w-full bg-surface-container-lowest text-text-primary px-3 py-2 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
+                />
+              </div>
+              <div>
+                <label htmlFor="review-title" className="sr-only">
+                  Título de tu reseña
+                </label>
+                <input
+                  id="review-title"
+                  name="reviewTitle"
+                  type="text"
+                  autoComplete="off"
+                  value={newRevTitle}
+                  onChange={(e) => setNewRevTitle(e.target.value)}
+                  placeholder="Título de tu reseña"
+                  className="w-full bg-surface-container-lowest text-text-primary px-3 py-2 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
+                />
+              </div>
+              <div>
+                <label htmlFor="review-comment" className="sr-only">
+                  Tu opinión
+                </label>
+                <textarea
+                  id="review-comment"
+                  name="reviewComment"
+                  autoComplete="off"
+                  required
+                  rows={3}
+                  value={newRevComment}
+                  onChange={(e) => setNewRevComment(e.target.value)}
+                  placeholder="¿Qué te pareció el calce, la tela y el envío?"
+                  className="w-full bg-surface-container-lowest text-text-primary px-3 py-2 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
+                />
+              </div>
             </div>
             <button
               type="submit"

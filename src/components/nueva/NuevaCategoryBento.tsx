@@ -56,11 +56,11 @@ export function NuevaCategoryBento() {
                   Ver todo el catálogo
                   <span
                     aria-hidden="true"
-                    className="absolute bottom-0 left-0 w-full h-[1.5px] bg-primary-container origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100"
+                    className="absolute bottom-0 left-0 w-full h-[1.5px] bg-primary-container origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100 motion-reduce:transition-none"
                   />
                 </span>
                 <ArrowRight
-                  className="w-4 h-4 stroke-[2.5] transform group-hover:translate-x-2 transition-transform duration-300"
+                  className="w-4 h-4 stroke-[2.5] transform group-hover:translate-x-2 transition-transform duration-300 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
                   aria-hidden="true"
                 />
               </Link>
@@ -88,7 +88,7 @@ export function NuevaCategoryBento() {
                 <Link
                   key={cat.id}
                   href={cat.href}
-                  className={`group relative rounded-2xl overflow-hidden bg-pitch-card border border-border-subtle flex flex-col justify-between transition-transform transition-colors duration-300 hover:-translate-y-1.5 hover:border-primary-container hover:bg-pitch-card-hover min-w-0 ${idx === 0 ? 'md:col-span-2' : ''}`}
+                  className={`group relative rounded-2xl overflow-hidden bg-pitch-card border border-border-subtle flex flex-col justify-between transition-[transform,background-color,border-color,color] duration-300 hover:-translate-y-1.5 hover:border-primary-container hover:bg-pitch-card-hover motion-reduce:transition-none motion-reduce:transform-none min-w-0 ${idx === 0 ? 'md:col-span-2' : ''}`}
                 >
                   {/* Card Image Container */}
                   <div className="relative h-[320px] sm:h-[360px] w-full overflow-hidden bg-pitch-deep flex items-center justify-center p-5">

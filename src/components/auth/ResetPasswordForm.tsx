@@ -2,6 +2,7 @@
 
 import React, { useRef, useState } from 'react';
 import Link from 'next/link';
+import { Loader2 } from 'lucide-react';
 import { PASSWORD_PATTERN } from '@/lib/auth-validation';
 import { PasswordField } from './PasswordField';
 import { useAccessibleFormValidation } from './useAccessibleFormValidation';
@@ -28,7 +29,7 @@ export function ResetPasswordForm({ token }: ResetPasswordFormProps) {
         <p>El enlace de recuperación es inválido o está incompleto.</p>
         <Link
           href="/recuperar-contrasena"
-          className="inline-block font-semibold text-primary-container hover:underline"
+          className="inline-block font-semibold text-primary-container hover:underline rounded focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
         >
           Solicitar un nuevo enlace
         </Link>
@@ -78,7 +79,7 @@ export function ResetPasswordForm({ token }: ResetPasswordFormProps) {
         </p>
         <Link
           href="/login"
-          className="inline-flex items-center justify-center w-full min-h-12 px-5 py-3 rounded-xl bg-primary-container text-pitch-deep font-display text-xl uppercase font-bold tracking-wide hover:bg-surface-tint transition-colors"
+          className="inline-flex items-center justify-center w-full min-h-12 px-5 py-3 rounded-xl bg-primary-container text-pitch-deep font-display text-xl uppercase font-bold tracking-wide hover:bg-surface-tint transition-colors focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
         >
           Ir a iniciar sesión
         </Link>
@@ -131,9 +132,12 @@ export function ResetPasswordForm({ token }: ResetPasswordFormProps) {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full min-h-12 px-5 py-3 rounded-xl bg-primary-container text-pitch-deep font-display text-xl uppercase font-bold tracking-wide hover:bg-surface-tint transition-colors disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+          className="w-full min-h-12 px-5 py-3 rounded-xl bg-primary-container text-pitch-deep font-display text-xl uppercase font-bold tracking-wide hover:bg-surface-tint transition-colors disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer inline-flex items-center justify-center gap-2 focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
         >
-          {isSubmitting ? 'Guardando…' : 'Guardar nueva contraseña'}
+          {isSubmitting && (
+            <Loader2 className="w-5 h-5 animate-spin motion-reduce:animate-none" aria-hidden="true" />
+          )}
+          <span>{isSubmitting ? 'Guardando…' : 'Guardar nueva contraseña'}</span>
         </button>
       </form>
     </div>

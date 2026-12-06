@@ -220,12 +220,14 @@ function FilterStackContent({
           <Shield className="w-4 h-4 text-text-secondary" aria-hidden="true" />
         </h3>
         <input
+          name="club"
           type="text"
+          autoComplete="off"
           value={clubSearch}
           onChange={(e) => onClubSearchChange(e.target.value)}
-          placeholder="Filtrar club (ej. Peñarol)..."
+          placeholder="Filtrar club (ej. Peñarol)…"
           aria-label="Filtrar club o país"
-          className="w-full min-h-10 bg-surface-container-lowest border border-border-subtle/50 text-text-primary placeholder:text-text-secondary/80 text-[13px] px-3 py-1.5 rounded-lg focus:outline-none focus:ring-1 focus:ring-primary-container"
+          className="w-full min-h-10 bg-surface-container-lowest border border-border-subtle/50 text-text-primary placeholder:text-text-secondary/80 text-[13px] px-3 py-1.5 rounded-lg focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-container"
         />
         <div className="max-h-44 overflow-y-auto space-y-1 text-[13px] no-scrollbar">
           {filteredClubOptions.map((club) => {
@@ -426,11 +428,13 @@ export function CatalogFilters({
           aria-modal="true"
           aria-label="Filtros del catálogo"
         >
-          <div
+          <button
+            type="button"
+            aria-label="Cerrar filtros"
             onClick={onCloseMobile}
             className="fixed inset-0 bg-pitch-deep/80 backdrop-blur-sm"
           />
-          <div className="relative z-10 w-full max-w-sm h-dvh bg-background border-r border-border-subtle/60 flex flex-col overflow-hidden shadow-2xl">
+          <div className="relative z-10 w-full max-w-sm h-dvh bg-background border-r border-border-subtle/60 flex flex-col overflow-hidden overscroll-contain shadow-2xl">
             <div className="shrink-0 px-4 py-3.5 bg-surface-container-lowest border-b border-border-subtle/50 flex items-center justify-between">
               <span className="font-display text-[22px] uppercase text-text-primary font-bold">
                 Filtros
@@ -455,7 +459,7 @@ export function CatalogFilters({
                 </button>
               </div>
             </div>
-            <div className="flex-1 overflow-y-auto p-4 no-scrollbar">
+            <div className="flex-1 overflow-y-auto overscroll-contain p-4 no-scrollbar">
               <FilterStackContent {...stackProps} />
             </div>
             <div className="shrink-0 p-4 bg-surface-container-lowest border-t border-border-subtle/50">

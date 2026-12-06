@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { motion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import { Paintbrush, ShoppingBag } from 'lucide-react';
 import { Product } from '@/lib/catalog';
 import { useStore } from '@/context/StoreContext';
@@ -25,6 +25,7 @@ interface NuevaCustomizerStudioProps {
 export function NuevaCustomizerStudio({
   customizerProduct,
 }: NuevaCustomizerStudioProps) {
+  const shouldReduceMotion = useReducedMotion();
   const { addToCart, recordRecentlyViewed } = useStore();
   const [customName, setCustomName] = useState('VALVERDE');
   const [customNumber, setCustomNumber] = useState('15');
@@ -119,7 +120,7 @@ export function NuevaCustomizerStudio({
                 {customizerProduct?.supportsCustomization && (
                   <motion.button
                     type="button"
-                    whileTap={{ scale: 0.98 }}
+                    whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
                     onClick={handleAddCustomized}
                     className="w-full sm:w-auto min-h-12 inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl bg-primary-container text-pitch-deep font-display text-sm font-bold hover:bg-surface-tint transition-colors shadow-lg"
                   >
@@ -168,11 +169,14 @@ export function NuevaCustomizerStudio({
                     </label>
                     <input
                       id="nueva-custom-name"
+                      name="customName"
                       type="text"
+                      autoComplete="off"
+                      spellCheck={false}
                       maxLength={12}
                       value={customName}
                       onChange={(e) => handleNameChange(e.target.value)}
-                      placeholder="VALVERDE"
+                      placeholder="VALVERDE…"
                       className="w-full min-h-11 bg-surface-container-low text-text-primary placeholder:text-text-secondary/70 uppercase font-display text-[20px] px-3 py-2 rounded-xl border border-border-subtle/60"
                     />
                   </div>
@@ -185,13 +189,15 @@ export function NuevaCustomizerStudio({
                     </label>
                     <input
                       id="nueva-custom-number"
+                      name="customNumber"
                       type="text"
+                      autoComplete="off"
                       inputMode="numeric"
                       pattern="[0-9]*"
                       maxLength={2}
                       value={customNumber}
                       onChange={(e) => handleNumberChange(e.target.value)}
-                      placeholder="15"
+                      placeholder="15…"
                       className="w-full min-h-11 bg-surface-container-low text-text-primary placeholder:text-text-secondary/70 font-display text-[20px] text-center px-3 py-2 rounded-xl border border-border-subtle/60 tabular-nums"
                     />
                   </div>

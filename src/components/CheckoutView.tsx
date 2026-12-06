@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'motion/react';
 import { trackMetaInitiateCheckout, trackMetaPurchase } from '@/lib/meta-pixel';
@@ -70,6 +70,22 @@ const UPSELL_IDS = [
   'gorro-lana-celeste',
 ] as const;
 
+const subscribeCheckoutStep = (callback: () => void) => {
+  window.addEventListener('popstate', callback);
+  window.addEventListener('checkout-step-change', callback);
+  return () => {
+    window.removeEventListener('popstate', callback);
+    window.removeEventListener('checkout-step-change', callback);
+  };
+};
+
+const getCheckoutStepSnapshot = (): CheckoutStep => {
+  const param = Number(new URLSearchParams(window.location.search).get('step'));
+  return param === 2 || param === 3 ? param : 1;
+};
+
+const getServerCheckoutStepSnapshot = (): CheckoutStep => 1;
+
 export function CheckoutView() {
   const {
     products,
@@ -98,7 +114,12 @@ export function CheckoutView() {
     showToast,
   } = useStore();
 
-  const [step, setStep] = useState<CheckoutStep>(1);
+  const urlStep = useSyncExternalStore(
+    subscribeCheckoutStep,
+    getCheckoutStepSnapshot,
+    getServerCheckoutStepSnapshot
+  );
+  const [confirmClearCart, setConfirmClearCart] = useState(false);
   const [secondsLeft, setSecondsLeft] = useState(9 * 60 + 39);
 
   // Inline customization editor modal state
@@ -115,6 +136,15 @@ export function CheckoutView() {
   const [address, setAddress] = useState('');
   const [docCi, setDocCi] = useState('');
   const [orderNotes, setOrderNotes] = useState('');
+  const [step2Errors, setStep2Errors] = useState<
+    Partial<Record<'fullName' | 'docCi' | 'email' | 'phone' | 'address', string>>
+  >({});
+
+  const fullNameRef = useRef<HTMLInputElement>(null);
+  const docCiRef = useRef<HTMLInputElement>(null);
+  const emailRef = useRef<HTMLInputElement>(null);
+  const phoneRef = useRef<HTMLInputElement>(null);
+  const addressRef = useRef<HTMLInputElement>(null);
 
   // Step 3: Payment coordination state
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethodId>('transferencia');
@@ -122,6 +152,15 @@ export function CheckoutView() {
   // Step 4: Confirmed order snapshot
   const [confirmedOrder, setConfirmedOrder] = useState<ConfirmedOrderSnapshot | null>(null);
   const checkoutTrackedRef = useRef(false);
+
+  const step: CheckoutStep = confirmedOrder ? 4 : urlStep;
+
+  const goToStep = (nextStep: CheckoutStep) => {
+    if (typeof window === 'undefined') return;
+    const nextUrl = nextStep === 4 ? '/checkout' : `/checkout?step=${nextStep}`;
+    window.history.replaceState(null, '', nextUrl);
+    window.dispatchEvent(new Event('checkout-step-change'));
+  };
 
   useEffect(() => {
     if (checkoutTrackedRef.current || cartItems.length === 0) return;
@@ -178,11 +217,47 @@ export function CheckoutView() {
 
   const handleStep2Submit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!fullName.trim() || !email.trim() || !phone.trim()) {
-      showToast('Completá tu nombre, email y celular para continuar');
+    const nextErrors: Partial<
+      Record<'fullName' | 'docCi' | 'email' | 'phone' | 'address', string>
+    > = {};
+    if (!fullName.trim()) {
+      nextErrors.fullName = 'Ingresá tu nombre y apellido completo.';
+    }
+    if (!docCi.trim()) {
+      nextErrors.docCi = 'Ingresá tu Cédula de Identidad para factura/DAC.';
+    }
+    if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      nextErrors.email = 'Ingresá un correo electrónico válido.';
+    }
+    if (!phone.trim()) {
+      nextErrors.phone = 'Ingresá tu celular o WhatsApp de contacto.';
+    }
+    if (!address.trim()) {
+      nextErrors.address = 'Ingresá la dirección de entrega o sucursal de retiro.';
+    }
+
+    setStep2Errors(nextErrors);
+    if (Object.keys(nextErrors).length > 0) {
+      const order: Array<
+        [keyof typeof nextErrors, React.RefObject<HTMLInputElement | null>]
+      > = [
+        ['fullName', fullNameRef],
+        ['docCi', docCiRef],
+        ['email', emailRef],
+        ['phone', phoneRef],
+        ['address', addressRef],
+      ];
+      for (const [key, ref] of order) {
+        if (nextErrors[key] && ref.current) {
+          ref.current.focus();
+          break;
+        }
+      }
+      showToast('Revisá los campos marcados antes de continuar');
       return;
     }
-    setStep(3);
+
+    goToStep(3);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -192,7 +267,7 @@ export function CheckoutView() {
       return;
     }
     if (!fullName.trim() || !email.trim() || !phone.trim()) {
-      setStep(2);
+      goToStep(2);
       showToast('Completá tu nombre, email y celular para continuar');
       return;
     }
@@ -280,7 +355,7 @@ export function CheckoutView() {
     });
 
     clearCart();
-    setStep(4);
+    goToStep(4);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -290,7 +365,7 @@ export function CheckoutView() {
       return;
     }
     setPaymentMethod('mercadopago');
-    setStep(2);
+    goToStep(2);
     showToast('Completá tus datos de envío para coordinar por WhatsApp');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -310,17 +385,20 @@ export function CheckoutView() {
       <section className="w-full bg-pitch-deep py-6 px-5 border-b border-border-subtle/50">
         <div className="max-w-[1360px] mx-auto flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-1">
-            <div className="flex items-center gap-1.5 text-text-secondary text-xs font-medium">
+            <nav
+              aria-label="Breadcrumb"
+              className="flex items-center gap-1.5 text-text-secondary text-xs font-medium"
+            >
               <Link href="/" className="hover:text-primary transition-colors">
                 Inicio
               </Link>
-              <span>/</span>
+              <span aria-hidden="true">/</span>
               <Link href="/catalogo" className="hover:text-primary transition-colors">
                 Tienda Online
               </Link>
-              <span>/</span>
+              <span aria-hidden="true">/</span>
               <span className="text-primary-container">Bolsa de Compras</span>
-            </div>
+            </nav>
             <h1 className="font-display text-[38px] sm:text-[48px] leading-none text-text-primary tracking-wide uppercase font-bold">
               {step === 4 ? (
                 <>
@@ -366,7 +444,7 @@ export function CheckoutView() {
                   <button
                     type="button"
                     disabled={!canClick}
-                    onClick={() => canClick && setStep(st.num)}
+                    onClick={() => canClick && goToStep(st.num)}
                     className={`flex items-center gap-1.5 transition-colors ${isActive || isDone ? 'text-primary-container' : 'text-text-secondary'
                       } ${canClick ? 'cursor-pointer' : 'cursor-default'}`}
                   >
@@ -378,7 +456,7 @@ export function CheckoutView() {
                             : 'bg-surface-container text-text-secondary'
                         }`}
                     >
-                      {isDone ? <CheckCircle2 className="w-4 h-4" /> : st.num}
+                      {isDone ? <CheckCircle2 className="w-4 h-4" aria-hidden="true" /> : st.num}
                     </div>
                     <span className="text-xs font-semibold hidden sm:inline">
                       {st.label}
@@ -411,7 +489,7 @@ export function CheckoutView() {
                   <div className="bg-surface-container-low p-4 rounded-xl flex items-center justify-between gap-4 shadow-md border border-border-subtle/40">
                     <div className="flex items-center gap-3">
                       <div className="w-10 h-10 rounded-lg bg-sale-badge/15 text-sale-badge flex items-center justify-center shrink-0">
-                        <Flame className="w-6 h-6" />
+                        <Flame className="w-6 h-6" aria-hidden="true" />
                       </div>
                       <div>
                         <p className="font-display text-[20px] uppercase text-text-primary tracking-wide font-semibold leading-tight">
@@ -423,7 +501,7 @@ export function CheckoutView() {
                       </div>
                     </div>
                     <div className="bg-surface-container-lowest px-4 py-1.5 rounded-lg flex items-center gap-1.5 shrink-0">
-                      <Timer className="w-4 h-4 text-primary-container" />
+                      <Timer className="w-4 h-4 text-primary-container" aria-hidden="true" />
                       <span className="font-mono text-[22px] font-bold text-primary-container tracking-widest tabular-nums">
                         {formattedTimer}
                       </span>
@@ -434,7 +512,7 @@ export function CheckoutView() {
                   <div className="bg-pitch-card p-4 rounded-xl space-y-2 shadow-md border border-border-subtle/40">
                     <div className="flex flex-wrap items-center justify-between gap-2 text-[13px]">
                       <span className="text-text-primary flex items-center gap-1.5">
-                        <BadgeCheck className="w-5 h-5 text-gold-edition shrink-0" />
+                        <BadgeCheck className="w-5 h-5 text-gold-edition shrink-0" aria-hidden="true" />
                         {remainingForFreeShipping > 0 ? (
                           <span>
                             ¡Agregá{' '}
@@ -474,7 +552,7 @@ export function CheckoutView() {
 
                     {cartItems.length === 0 ? (
                       <div className="p-10 text-center space-y-4">
-                        <ShoppingBag className="w-12 h-12 text-text-muted mx-auto opacity-50" />
+                        <ShoppingBag className="w-12 h-12 text-text-muted mx-auto opacity-50" aria-hidden="true" />
                         <div>
                           <h2 className="font-display text-[26px] uppercase text-text-primary font-bold">
                             Tu bolsa de compras está vacía
@@ -552,7 +630,7 @@ export function CheckoutView() {
                                       title="Eliminar artículo"
                                       aria-label={`Eliminar ${item.name}`}
                                     >
-                                      <Trash2 className="w-5 h-5" />
+                                      <Trash2 className="w-5 h-5" aria-hidden="true" />
                                     </button>
                                   </div>
 
@@ -567,7 +645,7 @@ export function CheckoutView() {
                                     </span>
                                     {item.customization?.copaPatch && (
                                       <span className="px-2 py-1 rounded bg-primary-container/15 text-[11px] font-bold text-primary-container flex items-center gap-1">
-                                        <Trophy className="w-3.5 h-3.5" />
+                                        <Trophy className="w-3.5 h-3.5" aria-hidden="true" />
                                         Parche
                                       </span>
                                     )}
@@ -577,7 +655,7 @@ export function CheckoutView() {
                                   {item.customization?.dorsalEnabled && (
                                     <div className="mt-2.5 bg-surface-container-lowest/80 p-2.5 rounded-lg flex items-center justify-between gap-2">
                                       <div className="flex items-center gap-2">
-                                        <Paintbrush className="w-4 h-4 text-primary-container shrink-0" />
+                                        <Paintbrush className="w-4 h-4 text-primary-container shrink-0" aria-hidden="true" />
                                         <div className="text-[13px] text-on-surface">
                                           Estampado:{' '}
                                           <span className="font-display text-[19px] text-primary-container tracking-wider font-bold">
@@ -607,7 +685,7 @@ export function CheckoutView() {
                                         aria-label="Restar cantidad"
                                         className="w-11 h-11 rounded bg-surface-container hover:bg-surface-container-high flex items-center justify-center text-text-primary transition-colors"
                                       >
-                                        <Minus className="w-4 h-4" />
+                                        <Minus className="w-4 h-4" aria-hidden="true" />
                                       </button>
                                       <span className="w-10 text-center font-display text-[20px] font-bold text-text-primary tabular-nums">
                                         {item.quantity}
@@ -618,7 +696,7 @@ export function CheckoutView() {
                                         aria-label="Sumar cantidad"
                                         className="w-11 h-11 rounded bg-surface-container hover:bg-surface-container-high flex items-center justify-center text-text-primary transition-colors"
                                       >
-                                        <Plus className="w-4 h-4" />
+                                        <Plus className="w-4 h-4" aria-hidden="true" />
                                       </button>
                                     </div>
                                     <button
@@ -626,7 +704,7 @@ export function CheckoutView() {
                                       onClick={() => saveForLater(item.cartItemId)}
                                       className="text-xs font-semibold text-text-secondary hover:text-text-primary transition-colors flex items-center gap-1"
                                     >
-                                      <Bookmark className="w-3.5 h-3.5" />
+                                      <Bookmark className="w-3.5 h-3.5" aria-hidden="true" />
                                       Guardar para después
                                     </button>
                                   </div>
@@ -663,19 +741,43 @@ export function CheckoutView() {
                         href="/catalogo"
                         className="inline-flex items-center gap-1.5 text-primary text-xs font-semibold hover:underline"
                       >
-                        <ArrowLeft className="w-4 h-4" />
+                        <ArrowLeft className="w-4 h-4" aria-hidden="true" />
                         Seguir Mirando Más Camisetas
                       </Link>
-                      {cartItems.length > 0 && (
-                        <button
-                          type="button"
-                          onClick={clearCart}
-                          className="inline-flex items-center gap-1.5 text-text-secondary hover:text-sale-badge text-xs font-semibold transition-colors"
-                        >
-                          <Trash2 className="w-4 h-4" />
-                          Vaciar Todo el Carrito
-                        </button>
-                      )}
+                      {cartItems.length > 0 &&
+                        (confirmClearCart ? (
+                          <div className="flex items-center gap-2">
+                            <span className="text-xs text-text-secondary font-medium">
+                              ¿Vaciar carrito?
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                clearCart();
+                                setConfirmClearCart(false);
+                              }}
+                              className="min-h-9 px-3 py-1 rounded bg-sale-badge text-white text-xs font-bold hover:opacity-90 transition-opacity"
+                            >
+                              Sí, vaciar
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setConfirmClearCart(false)}
+                              className="min-h-9 px-3 py-1 rounded bg-surface-container text-text-secondary hover:text-text-primary text-xs font-semibold transition-colors"
+                            >
+                              Cancelar
+                            </button>
+                          </div>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => setConfirmClearCart(true)}
+                            className="inline-flex items-center gap-1.5 text-text-secondary hover:text-sale-badge text-xs font-semibold transition-colors"
+                          >
+                            <Trash2 className="w-4 h-4" aria-hidden="true" />
+                            Vaciar Todo el Carrito
+                          </button>
+                        ))}
                     </div>
                   </div>
 
@@ -729,7 +831,7 @@ export function CheckoutView() {
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2.5">
                         <div className="w-8 h-8 rounded-full bg-primary-container/20 text-primary-container flex items-center justify-center">
-                          <Truck className="w-4 h-4" />
+                          <Truck className="w-4 h-4" aria-hidden="true" />
                         </div>
                         <h3 className="font-display text-[20px] uppercase text-text-primary font-semibold">
                           Calculá tu Envío para los 19 Departamentos
@@ -742,10 +844,15 @@ export function CheckoutView() {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-xs font-semibold text-text-secondary mb-1">
+                        <label
+                          htmlFor="checkout-calc-department"
+                          className="block text-xs font-semibold text-text-secondary mb-1"
+                        >
                           Departamento
                         </label>
                         <select
+                          id="checkout-calc-department"
+                          name="calcDepartment"
                           value={department}
                           onChange={(e) => {
                             const nextId = e.target.value;
@@ -753,7 +860,7 @@ export function CheckoutView() {
                             const found = URUGUAY_DEPARTMENTS.find((d) => d.id === nextId);
                             if (found) setLocality(found.defaultLocality);
                           }}
-                          className="w-full bg-surface-container-low text-text-primary text-[13px] px-4 py-2.5 rounded-lg border border-border-subtle focus:outline-none focus:ring-1 focus:ring-primary-container"
+                          className="w-full bg-surface-container-low text-text-primary text-[13px] px-4 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-container"
                         >
                           {URUGUAY_DEPARTMENTS.map((dept) => (
                             <option key={dept.id} value={dept.id}>
@@ -763,15 +870,21 @@ export function CheckoutView() {
                         </select>
                       </div>
                       <div>
-                        <label className="block text-xs font-semibold text-text-secondary mb-1">
+                        <label
+                          htmlFor="checkout-calc-locality"
+                          className="block text-xs font-semibold text-text-secondary mb-1"
+                        >
                           Localidad o Barrio
                         </label>
                         <input
+                          id="checkout-calc-locality"
+                          name="calcLocality"
                           type="text"
+                          autoComplete="address-level2"
                           value={locality}
                           onChange={(e) => setLocality(e.target.value)}
-                          placeholder="Ingresá tu barrio o código postal..."
-                          className="w-full bg-surface-container-low text-text-primary text-[13px] px-4 py-2.5 rounded-lg border border-border-subtle focus:outline-none focus:ring-1 focus:ring-primary-container"
+                          placeholder="Ingresá tu barrio o código postal…"
+                          className="w-full bg-surface-container-low text-text-primary text-[13px] px-4 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-container"
                         />
                       </div>
                     </div>
@@ -899,7 +1012,7 @@ export function CheckoutView() {
                             }
                             className="w-full bg-surface-container hover:bg-primary-container hover:text-on-primary-container text-primary font-display text-[17px] uppercase font-bold py-1.5 rounded transition-colors flex items-center justify-center gap-1"
                           >
-                            <Plus className="w-4 h-4" />
+                            <Plus className="w-4 h-4" aria-hidden="true" />
                             Agregar al Carrito
                           </button>
                         </div>
@@ -913,6 +1026,7 @@ export function CheckoutView() {
                 /* STEP 2: SHIPPING DETAILS FORM */
                 <form
                   onSubmit={handleStep2Submit}
+                  noValidate
                   className="bg-pitch-card p-6 sm:p-8 rounded-xl shadow-xl border border-border-subtle/50 space-y-6"
                 >
                   <div className="flex items-center justify-between border-b border-border-subtle/50 pb-4">
@@ -926,71 +1040,159 @@ export function CheckoutView() {
                     </div>
                     <button
                       type="button"
-                      onClick={() => setStep(1)}
+                      onClick={() => goToStep(1)}
                       className="text-xs font-semibold text-text-secondary hover:text-primary-container flex items-center gap-1"
                     >
-                      <ChevronLeft className="w-4 h-4" />
+                      <ChevronLeft className="w-4 h-4" aria-hidden="true" />
                       Volver al Carrito
                     </button>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-semibold text-text-secondary mb-1">
+                      <label
+                        htmlFor="checkout-full-name"
+                        className="block text-xs font-semibold text-text-secondary mb-1"
+                      >
                         Nombre y Apellido Completo *
                       </label>
                       <input
+                        ref={fullNameRef}
+                        id="checkout-full-name"
+                        name="fullName"
                         type="text"
+                        autoComplete="name"
                         required
                         value={fullName}
-                        onChange={(e) => setFullName(e.target.value)}
-                        className="w-full bg-surface-container-low text-text-primary text-[14px] px-4 py-2.5 rounded-lg border border-border-subtle focus:outline-none focus:ring-1 focus:ring-primary-container"
+                        onChange={(e) => {
+                          setFullName(e.target.value);
+                          if (step2Errors.fullName) {
+                            setStep2Errors((prev) => ({ ...prev, fullName: undefined }));
+                          }
+                        }}
+                        aria-invalid={Boolean(step2Errors.fullName)}
+                        aria-describedby={step2Errors.fullName ? 'checkout-full-name-error' : undefined}
+                        className="w-full bg-surface-container-low text-text-primary text-[14px] px-4 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-container"
                       />
+                      {step2Errors.fullName && (
+                        <p id="checkout-full-name-error" role="alert" className="text-xs text-sale-badge mt-1 font-medium">
+                          {step2Errors.fullName}
+                        </p>
+                      )}
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-text-secondary mb-1">
+                      <label
+                        htmlFor="checkout-doc-ci"
+                        className="block text-xs font-semibold text-text-secondary mb-1"
+                      >
                         Cédula de Identidad (para factura/DAC) *
                       </label>
                       <input
+                        ref={docCiRef}
+                        id="checkout-doc-ci"
+                        name="docCi"
                         type="text"
+                        inputMode="numeric"
+                        autoComplete="off"
+                        spellCheck={false}
                         required
                         value={docCi}
-                        onChange={(e) => setDocCi(e.target.value)}
-                        className="w-full bg-surface-container-low text-text-primary text-[14px] px-4 py-2.5 rounded-lg border border-border-subtle focus:outline-none focus:ring-1 focus:ring-primary-container font-mono"
+                        onChange={(e) => {
+                          setDocCi(e.target.value);
+                          if (step2Errors.docCi) {
+                            setStep2Errors((prev) => ({ ...prev, docCi: undefined }));
+                          }
+                        }}
+                        aria-invalid={Boolean(step2Errors.docCi)}
+                        aria-describedby={step2Errors.docCi ? 'checkout-doc-ci-error' : undefined}
+                        className="w-full bg-surface-container-low text-text-primary text-[14px] px-4 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-container font-mono"
                       />
+                      {step2Errors.docCi && (
+                        <p id="checkout-doc-ci-error" role="alert" className="text-xs text-sale-badge mt-1 font-medium">
+                          {step2Errors.docCi}
+                        </p>
+                      )}
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-text-secondary mb-1">
+                      <label
+                        htmlFor="checkout-email"
+                        className="block text-xs font-semibold text-text-secondary mb-1"
+                      >
                         Correo Electrónico *
                       </label>
                       <input
+                        ref={emailRef}
+                        id="checkout-email"
+                        name="email"
                         type="email"
+                        inputMode="email"
+                        autoComplete="email"
+                        spellCheck={false}
                         required
                         value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        className="w-full bg-surface-container-low text-text-primary text-[14px] px-4 py-2.5 rounded-lg border border-border-subtle focus:outline-none focus:ring-1 focus:ring-primary-container"
+                        onChange={(e) => {
+                          setEmail(e.target.value);
+                          if (step2Errors.email) {
+                            setStep2Errors((prev) => ({ ...prev, email: undefined }));
+                          }
+                        }}
+                        aria-invalid={Boolean(step2Errors.email)}
+                        aria-describedby={step2Errors.email ? 'checkout-email-error' : undefined}
+                        className="w-full bg-surface-container-low text-text-primary text-[14px] px-4 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-container"
                       />
+                      {step2Errors.email && (
+                        <p id="checkout-email-error" role="alert" className="text-xs text-sale-badge mt-1 font-medium">
+                          {step2Errors.email}
+                        </p>
+                      )}
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-text-secondary mb-1">
+                      <label
+                        htmlFor="checkout-phone"
+                        className="block text-xs font-semibold text-text-secondary mb-1"
+                      >
                         Celular / WhatsApp de Contacto *
                       </label>
                       <input
+                        ref={phoneRef}
+                        id="checkout-phone"
+                        name="phone"
                         type="tel"
+                        inputMode="tel"
+                        autoComplete="tel"
+                        spellCheck={false}
                         required
                         value={phone}
-                        onChange={(e) => setPhone(e.target.value)}
-                        className="w-full bg-surface-container-low text-text-primary text-[14px] px-4 py-2.5 rounded-lg border border-border-subtle focus:outline-none focus:ring-1 focus:ring-primary-container font-mono"
+                        onChange={(e) => {
+                          setPhone(e.target.value);
+                          if (step2Errors.phone) {
+                            setStep2Errors((prev) => ({ ...prev, phone: undefined }));
+                          }
+                        }}
+                        aria-invalid={Boolean(step2Errors.phone)}
+                        aria-describedby={step2Errors.phone ? 'checkout-phone-error' : undefined}
+                        className="w-full bg-surface-container-low text-text-primary text-[14px] px-4 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-container font-mono"
                       />
+                      {step2Errors.phone && (
+                        <p id="checkout-phone-error" role="alert" className="text-xs text-sale-badge mt-1 font-medium">
+                          {step2Errors.phone}
+                        </p>
+                      )}
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-text-secondary mb-1">
+                      <label
+                        htmlFor="checkout-department"
+                        className="block text-xs font-semibold text-text-secondary mb-1"
+                      >
                         Departamento
                       </label>
                       <select
+                        id="checkout-department"
+                        name="department"
+                        autoComplete="address-level1"
                         value={department}
                         onChange={(e) => setDepartment(e.target.value)}
-                        className="w-full bg-surface-container-low text-text-primary text-[14px] px-4 py-2.5 rounded-lg border border-border-subtle focus:outline-none focus:ring-1 focus:ring-primary-container"
+                        className="w-full bg-surface-container-low text-text-primary text-[14px] px-4 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-container"
                       >
                         {URUGUAY_DEPARTMENTS.map((dept) => (
                           <option key={dept.id} value={dept.id}>
@@ -1000,48 +1202,79 @@ export function CheckoutView() {
                       </select>
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-text-secondary mb-1">
+                      <label
+                        htmlFor="checkout-locality"
+                        className="block text-xs font-semibold text-text-secondary mb-1"
+                      >
                         Localidad / Barrio
                       </label>
                       <input
+                        id="checkout-locality"
+                        name="locality"
                         type="text"
+                        autoComplete="address-level2"
                         value={locality}
                         onChange={(e) => setLocality(e.target.value)}
-                        className="w-full bg-surface-container-low text-text-primary text-[14px] px-4 py-2.5 rounded-lg border border-border-subtle focus:outline-none focus:ring-1 focus:ring-primary-container"
+                        className="w-full bg-surface-container-low text-text-primary text-[14px] px-4 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-container"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-text-secondary mb-1">
+                    <label
+                      htmlFor="checkout-address"
+                      className="block text-xs font-semibold text-text-secondary mb-1"
+                    >
                       Dirección de Entrega o Sucursal de Retiro *
                     </label>
                     <input
+                      ref={addressRef}
+                      id="checkout-address"
+                      name="address"
                       type="text"
+                      autoComplete="street-address"
                       required
                       value={address}
-                      onChange={(e) => setAddress(e.target.value)}
-                      className="w-full bg-surface-container-low text-text-primary text-[14px] px-4 py-2.5 rounded-lg border border-border-subtle focus:outline-none focus:ring-1 focus:ring-primary-container"
+                      onChange={(e) => {
+                        setAddress(e.target.value);
+                        if (step2Errors.address) {
+                          setStep2Errors((prev) => ({ ...prev, address: undefined }));
+                        }
+                      }}
+                      aria-invalid={Boolean(step2Errors.address)}
+                      aria-describedby={step2Errors.address ? 'checkout-address-error' : undefined}
+                      className="w-full bg-surface-container-low text-text-primary text-[14px] px-4 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-container"
                     />
+                    {step2Errors.address && (
+                      <p id="checkout-address-error" role="alert" className="text-xs text-sale-badge mt-1 font-medium">
+                        {step2Errors.address}
+                      </p>
+                    )}
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-text-secondary mb-1">
+                    <label
+                      htmlFor="checkout-order-notes"
+                      className="block text-xs font-semibold text-text-secondary mb-1"
+                    >
                       Aclaraciones para el repartidor (opcional)
                     </label>
                     <textarea
+                      id="checkout-order-notes"
+                      name="orderNotes"
+                      autoComplete="off"
                       rows={2}
                       value={orderNotes}
                       onChange={(e) => setOrderNotes(e.target.value)}
-                      placeholder="Ej: Dejar en portería, timbre 402, horario de preferencia..."
-                      className="w-full bg-surface-container-low text-text-primary text-[14px] px-4 py-2.5 rounded-lg border border-border-subtle focus:outline-none focus:ring-1 focus:ring-primary-container"
+                      placeholder="Ej: Dejar en portería, timbre 402, horario de preferencia…"
+                      className="w-full bg-surface-container-low text-text-primary text-[14px] px-4 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-container"
                     />
                   </div>
 
                   <div className="flex flex-col-reverse sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-3 sm:gap-4 pt-2">
                     <button
                       type="button"
-                      onClick={() => setStep(1)}
+                      onClick={() => goToStep(1)}
                       className="w-full sm:w-auto min-h-12 px-5 py-3 rounded-lg bg-surface-container hover:bg-surface-container-high text-text-primary font-display text-[18px] uppercase font-bold transition-colors text-center"
                     >
                       Volver al Carrito
@@ -1051,7 +1284,7 @@ export function CheckoutView() {
                       className="w-full sm:w-auto min-h-12 px-7 py-3 rounded-lg bg-primary-container hover:bg-surface-tint text-pitch-deep font-display text-[20px] font-bold flex items-center justify-center gap-2 transition-colors shadow-lg shadow-primary-container/20"
                     >
                       <span>Continuar al Pago</span>
-                      <ArrowRight className="w-5 h-5" />
+                      <ArrowRight className="w-5 h-5" aria-hidden="true" />
                     </button>
                   </div>
                 </form>
@@ -1071,10 +1304,10 @@ export function CheckoutView() {
                     </div>
                     <button
                       type="button"
-                      onClick={() => setStep(2)}
+                      onClick={() => goToStep(2)}
                       className="min-h-10 text-xs font-semibold text-text-secondary hover:text-primary-container flex items-center gap-1"
                     >
-                      <ChevronLeft className="w-4 h-4" />
+                      <ChevronLeft className="w-4 h-4" aria-hidden="true" />
                       Editar Envío
                     </button>
                   </div>
@@ -1148,7 +1381,7 @@ export function CheckoutView() {
                   <div className="flex flex-col-reverse sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-3 sm:gap-4 pt-2">
                     <button
                       type="button"
-                      onClick={() => setStep(2)}
+                      onClick={() => goToStep(2)}
                       className="w-full sm:w-auto min-h-12 px-5 py-3 rounded-lg bg-surface-container hover:bg-surface-container-high text-text-primary font-display text-[18px] uppercase font-bold transition-colors text-center"
                     >
                       Atrás
@@ -1158,7 +1391,7 @@ export function CheckoutView() {
                       onClick={handleConfirmOrder}
                       className="w-full sm:w-auto min-h-12 px-6 sm:px-8 py-3.5 rounded-lg bg-primary-container hover:bg-surface-tint text-pitch-deep font-display text-[19px] sm:text-[22px] font-bold flex items-center justify-center gap-2 transition-colors shadow-lg shadow-primary-container/25"
                     >
-                      <Lock className="w-5 h-5 shrink-0" />
+                      <Lock className="w-5 h-5 shrink-0" aria-hidden="true" />
                       <span>Confirmar Pedido ({formatUYUShort(grandTotal)} UYU)</span>
                     </button>
                   </div>
@@ -1172,10 +1405,10 @@ export function CheckoutView() {
                 <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary via-primary-container to-gold-edition" />
 
                 <div className="flex items-center justify-between">
-                  <h3 className="font-display text-[24px] uppercase text-text-primary tracking-wide font-bold">
+                  <h2 className="font-display text-[24px] uppercase text-text-primary tracking-wide font-bold">
                     RESUMEN DE TU PEDIDO
-                  </h3>
-                  <Receipt className="w-6 h-6 text-primary-container" />
+                  </h2>
+                  <Receipt className="w-6 h-6 text-primary-container" aria-hidden="true" />
                 </div>
 
                 {/* Price Ledger Breakdown */}
@@ -1193,7 +1426,7 @@ export function CheckoutView() {
                     <div className="flex items-center justify-between text-text-secondary">
                       <span className="flex items-center gap-1">
                         Estampado y parches
-                        <HelpCircle className="w-3.5 h-3.5 text-text-secondary" />
+                        <HelpCircle className="w-3.5 h-3.5 text-text-secondary" aria-hidden="true" />
                       </span>
                       <span className="text-text-primary font-semibold tabular-nums">
                         {formatUYUShort(customizationTotal)} UYU
@@ -1248,13 +1481,16 @@ export function CheckoutView() {
                       type="button"
                       disabled={cartItems.length === 0}
                       onClick={() => {
-                        setStep(2);
+                        goToStep(2);
                         window.scrollTo({ top: 0, behavior: 'smooth' });
                       }}
                       className="w-full bg-primary-container hover:bg-primary disabled:opacity-40 text-pitch-deep font-display text-[22px] font-bold py-3.5 rounded shadow-lg shadow-primary-container/20 hover:shadow-primary-container/40 transition-colors flex items-center justify-center gap-2 group"
                     >
                       <span>INICIAR CHECKOUT SEGURO</span>
-                      <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                      <ArrowRight
+                        className="w-5 h-5 group-hover:translate-x-1 transition-transform motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
+                        aria-hidden="true"
+                      />
                     </button>
                     <button
                       type="button"
@@ -1290,13 +1526,13 @@ export function CheckoutView() {
                     </p>
                   </div>
                   <div className="flex items-center gap-2.5">
-                    <RefreshCw className="w-4 h-4 text-primary-container shrink-0" />
+                    <RefreshCw className="w-4 h-4 text-primary-container shrink-0" aria-hidden="true" />
                     <p>
                       <strong className="text-text-primary">30 Días de Cambio:</strong> Gestión rápida de talle garantizada en Montevideo e interior.
                     </p>
                   </div>
                   <div className="flex items-center gap-2.5">
-                    <MessageCircle className="w-4 h-4 text-gold-edition shrink-0" />
+                    <MessageCircle className="w-4 h-4 text-gold-edition shrink-0" aria-hidden="true" />
                     <p>
                       ¿Dudas con el talle?{' '}
                       <a
@@ -1331,7 +1567,7 @@ export function CheckoutView() {
                 className="bg-pitch-card hover:bg-pitch-card-hover p-4 rounded-xl flex items-center justify-between text-[13px] transition-colors border border-border-subtle/40"
               >
                 <div className="flex items-center gap-3">
-                  <Headphones className="w-5 h-5 text-primary-container shrink-0" />
+                  <Headphones className="w-5 h-5 text-primary-container shrink-0" aria-hidden="true" />
                   <div>
                     <p className="text-text-primary font-semibold">
                       ¿Tenés un pedido corporativo o para tu equipo?
@@ -1341,7 +1577,7 @@ export function CheckoutView() {
                     </p>
                   </div>
                 </div>
-                <ChevronRight className="w-4 h-4 text-text-secondary shrink-0" />
+                <ChevronRight className="w-4 h-4 text-text-secondary shrink-0" aria-hidden="true" />
               </Link>
             </aside>
           </div>

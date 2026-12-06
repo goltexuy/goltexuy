@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Ruler } from 'lucide-react';
 import {
   SIZE_GUIDE_SPECS,
@@ -15,27 +15,31 @@ const SIZE_TABS: { id: SizeTab; label: string }[] = [
   { id: 'basquet', label: 'Básquet' },
 ];
 
-// TODO: Mauri completar medidas reales de Shorts
 const SHORTS_PLACEHOLDER_SPECS = [
-  { size: 'S', waist: 'TODO cm', length: 'TODO cm' },
-  { size: 'M', waist: 'TODO cm', length: 'TODO cm' },
-  { size: 'L', waist: 'TODO cm', length: 'TODO cm' },
-  { size: 'XL', waist: 'TODO cm', length: 'TODO cm' },
+  { size: 'S', waist: 'Pendiente', length: 'Pendiente' },
+  { size: 'M', waist: 'Pendiente', length: 'Pendiente' },
+  { size: 'L', waist: 'Pendiente', length: 'Pendiente' },
+  { size: 'XL', waist: 'Pendiente', length: 'Pendiente' },
 ] as const;
 
-// TODO: Mauri completar medidas reales de Básquet
 const BASQUET_PLACEHOLDER_SPECS = [
-  { size: 'S', width: 'TODO cm', length: 'TODO cm' },
-  { size: 'M', width: 'TODO cm', length: 'TODO cm' },
-  { size: 'L', width: 'TODO cm', length: 'TODO cm' },
-  { size: 'XL', width: 'TODO cm', length: 'TODO cm' },
+  { size: 'S', width: 'Pendiente', length: 'Pendiente' },
+  { size: 'M', width: 'Pendiente', length: 'Pendiente' },
+  { size: 'L', width: 'Pendiente', length: 'Pendiente' },
+  { size: 'XL', width: 'Pendiente', length: 'Pendiente' },
 ] as const;
+
+const HEIGHT_METERS_FORMATTER = new Intl.NumberFormat('es-UY', {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+});
 
 export function NuevaSizeGuide() {
   const [activeTab, setActiveTab] = useState<SizeTab>('camisetas');
   const [heightCm, setHeightCm] = useState(176);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const { size, nextSize } = getRecommendedSizeByHeight(heightCm);
-  const heightMetersLabel = (heightCm / 100).toFixed(2).replace('.', ',');
+  const heightMetersLabel = HEIGHT_METERS_FORMATTER.format(heightCm / 100);
 
   return (
     <section
@@ -65,15 +69,37 @@ export function NuevaSizeGuide() {
               aria-label="Tipo de prenda para guía de talles"
               className="flex items-center gap-2 overflow-x-auto no-scrollbar"
             >
-              {SIZE_TABS.map((tab) => {
+              {SIZE_TABS.map((tab, idx) => {
                 const isActive = activeTab === tab.id;
                 return (
                   <button
                     key={tab.id}
+                    ref={(el) => {
+                      tabRefs.current[idx] = el;
+                    }}
+                    id={`size-tab-${tab.id}`}
                     type="button"
                     role="tab"
                     aria-selected={isActive}
+                    aria-controls={`size-panel-${tab.id}`}
                     onClick={() => setActiveTab(tab.id)}
+                    onKeyDown={(e) => {
+                      let nextIdx: number | null = null;
+                      if (e.key === 'ArrowRight') {
+                        nextIdx = (idx + 1) % SIZE_TABS.length;
+                      } else if (e.key === 'ArrowLeft') {
+                        nextIdx = (idx - 1 + SIZE_TABS.length) % SIZE_TABS.length;
+                      } else if (e.key === 'Home') {
+                        nextIdx = 0;
+                      } else if (e.key === 'End') {
+                        nextIdx = SIZE_TABS.length - 1;
+                      }
+                      if (nextIdx !== null) {
+                        e.preventDefault();
+                        setActiveTab(SIZE_TABS[nextIdx].id);
+                        tabRefs.current[nextIdx]?.focus();
+                      }
+                    }}
                     className={`min-h-10 px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-colors ${
                       isActive
                         ? 'bg-primary-container text-pitch-deep'
@@ -149,7 +175,12 @@ export function NuevaSizeGuide() {
 
           {/* Approximate Measurements Grid */}
           {activeTab === 'camisetas' && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div
+              id="size-panel-camisetas"
+              role="tabpanel"
+              aria-labelledby="size-tab-camisetas"
+              className="grid grid-cols-1 sm:grid-cols-2 gap-4"
+            >
               {SIZE_GUIDE_SPECS.map((row) => {
                 const isMatched = row.size === size;
                 return (
@@ -196,7 +227,12 @@ export function NuevaSizeGuide() {
           )}
 
           {activeTab === 'shorts' && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div
+              id="size-panel-shorts"
+              role="tabpanel"
+              aria-labelledby="size-tab-shorts"
+              className="grid grid-cols-1 sm:grid-cols-2 gap-4"
+            >
               {SHORTS_PLACEHOLDER_SPECS.map((row) => (
                 <div
                   key={row.size}
@@ -226,7 +262,12 @@ export function NuevaSizeGuide() {
           )}
 
           {activeTab === 'basquet' && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div
+              id="size-panel-basquet"
+              role="tabpanel"
+              aria-labelledby="size-tab-basquet"
+              className="grid grid-cols-1 sm:grid-cols-2 gap-4"
+            >
               {BASQUET_PLACEHOLDER_SPECS.map((row) => (
                 <div
                   key={row.size}
