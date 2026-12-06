@@ -433,6 +433,28 @@ export async function getActiveProductSlugs(): Promise<string[]> {
   return rows.map((r) => r.slug).filter((s): s is string => Boolean(s));
 }
 
+export interface SitemapProductEntry {
+  slug: string;
+  updatedAt: Date;
+}
+
+/**
+ * Fetches `slug` and `updatedAt` for active products so the XML sitemap
+ * can emit accurate `lastModified` timestamps without loading full DTOs.
+ */
+export async function getActiveProductsForSitemap(): Promise<
+  SitemapProductEntry[]
+> {
+  const rows = await prisma.product.findMany({
+    where: { active: true, slug: { not: null } },
+    select: { slug: true, updatedAt: true },
+    orderBy: [{ updatedAt: "desc" }, { uid: "asc" }],
+  });
+  return rows.filter(
+    (r): r is SitemapProductEntry => typeof r.slug === "string" && r.slug.length > 0
+  );
+}
+
 /**
  * Fetches all products (including inactive) from PostgreSQL with optional pagination.
  */

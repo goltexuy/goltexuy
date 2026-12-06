@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { Suspense, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useReducedMotion } from 'motion/react';
 import {
@@ -11,17 +11,23 @@ import {
   RefreshCw,
   ShoppingCart,
   Zap,
+  Gift,
+  Shirt,
 } from 'lucide-react';
 import { Product, formatUYU } from '@/lib/catalog';
 import { WHATSAPP_PHONE } from '@/lib/commerce';
 import { useStore } from '@/context/StoreContext';
 import { JerseyImage } from '@/components/JerseyImage';
 import { buildQuickAddCustomization } from '@/lib/product-card-utils';
+import { SorteoRegistrationCard } from '@/components/sorteo/SorteoRegistrationCard';
 
 interface NuevaHeroStageProps {
   showcaseProducts: Product[];
   totalCount?: number;
   immediateCount?: number;
+  sorteoCount?: number;
+  sorteoClosed?: boolean;
+  defaultHeroMode?: 'sorteo' | 'productos';
 }
 
 const WHATSAPP_HERO_URL = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(
@@ -32,9 +38,13 @@ export function NuevaHeroStage({
   showcaseProducts,
   totalCount,
   immediateCount,
+  sorteoCount = 0,
+  sorteoClosed = false,
+  defaultHeroMode = 'sorteo',
 }: NuevaHeroStageProps) {
   const shouldReduceMotion = useReducedMotion();
   const { addToCart, recordRecentlyViewed } = useStore();
+  const [heroMode, setHeroMode] = useState<'sorteo' | 'productos'>(defaultHeroMode);
   const [activeIndex, setActiveIndex] = useState(0);
   const stageRef = useRef<HTMLDivElement>(null);
   const tiltCardRef = useRef<HTMLDivElement>(null);
@@ -160,13 +170,66 @@ export function NuevaHeroStage({
             </div>
           </div>
 
-          {/* Right Column: Static Framed Hero Showcase (No Auto-Animating Card Stack) */}
-          {featuredProduct && (
+          {/* Right Column: Switchable Giveaway Registration OR Featured Product Showcase */}
+          <div className="lg:col-span-7 relative order-1 lg:order-2 min-w-0">
             <div
-              ref={stageRef}
-              className="lg:col-span-7 relative order-1 lg:order-2 hero-perspective-stage min-w-0"
-              aria-label="Producto destacado"
+              className="flex items-center justify-center sm:justify-start gap-2 mb-3"
+              role="tablist"
+              aria-label="Modo del hero"
             >
+              <button
+                type="button"
+                role="tab"
+                aria-selected={heroMode === 'sorteo'}
+                onClick={() => setHeroMode('sorteo')}
+                className={`min-h-10 px-4 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-2 border transition-colors cursor-pointer ${
+                  heroMode === 'sorteo'
+                    ? 'bg-primary-container text-on-primary border-primary-container'
+                    : 'bg-surface-container text-text-secondary border-border-subtle hover:text-text-primary'
+                }`}
+              >
+                <Gift className="w-4 h-4" aria-hidden="true" />
+                <span>Anotate al sorteo</span>
+              </button>
+              {featuredProduct && (
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={heroMode === 'productos'}
+                  onClick={() => setHeroMode('productos')}
+                  className={`min-h-10 px-4 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-2 border transition-colors cursor-pointer ${
+                    heroMode === 'productos'
+                      ? 'bg-primary-container text-on-primary border-primary-container'
+                      : 'bg-surface-container text-text-secondary border-border-subtle hover:text-text-primary'
+                  }`}
+                >
+                  <Shirt className="w-4 h-4" aria-hidden="true" />
+                  <span>Ver camiseta destacada</span>
+                </button>
+              )}
+            </div>
+
+            {heroMode === 'sorteo' || !featuredProduct ? (
+              <div id="participar" className="scroll-mt-[116px] sm:scroll-mt-[152px]">
+                <Suspense
+                  fallback={
+                    <div className="rounded-2xl bg-surface-container border border-border-subtle p-6 min-h-[420px]" />
+                  }
+                >
+                  <SorteoRegistrationCard
+                    initialCount={sorteoCount}
+                    isClosed={sorteoClosed}
+                    showOfferHeader={true}
+                    idPrefix="hero-sorteo"
+                  />
+                </Suspense>
+              </div>
+            ) : (
+              <div
+                ref={stageRef}
+                className="relative hero-perspective-stage min-w-0"
+                aria-label="Producto destacado"
+              >
               {/* Floating Shipping Badge */}
               <aside
                 aria-label="Envíos a todo el país"
@@ -281,8 +344,9 @@ export function NuevaHeroStage({
                   </div>
                 </div>
               </div>
-            </div>
-          )}
+              </div>
+            )}
+          </div>
         </div>
 
         {/* Bottom 4-Column Trust Bar */}

@@ -1,8 +1,18 @@
+import type { Metadata } from 'next';
 import React, { Suspense } from 'react';
 import { CatalogView } from '@/components/CatalogView';
 import { getActiveProducts } from '@/lib/products';
 
 export const dynamic = 'force-dynamic';
+
+export const metadata: Metadata = {
+  title: 'Catálogo de camisetas e indumentaria deportiva | Goltex.uy',
+  description:
+    'Explorá el catálogo completo de camisetas de fútbol, básquet, selecciones, clubes y retro en Goltex.uy con envío a todo Uruguay.',
+  alternates: {
+    canonical: '/catalogo',
+  },
+};
 
 export default async function CatalogoPage() {
   const products = await getActiveProducts();

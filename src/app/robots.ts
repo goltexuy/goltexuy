@@ -6,7 +6,17 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/admin', '/api/'],
+        disallow: [
+          '/admin',
+          '/api/',
+          '/checkout',
+          '/cuenta',
+          '/login',
+          '/registro',
+          '/recuperar-contrasena',
+          '/restablecer-contrasena',
+          '/og-image',
+        ],
       },
     ],
     sitemap: 'https://goltexuy.vercel.app/sitemap.xml',

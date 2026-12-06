@@ -16,7 +16,15 @@ import { NuevaRecentlyViewedSection } from './nueva/NuevaRecentlyViewedSection';
 import { NuevaReviewsSection } from './nueva/NuevaReviewsSection';
 import { NuevaFaqSection } from './nueva/NuevaFaqSection';
 
-export function HomeView({ products: productsProp }: { products?: Product[] } = {}) {
+export function HomeView({
+  products: productsProp,
+  sorteoCount = 0,
+  sorteoClosed = false,
+}: {
+  products?: Product[];
+  sorteoCount?: number;
+  sorteoClosed?: boolean;
+} = {}) {
   const { products: storeProducts, recentlyViewed } = useStore();
   const products = productsProp ?? storeProducts;
 
@@ -65,6 +73,8 @@ export function HomeView({ products: productsProp }: { products?: Product[] } = 
         showcaseProducts={heroShowcase}
         totalCount={products.length}
         immediateCount={immediateCount}
+        sorteoCount={sorteoCount}
+        sorteoClosed={sorteoClosed}
       />
       <NuevaTeamsTicker products={products} />
       <NuevaCategoryBento />

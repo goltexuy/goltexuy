@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { getActiveProductSlugs } from '@/lib/products';
+import { getActiveProductsForSitemap } from '@/lib/products';
 
 export const dynamic = 'force-dynamic';
 
@@ -10,14 +10,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE_URL}/`, changeFrequency: 'daily', priority: 1.0 },
     { url: `${BASE_URL}/catalogo`, changeFrequency: 'daily', priority: 0.9 },
     { url: `${BASE_URL}/sorteo`, changeFrequency: 'daily', priority: 0.8 },
-    { url: `${BASE_URL}/sorteo/bases`, changeFrequency: 'monthly', priority: 0.4 },
     { url: `${BASE_URL}/contacto`, changeFrequency: 'monthly', priority: 0.5 },
   ];
 
   try {
-    const slugs = await getActiveProductSlugs();
-    const productRoutes: MetadataRoute.Sitemap = slugs.map((slug) => ({
-      url: `${BASE_URL}/producto/${slug}`,
+    const products = await getActiveProductsForSitemap();
+    const productRoutes: MetadataRoute.Sitemap = products.map((product) => ({
+      url: `${BASE_URL}/producto/${product.slug}`,
+      lastModified: product.updatedAt,
       changeFrequency: 'weekly',
       priority: 0.8,
     }));
