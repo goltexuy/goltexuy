@@ -105,6 +105,13 @@
       "source": "mattpocock/skills",
       "sourceType": "github"
     },
+    "instagram-marketing": {
+      "commit": "449b17944f3731b6702a66315dda1f723272a06f",
+      "computedHash": "cd1f4a2500f1c3ec3681b3f7a053cf2bebe235c45ec16d6e432a954813927bff",
+      "skillPath": "SKILL.md",
+      "source": "sergebulaev/instagram-skills",
+      "sourceType": "github"
+    },
     "loop-me": {
       "commit": "adadb05629fd2a12717e1db6b4aa698116b6c3c9",
       "computedHash": "5dac8f9919f3e1a528a4f1f00db07c81c3e6092e706376d81c697d16422ab163",
