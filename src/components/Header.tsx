@@ -42,6 +42,7 @@ const NAV_ITEMS = [
   { label: 'Shorts y conjuntos', href: '/catalogo?tipo=short,conjunto', matchKey: 'short,conjunto' },
   { label: 'Por deporte', href: '/catalogo', matchKey: 'deporte', dropdown: SPORT_DROPDOWN_ITEMS },
   { label: 'Retro', href: '/catalogo?coleccion=retro', matchKey: 'retro' },
+  { label: 'Sorteo', href: '/sorteo', matchKey: 'sorteo' },
   { label: 'Talles', href: '/#guia-talles', matchKey: 'guia-talles' },
   { label: 'Contacto', href: '/contacto', matchKey: 'contacto' },
 ];

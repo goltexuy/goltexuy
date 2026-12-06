@@ -86,3 +86,8 @@ export type PasswordResetToken = Prisma.PasswordResetTokenModel
  * 
  */
 export type Subscriber = Prisma.SubscriberModel
+/**
+ * Model GiveawayEntry
+ * 
+ */
+export type GiveawayEntry = Prisma.GiveawayEntryModel

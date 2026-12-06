@@ -43,6 +43,7 @@ const FOOTER_COLUMNS: FooterColumn[] = [
   {
     title: 'Cómo comprar',
     links: [
+      { label: 'Sorteo Goltex', href: '/sorteo', badge: 'Gratis' },
       { label: 'Pedir por WhatsApp', href: '/#como-comprar' },
       { label: 'Guía de talles', href: '/#guia-talles' },
       { label: 'Finalizar pedido', href: '/checkout' },
