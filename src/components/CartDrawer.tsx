@@ -4,7 +4,7 @@ import React, { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { MOTION_DURATION, MOTION_SPRING_DRAWER } from '@/lib/motion';
+import { MOTION_DURATION, MOTION_EASE, MOTION_SPRING_DRAWER } from '@/lib/motion';
 import {
   X,
   ArrowRight,
@@ -94,20 +94,20 @@ export function CartDrawer() {
         <div className="fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true" aria-label="Tu carrito">
           {/* Backdrop */}
           <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0 }}
+            initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={shouldReduceMotion ? { duration: 0 } : { duration: MOTION_DURATION.fast }}
+            transition={shouldReduceMotion ? { duration: 0.15, ease: MOTION_EASE } : { duration: MOTION_DURATION.fast, ease: MOTION_EASE }}
             onClick={() => setIsCartOpen(false)}
             className="fixed inset-0 bg-pitch-deep/80 backdrop-blur-md"
           />
 
           {/* Slide-over Drawer */}
           <motion.aside
-            initial={shouldReduceMotion ? false : { x: '100%' }}
-            animate={{ x: 0 }}
-            exit={shouldReduceMotion ? { opacity: 0 } : { x: '100%' }}
-            transition={shouldReduceMotion ? { duration: 0 } : MOTION_SPRING_DRAWER}
+            initial={shouldReduceMotion ? { opacity: 0 } : { transform: 'translate3d(100%, 0, 0)' }}
+            animate={shouldReduceMotion ? { opacity: 1 } : { transform: 'translate3d(0, 0, 0)' }}
+            exit={shouldReduceMotion ? { opacity: 0 } : { transform: 'translate3d(100%, 0, 0)' }}
+            transition={shouldReduceMotion ? { duration: 0.15, ease: MOTION_EASE } : MOTION_SPRING_DRAWER}
             className="relative z-10 h-dvh w-full max-w-[490px] bg-pitch-deep shadow-2xl flex flex-col justify-between overflow-hidden overscroll-contain border-l border-border-subtle/60"
           >
             {/* Ambient radial glow */}
@@ -129,7 +129,7 @@ export function CartDrawer() {
                   aria-label="Cerrar carrito"
                   className="w-11 h-11 rounded-full bg-surface-container hover:bg-surface-container-highest text-on-surface hover:text-text-primary flex items-center justify-center transition-colors group"
                 >
-                  <X className="w-5 h-5 transition-transform group-hover:rotate-90" aria-hidden="true" />
+                  <X className="w-5 h-5" aria-hidden="true" />
                 </button>
               </div>
 
@@ -141,7 +141,7 @@ export function CartDrawer() {
                   className="text-xs font-semibold text-primary hover:text-primary-container transition-colors inline-flex items-center gap-1 group"
                 >
                   <span>Seguir comprando</span>
-                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
+                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform motion-reduce:transition-none motion-reduce:transform-none" aria-hidden="true" />
                 </button>
               </div>
 
@@ -170,7 +170,7 @@ export function CartDrawer() {
                 </div>
                 <div className="relative w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
                   <div
-                    className="h-full w-full origin-left bg-primary-container rounded-full transition-transform duration-500 ease-out motion-reduce:transition-none"
+                    className="h-full w-full origin-left bg-primary-container rounded-full transition-transform duration-250 ease-out motion-reduce:transition-none"
                     style={{ transform: `scaleX(${Math.max(0, Math.min(1, freeShippingProgress / 100))})` }}
                   />
                 </div>
@@ -227,7 +227,7 @@ export function CartDrawer() {
                             src={item.image}
                             alt={item.name}
                             fallbackTitle={item.name}
-                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                            className="w-full h-full object-cover hover-fine:group-hover:scale-[1.03] transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:transform-none"
                           />
                           <span
                             className={`absolute top-1 left-1 px-1.5 py-0.5 rounded text-[10px] font-semibold ${item.badgeVariant === 'gold'
@@ -471,11 +471,11 @@ export function CartDrawer() {
                   type="button"
                   disabled={cartItems.length === 0}
                   onClick={goToCheckout}
-                  className="w-full py-3 px-4 bg-primary-container hover:bg-primary-fixed-dim disabled:opacity-40 text-on-primary-container font-display text-[22px] font-bold rounded-lg transition-colors flex items-center justify-center gap-2 group"
+                  className="ds-press w-full py-3 px-4 bg-primary-container hover:bg-primary-fixed-dim disabled:opacity-40 text-on-primary-container font-display text-[22px] font-bold rounded-lg transition-colors flex items-center justify-center gap-2 group"
                 >
                   <Lock className="w-5 h-5" aria-hidden="true" />
                   <span>Finalizar compra ahora</span>
-                  <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+                  <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform motion-reduce:transition-none motion-reduce:transform-none" aria-hidden="true" />
                 </button>
                 <button
                   type="button"

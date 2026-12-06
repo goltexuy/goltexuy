@@ -4,6 +4,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { signOut, useSession } from 'next-auth/react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { MOTION_DURATION, MOTION_EASE } from '@/lib/motion';
 import {
   ChevronDown,
   KeyRound,
@@ -19,6 +21,7 @@ interface UserAccountMenuProps {
 
 export function UserAccountMenu({ compact = false }: UserAccountMenuProps) {
   const { data: session } = useSession();
+  const shouldReduceMotion = useReducedMotion();
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
@@ -125,14 +128,23 @@ export function UserAccountMenu({ compact = false }: UserAccountMenuProps) {
         />
       </button>
 
-      {open && (
-        <div
-          ref={menuRef}
-          role="menu"
-          aria-label="Opciones de cuenta"
-          onKeyDown={handleMenuKeyDown}
-          className="absolute right-0 mt-2 w-72 rounded-2xl bg-pitch-card border border-border-subtle shadow-2xl overflow-hidden z-50"
-        >
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            ref={menuRef}
+            role="menu"
+            aria-label="Opciones de cuenta"
+            onKeyDown={handleMenuKeyDown}
+            initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
+            animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, scale: 1 }}
+            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
+            transition={
+              shouldReduceMotion
+                ? { duration: 0.15, ease: MOTION_EASE }
+                : { duration: MOTION_DURATION.fast, ease: MOTION_EASE }
+            }
+            className="absolute right-0 mt-2 w-72 origin-top-right rounded-2xl bg-pitch-card border border-border-subtle shadow-2xl overflow-hidden z-50"
+          >
           {/* ArchitectUI UserBox-inspired Header */}
           <div className="p-4 bg-gradient-to-br from-surface-container to-pitch-deep border-b border-border-subtle flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
@@ -224,8 +236,9 @@ export function UserAccountMenu({ compact = false }: UserAccountMenuProps) {
               <span>Cerrar sesión</span>
             </button>
           </div>
-        </div>
-      )}
+        </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

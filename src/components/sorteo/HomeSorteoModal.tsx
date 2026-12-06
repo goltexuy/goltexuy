@@ -6,6 +6,7 @@ import { useSession } from 'next-auth/react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ArrowLeft, ArrowRight, CheckCircle2, Gift, Sparkles, Trophy, X } from 'lucide-react';
 import { SORTEO_CONFIG } from '@/lib/sorteo';
+import { MOTION_DURATION, MOTION_EASE } from '@/lib/motion';
 import { SorteoRegistrationCard } from './SorteoRegistrationCard';
 
 const REGISTERED_KEY = 'goltex_sorteo_registered_v1';
@@ -98,20 +99,40 @@ export function HomeSorteoModal({
           aria-labelledby="home-sorteo-modal-title"
         >
           <motion.div
-            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0 }}
+            initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0 }}
-            transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.2 }}
+            exit={{ opacity: 0 }}
+            transition={
+              shouldReduceMotion
+                ? { duration: 0.15, ease: MOTION_EASE }
+                : { duration: MOTION_DURATION.fast, ease: MOTION_EASE }
+            }
             onClick={handleSkip}
             className="absolute inset-0 bg-pitch-deep/80 backdrop-blur-sm"
             aria-hidden="true"
           />
 
           <motion.div
-            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, scale: 0.96, y: 10 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 10 }}
-            transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.22 }}
+            initial={
+              shouldReduceMotion
+                ? { opacity: 0 }
+                : { opacity: 0, transform: 'translate3d(0, 10px, 0) scale(0.96)' }
+            }
+            animate={
+              shouldReduceMotion
+                ? { opacity: 1 }
+                : { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)' }
+            }
+            exit={
+              shouldReduceMotion
+                ? { opacity: 0 }
+                : { opacity: 0, transform: 'translate3d(0, 10px, 0) scale(0.96)' }
+            }
+            transition={
+              shouldReduceMotion
+                ? { duration: 0.15, ease: MOTION_EASE }
+                : { duration: MOTION_DURATION.base, ease: MOTION_EASE }
+            }
             className="relative w-full max-w-lg max-h-[90dvh] flex flex-col bg-surface-container-low border border-border-subtle rounded-2xl shadow-2xl overflow-hidden overscroll-contain"
           >
             {/* Header */}

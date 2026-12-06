@@ -2,7 +2,6 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { motion, useReducedMotion } from 'motion/react';
 import { Paintbrush, ShoppingBag } from 'lucide-react';
 import { Product } from '@/lib/catalog';
 import { useStore } from '@/context/StoreContext';
@@ -25,7 +24,6 @@ interface NuevaCustomizerStudioProps {
 export function NuevaCustomizerStudio({
   customizerProduct,
 }: NuevaCustomizerStudioProps) {
-  const shouldReduceMotion = useReducedMotion();
   const { addToCart, recordRecentlyViewed } = useStore();
   const [customName, setCustomName] = useState('VALVERDE');
   const [customNumber, setCustomNumber] = useState('15');
@@ -118,15 +116,14 @@ export function NuevaCustomizerStudio({
 
               <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
                 {customizerProduct?.supportsCustomization && (
-                  <motion.button
+                  <button
                     type="button"
-                    whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
                     onClick={handleAddCustomized}
-                    className="w-full sm:w-auto min-h-12 inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl bg-primary-container text-pitch-deep font-display text-sm font-bold hover:bg-surface-tint transition-colors shadow-lg"
+                    className="w-full sm:w-auto min-h-12 inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl bg-primary-container text-pitch-deep font-display text-sm font-bold hover:bg-surface-tint transition-colors shadow-lg ds-press"
                   >
                     <ShoppingBag className="w-5 h-5" aria-hidden="true" />
                     <span>Agregar personalizada</span>
-                  </motion.button>
+                  </button>
                 )}
                 <Link
                   href={targetHref}

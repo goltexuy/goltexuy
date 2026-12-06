@@ -313,8 +313,10 @@ export function AdminDashboard({
           </div>
           <div className="w-full h-2.5 rounded-full bg-surface-container-lowest overflow-hidden">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-primary-container to-emerald-400 transition-[width,background-color] duration-500"
-              style={{ width: `${orderStats.confirmedPct}%` }}
+              className="h-full w-full origin-left rounded-full bg-gradient-to-r from-primary-container to-emerald-400 transition-transform duration-300 ease-out motion-reduce:transition-none"
+              style={{
+                transform: `scaleX(${Math.max(0, Math.min(100, orderStats.confirmedPct)) / 100})`,
+              }}
             />
           </div>
           <p className="text-xs text-text-secondary">

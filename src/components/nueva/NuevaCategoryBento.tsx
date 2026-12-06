@@ -88,7 +88,8 @@ export function NuevaCategoryBento() {
                 <Link
                   key={cat.id}
                   href={cat.href}
-                  className={`group relative rounded-2xl overflow-hidden bg-pitch-card border border-border-subtle flex flex-col justify-between transition-[transform,background-color,border-color,color] duration-300 hover:-translate-y-1.5 hover:border-primary-container hover:bg-pitch-card-hover motion-reduce:transition-none motion-reduce:transform-none min-w-0 ${idx === 0 ? 'md:col-span-2' : ''}`}
+                  style={{ '--stagger-idx': idx } as React.CSSProperties}
+                  className={`ds-stagger-item group relative rounded-2xl overflow-hidden bg-pitch-card border border-border-subtle flex flex-col justify-between transition-[transform,background-color,border-color,color] duration-200 ease-out hover-fine:hover:-translate-y-1 hover:border-primary-container hover:bg-pitch-card-hover motion-reduce:transform-none min-w-0 ${idx === 0 ? 'md:col-span-2' : ''}`}
                 >
                   {/* Card Image Container */}
                   <div className="relative h-[320px] sm:h-[360px] w-full overflow-hidden bg-pitch-deep flex items-center justify-center p-5">
@@ -96,7 +97,7 @@ export function NuevaCategoryBento() {
                       src={cat.image}
                       alt={cat.title}
                       fallbackTitle={cat.title}
-                      className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500 ease-out motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                      className="w-full h-full object-contain hover-fine:group-hover:scale-[1.03] transition-transform duration-250 ease-out motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                     />
                     <div
                       aria-hidden="true"
@@ -106,7 +107,7 @@ export function NuevaCategoryBento() {
 
                   {/* Card Bottom Banner */}
                   <div className="bg-primary-container p-4 text-on-primary flex items-center gap-3.5 transition-colors duration-300 group-hover:bg-primary">
-                    <div className="w-9 h-9 rounded-full bg-background flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:rotate-45 group-hover:scale-110 motion-reduce:transform-none">
+                    <div className="w-9 h-9 rounded-full bg-background flex items-center justify-center shrink-0">
                       <Icon className="w-4 h-4 text-primary-container" aria-hidden="true" />
                     </div>
                     <div className="min-w-0">

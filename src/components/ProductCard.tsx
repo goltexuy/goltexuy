@@ -2,9 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { motion, useReducedMotion } from 'motion/react';
 import { Heart, ShoppingBag, Eye, Star, CreditCard, Check } from 'lucide-react';
-import { MOTION_DURATION, MOTION_EASE } from '@/lib/motion';
 import {
   Product,
   JerseySize,
@@ -30,7 +28,6 @@ export function ProductCard({
   variant = 'home',
   viewMode = 'grid',
 }: ProductCardProps) {
-  const shouldReduceMotion = useReducedMotion();
   const { favorites, toggleFavorite, addToCart, recordRecentlyViewed } = useStore();
   const [sizeSelection, setSizeSelection] = useState<{
     productId: string;
@@ -173,7 +170,7 @@ export function ProductCard({
               <button
                 type="button"
                 onClick={handleQuickAdd}
-                className="min-h-10 px-4 py-2 rounded-xl bg-primary-container hover:bg-surface-tint text-pitch-deep font-display text-[17px] font-bold tracking-wide flex items-center gap-1.5 transition-colors shadow whitespace-nowrap shrink-0"
+                className="min-h-10 px-4 py-2 rounded-xl bg-primary-container hover:bg-surface-tint text-pitch-deep font-display text-[17px] font-bold tracking-wide flex items-center gap-1.5 transition-colors shadow whitespace-nowrap shrink-0 ds-press"
               >
                 {justAdded ? (
                   <>
@@ -243,7 +240,7 @@ export function ProductCard({
           <Link
             href={`/producto/${product.slug}`}
             onClick={() => recordRecentlyViewed(product.id)}
-            className="w-full h-full flex items-center justify-center transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transform-none"
+            className="w-full h-full flex items-center justify-center hover-fine:group-hover:scale-[1.03] transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:transform-none"
           >
             <JerseyImage
               src={product.image}
@@ -332,7 +329,7 @@ export function ProductCard({
               <button
                 type="button"
                 onClick={handleQuickAdd}
-                className={`flex-1 min-h-11 py-2 rounded-xl font-display text-[18px] font-bold tracking-wide flex items-center justify-center gap-1.5 transition-colors shadow ${
+                className={`flex-1 min-h-11 py-2 rounded-xl font-display text-[18px] font-bold tracking-wide flex items-center justify-center gap-1.5 transition-colors shadow ds-press ${
                   justAdded
                     ? 'bg-surface-tint text-pitch-deep'
                     : 'bg-primary-container hover:bg-surface-tint text-pitch-deep'
@@ -368,11 +365,7 @@ export function ProductCard({
 
   // Default Home Showcase Card
   return (
-    <motion.article
-      whileHover={shouldReduceMotion ? undefined : { y: -4 }}
-      transition={{ duration: MOTION_DURATION.base, ease: MOTION_EASE }}
-      className="group flex flex-col bg-pitch-card border border-border-subtle/50 rounded-2xl overflow-hidden shadow-lg transition-colors duration-200 hover:border-primary-container/40 hover:bg-pitch-card-hover"
-    >
+    <article className="group flex flex-col bg-pitch-card border border-border-subtle/50 rounded-2xl overflow-hidden shadow-lg transition-[transform,background-color,border-color] duration-200 ease-out hover:border-primary-container/40 hover:bg-pitch-card-hover hover-fine:hover:-translate-y-1 motion-reduce:transform-none">
       <div className="relative w-full aspect-[4/5] bg-surface-container-low overflow-hidden flex items-center justify-center p-4">
         {product.badge && (
           <span
@@ -407,7 +400,7 @@ export function ProductCard({
             src={product.image}
             alt={product.shortName}
             fallbackTitle={product.shortName}
-            className="w-full h-full object-contain rounded-lg group-hover:scale-105 transition-transform duration-500 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+            className="w-full h-full object-contain rounded-lg hover-fine:group-hover:scale-[1.03] transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:transform-none"
           />
         </Link>
       </div>
@@ -476,7 +469,7 @@ export function ProductCard({
           <button
             type="button"
             onClick={handleQuickAdd}
-            className={`w-full min-h-11 flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl font-display text-[17px] font-bold tracking-wide whitespace-nowrap transition-colors shadow-sm ${
+            className={`w-full min-h-11 flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl font-display text-[17px] font-bold tracking-wide whitespace-nowrap transition-colors shadow-sm ds-press ${
               justAdded
                 ? 'bg-primary-container text-pitch-deep'
                 : 'bg-surface-container-high text-primary-container hover:bg-primary-container hover:text-pitch-deep'
@@ -496,6 +489,6 @@ export function ProductCard({
           </button>
         </div>
       </div>
-    </motion.article>
+    </article>
   );
 }

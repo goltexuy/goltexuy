@@ -28,7 +28,7 @@ export function AuthCard({ title, subtitle, children, footer }: AuthCardProps) {
               variant="circular"
               surface={theme}
               sizes="48px"
-              className="w-12 h-12 rounded-full ring-2 ring-primary-container/30 transition-transform group-hover:scale-105"
+              className="w-12 h-12 rounded-full ring-2 ring-primary-container/30 transition-transform hover-fine:group-hover:scale-105 motion-reduce:transition-none motion-reduce:transform-none"
             />
           </Link>
           <div>

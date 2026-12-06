@@ -15,6 +15,8 @@ import {
   Moon,
   ChevronDown,
 } from 'lucide-react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { MOTION_DURATION, MOTION_EASE } from '@/lib/motion';
 import { useStore } from '@/context/StoreContext';
 import { useTheme } from '@/context/ThemeContext';
 import { GoltexLogo } from './GoltexLogo';
@@ -49,6 +51,7 @@ const NAV_ITEMS = [
 
 export function Header() {
   const isClient = useIsClient();
+  const shouldReduceMotion = useReducedMotion();
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -168,30 +171,38 @@ export function Header() {
                       aria-hidden="true"
                     />
                   </button>
-                  {sportMenuOpen && (
-                    <div
-                      role="menu"
-                      className="absolute left-0 top-full pt-2 z-50 min-w-[170px]"
-                    >
-                      <div className="rounded-xl border border-border-subtle bg-surface-container-low shadow-xl py-1.5 backdrop-blur-md">
-                        {item.dropdown.map((sub) => (
-                          <Link
-                            key={sub.key}
-                            href={sub.href}
-                            role="menuitem"
-                            onClick={() => setSportMenuOpen(false)}
-                            className={`block px-4 py-2 text-xs font-semibold transition-colors ${
-                              pathname === '/catalogo' && currentDeporte === sub.key
-                                ? 'text-primary-container bg-primary-container/10'
-                                : 'text-text-secondary hover:text-text-primary hover:bg-surface-container'
-                            }`}
-                          >
-                            {sub.label}
-                          </Link>
-                        ))}
+                  <AnimatePresence>
+                    {sportMenuOpen && (
+                      <div
+                        role="menu"
+                        className="absolute left-0 top-full pt-2 z-50 min-w-[170px]"
+                      >
+                        <motion.div
+                          initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, transform: 'scale(0.96)' }}
+                          animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, transform: 'scale(1)' }}
+                          exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, transform: 'scale(0.96)' }}
+                          transition={shouldReduceMotion ? { duration: 0.15, ease: MOTION_EASE } : { duration: MOTION_DURATION.fast, ease: MOTION_EASE }}
+                          className="origin-top-left rounded-xl border border-border-subtle bg-surface-container-low shadow-xl py-1.5 backdrop-blur-md"
+                        >
+                          {item.dropdown.map((sub) => (
+                            <Link
+                              key={sub.key}
+                              href={sub.href}
+                              role="menuitem"
+                              onClick={() => setSportMenuOpen(false)}
+                              className={`block px-4 py-2 text-xs font-semibold transition-colors ${
+                                pathname === '/catalogo' && currentDeporte === sub.key
+                                  ? 'text-primary-container bg-primary-container/10'
+                                  : 'text-text-secondary hover:text-text-primary hover:bg-surface-container'
+                              }`}
+                            >
+                              {sub.label}
+                            </Link>
+                          ))}
+                        </motion.div>
                       </div>
-                    </div>
-                  )}
+                    )}
+                  </AnimatePresence>
                 </div>
               );
             }
@@ -214,7 +225,7 @@ export function Header() {
                 ) : (
                   <span
                     aria-hidden="true"
-                    className="absolute bottom-0 left-0 w-full h-[2px] origin-left scale-x-0 bg-primary-container rounded-full transition-transform duration-300 group-hover:scale-x-100"
+                    className="absolute bottom-0 left-0 w-full h-[2px] origin-left scale-x-0 bg-primary-container rounded-full transition-transform duration-300 hover-fine:group-hover:scale-x-100 motion-reduce:transition-none motion-reduce:transform-none"
                   />
                 )}
               </Link>

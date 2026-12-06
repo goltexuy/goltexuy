@@ -1,7 +1,7 @@
 /**
  * Tokens de animación compartidos para todo el sitio (curvas GPU-friendly).
  */
-export const MOTION_EASE = [0.22, 1, 0.36, 1] as const;
+export const MOTION_EASE = [0.23, 1, 0.32, 1] as const;
 
 export const MOTION_DURATION = {
   fast: 0.18,

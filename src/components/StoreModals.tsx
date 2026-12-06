@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { MOTION_DURATION, MOTION_EASE } from '@/lib/motion';
 import { X, Heart, ShoppingBag, CheckCircle2, Trash2, MapPin, Package } from 'lucide-react';
 import { useStore } from '@/context/StoreContext';
 import { formatUYU } from '@/lib/catalog';
@@ -49,10 +50,10 @@ export function StoreModals() {
           <motion.div
             role="status"
             aria-live="polite"
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
-            transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.18 }}
+            initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, transform: 'translate3d(0, 12px, 0)' }}
+            animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, transform: 'translate3d(0, 0, 0)' }}
+            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, transform: 'translate3d(0, 12px, 0)' }}
+            transition={shouldReduceMotion ? { duration: 0.15, ease: MOTION_EASE } : { duration: MOTION_DURATION.fast, ease: MOTION_EASE }}
             className="fixed bottom-5 right-5 z-[60] max-w-sm bg-pitch-card border border-primary-container/50 text-text-primary px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5"
           >
             <CheckCircle2 className="w-5 h-5 text-primary-container shrink-0" aria-hidden="true" />
@@ -71,18 +72,18 @@ export function StoreModals() {
             aria-label="Tus Favoritos"
           >
             <motion.div
-              initial={shouldReduceMotion ? false : { opacity: 0 }}
+              initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={shouldReduceMotion ? { duration: 0 } : undefined}
+              transition={shouldReduceMotion ? { duration: 0.15, ease: MOTION_EASE } : { duration: MOTION_DURATION.fast, ease: MOTION_EASE }}
               onClick={() => setIsFavoritesOpen(false)}
               className="fixed inset-0 bg-pitch-deep/85 backdrop-blur-md"
             />
             <motion.div
-              initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
-              transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.18 }}
+              initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, transform: 'scale(0.96)' }}
+              animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, transform: 'scale(1)' }}
+              exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, transform: 'scale(0.96)' }}
+              transition={shouldReduceMotion ? { duration: 0.15, ease: MOTION_EASE } : { duration: MOTION_DURATION.base, ease: MOTION_EASE }}
               className="relative z-10 w-full max-w-xl bg-pitch-card rounded-xl shadow-2xl border border-border-subtle p-6 space-y-4 max-h-[85vh] overscroll-contain flex flex-col"
             >
               <div className="flex items-center justify-between">
@@ -181,18 +182,18 @@ export function StoreModals() {
             aria-label="Mi Cuenta Goltex.uy"
           >
             <motion.div
-              initial={shouldReduceMotion ? false : { opacity: 0 }}
+              initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={shouldReduceMotion ? { duration: 0 } : undefined}
+              transition={shouldReduceMotion ? { duration: 0.15, ease: MOTION_EASE } : { duration: MOTION_DURATION.fast, ease: MOTION_EASE }}
               onClick={() => setIsAccountOpen(false)}
               className="fixed inset-0 bg-pitch-deep/85 backdrop-blur-md"
             />
             <motion.div
-              initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
-              transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.18 }}
+              initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, transform: 'scale(0.96)' }}
+              animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, transform: 'scale(1)' }}
+              exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, transform: 'scale(0.96)' }}
+              transition={shouldReduceMotion ? { duration: 0.15, ease: MOTION_EASE } : { duration: MOTION_DURATION.base, ease: MOTION_EASE }}
               className="relative z-10 w-full max-w-md bg-pitch-card rounded-xl shadow-2xl border border-border-subtle p-6 space-y-5 overscroll-contain"
             >
               <div className="flex items-center justify-between">

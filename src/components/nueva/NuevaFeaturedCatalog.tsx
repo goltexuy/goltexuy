@@ -3,7 +3,6 @@
 import React, { Suspense, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { motion, useReducedMotion } from 'motion/react';
 import { ArrowRight, Search, X } from 'lucide-react';
 import { Product } from '@/lib/catalog';
 import { ProductCard } from '@/components/ProductCard';
@@ -35,7 +34,6 @@ function NuevaFeaturedCatalogInner({
   featuredProducts,
 }: NuevaFeaturedCatalogProps) {
   const searchParams = useSearchParams();
-  const shouldReduceMotion = useReducedMotion();
   const [activeTab, setActiveTab] = useState<HomeFilterTab>(() => {
     const param = searchParams.get('tab');
     return FILTER_TABS.some((t) => t.id === param) ? (param as HomeFilterTab) : 'todos';
@@ -163,23 +161,12 @@ function NuevaFeaturedCatalogInner({
                 type="button"
                 aria-pressed={active}
                 onClick={() => handleTabChange(tab.id)}
-                className={`relative min-h-10 px-4 py-2 rounded-xl text-[13px] font-semibold whitespace-nowrap shrink-0 transition-colors ${
+                className={`relative min-h-10 px-4 py-2 rounded-xl text-[13px] font-semibold whitespace-nowrap shrink-0 transition-colors duration-200 ease-out ${
                   active
-                    ? 'text-pitch-deep'
+                    ? 'bg-primary-container text-pitch-deep'
                     : 'bg-surface-container text-text-secondary hover:text-text-primary hover:bg-surface-container-high'
                 }`}
               >
-                {active && (
-                  <motion.span
-                    layoutId="nueva-active-tab-pill"
-                    transition={
-                      shouldReduceMotion
-                        ? { duration: 0 }
-                        : { type: 'spring', stiffness: 420, damping: 32 }
-                    }
-                    className="absolute inset-0 rounded-xl bg-primary-container"
-                  />
-                )}
                 <span className="relative z-10">{tab.label}</span>
               </button>
             );
@@ -188,8 +175,14 @@ function NuevaFeaturedCatalogInner({
 
         {visibleProducts.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {visibleProducts.map((product) => (
-              <ProductCard key={product.id} product={product} variant="home" />
+            {visibleProducts.map((product, idx) => (
+              <div
+                key={product.id}
+                className="ds-stagger-item"
+                style={{ '--stagger-idx': idx } as React.CSSProperties}
+              >
+                <ProductCard product={product} variant="home" />
+              </div>
             ))}
           </div>
         ) : (

@@ -29,11 +29,19 @@ export function CheckoutSuccessView({
 
   return (
     <motion.div
-      initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
+      initial={
+        shouldReduceMotion
+          ? { opacity: 0 }
+          : { opacity: 0, transform: 'translate3d(0, 16px, 0)' }
+      }
+      animate={
+        shouldReduceMotion
+          ? { opacity: 1 }
+          : { opacity: 1, transform: 'translate3d(0, 0, 0)' }
+      }
       transition={
         shouldReduceMotion
-          ? { duration: 0 }
+          ? { duration: 0.15, ease: MOTION_EASE }
           : { duration: MOTION_DURATION.base, ease: MOTION_EASE }
       }
       className="max-w-[780px] mx-auto bg-pitch-card border border-primary-container/30 rounded-xl p-6 sm:p-10 shadow-2xl space-y-6"

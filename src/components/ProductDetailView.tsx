@@ -312,7 +312,7 @@ export function ProductDetailView({
                   src={gallery[activeImageIdx]?.url ?? product.image}
                   alt={gallery[activeImageIdx]?.caption ?? product.name}
                   fallbackTitle={product.shortName}
-                  className={`w-full h-full object-contain [filter:drop-shadow(var(--drop-shadow-hero-cutout))] transition-transform duration-500 ease-out motion-reduce:transition-none motion-reduce:transform-none ${isZoomed ? 'scale-150 cursor-zoom-out' : 'group-hover:scale-105'
+                  className={`w-full h-full object-contain [filter:drop-shadow(var(--drop-shadow-hero-cutout))] transition-transform duration-250 ease-out motion-reduce:transition-none motion-reduce:transform-none ${isZoomed ? 'scale-150 cursor-zoom-out' : 'hover-fine:group-hover:scale-[1.03]'
                     }`}
                 />
               </button>
@@ -623,7 +623,7 @@ export function ProductDetailView({
                   <button
                     type="button"
                     onClick={() => handleAddToCart(false)}
-                    className="flex-1 min-h-12 bg-primary-container hover:bg-primary-fixed text-on-primary-container py-3 px-4 rounded-lg font-display text-[18px] sm:text-[20px] flex items-center justify-center gap-2 shadow-xl transition-colors font-extrabold tabular-nums"
+                    className="flex-1 min-h-12 bg-primary-container hover:bg-primary-fixed text-on-primary-container py-3 px-4 rounded-lg font-display text-[18px] sm:text-[20px] flex items-center justify-center gap-2 shadow-xl transition-colors font-extrabold tabular-nums ds-press"
                   >
                     <ShoppingBag className="w-5 h-5 shrink-0" aria-hidden="true" />
                     <span>AGREGAR AL CARRITO • {formatUYU(totalPrice)}</span>
@@ -633,7 +633,7 @@ export function ProductDetailView({
                 <button
                   type="button"
                   onClick={() => handleAddToCart(true)}
-                  className="w-full min-h-12 bg-surface-container hover:bg-surface-container-high text-primary py-3 px-4 rounded-lg font-display text-[17px] sm:text-[19px] font-bold flex items-center justify-center gap-2 transition-colors"
+                  className="w-full min-h-12 bg-surface-container hover:bg-surface-container-high text-primary py-3 px-4 rounded-lg font-display text-[17px] sm:text-[19px] font-bold flex items-center justify-center gap-2 transition-colors ds-press"
                 >
                   <Zap className="w-5 h-5 shrink-0" aria-hidden="true" />
                   <span>COMPRAR Y COORDINAR POR WHATSAPP</span>

@@ -4,6 +4,7 @@ import React, { useEffect } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Sparkles, X } from 'lucide-react';
 import { formatUYUShort } from '@/lib/catalog';
+import { MOTION_DURATION, MOTION_EASE } from '@/lib/motion';
 import { CartItem, DORSAL_PRICE, PATCH_PRICE } from '@/context/StoreContext';
 
 interface CheckoutEditModalProps {
@@ -51,18 +52,38 @@ export function CheckoutEditModal({
           role="dialog"
           aria-modal="true"
           aria-labelledby="edit-custom-modal-title"
-          initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0 }}
+          initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          exit={shouldReduceMotion ? { opacity: 1 } : { opacity: 0 }}
-          transition={shouldReduceMotion ? { duration: 0 } : undefined}
+          exit={{ opacity: 0 }}
+          transition={
+            shouldReduceMotion
+              ? { duration: 0.15, ease: MOTION_EASE }
+              : { duration: MOTION_DURATION.fast, ease: MOTION_EASE }
+          }
           className="fixed inset-0 z-50 bg-pitch-deep/80 backdrop-blur-sm flex items-center justify-center p-4 overscroll-contain"
           onClick={onClose}
         >
           <motion.form
-            initial={shouldReduceMotion ? { scale: 1, opacity: 1 } : { scale: 0.96, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            exit={shouldReduceMotion ? { scale: 1, opacity: 1 } : { scale: 0.96, opacity: 0 }}
-            transition={shouldReduceMotion ? { duration: 0 } : undefined}
+            initial={
+              shouldReduceMotion
+                ? { opacity: 0 }
+                : { transform: 'scale(0.96)', opacity: 0 }
+            }
+            animate={
+              shouldReduceMotion
+                ? { opacity: 1 }
+                : { transform: 'scale(1)', opacity: 1 }
+            }
+            exit={
+              shouldReduceMotion
+                ? { opacity: 0 }
+                : { transform: 'scale(0.96)', opacity: 0 }
+            }
+            transition={
+              shouldReduceMotion
+                ? { duration: 0.15, ease: MOTION_EASE }
+                : { duration: MOTION_DURATION.base, ease: MOTION_EASE }
+            }
             onClick={(e: React.MouseEvent) => e.stopPropagation()}
             onSubmit={onSave}
             className="w-full max-w-md max-h-[90dvh] overflow-y-auto overscroll-contain bg-pitch-card border border-border-subtle rounded-xl p-6 shadow-2xl space-y-5"

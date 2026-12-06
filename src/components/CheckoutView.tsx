@@ -533,7 +533,7 @@ export function CheckoutView() {
                     </div>
                     <div className="w-full h-2.5 bg-surface-container-lowest rounded-full overflow-hidden">
                       <div
-                        className="h-full bg-gradient-to-r from-primary-container to-surface-tint rounded-full transition-colors duration-700"
+                        className="h-full bg-gradient-to-r from-primary-container to-surface-tint rounded-full transition-colors duration-250 ease-out"
                         style={{ width: `${freeShippingProgress}%` }}
                       />
                     </div>

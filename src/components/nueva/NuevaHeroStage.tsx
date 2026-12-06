@@ -55,7 +55,10 @@ export function NuevaHeroStage({
   useEffect(() => {
     const stage = stageRef.current;
     const tiltCard = tiltCardRef.current;
-    if (!stage || !tiltCard || shouldReduceMotion) return;
+    const canHover =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (!stage || !tiltCard || shouldReduceMotion || !canHover) return;
 
     const handleMouseMove = (e: MouseEvent) => {
       const rect = stage.getBoundingClientRect();
@@ -287,7 +290,7 @@ export function NuevaHeroStage({
                     fallbackTitle={featuredProduct.shortName}
                     priority
                     sizes="(max-width: 1024px) 360px, 440px"
-                    className="max-h-[290px] sm:max-h-[340px] lg:max-h-[370px] w-auto object-contain [filter:drop-shadow(var(--drop-shadow-hero-cutout))] group-hover:scale-[1.03] transition-transform duration-500 ease-out motion-reduce:transition-none"
+                    className="max-h-[290px] sm:max-h-[340px] lg:max-h-[370px] w-auto object-contain [filter:drop-shadow(var(--drop-shadow-hero-cutout))] hover-fine:group-hover:scale-[1.03] transition-transform duration-250 ease-out motion-reduce:transition-none"
                   />
                 </Link>
 
@@ -371,7 +374,7 @@ export function NuevaHeroStage({
                         type="button"
                         onClick={() => handleHeroAddToCart(featuredProduct)}
                         aria-label={`Agregar ${featuredProduct.shortName} al carrito`}
-                        className="min-h-11 px-4 rounded-lg bg-primary-container text-on-primary font-bold text-[13px] flex items-center gap-2 hover:bg-surface-tint transition-colors whitespace-nowrap"
+                        className="min-h-11 px-4 rounded-lg bg-primary-container text-on-primary font-bold text-[13px] flex items-center gap-2 hover:bg-surface-tint transition-colors whitespace-nowrap ds-press"
                       >
                         <ShoppingCart className="w-4 h-4" aria-hidden="true" />
                         <span className="hidden sm:inline">Comprar</span>
