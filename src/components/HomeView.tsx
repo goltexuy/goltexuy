@@ -8,10 +8,8 @@ import { NuevaHeroStage } from './nueva/NuevaHeroStage';
 import { NuevaTeamsTicker } from './nueva/NuevaTeamsTicker';
 import { NuevaCategoryBento } from './nueva/NuevaCategoryBento';
 import { NuevaFeaturedCatalog } from './nueva/NuevaFeaturedCatalog';
-import { NuevaSizeGuide } from './nueva/NuevaSizeGuide';
 import { NuevaWhatsAppOrderSection } from './nueva/NuevaWhatsAppOrderSection';
 import { NuevaClubGoltexSection } from './nueva/NuevaClubGoltexSection';
-import { NuevaRetroSection } from './nueva/NuevaRetroSection';
 import { NuevaRecentlyViewedSection } from './nueva/NuevaRecentlyViewedSection';
 import { NuevaReviewsSection } from './nueva/NuevaReviewsSection';
 import { NuevaFaqSection } from './nueva/NuevaFaqSection';
@@ -84,16 +82,7 @@ export function HomeView({
         featuredProducts={featuredProducts}
       />
       <div className="ds-deferred-section">
-        <NuevaClubGoltexSection />
-      </div>
-      <div className="ds-deferred-section">
-        <NuevaSizeGuide />
-      </div>
-      <div className="ds-deferred-section">
         <NuevaWhatsAppOrderSection />
-      </div>
-      <div className="ds-deferred-section">
-        <NuevaRetroSection retroShowcase={retroShowcase} />
       </div>
       <div className="ds-deferred-section">
         <NuevaRecentlyViewedSection
