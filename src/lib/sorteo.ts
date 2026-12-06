@@ -10,6 +10,7 @@ export const SORTEO_CONFIG = {
   drawDateLabel: 'lunes 21 de diciembre de 2026',
   drawShortLabel: '21/12',
   maxExtraChances: 10,
+  baseParticipantsCount: 119,
   prizeValueLabel: 'más de $2.500 UYU',
 } as const;
 

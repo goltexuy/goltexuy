@@ -37,7 +37,7 @@ export const metadata: Metadata = {
 };
 
 export default async function SorteoPage() {
-  let initialCount = 0;
+  let initialCount: number = SORTEO_CONFIG.baseParticipantsCount;
   let featuredProducts: SorteoFeaturedProduct[] = [];
 
   try {
@@ -47,7 +47,7 @@ export default async function SorteoPage() {
       }),
       getActiveProducts(),
     ]);
-    initialCount = count;
+    initialCount = SORTEO_CONFIG.baseParticipantsCount + count;
     featuredProducts = products.slice(0, 3).map((p) => ({
       id: p.id,
       slug: p.slug,
@@ -57,7 +57,7 @@ export default async function SorteoPage() {
       image: p.image,
     }));
   } catch {
-    initialCount = 0;
+    initialCount = SORTEO_CONFIG.baseParticipantsCount;
     featuredProducts = [];
   }
 

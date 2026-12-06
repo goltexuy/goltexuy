@@ -48,12 +48,15 @@ export async function GET() {
       where: { campaignSlug: SORTEO_CONFIG.campaignSlug },
     });
     return NextResponse.json({
-      count,
+      count: SORTEO_CONFIG.baseParticipantsCount + count,
       closed: isCampaignClosed(),
     });
   } catch (err) {
     console.error('[api/sorteo] Error consultando conteo:', err);
-    return NextResponse.json({ count: 0, closed: isCampaignClosed() });
+    return NextResponse.json({
+      count: SORTEO_CONFIG.baseParticipantsCount,
+      closed: isCampaignClosed(),
+    });
   }
 }
 
