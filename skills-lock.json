@@ -7,6 +7,20 @@
       "source": "mattpocock/skills",
       "sourceType": "github"
     },
+    "brand-guidelines": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "10067cdd9be9cd5d97c741fc6e25830135afa0e11cc71e567b75763e26d08799",
+      "skillPath": "skills/brand-guidelines/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "brand-motion-guidelines": {
+      "commit": "9f294eb6df73cde7e2dea235f42275df11a16466",
+      "computedHash": "bfbc7adf7580dc72844c7bda5f8d5cb2912a6110e2109e89bc48dd3e350bab41",
+      "skillPath": "skills/brand-motion-guidelines/SKILL.md",
+      "source": "iart-ai/freelance-motion-skills",
+      "sourceType": "github"
+    },
     "chief-of-staff": {
       "commit": "adadb05629fd2a12717e1db6b4aa698116b6c3c9",
       "computedHash": "a429ec90dfd59d2fc00d1d6ebae34a315068856b5b4b64a9e2f6a1c9c86e7e0f",
@@ -82,6 +96,13 @@
       "computedHash": "f60a2c3688379b7a306b3a7b8dd4120eab39da44c74fa2cb62d6424935f04aa7",
       "skillPath": "skills/productivity/handoff/SKILL.md",
       "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "image": {
+      "commit": "1ec71a06ad3c650c70a65f7054b0ff4b59c760e3",
+      "computedHash": "cfc8fe0d1fe11bcb59bfa685e7727a9b93ad021e56328e39effd60ac7db84c13",
+      "skillPath": "image/SKILL.md",
+      "source": "smixs/visual-skills",
       "sourceType": "github"
     },
     "implement": {
@@ -196,6 +217,13 @@
       "source": "mattpocock/skills",
       "sourceType": "github"
     },
+    "short-form-video-script": {
+      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+      "computedHash": "e9c86bee46801139b7271ccb382687db14a5e41de446f63dfe151fc8b9e4ddfd",
+      "skillPath": "skills/short-form-video-script/SKILL.md",
+      "source": "social-media-skills/skills",
+      "sourceType": "github"
+    },
     "software-factory": {
       "commit": "adadb05629fd2a12717e1db6b4aa698116b6c3c9",
       "computedHash": "2b1ea5b8cd7d5c122f1503c71326a231791908d4f0aa107f1cec57bb6255e118",
@@ -243,6 +271,27 @@
       "computedHash": "4342a07c9ebe0696713ec93a883c46e56503a587a34d824fabab5ca61e3bdfbb",
       "skillPath": "skills/engineering/triage/SKILL.md",
       "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "ugc-ad-scripts": {
+      "commit": "ab1eb51a249978c9b7bd24b3d589c713a6198fd3",
+      "computedHash": "b4919a760e0c35ea6a05fb45fbaf4ac5740fe47ed39fbfaf635ec46341973be3",
+      "skillPath": "skills/ugc-ad-scripts/SKILL.md",
+      "source": "mbfinotti/advertising-skills",
+      "sourceType": "github"
+    },
+    "video": {
+      "commit": "b985a4d730746020a35e0cc5b40b41ce09b296d4",
+      "computedHash": "76445cee7d4c53d0a64a24967e6e6d4835a8626c785ac5b34cb8d1d79a88eaf3",
+      "skillPath": "skills/video/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "video-storyboard": {
+      "commit": "950e1bfb11e1df67b46df19804ed85ada9012c33",
+      "computedHash": "fec8985ccc2878b8ee0b897629b16c06f8dfa1a3d00cbb92b0dd491f408ddea1",
+      "skillPath": "skills/aigc/video-storyboard/SKILL.md",
+      "source": "agentara/skills",
       "sourceType": "github"
     },
     "wait-what": {
