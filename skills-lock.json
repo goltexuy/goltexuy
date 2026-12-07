@@ -280,6 +280,13 @@
       "source": "mbfinotti/advertising-skills",
       "sourceType": "github"
     },
+    "veo-3": {
+      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+      "computedHash": "ac9b522c56a95dde0289b4df9801ad8d2e4ab72effc011d216d23f20bb045738",
+      "skillPath": "skills/veo-3/SKILL.md",
+      "source": "social-media-skills/skills",
+      "sourceType": "github"
+    },
     "video": {
       "commit": "b985a4d730746020a35e0cc5b40b41ce09b296d4",
       "computedHash": "76445cee7d4c53d0a64a24967e6e6d4835a8626c785ac5b34cb8d1d79a88eaf3",
