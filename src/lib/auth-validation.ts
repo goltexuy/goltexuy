@@ -40,3 +40,20 @@ export function validateNewPassword(password: string): string | null {
   }
   return null;
 }
+
+export function sanitizeCallbackUrl(raw: string | undefined | null): string {
+  if (!raw) return "/cuenta";
+  const trimmed = raw.trim();
+  if (!trimmed.startsWith("/") || trimmed.startsWith("//") || trimmed.startsWith("/\\")) {
+    return "/cuenta";
+  }
+  try {
+    const parsed = new URL(trimmed, "http://localhost");
+    if (parsed.origin !== "http://localhost") {
+      return "/cuenta";
+    }
+    return `${parsed.pathname}${parsed.search}${parsed.hash}`;
+  } catch {
+    return "/cuenta";
+  }
+}

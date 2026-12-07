@@ -477,8 +477,8 @@ export async function getAllProducts(options: {
 export async function getProductBySlugFromDB(
   slug: string
 ): Promise<ProductDTO | null> {
-  const row = await prisma.product.findUnique({
-    where: { slug },
+  const row = await prisma.product.findFirst({
+    where: { slug, active: true },
     select: productPublicSelect,
   });
   return row ? mapPrismaProductToDTO(row) : null;
@@ -509,6 +509,7 @@ export async function getProductByIdentifierFromDB(
 ): Promise<ProductDTO | null> {
   const row = await prisma.product.findFirst({
     where: {
+      active: true,
       OR: [{ uid: identifier }, { id: identifier }, { slug: identifier }],
     },
     select: productPublicSelect,

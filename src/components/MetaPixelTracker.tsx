@@ -11,12 +11,17 @@ export function MetaPixelTracker() {
   const isFirstRender = useRef(true);
 
   useEffect(() => {
+    if (pathname?.startsWith('/admin')) return;
     if (isFirstRender.current) {
       isFirstRender.current = false;
       return;
     }
     trackMetaPageView();
   }, [pathname, searchParams]);
+
+  if (pathname?.startsWith('/admin')) {
+    return null;
+  }
 
   return (
     <>

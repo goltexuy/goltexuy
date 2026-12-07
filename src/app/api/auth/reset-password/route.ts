@@ -60,7 +60,7 @@ export async function POST(request: Request) {
       }
       await tx.user.update({
         where: { id: resetToken.userId },
-        data: { passwordHash },
+        data: { passwordHash, passwordChangedAt: new Date() },
       });
       return true;
     });

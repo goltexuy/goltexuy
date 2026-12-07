@@ -641,8 +641,11 @@ export type PublicProductImageResult =
 export async function getPublicProductImage(
   id: string
 ): Promise<PublicProductImageResult> {
-  const image = await prisma.productImage.findUnique({
-    where: { id },
+  const image = await prisma.productImage.findFirst({
+    where: {
+      id,
+      product: { active: true },
+    },
     select: {
       data: true,
       mimeType: true,

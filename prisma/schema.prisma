@@ -139,6 +139,7 @@ model User {
   emailVerified       DateTime?
   image               String?              @db.Text
   passwordHash        String?              @db.Text
+  passwordChangedAt   DateTime?
   role                UserRole             @default(CUSTOMER)
   phone               String               @default("") @db.VarChar(60)
   department          String               @default("") @db.VarChar(80)

@@ -14,6 +14,7 @@ import { StoreOverlays } from '@/components/StoreOverlays';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { ScrollToTop } from '@/components/ScrollToTop';
 import { MetaPixelTracker } from '@/components/MetaPixelTracker';
+import { ZernioTracker } from '@/components/ZernioTracker';
 
 const barlowCondensed = Barlow_Condensed({
   subsets: ['latin'],
@@ -98,10 +99,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <head>
         <meta name="color-scheme" content="dark light" />
-        <script
-          async
-          src="https://edge.zernio-edge.com/z.js?s=zs_fk1lYX8gPpgGjyoOCCK73Cc7"
-        />
       </head>
       <body
         className="bg-background font-sans text-on-surface antialiased min-h-[100dvh] flex flex-col selection:bg-primary-container selection:text-on-primary"
@@ -130,6 +127,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </ThemeProvider>
         </AuthProvider>
         <Suspense fallback={null}>
+          <ZernioTracker />
           <MetaPixelTracker />
         </Suspense>
       </body>

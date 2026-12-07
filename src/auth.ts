@@ -4,7 +4,8 @@ import Credentials from "next-auth/providers/credentials";
 import { PrismaAdapter } from "@auth/prisma-adapter";
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/prisma";
-import { normalizeEmail } from "@/lib/auth-validation";
+import { normalizeEmail, sanitizeCallbackUrl } from "@/lib/auth-validation";
+import { checkRateLimit } from "@/lib/rate-limit";
 
 const googleClientId = process.env.AUTH_GOOGLE_ID ?? process.env.GOOGLE_CLIENT_ID ?? "";
 const googleClientSecret = process.env.AUTH_GOOGLE_SECRET ?? process.env.GOOGLE_CLIENT_SECRET ?? "";
@@ -41,6 +42,11 @@ const authConfig: NextAuthConfig = {
 
         const email = normalizeEmail(rawEmail);
         if (!email || !password) {
+          return null;
+        }
+
+        const emailRl = checkRateLimit(`auth-email:${email}`, 10, 60_000);
+        if (!emailRl.allowed) {
           return null;
         }
 
@@ -82,6 +88,7 @@ const authConfig: NextAuthConfig = {
       if (user) {
         token.id = user.id;
         token.role = user.role ?? "CUSTOMER";
+        token.authTime = Date.now();
       }
 
       if (
@@ -97,12 +104,36 @@ const authConfig: NextAuthConfig = {
       if (token.id) {
         const dbUser = await prisma.user.findUnique({
           where: { id: String(token.id) },
-          select: { role: true },
+          select: { role: true, passwordChangedAt: true },
         });
-        token.role = dbUser?.role ?? "CUSTOMER";
+        if (!dbUser) {
+          return null;
+        }
+        if (
+          dbUser.passwordChangedAt &&
+          typeof token.authTime === "number" &&
+          dbUser.passwordChangedAt.getTime() > token.authTime
+        ) {
+          return null;
+        }
+        token.role = dbUser.role;
       }
 
       return token;
+    },
+    async redirect({ url, baseUrl }: { url: string; baseUrl: string }) {
+      if (url.startsWith("/")) {
+        return `${baseUrl}${sanitizeCallbackUrl(url)}`;
+      }
+      try {
+        const parsed = new URL(url);
+        if (parsed.origin === baseUrl) {
+          return url;
+        }
+      } catch {
+        // Fall back to baseUrl below
+      }
+      return `${baseUrl}/cuenta`;
     },
     async session({
       session,

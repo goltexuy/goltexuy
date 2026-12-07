@@ -27,14 +27,11 @@ export async function GET(
   try {
     const { path: segments } = await params;
     const requestedUrl = `/db-uploads/${segments.join('/')}`;
-    const fileName = segments[segments.length - 1] ?? '';
 
     const image = await prisma.productImage.findFirst({
       where: {
-        OR: [
-          { url: requestedUrl },
-          ...(fileName ? [{ fileName }] : []),
-        ],
+        url: requestedUrl,
+        product: { active: true },
       },
       select: {
         data: true,

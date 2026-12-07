@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { auth, isGoogleAuthConfigured } from '@/auth';
+import { sanitizeCallbackUrl } from '@/lib/auth-validation';
 import { AuthCard } from '@/components/auth/AuthCard';
 import { LoginForm } from '@/components/auth/LoginForm';
 
@@ -15,8 +16,7 @@ export default async function LoginPage({
   searchParams: Promise<{ callbackUrl?: string; error?: string }>;
 }) {
   const [session, params] = await Promise.all([auth(), searchParams]);
-  const callbackUrl =
-    params.callbackUrl && params.callbackUrl.startsWith('/') ? params.callbackUrl : '/cuenta';
+  const callbackUrl = sanitizeCallbackUrl(params.callbackUrl);
 
   if (session?.user) {
     redirect(callbackUrl);

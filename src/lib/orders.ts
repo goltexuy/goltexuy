@@ -166,27 +166,42 @@ export async function createOrderInquiry(input: CreateOrderInput): Promise<Order
 
   const sanitizedItems = validateOrderItems(input.items);
 
-  // Verify unit prices against DB catalog where product records exist
+  // Verify unit prices against active DB catalog (matching id, slug, or uid)
   const productIds = Array.from(new Set(sanitizedItems.map((i) => i.productId)));
   const dbProducts = await prisma.product.findMany({
-    where: { id: { in: productIds } },
-    select: { id: true, price_uyu: true },
+    where: {
+      active: true,
+      OR: [
+        { id: { in: productIds } },
+        { slug: { in: productIds } },
+        { uid: { in: productIds } },
+      ],
+    },
+    select: { id: true, slug: true, uid: true, price_uyu: true },
   });
-  const dbPriceById = new Map<string, number>();
+  const dbPriceByKey = new Map<string, number>();
   for (const p of dbProducts) {
     if (typeof p.price_uyu === "number" && p.price_uyu > 0) {
-      dbPriceById.set(p.id, p.price_uyu);
+      dbPriceByKey.set(p.id, p.price_uyu);
+      if (p.slug) dbPriceByKey.set(p.slug, p.price_uyu);
+      dbPriceByKey.set(p.uid, p.price_uyu);
     }
   }
 
   const verifiedItems = sanitizedItems.map((item) => {
-    const dbPrice = dbPriceById.get(item.productId);
+    const dbPrice = dbPriceByKey.get(item.productId);
+    if (dbPrice === undefined) {
+      throw new OrderError(
+        "Alguno de los productos del pedido no está disponible o ya no se encuentra activo.",
+        400
+      );
+    }
     const extra =
       (item.customization?.dorsalEnabled ? 450 : 0) +
       (item.customization?.copaPatch ? 250 : 0);
     return {
       ...item,
-      unitPriceUyu: dbPrice !== undefined ? dbPrice + extra : item.unitPriceUyu,
+      unitPriceUyu: dbPrice + extra,
     };
   });
 
@@ -194,10 +209,7 @@ export async function createOrderInquiry(input: CreateOrderInput): Promise<Order
     (sum, item) => sum + item.unitPriceUyu * item.quantity,
     0
   );
-  const safeTotalUyu = Math.min(
-    2_147_483_647,
-    Math.max(computedItemsSubtotal, Math.round(input.totalUyu))
-  );
+  const safeTotalUyu = Math.min(2_147_483_647, Math.max(0, Math.round(computedItemsSubtotal)));
   const orderCode = generateOrderCode();
 
   try {
@@ -231,6 +243,9 @@ export async function createOrderInquiry(input: CreateOrderInput): Promise<Order
         : undefined;
     if (code === "P2002") {
       throw new OrderError("Ya existe una orden registrada con ese código.", 409);
+    }
+    if (code === "P2003") {
+      throw new OrderError("La sesión de usuario ya no es válida.", 401);
     }
     throw err;
   }

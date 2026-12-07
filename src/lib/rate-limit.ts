@@ -5,11 +5,12 @@ interface RateLimitEntry {
   resetAt: number;
 }
 
+const MAX_BUCKETS = 10_000;
 const buckets = new Map<string, RateLimitEntry>();
 let lastPruneAt = Date.now();
 
-function pruneExpired(now: number): void {
-  if (now - lastPruneAt < 60_000) return;
+function pruneExpired(now: number, force = false): void {
+  if (!force && now - lastPruneAt < 60_000) return;
   lastPruneAt = now;
   for (const [key, entry] of buckets.entries()) {
     if (entry.resetAt <= now) {
@@ -19,9 +20,22 @@ function pruneExpired(now: number): void {
 }
 
 export function getClientIp(request: Request): string {
+  const platformIp =
+    request.headers.get('x-vercel-forwarded-for')?.split(',').pop()?.trim() ||
+    request.headers.get('cf-connecting-ip')?.trim();
+  if (platformIp) return platformIp;
+
   const forwarded = request.headers.get('x-forwarded-for');
-  const first = forwarded?.split(',')[0]?.trim();
-  return first || request.headers.get('x-real-ip')?.trim() || 'unknown';
+  if (forwarded) {
+    const parts = forwarded
+      .split(',')
+      .map((part) => part.trim())
+      .filter(Boolean);
+    const rightmost = parts[parts.length - 1];
+    if (rightmost) return rightmost;
+  }
+
+  return request.headers.get('x-real-ip')?.trim() || 'unknown';
 }
 
 export interface RateLimitResult {
@@ -36,10 +50,16 @@ export function checkRateLimit(
   windowMs: number
 ): RateLimitResult {
   const now = Date.now();
-  pruneExpired(now);
+  pruneExpired(now, buckets.size >= MAX_BUCKETS);
 
   const existing = buckets.get(key);
   if (!existing || existing.resetAt <= now) {
+    if (!existing && buckets.size >= MAX_BUCKETS) {
+      const oldestKey = buckets.keys().next().value;
+      if (oldestKey !== undefined) {
+        buckets.delete(oldestKey);
+      }
+    }
     buckets.set(key, { count: 1, resetAt: now + windowMs });
     return {
       allowed: true,

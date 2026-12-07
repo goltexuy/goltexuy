@@ -30,10 +30,10 @@ function isCampaignClosed(): boolean {
 }
 
 function hashClientIp(request: Request): string | null {
-  const forwarded = request.headers.get('x-forwarded-for');
-  const rawIp = forwarded?.split(',')[0]?.trim() || request.headers.get('x-real-ip')?.trim();
-  if (!rawIp) return null;
-  const salt = process.env.AUTH_SECRET || 'goltex-sorteo-uy';
+  const rawIp = getClientIp(request);
+  if (!rawIp || rawIp === 'unknown') return null;
+  const salt = process.env.SORTEO_IP_SALT || process.env.AUTH_SECRET;
+  if (!salt) return null;
   return crypto.createHash('sha256').update(`${salt}:${rawIp}`).digest('hex');
 }
 
@@ -219,27 +219,24 @@ export async function POST(request: Request) {
         },
       });
 
-      await tx.subscriber.upsert({
+      const existingSubscriber = await tx.subscriber.findUnique({
         where: { email: email.slice(0, 200) },
-        update: {
-          nombre: nombre.slice(0, 160),
-          whatsapp,
-          ...(favorito ? { favorito } : {}),
-          consentimiento: true,
-          consentAt: now,
-          origen: SORTEO_CONFIG.campaignSlug,
-          unsubscribedAt: null,
-        },
-        create: {
-          nombre: nombre.slice(0, 160),
-          email: email.slice(0, 200),
-          whatsapp,
-          favorito,
-          consentimiento: true,
-          consentAt: now,
-          origen: SORTEO_CONFIG.campaignSlug,
-        },
+        select: { id: true },
       });
+
+      if (!existingSubscriber) {
+        await tx.subscriber.create({
+          data: {
+            nombre: nombre.slice(0, 160),
+            email: email.slice(0, 200),
+            whatsapp,
+            favorito,
+            consentimiento: true,
+            consentAt: now,
+            origen: SORTEO_CONFIG.campaignSlug,
+          },
+        });
+      }
 
       return entry;
     });
