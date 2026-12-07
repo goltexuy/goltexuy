@@ -92,7 +92,7 @@ export function SorteoView({
   }, []);
 
   return (
-    <div className="min-h-screen bg-background text-text-primary pt-24 sm:pt-28 pb-24 sm:pb-16">
+    <div className="min-h-screen bg-background text-text-primary pb-24 sm:pb-16">
       {/* Countdown Strip */}
       <div
         className={`w-full border-y border-border-subtle/60 ${
@@ -181,12 +181,12 @@ export function SorteoView({
                   </h2>
                   <Link
                     href="/catalogo"
-                    className="text-xs sm:text-sm font-semibold text-primary-container hover:underline"
+                    className="min-h-10 inline-flex items-center text-xs sm:text-sm font-semibold text-primary-container hover:underline shrink-0"
                   >
                     Ver todo el catálogo →
                   </Link>
                 </div>
-                <div className="grid grid-cols-3 gap-3">
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                   {featuredProducts.map((product) => (
                     <Link
                       key={product.id}
@@ -346,7 +346,7 @@ export function SorteoView({
 
       {/* Sticky Mobile CTA */}
       {showStickyCta && !isClosed && !hasRegistered && (
-        <div className="lg:hidden fixed bottom-16 left-0 right-0 z-30 px-4 py-2.5 bg-pitch-deep/95 backdrop-blur-md border-t border-border-subtle">
+        <div className="lg:hidden fixed bottom-[calc(4rem+env(safe-area-inset-bottom))] sm:bottom-0 left-0 right-0 z-30 px-4 py-2.5 sm:pb-[calc(0.625rem+env(safe-area-inset-bottom))] bg-pitch-deep/95 backdrop-blur-md border-t border-border-subtle">
           <a
             href="#participar"
             className="w-full min-h-11 rounded-xl bg-primary-container text-on-primary-container font-bold text-sm flex items-center justify-center shadow-lg"

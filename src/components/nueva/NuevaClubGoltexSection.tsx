@@ -195,7 +195,7 @@ export function NuevaClubGoltexSection() {
             </div>
 
             <div>
-              <label className="flex items-start gap-2.5 pt-1 cursor-pointer select-none text-xs sm:text-[13px] text-text-secondary">
+              <label className="min-h-10 flex items-center gap-2.5 py-1.5 cursor-pointer select-none text-xs sm:text-[13px] text-text-secondary">
                 <input
                   ref={consentRef}
                   name="consentimiento"
@@ -210,7 +210,7 @@ export function NuevaClubGoltexSection() {
                     if (fieldError?.field === 'consentimiento') setFieldError(null);
                     if (errorMsg) setErrorMsg(null);
                   }}
-                  className="mt-0.5 h-4 w-4 rounded border-border-subtle accent-primary-container shrink-0"
+                  className="h-5 w-5 rounded border-border-subtle accent-primary-container shrink-0"
                 />
                 <span>
                   Acepto recibir novedades de Goltex.uy y la{' '}

@@ -52,7 +52,7 @@ export function CatalogToolbar({
   onOpenMobileFilters,
 }: CatalogToolbarProps) {
   return (
-    <section className="w-full bg-pitch-deep sticky top-[104px] sm:top-[132px] z-30 py-3 px-5 shadow-md border-y border-border-subtle/40">
+    <section className="w-full bg-pitch-deep sticky top-[68px] z-30 py-3 px-4 sm:px-5 shadow-md border-y border-border-subtle/40">
       <div className="max-w-[1360px] mx-auto flex flex-wrap items-center justify-between gap-3 sm:gap-4">
         <CatalogActiveChips
           totalFiltered={totalFiltered}
@@ -73,11 +73,11 @@ export function CatalogToolbar({
         />
 
         {/* Mobile Filters Trigger + Sorting + View Modes */}
-        <div className="flex items-center gap-2.5 sm:gap-4 ml-auto w-full sm:w-auto justify-between sm:justify-end">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-4 ml-auto w-full sm:w-auto justify-between sm:justify-end min-w-0">
           <button
             type="button"
             onClick={onOpenMobileFilters}
-            className="lg:hidden min-h-10 px-3.5 py-2 rounded-lg bg-surface-container-high border border-border-subtle/60 text-text-primary text-xs font-semibold inline-flex items-center gap-2 hover:bg-surface-container-highest transition-colors"
+            className="lg:hidden min-h-10 px-3.5 py-2 rounded-lg bg-surface-container-high border border-border-subtle/60 text-text-primary text-xs font-semibold inline-flex items-center gap-2 hover:bg-surface-container-highest transition-colors shrink-0"
           >
             <SlidersHorizontal className="w-4 h-4 text-primary-container" aria-hidden="true" />
             <span>Filtros</span>
@@ -88,10 +88,10 @@ export function CatalogToolbar({
             )}
           </button>
 
-          <div className="flex items-center gap-2 ml-auto sm:ml-0">
+          <div className="flex items-center gap-2 flex-1 sm:flex-initial min-w-0">
             <label
               htmlFor="catalog-sort"
-              className="text-xs font-semibold text-text-secondary hidden sm:inline"
+              className="text-xs font-semibold text-text-secondary hidden sm:inline shrink-0"
             >
               Ordenar por:
             </label>
@@ -99,7 +99,7 @@ export function CatalogToolbar({
               id="catalog-sort"
               value={sortBy}
               onChange={(e) => onSortChange(e.target.value as SortOption)}
-              className="min-h-10 bg-pitch-card border border-border-subtle/50 text-text-primary text-[13px] py-1.5 px-3 rounded-lg focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-container cursor-pointer"
+              className="w-full sm:w-auto min-w-0 max-w-full min-h-10 bg-pitch-card border border-border-subtle/50 text-text-primary text-base sm:text-[13px] py-1.5 px-3 rounded-lg focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-container cursor-pointer"
             >
               <option value="popular">Más populares</option>
               <option value="price-asc">Precio: menor a mayor</option>

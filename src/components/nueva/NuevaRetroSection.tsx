@@ -34,9 +34,9 @@ export function NuevaRetroSection({ retroShowcase }: NuevaRetroSectionProps) {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {retroShowcase.map((relic, idx) => (
-            <div key={relic.id} className={idx === 0 ? 'md:col-span-2' : ''}>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {retroShowcase.map((relic) => (
+            <div key={relic.id} className="min-w-0">
               <ProductCard product={relic} variant="home" />
             </div>
           ))}

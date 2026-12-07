@@ -6,7 +6,7 @@ import { JERSEY_VERSIONS } from '@/lib/commerce';
 export function NuevaVersionComparison() {
   return (
     <section
-      className="w-full bg-background py-14 border-t border-border-subtle/30"
+      className="w-full bg-background py-14 border-t border-border-subtle/30 scroll-mt-[116px] sm:scroll-mt-[152px]"
       id="versiones"
     >
       <div className="max-w-[1360px] mx-auto px-5">

@@ -540,7 +540,7 @@ export function AdminProductForm({
         <div className="space-y-1">
           <Link
             href="/admin"
-            className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-text-secondary hover:text-primary-container transition-colors rounded focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
+            className="min-h-10 inline-flex items-center gap-1.5 text-[12px] font-semibold text-text-secondary hover:text-primary-container transition-colors rounded focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             Volver al listado de productos
@@ -551,19 +551,19 @@ export function AdminProductForm({
               : `Editar: ${initialProduct?.title}`}
           </h1>
           {mode === 'edit' && initialProduct && (
-            <p className="text-[12px] text-text-muted font-mono">
+            <p className="text-[12px] text-text-secondary font-mono">
               uid: {initialProduct.uid}
             </p>
           )}
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           {mode === 'edit' && slug && (
             <Link
               href={`/producto/${slug}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 py-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-text-secondary hover:text-text-primary text-[13px] font-semibold inline-flex items-center gap-2 focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
+              className="min-h-10 px-4 py-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-text-secondary hover:text-text-primary text-[13px] font-semibold inline-flex items-center gap-2 focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
             >
               <ExternalLink className="w-4 h-4" aria-hidden="true" />
               Ver en tienda
@@ -572,7 +572,7 @@ export function AdminProductForm({
           <button
             type="submit"
             disabled={saving}
-            className="px-6 py-2.5 rounded-lg bg-primary-container hover:bg-primary text-on-primary-container text-[13px] font-bold uppercase tracking-wider inline-flex items-center gap-2 shadow disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
+            className="min-h-10 px-6 py-2.5 rounded-lg bg-primary-container hover:bg-primary text-on-primary-container text-[13px] font-bold uppercase tracking-wider inline-flex items-center gap-2 shadow disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
           >
             {saving ? (
               <Loader2 className="w-4 h-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />
@@ -611,14 +611,14 @@ export function AdminProductForm({
 
       {/* Section 1: Identificación y Estado */}
       <section className="bg-pitch-card border border-border-subtle rounded-xl p-5 space-y-4">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-display text-xl font-bold uppercase text-text-primary">
             1. Identificación y Estado
           </h2>
           <button
             type="button"
             onClick={handleAutoIdentifiers}
-            className="text-[12px] font-semibold text-primary-container hover:underline inline-flex items-center gap-1 rounded focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
+            className="min-h-10 px-1 text-[12px] font-semibold text-primary-container hover:underline inline-flex items-center gap-1 rounded focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
           >
             <Wand2 className="w-3.5 h-3.5" aria-hidden="true" />
             Autogenerar SKU y Slug
@@ -639,7 +639,7 @@ export function AdminProductForm({
               value={title}
               onChange={(e) => handleTitleChange(e.target.value)}
               placeholder="Ej. Camiseta Uruguay 2026 Valverde #15…"
-              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
+              className="w-full min-h-11 bg-surface-container-lowest text-text-primary text-base sm:text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
             />
           </div>
 
@@ -692,7 +692,7 @@ export function AdminProductForm({
               name="availability"
               value={availability}
               onChange={(e) => setAvailability(e.target.value)}
-              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
+              className="w-full min-h-11 bg-surface-container-lowest text-text-primary text-base sm:text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
             >
               <option value="in stock">in stock</option>
               <option value="out of stock">out of stock</option>
@@ -709,7 +709,7 @@ export function AdminProductForm({
               name="delivery_mode"
               value={deliveryMode}
               onChange={(e) => setDeliveryMode(e.target.value)}
-              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
+              className="w-full min-h-11 bg-surface-container-lowest text-text-primary text-base sm:text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
             >
               <option value="entrega_inmediata">entrega_inmediata</option>
               <option value="pendiente_verificacion">pendiente_verificacion</option>
@@ -756,7 +756,7 @@ export function AdminProductForm({
               value={priceUyu}
               onChange={(e) => setPriceUyu(e.target.value)}
               placeholder="2300"
-              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
+              className="w-full min-h-11 bg-surface-container-lowest text-text-primary text-base sm:text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
             />
           </div>
           <div>
@@ -771,7 +771,7 @@ export function AdminProductForm({
               value={price}
               onChange={(e) => setPrice(e.target.value)}
               placeholder="2300 UYU"
-              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
+              className="w-full min-h-11 bg-surface-container-lowest text-text-primary text-base sm:text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
             />
           </div>
           <div>
@@ -786,7 +786,7 @@ export function AdminProductForm({
               value={salePrice}
               onChange={(e) => setSalePrice(e.target.value)}
               placeholder="1990 UYU"
-              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
+              className="w-full min-h-11 bg-surface-container-lowest text-text-primary text-base sm:text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
             />
           </div>
         </div>
@@ -807,7 +807,7 @@ export function AdminProductForm({
               name="collection"
               value={collection}
               onChange={(e) => setCollection(e.target.value)}
-              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
+              className="w-full min-h-11 bg-surface-container-lowest text-text-primary text-base sm:text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
             >
               <option value="selecciones">selecciones</option>
               <option value="clubes-uy">clubes-uy</option>
@@ -825,7 +825,7 @@ export function AdminProductForm({
               name="product_type"
               value={productType}
               onChange={(e) => setProductType(e.target.value)}
-              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
+              className="w-full min-h-11 bg-surface-container-lowest text-text-primary text-base sm:text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
             >
               <option value="camiseta">camiseta</option>
               <option value="short">short</option>
@@ -846,7 +846,7 @@ export function AdminProductForm({
               value={team}
               onChange={(e) => setTeam(e.target.value)}
               placeholder="Uruguay, Peñarol, Real Madrid…"
-              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
+              className="w-full min-h-11 bg-surface-container-lowest text-text-primary text-base sm:text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
             />
           </div>
           <div>
@@ -861,7 +861,7 @@ export function AdminProductForm({
               value={season}
               onChange={(e) => setSeason(e.target.value)}
               placeholder="2026, 1993/1995…"
-              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
+              className="w-full min-h-11 bg-surface-container-lowest text-text-primary text-base sm:text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
             />
           </div>
           <div>
@@ -876,7 +876,7 @@ export function AdminProductForm({
               value={brand}
               onChange={(e) => setBrand(e.target.value)}
               placeholder="Marca interna (no se muestra al cliente)…"
-              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
+              className="w-full min-h-11 bg-surface-container-lowest text-text-primary text-base sm:text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
             />
           </div>
           <div>
@@ -891,7 +891,7 @@ export function AdminProductForm({
               value={playerNumber}
               onChange={(e) => setPlayerNumber(e.target.value)}
               placeholder="Valverde #15"
-              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
+              className="w-full min-h-11 bg-surface-container-lowest text-text-primary text-base sm:text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
             />
           </div>
           <div>
@@ -903,7 +903,7 @@ export function AdminProductForm({
               name="kit_version"
               value={kitVersion}
               onChange={(e) => setKitVersion(e.target.value)}
-              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
+              className="w-full min-h-11 bg-surface-container-lowest text-text-primary text-base sm:text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
             >
               <option value="Jugador">Jugador</option>
               <option value="Fan">Fan</option>
@@ -923,7 +923,7 @@ export function AdminProductForm({
               value={style}
               onChange={(e) => setStyle(e.target.value)}
               placeholder="Titular, Alternativa, Retro, Golero…"
-              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
+              className="w-full min-h-11 bg-surface-container-lowest text-text-primary text-base sm:text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
             />
           </div>
           <div>
@@ -938,7 +938,7 @@ export function AdminProductForm({
               value={color}
               onChange={(e) => setColor(e.target.value)}
               placeholder="Celeste, Negra, Blanca…"
-              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
+              className="w-full min-h-11 bg-surface-container-lowest text-text-primary text-base sm:text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
             />
           </div>
           <div>
@@ -953,7 +953,7 @@ export function AdminProductForm({
               value={material}
               onChange={(e) => setMaterial(e.target.value)}
               placeholder="Poliéster deportivo…"
-              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
+              className="w-full min-h-11 bg-surface-container-lowest text-text-primary text-base sm:text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
             />
           </div>
         </div>
@@ -972,7 +972,7 @@ export function AdminProductForm({
                   type="button"
                   aria-pressed={activeChip}
                   onClick={() => toggleSizeChip(sz)}
-                  className={`px-3 py-1.5 rounded-lg text-[12px] font-bold border transition-colors focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none ${
+                  className={`min-h-10 min-w-10 px-3.5 py-2 rounded-lg text-[12px] font-bold border transition-colors focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none ${
                     activeChip
                       ? 'bg-primary-container text-on-primary-container border-primary-container'
                       : 'bg-surface-container-lowest text-text-secondary border-border-subtle hover:text-text-primary'
@@ -991,7 +991,7 @@ export function AdminProductForm({
             value={size}
             onChange={(e) => setSize(e.target.value)}
             placeholder="M, L, XL"
-            className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
+            className="w-full min-h-11 bg-surface-container-lowest text-text-primary text-base sm:text-[13px] px-3.5 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
           />
         </div>
 
@@ -1008,7 +1008,7 @@ export function AdminProductForm({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Descripción detallada de la camiseta…"
-              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
+              className="w-full min-h-11 bg-surface-container-lowest text-text-primary text-base sm:text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
             />
           </div>
           <div>
@@ -1023,7 +1023,7 @@ export function AdminProductForm({
               value={tagsText}
               onChange={(e) => setTagsText(e.target.value)}
               placeholder="camiseta futbol, uruguay, 2026, entrega inmediata"
-              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
+              className="w-full min-h-11 bg-surface-container-lowest text-text-primary text-base sm:text-[13px] px-3.5 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
             />
           </div>
         </div>
@@ -1106,7 +1106,7 @@ export function AdminProductForm({
         {/* Add image by URL */}
         <div className="grid grid-cols-1 sm:grid-cols-[1fr_200px_auto] gap-2.5 items-end">
           <div>
-            <label htmlFor="product-new-image-url" className="block text-[11px] font-semibold text-text-muted mb-1">
+            <label htmlFor="product-new-image-url" className="block text-[11px] font-semibold text-text-secondary mb-1">
               Agregar imagen por URL
             </label>
             <input
@@ -1117,11 +1117,11 @@ export function AdminProductForm({
               value={newImageUrl}
               onChange={(e) => setNewImageUrl(e.target.value)}
               placeholder="https://… o /db-uploads/…"
-              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
+              className="w-full min-h-11 bg-surface-container-lowest text-text-primary text-base sm:text-[13px] px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
             />
           </div>
           <div>
-            <label htmlFor="product-new-image-filename" className="block text-[11px] font-semibold text-text-muted mb-1">
+            <label htmlFor="product-new-image-filename" className="block text-[11px] font-semibold text-text-secondary mb-1">
               Nombre archivo
             </label>
             <input
@@ -1132,13 +1132,13 @@ export function AdminProductForm({
               value={newImageFileName}
               onChange={(e) => setNewImageFileName(e.target.value)}
               placeholder="frente.webp"
-              className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
+              className="w-full min-h-11 bg-surface-container-lowest text-text-primary text-base sm:text-[13px] px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
             />
           </div>
           <button
             type="button"
             onClick={handleAddImageUrl}
-            className="px-4 py-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-text-primary text-[13px] font-semibold inline-flex items-center gap-1.5 focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
+            className="min-h-11 px-4 py-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-text-primary text-[13px] font-semibold inline-flex items-center justify-center gap-1.5 focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
           >
             <Plus className="w-4 h-4" aria-hidden="true" />
             Agregar
@@ -1167,7 +1167,7 @@ export function AdminProductForm({
                     <p className="text-[13px] font-semibold text-text-primary truncate">
                       {img.fileName || `Imagen #${idx + 1}`}
                     </p>
-                    <p className="text-[11px] text-text-muted font-mono truncate max-w-[420px]">
+                    <p className="text-[11px] text-text-secondary font-mono truncate max-w-[420px]">
                       {img.url}
                     </p>
                   </div>
@@ -1176,7 +1176,7 @@ export function AdminProductForm({
                   <button
                     type="button"
                     onClick={() => handleSetCover(idx)}
-                    className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold inline-flex items-center gap-1 focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none ${
+                    className={`min-h-10 px-3 py-2 rounded-lg text-[11px] font-bold inline-flex items-center gap-1 focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none ${
                       img.isCover
                         ? 'bg-amber-500/20 text-amber-300'
                         : 'bg-surface-container text-text-secondary hover:text-text-primary'
@@ -1190,7 +1190,7 @@ export function AdminProductForm({
                     onClick={() => handleMoveImage(idx, -1)}
                     disabled={idx === 0}
                     aria-label={`Subir imagen ${img.fileName || idx + 1}`}
-                    className="p-1.5 rounded-lg bg-surface-container text-text-secondary hover:text-text-primary disabled:opacity-30 focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
+                    className="w-10 h-10 flex items-center justify-center rounded-lg bg-surface-container text-text-secondary hover:text-text-primary disabled:opacity-30 focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
                   >
                     <ArrowUp className="w-3.5 h-3.5" aria-hidden="true" />
                   </button>
@@ -1199,7 +1199,7 @@ export function AdminProductForm({
                     onClick={() => handleMoveImage(idx, 1)}
                     disabled={idx === images.length - 1}
                     aria-label={`Bajar imagen ${img.fileName || idx + 1}`}
-                    className="p-1.5 rounded-lg bg-surface-container text-text-secondary hover:text-text-primary disabled:opacity-30 focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
+                    className="w-10 h-10 flex items-center justify-center rounded-lg bg-surface-container text-text-secondary hover:text-text-primary disabled:opacity-30 focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
                   >
                     <ArrowDown className="w-3.5 h-3.5" aria-hidden="true" />
                   </button>
@@ -1207,7 +1207,7 @@ export function AdminProductForm({
                     type="button"
                     onClick={() => handleRemoveImage(idx)}
                     aria-label={`Eliminar imagen ${img.fileName || idx + 1}`}
-                    className="p-1.5 rounded-lg bg-surface-container text-rose-400 hover:bg-rose-600 hover:text-white focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
+                    className="w-10 h-10 flex items-center justify-center rounded-lg bg-surface-container text-rose-400 hover:bg-rose-600 hover:text-white focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
                   >
                     <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                   </button>
@@ -1216,7 +1216,7 @@ export function AdminProductForm({
             ))}
           </div>
         ) : (
-          <p className="text-[12px] text-text-muted">
+          <p className="text-[12px] text-text-secondary">
             Este producto todavía no tiene registros en `ProductImage`.
           </p>
         )}
@@ -1229,13 +1229,13 @@ export function AdminProductForm({
             type="button"
             aria-expanded={showAdvanced}
             onClick={() => setShowAdvanced((v) => !v)}
-            className="flex items-center gap-2 text-left rounded focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
+            className="min-h-10 flex items-center gap-2 text-left rounded focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
           >
             <span className="font-display text-xl font-bold uppercase text-text-primary">
               5. Campos Avanzados (Feed Meta / Google / Envío)
             </span>
             <ChevronDown
-              className={`w-5 h-5 text-text-muted transition-transform ${
+              className={`w-5 h-5 text-text-secondary transition-transform ${
                 showAdvanced ? 'rotate-180' : ''
               }`}
               aria-hidden="true"
@@ -1245,7 +1245,7 @@ export function AdminProductForm({
           <div className="flex flex-wrap items-center gap-3">
             <label
               htmlFor="product-overwrite-advanced"
-              className="inline-flex items-center gap-1.5 text-[12px] text-text-secondary cursor-pointer"
+              className="min-h-10 inline-flex items-center gap-2 text-[12px] text-text-secondary cursor-pointer"
             >
               <input
                 id="product-overwrite-advanced"
@@ -1253,7 +1253,7 @@ export function AdminProductForm({
                 type="checkbox"
                 checked={overwriteAdvanced}
                 onChange={(e) => setOverwriteAdvanced(e.target.checked)}
-                className="w-3.5 h-3.5 accent-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
+                className="w-4 h-4 accent-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
               />
               Sobrescribir existentes
             </label>
@@ -1261,7 +1261,7 @@ export function AdminProductForm({
               type="button"
               disabled={autofilling}
               onClick={handleAutofillAdvanced}
-              className="px-4 py-2 rounded-lg bg-surface-container hover:bg-primary-container hover:text-on-primary-container text-primary-container text-[12px] font-bold inline-flex items-center gap-1.5 transition-colors disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
+              className="min-h-10 px-4 py-2 rounded-lg bg-surface-container hover:bg-primary-container hover:text-on-primary-container text-primary-container text-[12px] font-bold inline-flex items-center gap-1.5 transition-colors disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
             >
               {autofilling ? (
                 <Loader2 className="w-4 h-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />
@@ -1296,7 +1296,7 @@ export function AdminProductForm({
                 autoComplete="off"
                 value={itemGroupId}
                 onChange={(e) => setItemGroupId(e.target.value)}
-                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
+                className="w-full min-h-11 bg-surface-container-lowest text-text-primary text-base sm:text-[13px] px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
               />
             </div>
             <div>
@@ -1310,7 +1310,7 @@ export function AdminProductForm({
                 autoComplete="off"
                 value={shippingWeight}
                 onChange={(e) => setShippingWeight(e.target.value)}
-                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
+                className="w-full min-h-11 bg-surface-container-lowest text-text-primary text-base sm:text-[13px] px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
               />
             </div>
             <div>
@@ -1322,7 +1322,7 @@ export function AdminProductForm({
                 name="sport"
                 value={sport}
                 onChange={(e) => setSport(e.target.value)}
-                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
+                className="w-full min-h-11 bg-surface-container-lowest text-text-primary text-base sm:text-[13px] px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
               >
                 <option value="futbol">futbol</option>
                 <option value="basquet">basquet</option>
@@ -1342,7 +1342,7 @@ export function AdminProductForm({
                 autoComplete="off"
                 value={condition}
                 onChange={(e) => setCondition(e.target.value)}
-                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
+                className="w-full min-h-11 bg-surface-container-lowest text-text-primary text-base sm:text-[13px] px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
               />
             </div>
             <div>
@@ -1356,7 +1356,7 @@ export function AdminProductForm({
                 autoComplete="off"
                 value={gender}
                 onChange={(e) => setGender(e.target.value)}
-                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
+                className="w-full min-h-11 bg-surface-container-lowest text-text-primary text-base sm:text-[13px] px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
               />
             </div>
             <div>
@@ -1370,7 +1370,7 @@ export function AdminProductForm({
                 autoComplete="off"
                 value={ageGroup}
                 onChange={(e) => setAgeGroup(e.target.value)}
-                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
+                className="w-full min-h-11 bg-surface-container-lowest text-text-primary text-base sm:text-[13px] px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
               />
             </div>
             <div>
@@ -1384,7 +1384,7 @@ export function AdminProductForm({
                 autoComplete="off"
                 value={googleCategory}
                 onChange={(e) => setGoogleCategory(e.target.value)}
-                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
+                className="w-full min-h-11 bg-surface-container-lowest text-text-primary text-base sm:text-[13px] px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
               />
             </div>
             <div>
@@ -1398,7 +1398,7 @@ export function AdminProductForm({
                 autoComplete="off"
                 value={fbCategory}
                 onChange={(e) => setFbCategory(e.target.value)}
-                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
+                className="w-full min-h-11 bg-surface-container-lowest text-text-primary text-base sm:text-[13px] px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
               />
             </div>
             <div>
@@ -1414,7 +1414,7 @@ export function AdminProductForm({
                 min={0}
                 value={qtyFb}
                 onChange={(e) => setQtyFb(e.target.value)}
-                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
+                className="w-full min-h-11 bg-surface-container-lowest text-text-primary text-base sm:text-[13px] px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
               />
             </div>
             <div>
@@ -1428,7 +1428,7 @@ export function AdminProductForm({
                 autoComplete="off"
                 value={sourceRef}
                 onChange={(e) => setSourceRef(e.target.value)}
-                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
+                className="w-full min-h-11 bg-surface-container-lowest text-text-primary text-base sm:text-[13px] px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
               />
             </div>
             <div>
@@ -1443,7 +1443,7 @@ export function AdminProductForm({
                 value={link}
                 onChange={(e) => setLink(e.target.value)}
                 placeholder="https://…"
-                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
+                className="w-full min-h-11 bg-surface-container-lowest text-text-primary text-base sm:text-[13px] px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
               />
             </div>
             <div>
@@ -1457,7 +1457,7 @@ export function AdminProductForm({
                 autoComplete="off"
                 value={gtin}
                 onChange={(e) => setGtin(e.target.value)}
-                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
+                className="w-full min-h-11 bg-surface-container-lowest text-text-primary text-base sm:text-[13px] px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
               />
             </div>
             <div>
@@ -1471,7 +1471,7 @@ export function AdminProductForm({
                 autoComplete="off"
                 value={pattern}
                 onChange={(e) => setPattern(e.target.value)}
-                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
+                className="w-full min-h-11 bg-surface-container-lowest text-text-primary text-base sm:text-[13px] px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
               />
             </div>
             <div>
@@ -1485,7 +1485,7 @@ export function AdminProductForm({
                 autoComplete="off"
                 value={shipping}
                 onChange={(e) => setShipping(e.target.value)}
-                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
+                className="w-full min-h-11 bg-surface-container-lowest text-text-primary text-base sm:text-[13px] px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
               />
             </div>
             <div>
@@ -1499,7 +1499,7 @@ export function AdminProductForm({
                 autoComplete="off"
                 value={salePriceDate}
                 onChange={(e) => setSalePriceDate(e.target.value)}
-                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
+                className="w-full min-h-11 bg-surface-container-lowest text-text-primary text-base sm:text-[13px] px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
               />
             </div>
             <div>
@@ -1514,7 +1514,7 @@ export function AdminProductForm({
                 value={videoUrl}
                 onChange={(e) => setVideoUrl(e.target.value)}
                 placeholder="https://…"
-                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
+                className="w-full min-h-11 bg-surface-container-lowest text-text-primary text-base sm:text-[13px] px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
               />
             </div>
             <div>
@@ -1528,7 +1528,7 @@ export function AdminProductForm({
                 autoComplete="off"
                 value={videoTag}
                 onChange={(e) => setVideoTag(e.target.value)}
-                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
+                className="w-full min-h-11 bg-surface-container-lowest text-text-primary text-base sm:text-[13px] px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
               />
             </div>
             <div>
@@ -1542,7 +1542,7 @@ export function AdminProductForm({
                 autoComplete="off"
                 value={offerDisclaimer}
                 onChange={(e) => setOfferDisclaimer(e.target.value)}
-                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
+                className="w-full min-h-11 bg-surface-container-lowest text-text-primary text-base sm:text-[13px] px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
               />
             </div>
             <div className="sm:col-span-2">
@@ -1557,7 +1557,7 @@ export function AdminProductForm({
                 value={offerDisclaimerUrl}
                 onChange={(e) => setOfferDisclaimerUrl(e.target.value)}
                 placeholder="https://…"
-                className="w-full bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
+                className="w-full min-h-11 bg-surface-container-lowest text-text-primary text-base sm:text-[13px] px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
               />
             </div>
           </div>

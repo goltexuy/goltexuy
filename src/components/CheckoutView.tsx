@@ -445,7 +445,7 @@ export function CheckoutView() {
                     type="button"
                     disabled={!canClick}
                     onClick={() => canClick && goToStep(st.num)}
-                    className={`flex items-center gap-1.5 transition-colors ${isActive || isDone ? 'text-primary-container' : 'text-text-secondary'
+                    className={`min-h-10 min-w-10 px-1.5 flex items-center justify-center gap-1.5 transition-colors ${isActive || isDone ? 'text-primary-container' : 'text-text-secondary'
                       } ${canClick ? 'cursor-pointer' : 'cursor-default'}`}
                   >
                     <div
@@ -476,7 +476,7 @@ export function CheckoutView() {
       </section>
 
       {/* Main Checkout Grid Section */}
-      <section className="w-full py-10 px-5">
+      <section className={`w-full py-8 sm:py-10 px-4 sm:px-5 ${step === 1 && cartItems.length > 0 ? 'pb-28 lg:pb-10' : ''}`}>
         {step === 4 && confirmedOrder ? (
           <CheckoutSuccessView confirmedOrder={confirmedOrder} />
         ) : (
@@ -486,8 +486,8 @@ export function CheckoutView() {
               {step === 1 && (
                 <>
                   {/* Stock Countdown Banner */}
-                  <div className="bg-surface-container-low p-4 rounded-xl flex items-center justify-between gap-4 shadow-md border border-border-subtle/40">
-                    <div className="flex items-center gap-3">
+                  <div className="bg-surface-container-low p-4 rounded-xl flex flex-wrap items-center justify-between gap-3 sm:gap-4 shadow-md border border-border-subtle/40">
+                    <div className="flex items-center gap-3 min-w-0">
                       <div className="w-10 h-10 rounded-lg bg-sale-badge/15 text-sale-badge flex items-center justify-center shrink-0">
                         <Flame className="w-6 h-6" aria-hidden="true" />
                       </div>
@@ -541,7 +541,7 @@ export function CheckoutView() {
 
                   {/* Cart Items List Container */}
                   <div className="bg-pitch-card rounded-xl overflow-hidden shadow-xl border border-border-subtle/40">
-                    <div className="bg-surface-container-low px-6 py-3 flex items-center justify-between">
+                    <div className="bg-surface-container-low px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
                       <span className="font-display text-[20px] uppercase text-text-primary tracking-wide font-semibold">
                         Artículos en tu Pedido ({totalItemCount})
                       </span>
@@ -552,7 +552,7 @@ export function CheckoutView() {
 
                     {cartItems.length === 0 ? (
                       <div className="p-10 text-center space-y-4">
-                        <ShoppingBag className="w-12 h-12 text-text-muted mx-auto opacity-50" aria-hidden="true" />
+                        <ShoppingBag className="w-12 h-12 text-text-secondary/60 mx-auto" aria-hidden="true" />
                         <div>
                           <h2 className="font-display text-[26px] uppercase text-text-primary font-bold">
                             Tu bolsa de compras está vacía
@@ -667,7 +667,7 @@ export function CheckoutView() {
                                       <button
                                         type="button"
                                         onClick={() => openCustomEditor(item)}
-                                        className="text-xs font-semibold text-primary hover:underline"
+                                        className="min-h-10 inline-flex items-center px-1.5 text-xs font-semibold text-primary hover:underline"
                                       >
                                         Editar
                                       </button>
@@ -702,7 +702,7 @@ export function CheckoutView() {
                                     <button
                                       type="button"
                                       onClick={() => saveForLater(item.cartItemId)}
-                                      className="text-xs font-semibold text-text-secondary hover:text-text-primary transition-colors flex items-center gap-1"
+                                      className="min-h-10 text-xs font-semibold text-text-secondary hover:text-text-primary transition-colors flex items-center gap-1"
                                     >
                                       <Bookmark className="w-3.5 h-3.5" aria-hidden="true" />
                                       Guardar para después
@@ -711,7 +711,7 @@ export function CheckoutView() {
 
                                   <div className="text-right">
                                     {lineOriginal && (
-                                      <div className="text-[11px] text-text-muted line-through tabular-nums">
+                                      <div className="text-[11px] text-text-secondary line-through tabular-nums">
                                         {formatUYUShort(lineOriginal)} UYU
                                       </div>
                                     )}
@@ -739,7 +739,7 @@ export function CheckoutView() {
                     <div className="bg-surface-container-low px-6 py-4 flex flex-wrap items-center justify-between gap-4 border-t border-pitch-deep">
                       <Link
                         href="/catalogo"
-                        className="inline-flex items-center gap-1.5 text-primary text-xs font-semibold hover:underline"
+                        className="min-h-10 inline-flex items-center gap-1.5 text-primary text-xs font-semibold hover:underline"
                       >
                         <ArrowLeft className="w-4 h-4" aria-hidden="true" />
                         Seguir Mirando Más Camisetas
@@ -756,14 +756,14 @@ export function CheckoutView() {
                                 clearCart();
                                 setConfirmClearCart(false);
                               }}
-                              className="min-h-9 px-3 py-1 rounded bg-sale-badge text-white text-xs font-bold hover:opacity-90 transition-opacity"
+                              className="min-h-10 px-3.5 py-1.5 rounded bg-sale-badge text-white text-xs font-bold hover:opacity-90 transition-opacity"
                             >
                               Sí, vaciar
                             </button>
                             <button
                               type="button"
                               onClick={() => setConfirmClearCart(false)}
-                              className="min-h-9 px-3 py-1 rounded bg-surface-container text-text-secondary hover:text-text-primary text-xs font-semibold transition-colors"
+                              className="min-h-10 px-3.5 py-1.5 rounded bg-surface-container text-text-secondary hover:text-text-primary text-xs font-semibold transition-colors"
                             >
                               Cancelar
                             </button>
@@ -772,7 +772,7 @@ export function CheckoutView() {
                           <button
                             type="button"
                             onClick={() => setConfirmClearCart(true)}
-                            className="inline-flex items-center gap-1.5 text-text-secondary hover:text-sale-badge text-xs font-semibold transition-colors"
+                            className="min-h-10 inline-flex items-center gap-1.5 text-text-secondary hover:text-sale-badge text-xs font-semibold transition-colors"
                           >
                             <Trash2 className="w-4 h-4" aria-hidden="true" />
                             Vaciar Todo el Carrito
@@ -816,7 +816,7 @@ export function CheckoutView() {
                             <button
                               type="button"
                               onClick={() => moveSavedToCart(item.cartItemId)}
-                              className="px-3 py-1.5 rounded bg-primary-container/15 hover:bg-primary-container hover:text-pitch-deep text-primary-container text-xs font-semibold transition-colors shrink-0"
+                              className="min-h-10 px-3.5 py-2 rounded bg-primary-container/15 hover:bg-primary-container hover:text-pitch-deep text-primary-container text-xs font-semibold transition-colors shrink-0"
                             >
                               Mover al Carrito
                             </button>
@@ -860,7 +860,7 @@ export function CheckoutView() {
                             const found = URUGUAY_DEPARTMENTS.find((d) => d.id === nextId);
                             if (found) setLocality(found.defaultLocality);
                           }}
-                          className="w-full bg-surface-container-low text-text-primary text-[13px] px-4 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-container"
+                          className="w-full min-h-11 bg-surface-container-low text-text-primary text-base sm:text-[13px] px-4 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-container"
                         >
                           {URUGUAY_DEPARTMENTS.map((dept) => (
                             <option key={dept.id} value={dept.id}>
@@ -884,7 +884,7 @@ export function CheckoutView() {
                           value={locality}
                           onChange={(e) => setLocality(e.target.value)}
                           placeholder="Ingresá tu barrio o código postal…"
-                          className="w-full bg-surface-container-low text-text-primary text-[13px] px-4 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-container"
+                          className="w-full min-h-11 bg-surface-container-low text-text-primary text-base sm:text-[13px] px-4 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-container"
                         />
                       </div>
                     </div>
@@ -1010,7 +1010,7 @@ export function CheckoutView() {
                                 openDrawer: false,
                               })
                             }
-                            className="w-full bg-surface-container hover:bg-primary-container hover:text-on-primary-container text-primary font-display text-[17px] uppercase font-bold py-1.5 rounded transition-colors flex items-center justify-center gap-1"
+                            className="w-full min-h-10 bg-surface-container hover:bg-primary-container hover:text-on-primary-container text-primary font-display text-[17px] uppercase font-bold py-2 rounded transition-colors flex items-center justify-center gap-1"
                           >
                             <Plus className="w-4 h-4" aria-hidden="true" />
                             Agregar al Carrito
@@ -1029,7 +1029,7 @@ export function CheckoutView() {
                   noValidate
                   className="bg-pitch-card p-6 sm:p-8 rounded-xl shadow-xl border border-border-subtle/50 space-y-6"
                 >
-                  <div className="flex items-center justify-between border-b border-border-subtle/50 pb-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border-subtle/50 pb-4">
                     <div>
                       <span className="text-xs font-semibold text-primary-container block">
                         Paso 2 de 4 • Despacho Nacional
@@ -1041,7 +1041,7 @@ export function CheckoutView() {
                     <button
                       type="button"
                       onClick={() => goToStep(1)}
-                      className="text-xs font-semibold text-text-secondary hover:text-primary-container flex items-center gap-1"
+                      className="min-h-10 text-xs font-semibold text-text-secondary hover:text-primary-container flex items-center gap-1 shrink-0"
                     >
                       <ChevronLeft className="w-4 h-4" aria-hidden="true" />
                       Volver al Carrito
@@ -1072,7 +1072,7 @@ export function CheckoutView() {
                         }}
                         aria-invalid={Boolean(step2Errors.fullName)}
                         aria-describedby={step2Errors.fullName ? 'checkout-full-name-error' : undefined}
-                        className="w-full bg-surface-container-low text-text-primary text-[14px] px-4 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-container"
+                        className="w-full min-h-11 bg-surface-container-low text-text-primary text-base sm:text-[14px] px-4 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-container"
                       />
                       {step2Errors.fullName && (
                         <p id="checkout-full-name-error" role="alert" className="text-xs text-sale-badge mt-1 font-medium">
@@ -1105,7 +1105,7 @@ export function CheckoutView() {
                         }}
                         aria-invalid={Boolean(step2Errors.docCi)}
                         aria-describedby={step2Errors.docCi ? 'checkout-doc-ci-error' : undefined}
-                        className="w-full bg-surface-container-low text-text-primary text-[14px] px-4 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-container font-mono"
+                        className="w-full min-h-11 bg-surface-container-low text-text-primary text-base sm:text-[14px] px-4 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-container font-mono"
                       />
                       {step2Errors.docCi && (
                         <p id="checkout-doc-ci-error" role="alert" className="text-xs text-sale-badge mt-1 font-medium">
@@ -1138,7 +1138,7 @@ export function CheckoutView() {
                         }}
                         aria-invalid={Boolean(step2Errors.email)}
                         aria-describedby={step2Errors.email ? 'checkout-email-error' : undefined}
-                        className="w-full bg-surface-container-low text-text-primary text-[14px] px-4 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-container"
+                        className="w-full min-h-11 bg-surface-container-low text-text-primary text-base sm:text-[14px] px-4 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-container"
                       />
                       {step2Errors.email && (
                         <p id="checkout-email-error" role="alert" className="text-xs text-sale-badge mt-1 font-medium">
@@ -1171,7 +1171,7 @@ export function CheckoutView() {
                         }}
                         aria-invalid={Boolean(step2Errors.phone)}
                         aria-describedby={step2Errors.phone ? 'checkout-phone-error' : undefined}
-                        className="w-full bg-surface-container-low text-text-primary text-[14px] px-4 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-container font-mono"
+                        className="w-full min-h-11 bg-surface-container-low text-text-primary text-base sm:text-[14px] px-4 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-container font-mono"
                       />
                       {step2Errors.phone && (
                         <p id="checkout-phone-error" role="alert" className="text-xs text-sale-badge mt-1 font-medium">
@@ -1192,7 +1192,7 @@ export function CheckoutView() {
                         autoComplete="address-level1"
                         value={department}
                         onChange={(e) => setDepartment(e.target.value)}
-                        className="w-full bg-surface-container-low text-text-primary text-[14px] px-4 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-container"
+                        className="w-full min-h-11 bg-surface-container-low text-text-primary text-base sm:text-[14px] px-4 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-container"
                       >
                         {URUGUAY_DEPARTMENTS.map((dept) => (
                           <option key={dept.id} value={dept.id}>
@@ -1215,7 +1215,7 @@ export function CheckoutView() {
                         autoComplete="address-level2"
                         value={locality}
                         onChange={(e) => setLocality(e.target.value)}
-                        className="w-full bg-surface-container-low text-text-primary text-[14px] px-4 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-container"
+                        className="w-full min-h-11 bg-surface-container-low text-text-primary text-base sm:text-[14px] px-4 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-container"
                       />
                     </div>
                   </div>
@@ -1243,7 +1243,7 @@ export function CheckoutView() {
                       }}
                       aria-invalid={Boolean(step2Errors.address)}
                       aria-describedby={step2Errors.address ? 'checkout-address-error' : undefined}
-                      className="w-full bg-surface-container-low text-text-primary text-[14px] px-4 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-container"
+                      className="w-full min-h-11 bg-surface-container-low text-text-primary text-base sm:text-[14px] px-4 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-container"
                     />
                     {step2Errors.address && (
                       <p id="checkout-address-error" role="alert" className="text-xs text-sale-badge mt-1 font-medium">
@@ -1267,7 +1267,7 @@ export function CheckoutView() {
                       value={orderNotes}
                       onChange={(e) => setOrderNotes(e.target.value)}
                       placeholder="Ej: Dejar en portería, timbre 402, horario de preferencia…"
-                      className="w-full bg-surface-container-low text-text-primary text-[14px] px-4 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-container"
+                      className="w-full min-h-11 bg-surface-container-low text-text-primary text-base sm:text-[14px] px-4 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-container"
                     />
                   </div>
 
@@ -1400,7 +1400,7 @@ export function CheckoutView() {
             </div>
 
             {/* RIGHT COLUMN: 35% Sticky Order Summary & Direct Actions (4 Cols) */}
-            <aside className="lg:col-span-4 lg:sticky lg:top-36 space-y-4">
+            <aside className="lg:col-span-4 lg:sticky lg:top-24 lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto no-scrollbar space-y-4">
               <div className="bg-surface-container-low rounded-xl p-6 space-y-5 relative overflow-hidden border border-border-subtle/50">
                 <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary via-primary-container to-gold-edition" />
 
@@ -1583,6 +1583,31 @@ export function CheckoutView() {
           </div>
         )}
       </section>
+
+      {/* Mobile / Tablet Sticky Step 1 CTA Bar */}
+      {step === 1 && cartItems.length > 0 && (
+        <div className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-surface-container-lowest/95 backdrop-blur-md border-t border-border-subtle/60 px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] flex items-center justify-between gap-3 shadow-2xl">
+          <div className="min-w-0">
+            <span className="block text-[11px] font-semibold text-text-secondary truncate">
+              Total ({totalItemCount} {totalItemCount === 1 ? 'prenda' : 'prendas'})
+            </span>
+            <span className="font-display text-[22px] font-extrabold text-primary-container leading-none tabular-nums">
+              {formatUYUShort(grandTotal)} UYU
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              goToStep(2);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className="min-h-11 px-5 py-2.5 rounded-lg bg-primary-container hover:bg-primary text-pitch-deep font-display text-[18px] font-bold flex items-center justify-center gap-1.5 shrink-0 transition-colors"
+          >
+            <span>Continuar</span>
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </button>
+        </div>
+      )}
 
       {/* Edit Customization Modal */}
       <CheckoutEditModal

@@ -109,12 +109,12 @@ export function NuevaHeroStage({
   return (
     <section
       id="home"
-      className="relative w-full overflow-x-clip bg-background pt-5 pb-10 sm:pt-8 sm:pb-14 lg:pt-12 lg:pb-16 border-b border-border-subtle"
+      className="relative w-full overflow-x-clip bg-background pt-5 pb-10 sm:pt-8 sm:pb-14 lg:pt-12 lg:pb-16 border-b border-border-subtle scroll-mt-[116px] sm:scroll-mt-[152px]"
     >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-5 lg:px-14 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
           {/* Left Column: Copy & Actions */}
-          <div className="lg:col-span-5 flex flex-col justify-center order-2 lg:order-1 pt-1 lg:pt-0 min-w-0">
+          <div className="lg:col-span-5 flex flex-col justify-center pt-1 lg:pt-0 min-w-0">
             <h1 className="ds-trim-start font-display text-4xl sm:text-6xl xl:text-7xl font-bold tracking-tight uppercase mb-3.5 sm:mb-5 leading-[1.04] text-balance break-words min-w-0">
               <span className="block text-text-primary">La pasión</span>
               <span className="block text-primary-container">se lleva puesta</span>
@@ -165,9 +165,9 @@ export function NuevaHeroStage({
           </div>
 
           {/* Right Column: Switchable Giveaway Registration OR Featured Product Showcase */}
-          <div className="lg:col-span-7 relative order-1 lg:order-2 min-w-0">
+          <div className="lg:col-span-7 relative min-w-0">
             <div
-              className="flex items-center justify-center sm:justify-start gap-2 mb-3"
+              className="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-3"
               role="tablist"
               aria-label="Modo del hero"
             >
@@ -334,7 +334,7 @@ export function NuevaHeroStage({
                                 productTabRefs.current[nextIdx]?.focus();
                               }
                             }}
-                            className={`min-h-9 px-3 py-1.5 rounded-md text-xs font-semibold transition-colors whitespace-nowrap shrink-0 border ${
+                            className={`min-h-10 px-3 py-1.5 rounded-md text-xs font-semibold transition-colors whitespace-nowrap shrink-0 border ${
                               isSelected
                                 ? 'bg-primary-container text-on-primary border-primary-container'
                                 : 'bg-pitch-deep/75 text-text-secondary border-border-subtle hover:text-text-primary hover:border-primary-container/50'

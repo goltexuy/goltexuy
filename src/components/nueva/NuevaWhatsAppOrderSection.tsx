@@ -203,16 +203,16 @@ export function NuevaWhatsAppOrderSection() {
 
             <button
               type="submit"
-              className="w-full min-h-12 px-6 py-3 rounded-xl bg-primary-container hover:bg-surface-tint text-pitch-deep font-display text-base font-bold flex items-center justify-center gap-2 transition-colors shadow-lg whitespace-nowrap"
+              className="w-full min-h-12 px-5 sm:px-6 py-3 rounded-xl bg-primary-container hover:bg-surface-tint text-pitch-deep font-display text-sm sm:text-base font-bold flex items-center justify-center gap-2 transition-colors shadow-lg"
             >
-              <MessageCircle className="w-5 h-5" aria-hidden="true" />
+              <MessageCircle className="w-5 h-5 shrink-0" aria-hidden="true" />
               <span>Enviar consulta por WhatsApp</span>
             </button>
 
             <div className="text-center pt-1">
               <Link
                 href="/checkout"
-                className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-primary-container hover:text-surface-tint transition-colors"
+                className="min-h-10 inline-flex items-center justify-center gap-1.5 px-2 text-[13px] font-semibold text-primary-container hover:text-surface-tint transition-colors"
               >
                 <span>¿Querés varias camisetas? Armá un pedido completo</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />

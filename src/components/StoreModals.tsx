@@ -54,7 +54,7 @@ export function StoreModals() {
             animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, transform: 'translate3d(0, 0, 0)' }}
             exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, transform: 'translate3d(0, 12px, 0)' }}
             transition={shouldReduceMotion ? { duration: 0.15, ease: MOTION_EASE } : { duration: MOTION_DURATION.fast, ease: MOTION_EASE }}
-            className="fixed bottom-5 right-5 z-[60] max-w-sm bg-pitch-card border border-primary-container/50 text-text-primary px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5"
+            className="fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] sm:bottom-5 left-4 right-4 sm:left-auto sm:right-5 z-[60] sm:max-w-sm bg-pitch-card border border-primary-container/50 text-text-primary px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5"
           >
             <CheckCircle2 className="w-5 h-5 text-primary-container shrink-0" aria-hidden="true" />
             <span className="text-[13px] font-medium">{toastMessage}</span>
@@ -84,12 +84,12 @@ export function StoreModals() {
               animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, transform: 'scale(1)' }}
               exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, transform: 'scale(0.96)' }}
               transition={shouldReduceMotion ? { duration: 0.15, ease: MOTION_EASE } : { duration: MOTION_DURATION.base, ease: MOTION_EASE }}
-              className="relative z-10 w-full max-w-xl bg-pitch-card rounded-xl shadow-2xl border border-border-subtle p-6 space-y-4 max-h-[85vh] overscroll-contain flex flex-col"
+              className="relative z-10 w-full max-w-xl bg-pitch-card rounded-xl shadow-2xl border border-border-subtle p-4 sm:p-6 space-y-4 max-h-[90dvh] overscroll-contain flex flex-col"
             >
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <Heart className="w-5 h-5 text-sale-badge fill-sale-badge" aria-hidden="true" />
-                  <h2 className="font-display text-[26px] uppercase text-text-primary font-bold">
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-2 min-w-0">
+                  <Heart className="w-5 h-5 text-sale-badge fill-sale-badge shrink-0" aria-hidden="true" />
+                  <h2 className="font-display text-[24px] sm:text-[26px] uppercase text-text-primary font-bold truncate">
                     Tus Camisetas Favoritas ({favProducts.length})
                   </h2>
                 </div>
@@ -97,7 +97,7 @@ export function StoreModals() {
                   type="button"
                   onClick={() => setIsFavoritesOpen(false)}
                   aria-label="Cerrar favoritos"
-                  className="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-text-secondary hover:text-text-primary"
+                  className="w-10 h-10 shrink-0 rounded-full bg-surface-container flex items-center justify-center text-text-secondary hover:text-text-primary"
                 >
                   <X className="w-4 h-4" aria-hidden="true" />
                 </button>
@@ -113,7 +113,7 @@ export function StoreModals() {
                   favProducts.map((p) => (
                     <div
                       key={p.id}
-                      className="flex items-center gap-4 bg-surface-container rounded-lg p-3"
+                      className="flex flex-wrap sm:flex-nowrap items-center gap-3 sm:gap-4 bg-surface-container rounded-lg p-3"
                     >
                       <Link
                         href={`/producto/${p.slug}`}
@@ -142,14 +142,14 @@ export function StoreModals() {
                           {formatUYU(p.priceUYU)}
                         </p>
                       </div>
-                      <div className="flex items-center gap-2 shrink-0">
+                      <div className="flex items-center gap-2 shrink-0 w-full sm:w-auto justify-end">
                         <button
                           type="button"
                           onClick={() => {
                             addToCart({ productId: p.id, size: p.defaultSize, openDrawer: true });
                             setIsFavoritesOpen(false);
                           }}
-                          className="px-3 py-2 rounded bg-primary-container text-pitch-deep text-xs font-semibold flex items-center gap-1 hover:bg-surface-tint transition-colors"
+                          className="min-h-10 px-3.5 py-2 rounded bg-primary-container text-pitch-deep text-xs font-semibold flex items-center gap-1.5 hover:bg-surface-tint transition-colors"
                         >
                           <ShoppingBag className="w-3.5 h-3.5" aria-hidden="true" />
                           <span>Agregar</span>
@@ -158,7 +158,7 @@ export function StoreModals() {
                           type="button"
                           onClick={() => toggleFavorite(p.id)}
                           aria-label="Quitar de favoritos"
-                          className="p-2 rounded bg-surface-container-high text-text-muted hover:text-sale-badge transition-colors"
+                          className="min-w-10 min-h-10 p-2 rounded bg-surface-container-high text-text-secondary hover:text-sale-badge transition-colors flex items-center justify-center"
                         >
                           <Trash2 className="w-4 h-4" aria-hidden="true" />
                         </button>
@@ -194,18 +194,18 @@ export function StoreModals() {
               animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, transform: 'scale(1)' }}
               exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, transform: 'scale(0.96)' }}
               transition={shouldReduceMotion ? { duration: 0.15, ease: MOTION_EASE } : { duration: MOTION_DURATION.base, ease: MOTION_EASE }}
-              className="relative z-10 w-full max-w-md bg-pitch-card rounded-xl shadow-2xl border border-border-subtle p-6 space-y-5 overscroll-contain"
+              className="relative z-10 w-full max-w-md bg-pitch-card rounded-xl shadow-2xl border border-border-subtle p-5 sm:p-6 space-y-5 max-h-[90dvh] overflow-y-auto overscroll-contain"
             >
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3 min-w-0">
                   <GoltexLogo
                     variant="circular"
                     surface="dark"
                     sizes="44px"
-                    className="w-11 h-11 ring-2 ring-primary-container/30"
+                    className="w-11 h-11 shrink-0 ring-2 ring-primary-container/30"
                   />
-                  <div>
-                    <h2 className="font-display text-[24px] uppercase text-text-primary font-bold leading-none">
+                  <div className="min-w-0">
+                    <h2 className="font-display text-[22px] sm:text-[24px] uppercase text-text-primary font-bold leading-none truncate">
                       Club Goltex • Mi Cuenta
                     </h2>
                     <p className="text-[12px] text-primary-container font-semibold mt-0.5">
@@ -217,7 +217,7 @@ export function StoreModals() {
                   type="button"
                   onClick={() => setIsAccountOpen(false)}
                   aria-label="Cerrar mi cuenta"
-                  className="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-text-secondary hover:text-text-primary"
+                  className="w-10 h-10 shrink-0 rounded-full bg-surface-container flex items-center justify-center text-text-secondary hover:text-text-primary"
                 >
                   <X className="w-4 h-4" aria-hidden="true" />
                 </button>
@@ -235,7 +235,7 @@ export function StoreModals() {
                     autoComplete="name"
                     value={accountName}
                     onChange={(e) => setAccountName(e.target.value)}
-                    className="w-full bg-surface-container-lowest text-text-primary px-3 py-2 rounded-lg focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-container"
+                    className="w-full min-h-11 bg-surface-container-lowest text-text-primary text-base sm:text-[13px] px-3 py-2 rounded-lg focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-container"
                   />
                 </div>
                 <div>
@@ -250,7 +250,7 @@ export function StoreModals() {
                     spellCheck={false}
                     value={accountEmail}
                     onChange={(e) => setAccountEmail(e.target.value)}
-                    className="w-full bg-surface-container-lowest text-text-primary px-3 py-2 rounded-lg focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-container"
+                    className="w-full min-h-11 bg-surface-container-lowest text-text-primary text-base sm:text-[13px] px-3 py-2 rounded-lg focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-container"
                   />
                 </div>
                 <div>
@@ -265,7 +265,7 @@ export function StoreModals() {
                       autoComplete="street-address"
                       value={accountDept}
                       onChange={(e) => setAccountDept(e.target.value)}
-                      className="w-full bg-surface-container-lowest text-text-primary pl-9 pr-3 py-2 rounded-lg focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-container"
+                      className="w-full min-h-11 bg-surface-container-lowest text-text-primary text-base sm:text-[13px] pl-9 pr-3 py-2 rounded-lg focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-container"
                     />
                     <MapPin className="w-4 h-4 text-primary-container absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
                   </div>
@@ -273,9 +273,9 @@ export function StoreModals() {
               </div>
 
               <div className="bg-surface-container-low rounded-lg p-3 flex items-center justify-between gap-3">
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-3 min-w-0">
                   <Package className="w-5 h-5 text-gold-edition shrink-0" aria-hidden="true" />
-                  <div className="text-[12px]">
+                  <div className="text-[12px] min-w-0">
                     <p className="text-text-primary font-semibold">Tus pedidos y envíos</p>
                     <p className="text-text-secondary">Ingresá a tu cuenta para ver tu historial real</p>
                   </div>
@@ -283,7 +283,7 @@ export function StoreModals() {
                 <Link
                   href="/cuenta"
                   onClick={() => setIsAccountOpen(false)}
-                  className="text-xs font-semibold text-primary-container hover:underline shrink-0"
+                  className="min-h-10 inline-flex items-center px-2 text-xs font-semibold text-primary-container hover:underline shrink-0"
                 >
                   Mi Cuenta
                 </Link>

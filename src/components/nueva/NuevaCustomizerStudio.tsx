@@ -146,8 +146,8 @@ export function NuevaCustomizerStudio({
                     className="absolute inset-0 w-full h-full object-cover opacity-80"
                   />
                   <div className="absolute inset-0 bg-pitch-deep/35 pointer-events-none" />
-                  <div className="relative z-10 flex flex-col items-center justify-center select-none">
-                    <span className="font-display text-[36px] sm:text-[44px] uppercase text-text-primary tracking-[0.16em] font-extrabold [filter:drop-shadow(var(--drop-shadow-hero-cutout))]">
+                  <div className="relative z-10 w-full max-w-full flex flex-col items-center justify-center select-none px-2">
+                    <span className="font-display text-[26px] sm:text-[40px] uppercase text-text-primary tracking-[0.12em] sm:tracking-[0.16em] font-extrabold [filter:drop-shadow(var(--drop-shadow-hero-cutout))] max-w-full truncate">
                       {safeName}
                     </span>
                     <span className="font-display text-[92px] sm:text-[108px] leading-none text-text-primary font-extrabold [filter:drop-shadow(var(--drop-shadow-hero-cutout))] -mt-2 tabular-nums">

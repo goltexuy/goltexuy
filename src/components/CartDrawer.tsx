@@ -108,15 +108,15 @@ export function CartDrawer() {
             animate={shouldReduceMotion ? { opacity: 1 } : { transform: 'translate3d(0, 0, 0)' }}
             exit={shouldReduceMotion ? { opacity: 0 } : { transform: 'translate3d(100%, 0, 0)' }}
             transition={shouldReduceMotion ? { duration: 0.15, ease: MOTION_EASE } : MOTION_SPRING_DRAWER}
-            className="relative z-10 h-dvh w-full max-w-[490px] bg-pitch-deep shadow-2xl flex flex-col justify-between overflow-hidden overscroll-contain border-l border-border-subtle/60"
+            className="relative z-10 h-dvh w-full max-w-[490px] bg-pitch-deep shadow-2xl flex flex-col justify-between overflow-y-auto sm:overflow-hidden overscroll-contain border-l border-border-subtle/60"
           >
             {/* Ambient radial glow */}
             <div className="absolute -top-32 -right-32 w-80 h-80 rounded-full bg-celeste-glow blur-3xl pointer-events-none" />
 
             {/* Drawer Header */}
-            <div className="relative shrink-0 bg-surface-container-lowest/95 backdrop-blur px-4 sm:px-6 pt-5 pb-4 border-b border-border-subtle/50">
-              <div className="flex items-center justify-between pb-2">
-                <h2 className="font-display text-[22px] sm:text-[24px] uppercase text-text-primary font-semibold tracking-wide">
+            <div className="relative shrink-0 bg-surface-container-lowest/95 backdrop-blur px-4 sm:px-6 pt-3.5 pb-3 sm:pt-5 sm:pb-4 border-b border-border-subtle/50">
+              <div className="flex items-center justify-between gap-2 pb-1.5 sm:pb-2">
+                <h2 className="font-display text-[20px] sm:text-[24px] uppercase text-text-primary font-semibold tracking-wide min-w-0 truncate">
                   TU CARRITO{' '}
                   <span className="text-primary-container font-bold tabular-nums">
                     ({totalItemCount} {totalItemCount === 1 ? 'PRODUCTO' : 'PRODUCTOS'})
@@ -133,12 +133,12 @@ export function CartDrawer() {
                 </button>
               </div>
 
-              <div className="flex items-center justify-between text-[13px] text-text-secondary pb-3">
-                <span>Tu vestuario para la próxima fecha</span>
+              <div className="flex items-center justify-between gap-2 text-[13px] text-text-secondary pb-2 sm:pb-3">
+                <span className="truncate min-w-0">Tu vestuario para la próxima fecha</span>
                 <button
                   type="button"
                   onClick={() => setIsCartOpen(false)}
-                  className="text-xs font-semibold text-primary hover:text-primary-container transition-colors inline-flex items-center gap-1 group"
+                  className="min-h-10 px-1 text-xs font-semibold text-primary hover:text-primary-container transition-colors inline-flex items-center gap-1 shrink-0 group"
                 >
                   <span>Seguir comprando</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform motion-reduce:transition-none motion-reduce:transform-none" aria-hidden="true" />
@@ -147,8 +147,8 @@ export function CartDrawer() {
 
               {/* Free Shipping Progress Bar */}
               <div className="bg-surface-container-low rounded-xl p-3 space-y-2">
-                <div className="flex items-center justify-between text-[11px] font-bold">
-                  <div className="flex items-center gap-1.5 text-text-primary">
+                <div className="flex items-center justify-between gap-2 text-[11px] font-bold">
+                  <div className="flex items-center gap-1.5 text-text-primary min-w-0">
                     <Truck className="w-4 h-4 text-primary-container shrink-0" aria-hidden="true" />
                     {remainingForFreeShipping > 0 ? (
                       <span className="text-text-secondary font-medium">
@@ -184,7 +184,7 @@ export function CartDrawer() {
             </div>
 
             {/* Scrollable Body */}
-            <div className="flex-1 overflow-y-auto overscroll-contain px-4 sm:px-6 py-4 space-y-5 no-scrollbar">
+            <div className="flex-1 min-h-[180px] overflow-y-auto overscroll-contain px-4 sm:px-6 py-4 space-y-5 no-scrollbar">
               {cartItems.length === 0 ? (
                 <div className="my-4 py-10 px-6 bg-surface-container-low border border-border-subtle/50 rounded-2xl text-center space-y-4">
                   <div className="w-16 h-16 rounded-full bg-surface-container mx-auto flex items-center justify-center text-primary-container">
@@ -260,7 +260,7 @@ export function CartDrawer() {
                                 onClick={() => removeCartItem(item.cartItemId)}
                                 title="Eliminar camiseta"
                                 aria-label={`Eliminar ${item.name}`}
-                                className="text-text-secondary hover:text-sale-badge transition-colors p-1 shrink-0"
+                                className="min-w-10 min-h-10 -mr-2 -mt-2 text-text-secondary hover:text-sale-badge transition-colors p-2 shrink-0 flex items-center justify-center"
                               >
                                 <Trash2 className="w-4 h-4" aria-hidden="true" />
                               </button>
@@ -377,7 +377,7 @@ export function CartDrawer() {
                             openDrawer: true,
                           })
                         }
-                        className="mt-2.5 w-full py-1.5 rounded bg-surface-container-high hover:bg-primary-container hover:text-on-primary-container text-xs font-semibold text-text-primary transition-colors flex items-center justify-center gap-1"
+                        className="mt-2.5 w-full min-h-10 py-2 rounded bg-surface-container-high hover:bg-primary-container hover:text-on-primary-container text-xs font-semibold text-text-primary transition-colors flex items-center justify-center gap-1"
                       >
                         <Plus className="w-3.5 h-3.5" />
                         <span>Agregar</span>
@@ -411,7 +411,7 @@ export function CartDrawer() {
             </div>
 
             {/* Footer Financial Summary */}
-            <div className="shrink-0 bg-surface-container-lowest/95 backdrop-blur-md px-4 sm:px-6 pt-3 sm:pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:pb-[calc(1.25rem+env(safe-area-inset-bottom))] border-t border-border-subtle/50 space-y-2.5 sm:space-y-3">
+            <div className="shrink-0 bg-surface-container-lowest/95 backdrop-blur-md px-4 sm:px-6 pt-2.5 sm:pt-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:pb-[calc(1.25rem+env(safe-area-inset-bottom))] border-t border-border-subtle/50 space-y-2.5 sm:space-y-3">
               <div className="space-y-1.5 text-[13px]">
                 <div className="flex justify-between text-text-secondary">
                   <span>
@@ -445,7 +445,7 @@ export function CartDrawer() {
                   </span>
                 </div>
 
-                <div className="pt-2 flex items-baseline justify-between border-t border-border-subtle/40">
+                <div className="pt-2 flex flex-wrap items-baseline justify-between gap-2 border-t border-border-subtle/40">
                   <div>
                     <span className="font-display text-[22px] uppercase text-text-primary font-bold tracking-wide">
                       TOTAL A PAGAR
@@ -480,7 +480,7 @@ export function CartDrawer() {
                 <button
                   type="button"
                   onClick={goToCheckout}
-                  className="w-full py-2 px-4 bg-surface-container hover:bg-surface-container-high text-text-secondary hover:text-text-primary text-xs font-semibold rounded-lg transition-colors flex items-center justify-center gap-1.5"
+                  className="w-full min-h-10 py-2.5 px-4 bg-surface-container hover:bg-surface-container-high text-text-secondary hover:text-text-primary text-xs font-semibold rounded-lg transition-colors flex items-center justify-center gap-1.5"
                 >
                   <ShoppingCart className="w-4 h-4" aria-hidden="true" />
                   <span>Ver Carrito Detallado Completo</span>
@@ -489,7 +489,7 @@ export function CartDrawer() {
 
               {/* Trust Badges */}
               <div className="pt-1 space-y-1.5 text-center">
-                <div className="flex items-center justify-center gap-3 text-[11px] font-semibold text-text-secondary">
+                <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] font-semibold text-text-secondary">
                   <span className="flex items-center gap-1">
                     <Shield className="w-3 h-3 text-primary-container" aria-hidden="true" /> Compra 100% Cifrada
                   </span>

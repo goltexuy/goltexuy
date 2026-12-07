@@ -318,8 +318,8 @@ export function ProductDetailView({
               </button>
 
               {/* Micro-hint */}
-              <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 pointer-events-none bg-pitch-deep/85 backdrop-blur-md px-4 py-1.5 rounded-full text-text-secondary text-[11px] font-semibold flex items-center gap-1.5 shadow-sm whitespace-nowrap">
-                <Hand className="w-4 h-4 text-primary" aria-hidden="true" />
+              <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 pointer-events-none max-w-[calc(100%-1.5rem)] bg-pitch-deep/85 backdrop-blur-md px-3.5 py-1.5 rounded-full text-text-secondary text-[11px] font-semibold flex items-center justify-center gap-1.5 shadow-sm text-center leading-tight">
+                <Hand className="w-4 h-4 text-primary shrink-0" aria-hidden="true" />
                 <span>
                   {isZoomed
                     ? 'Clic para restaurar vista completa'
@@ -330,7 +330,7 @@ export function ProductDetailView({
 
             {/* Thumbnails Strip */}
             {gallery.length > 1 && (
-              <div className="grid grid-cols-5 gap-2.5">
+              <div className="grid grid-cols-3 sm:grid-cols-5 gap-2 sm:gap-2.5">
                 {gallery.map((item, idx) => {
                   const active = activeImageIdx === idx;
                   return (
@@ -490,7 +490,7 @@ export function ProductDetailView({
                       Elegí tu calce preferido
                     </span>
                   </div>
-                  <div className="grid grid-cols-2 gap-2.5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <button
                       type="button"
                       onClick={() => setSelectedVersion('Versión Jugador')}
@@ -571,12 +571,16 @@ export function ProductDetailView({
                             ? 'bg-primary-container text-on-primary-container font-bold shadow-md ring-1 ring-primary-container'
                             : available
                               ? 'bg-surface-container hover:bg-surface-container-high text-text-primary font-semibold'
-                              : 'bg-surface-container/40 text-text-muted/40 cursor-not-allowed'
+                              : 'bg-surface-container/40 text-text-secondary/50 cursor-not-allowed'
                           }`}
                       >
                         <span>{sz}</span>
                         {sz === 'XXL' && available && (
-                          <span className="absolute bottom-0.5 text-[10px] font-sans text-sale-badge font-semibold inset-x-0 text-center">
+                          <span
+                            className={`absolute bottom-0.5 text-[10px] font-sans font-semibold inset-x-0 text-center ${
+                              active ? 'text-on-primary-container' : 'text-sale-badge'
+                            }`}
+                          >
                             Últimas
                           </span>
                         )}
@@ -659,7 +663,7 @@ export function ProductDetailView({
                   value={shippingInput}
                   onChange={(e) => setShippingInput(e.target.value)}
                   placeholder="Ingresá tu departamento o ciudad (ej. Salto, Maldonado…)"
-                  className="flex-1 min-h-10 bg-surface-container-lowest text-text-primary placeholder:text-text-secondary/80 text-[13px] px-3 py-2 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
+                  className="flex-1 min-w-0 min-h-10 bg-surface-container-lowest text-text-primary placeholder:text-text-secondary/80 text-base sm:text-[13px] px-3 py-2 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
                 />
                 <button
                   type="submit"
@@ -915,7 +919,7 @@ export function ProductDetailView({
             <button
               type="button"
               onClick={() => setReviewModalOpen(true)}
-              className="bg-surface-container hover:bg-surface-container-high text-primary text-xs px-4 py-2 rounded font-semibold transition-colors"
+              className="min-h-10 bg-surface-container hover:bg-surface-container-high text-primary text-xs px-4 py-2 rounded font-semibold transition-colors"
             >
               Escribir Reseña
             </button>
@@ -1067,7 +1071,7 @@ export function ProductDetailView({
                 <X className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
-            <div className="space-y-3 text-[13px]">
+            <div className="space-y-3 text-base sm:text-[13px]">
               <div>
                 <label htmlFor="review-author-name" className="sr-only">
                   Tu nombre
@@ -1081,7 +1085,7 @@ export function ProductDetailView({
                   value={newRevName}
                   onChange={(e) => setNewRevName(e.target.value)}
                   placeholder="Tu nombre (ej. Sebastián P.)"
-                  className="w-full bg-surface-container-lowest text-text-primary px-3 py-2 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
+                  className="w-full min-h-11 bg-surface-container-lowest text-text-primary px-3 py-2 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
                 />
               </div>
               <div>
@@ -1096,7 +1100,7 @@ export function ProductDetailView({
                   value={newRevCity}
                   onChange={(e) => setNewRevCity(e.target.value)}
                   placeholder="Departamento / Ciudad"
-                  className="w-full bg-surface-container-lowest text-text-primary px-3 py-2 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
+                  className="w-full min-h-11 bg-surface-container-lowest text-text-primary px-3 py-2 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
                 />
               </div>
               <div>
@@ -1111,7 +1115,7 @@ export function ProductDetailView({
                   value={newRevTitle}
                   onChange={(e) => setNewRevTitle(e.target.value)}
                   placeholder="Título de tu reseña"
-                  className="w-full bg-surface-container-lowest text-text-primary px-3 py-2 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
+                  className="w-full min-h-11 bg-surface-container-lowest text-text-primary px-3 py-2 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
                 />
               </div>
               <div>
@@ -1127,13 +1131,13 @@ export function ProductDetailView({
                   value={newRevComment}
                   onChange={(e) => setNewRevComment(e.target.value)}
                   placeholder="¿Qué te pareció el calce, la tela y el envío?"
-                  className="w-full bg-surface-container-lowest text-text-primary px-3 py-2 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
+                  className="w-full min-h-24 bg-surface-container-lowest text-text-primary px-3 py-2 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
                 />
               </div>
             </div>
             <button
               type="submit"
-              className="w-full py-2.5 rounded-lg bg-primary-container text-pitch-deep font-display text-[20px] uppercase font-bold hover:bg-surface-tint transition-colors"
+              className="w-full min-h-11 py-2.5 rounded-lg bg-primary-container text-pitch-deep font-display text-[20px] uppercase font-bold hover:bg-surface-tint transition-colors"
             >
               Publicar Opinión
             </button>

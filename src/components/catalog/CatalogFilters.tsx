@@ -227,7 +227,7 @@ function FilterStackContent({
           onChange={(e) => onClubSearchChange(e.target.value)}
           placeholder="Filtrar club (ej. Peñarol)…"
           aria-label="Filtrar club o país"
-          className="w-full min-h-10 bg-surface-container-lowest border border-border-subtle/50 text-text-primary placeholder:text-text-secondary/80 text-[13px] px-3 py-1.5 rounded-lg focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-container"
+          className="w-full min-h-10 bg-surface-container-lowest border border-border-subtle/50 text-text-primary placeholder:text-text-secondary/80 text-base sm:text-[13px] px-3 py-1.5 rounded-lg focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-container"
         />
         <div className="max-h-44 overflow-y-auto space-y-1 text-[13px] no-scrollbar">
           {filteredClubOptions.map((club) => {
@@ -236,7 +236,7 @@ function FilterStackContent({
             return (
               <label
                 key={club}
-                className="min-h-9 flex items-center justify-between px-2 py-1 rounded-lg hover:bg-surface-container cursor-pointer text-text-secondary hover:text-text-primary"
+                className="min-h-10 flex items-center justify-between px-2 py-1 rounded-lg hover:bg-surface-container cursor-pointer text-text-secondary hover:text-text-primary"
               >
                 <span className="flex items-center gap-2.5">
                   <input
@@ -273,7 +273,7 @@ function FilterStackContent({
             value={maxPriceDraft}
             onChange={(e) => onMaxPriceDraftChange(Number(e.target.value))}
             aria-label="Precio máximo en UYU"
-            className="w-full accent-primary-container cursor-pointer"
+            className="w-full min-h-10 accent-primary-container cursor-pointer"
           />
         </div>
         <div className="grid grid-cols-2 gap-2">
@@ -307,7 +307,7 @@ function FilterStackContent({
           </h3>
           <Link
             href="/producto/uruguay-titular-2024#guia-talles"
-            className="text-[11px] font-bold text-primary-container hover:underline"
+            className="min-h-10 inline-flex items-center px-1 text-[11px] font-bold text-primary-container hover:underline"
           >
             Guía de Medidas
           </Link>

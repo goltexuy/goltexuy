@@ -114,7 +114,7 @@ export function Footer() {
             <div className="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center shrink-0">
               <Truck className="w-6 h-6 text-primary-container" aria-hidden="true" />
             </div>
-            <div>
+            <div className="min-w-0">
               <p className="font-display text-[20px] uppercase text-text-primary font-semibold leading-tight">
                 Montevideo e Interior
               </p>
@@ -129,7 +129,7 @@ export function Footer() {
             <div className="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center shrink-0">
               <CreditCard className="w-6 h-6 text-primary-container" aria-hidden="true" />
             </div>
-            <div>
+            <div className="min-w-0">
               <p className="font-display text-[20px] uppercase text-text-primary font-semibold leading-tight">
                 Medios de Pago Flexibles
               </p>
@@ -143,7 +143,7 @@ export function Footer() {
             <div className="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center shrink-0">
               <ShieldCheck className="w-6 h-6 text-primary-container" aria-hidden="true" />
             </div>
-            <div>
+            <div className="min-w-0">
               <p className="font-display text-[20px] uppercase text-text-primary font-semibold leading-tight">
                 Confirmación por WhatsApp
               </p>
@@ -157,7 +157,7 @@ export function Footer() {
 
       {/* FooterColumns Layout */}
       <h2 className="sr-only">Pie de página</h2>
-      <div className="mx-auto max-w-[1360px] px-5 pt-14 pb-20 sm:pt-16 sm:pb-10">
+      <div className="mx-auto max-w-[1360px] px-5 pt-14 pb-[calc(6.5rem+env(safe-area-inset-bottom))] sm:pt-16 sm:pb-24 lg:pb-10">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16">
           {/* Left Column: Brand + Tagline + Social Icons */}
           <div className="max-w-xs">

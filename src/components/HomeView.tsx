@@ -9,7 +9,7 @@ import { NuevaTeamsTicker } from './nueva/NuevaTeamsTicker';
 import { NuevaCategoryBento } from './nueva/NuevaCategoryBento';
 import { NuevaFeaturedCatalog } from './nueva/NuevaFeaturedCatalog';
 import { NuevaWhatsAppOrderSection } from './nueva/NuevaWhatsAppOrderSection';
-import { NuevaClubGoltexSection } from './nueva/NuevaClubGoltexSection';
+import { NuevaSizeGuide } from './nueva/NuevaSizeGuide';
 import { NuevaRecentlyViewedSection } from './nueva/NuevaRecentlyViewedSection';
 import { NuevaReviewsSection } from './nueva/NuevaReviewsSection';
 import { NuevaFaqSection } from './nueva/NuevaFaqSection';
@@ -49,14 +49,6 @@ export function HomeView({
     [featuredProducts]
   );
 
-  const retroShowcase = useMemo(
-    () =>
-      products
-        .filter((p) => p.edition === 'Retro Histórica' || p.categoryTab === 'retro')
-        .slice(0, 3),
-    [products]
-  );
-
   const recentlyViewedProducts = useMemo(
     () =>
       recentlyViewed
@@ -81,6 +73,7 @@ export function HomeView({
         products={products}
         featuredProducts={featuredProducts}
       />
+      <NuevaSizeGuide />
       <div className="ds-deferred-section">
         <NuevaWhatsAppOrderSection />
       </div>

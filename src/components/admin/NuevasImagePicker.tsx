@@ -54,7 +54,7 @@ export function NuevasImagePicker({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Filtrar (ej. uruguay, kroos, 2026)…"
-              className="w-full min-h-10 bg-surface-container text-text-primary text-[13px] pl-9 pr-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
+              className="w-full min-h-11 bg-surface-container text-text-primary text-base sm:text-[13px] pl-9 pr-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
             />
           </div>
           <button

@@ -223,7 +223,7 @@ function NuevaFeaturedCatalogInner({
 
 export function NuevaFeaturedCatalog(props: NuevaFeaturedCatalogProps) {
   return (
-    <Suspense fallback={<section className="w-full bg-pitch-deep py-14 min-h-[520px]" id="destacados" />}>
+    <Suspense fallback={<section className="w-full bg-pitch-deep py-14 min-h-[520px] scroll-mt-[116px] sm:scroll-mt-[152px]" id="destacados" />}>
       <NuevaFeaturedCatalogInner {...props} />
     </Suspense>
   );

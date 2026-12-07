@@ -143,7 +143,7 @@ export function UserAccountMenu({ compact = false }: UserAccountMenuProps) {
                 ? { duration: 0.15, ease: MOTION_EASE }
                 : { duration: MOTION_DURATION.fast, ease: MOTION_EASE }
             }
-            className="absolute right-0 mt-2 w-72 origin-top-right rounded-2xl bg-pitch-card border border-border-subtle shadow-2xl overflow-hidden z-50"
+            className="absolute right-0 mt-2 w-72 max-w-[calc(100vw-2rem)] origin-top-right rounded-2xl bg-pitch-card border border-border-subtle shadow-2xl overflow-hidden z-50"
           >
           {/* ArchitectUI UserBox-inspired Header */}
           <div className="p-4 bg-gradient-to-br from-surface-container to-pitch-deep border-b border-border-subtle flex items-center justify-between gap-3">

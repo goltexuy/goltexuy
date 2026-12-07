@@ -117,8 +117,8 @@ export function Header() {
   };
 
   return (
-    <header className="fixed top-0 left-0 w-full z-50 bg-background/95 backdrop-blur-md border-b border-border-subtle px-4 sm:px-5 lg:px-14 py-3 sm:py-3.5 transition-colors duration-300">
-      <div className="max-w-[1440px] mx-auto flex items-center justify-between gap-2 sm:gap-4">
+    <header className="fixed top-0 left-0 w-full z-50 bg-background/95 backdrop-blur-md border-b border-border-subtle px-4 sm:px-5 lg:px-14 py-3 sm:py-3.5 transition-colors duration-300 motion-reduce:transition-none">
+      <div className="max-w-[1440px] mx-auto flex items-center justify-between gap-2 sm:gap-4 min-w-0">
         {/* Brand Logo */}
         <Link
           href="/"
@@ -140,7 +140,7 @@ export function Header() {
         {/* Center Navigation Links */}
         <nav
           aria-label="Navegación principal"
-          className="hidden md:flex items-center space-x-6 lg:space-x-7 text-sm font-semibold"
+          className="hidden lg:flex items-center space-x-5 xl:space-x-7 text-sm font-semibold min-w-0"
         >
           {NAV_ITEMS.map((item) => {
             const active = isNavActive(item.matchKey);
@@ -157,7 +157,7 @@ export function Header() {
                     onClick={() => setSportMenuOpen((prev) => !prev)}
                     aria-expanded={sportMenuOpen}
                     aria-haspopup="menu"
-                    className={`relative py-1 inline-flex items-center gap-1 transition-colors whitespace-nowrap group ${
+                    className={`relative min-h-10 py-2 inline-flex items-center gap-1 transition-colors whitespace-nowrap group ${
                       active
                         ? 'text-primary-container'
                         : 'text-text-secondary hover:text-text-primary'
@@ -165,7 +165,7 @@ export function Header() {
                   >
                     <span className="ds-trim-both">{item.label}</span>
                     <ChevronDown
-                      className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                      className={`w-3.5 h-3.5 transition-transform duration-200 motion-reduce:transition-none ${
                         sportMenuOpen ? 'rotate-180' : ''
                       }`}
                       aria-hidden="true"
@@ -190,7 +190,7 @@ export function Header() {
                               href={sub.href}
                               role="menuitem"
                               onClick={() => setSportMenuOpen(false)}
-                              className={`block px-4 py-2 text-xs font-semibold transition-colors ${
+                              className={`min-h-10 flex items-center px-4 py-2 text-xs font-semibold transition-colors ${
                                 pathname === '/catalogo' && currentDeporte === sub.key
                                   ? 'text-primary-container bg-primary-container/10'
                                   : 'text-text-secondary hover:text-text-primary hover:bg-surface-container'
@@ -210,7 +210,7 @@ export function Header() {
               <Link
                 key={item.matchKey}
                 href={item.href}
-                className={`relative py-1 transition-colors whitespace-nowrap group ${
+                className={`relative min-h-10 py-2 inline-flex items-center transition-colors whitespace-nowrap group ${
                   active
                     ? 'text-primary-container'
                     : 'text-text-secondary hover:text-text-primary'
@@ -306,7 +306,7 @@ export function Header() {
           <button
             type="button"
             onClick={() => setMobileMenuOpen((v) => !v)}
-            className="md:hidden min-w-11 min-h-11 p-2 rounded-lg text-text-secondary hover:text-primary-container transition-colors flex items-center justify-center"
+            className="lg:hidden min-w-11 min-h-11 p-2 rounded-lg text-text-secondary hover:text-primary-container transition-colors flex items-center justify-center"
             aria-label="Abrir menú"
             aria-expanded={mobileMenuOpen}
           >
@@ -319,9 +319,9 @@ export function Header() {
         </div>
       </div>
 
-      {/* Expandable Desktop Search Bar */}
+      {/* Expandable Search Bar */}
       {searchOpen && (
-        <div className="hidden md:block max-w-[1440px] mx-auto pt-3 pb-1 border-t border-border-subtle/50 mt-3">
+        <div className="max-w-[1440px] mx-auto pt-3 pb-1 border-t border-border-subtle/50 mt-3">
           <form onSubmit={handleSearchSubmit} className="relative max-w-xl mx-auto">
             <input
               ref={desktopSearchRef}
@@ -332,12 +332,12 @@ export function Header() {
               onChange={(e) => setSearchValue(e.target.value)}
               placeholder="Buscá por equipo, jugador, deporte o prenda…"
               aria-label="Buscar productos"
-              className="w-full bg-surface-container-low text-text-primary placeholder:text-text-secondary/80 text-[13px] px-4 py-2.5 rounded-lg pl-10 pr-20 border border-border-subtle focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-container focus-visible:border-primary-container transition-colors"
+              className="w-full min-h-11 bg-surface-container-low text-text-primary placeholder:text-text-secondary/80 text-base sm:text-[13px] px-4 py-2.5 rounded-lg pl-10 pr-24 border border-border-subtle focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-container focus-visible:border-primary-container transition-colors"
             />
             <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-text-secondary" aria-hidden="true" />
             <button
               type="submit"
-              className="absolute right-2 top-1/2 -translate-y-1/2 px-3 py-1 rounded bg-primary-container text-on-primary text-xs font-semibold hover:bg-surface-tint transition-colors"
+              className="absolute right-1.5 top-1/2 -translate-y-1/2 min-h-9 px-3.5 py-1.5 rounded bg-primary-container text-on-primary text-xs font-semibold hover:bg-surface-tint transition-colors"
             >
               Buscar
             </button>
@@ -345,9 +345,9 @@ export function Header() {
         </div>
       )}
 
-      {/* Mobile Drawer Menu */}
+      {/* Mobile / Tablet Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden pt-3 pb-3 mt-3 space-y-3 border-t border-border-subtle max-h-[calc(100dvh-76px)] overflow-y-auto overscroll-contain">
+        <div className="lg:hidden pt-3 pb-3 mt-3 space-y-3 border-t border-border-subtle max-h-[calc(100dvh-76px)] overflow-y-auto overscroll-contain">
           <form onSubmit={handleSearchSubmit} className="relative w-full">
             <input
               type="text"

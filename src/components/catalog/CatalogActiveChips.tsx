@@ -58,7 +58,7 @@ export function CatalogActiveChips({
             type="button"
             onClick={onClearSearch}
             aria-label="Quitar búsqueda"
-            className="min-w-6 min-h-6 rounded flex items-center justify-center hover:text-text-primary hover:bg-surface-container-highest transition-colors"
+            className="min-w-10 min-h-10 -my-1.5 -mr-1 rounded flex items-center justify-center hover:text-text-primary hover:bg-surface-container-highest transition-colors"
           >
             <X className="w-3.5 h-3.5" aria-hidden="true" />
           </button>
@@ -77,7 +77,7 @@ export function CatalogActiveChips({
               type="button"
               onClick={() => onToggleType(t)}
               aria-label={`Quitar filtro ${label}`}
-              className="min-w-6 min-h-6 rounded flex items-center justify-center hover:text-text-primary hover:bg-surface-container-highest transition-colors"
+              className="min-w-10 min-h-10 -my-1.5 -mr-1 rounded flex items-center justify-center hover:text-text-primary hover:bg-surface-container-highest transition-colors"
             >
               <X className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
@@ -97,7 +97,7 @@ export function CatalogActiveChips({
               type="button"
               onClick={() => onToggleSport(s)}
               aria-label={`Quitar filtro ${label}`}
-              className="min-w-6 min-h-6 rounded flex items-center justify-center hover:text-text-primary hover:bg-surface-container-highest transition-colors"
+              className="min-w-10 min-h-10 -my-1.5 -mr-1 rounded flex items-center justify-center hover:text-text-primary hover:bg-surface-container-highest transition-colors"
             >
               <X className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
@@ -117,7 +117,7 @@ export function CatalogActiveChips({
               type="button"
               onClick={() => onToggleCollection(c)}
               aria-label={`Quitar filtro ${label}`}
-              className="min-w-6 min-h-6 rounded flex items-center justify-center hover:text-text-primary hover:bg-surface-container-highest transition-colors"
+              className="min-w-10 min-h-10 -my-1.5 -mr-1 rounded flex items-center justify-center hover:text-text-primary hover:bg-surface-container-highest transition-colors"
             >
               <X className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
@@ -132,7 +132,7 @@ export function CatalogActiveChips({
             type="button"
             onClick={onClearSize}
             aria-label={`Quitar filtro talle ${selectedSize}`}
-            className="min-w-6 min-h-6 rounded flex items-center justify-center hover:text-text-primary hover:bg-surface-container-highest transition-colors"
+            className="min-w-10 min-h-10 -my-1.5 -mr-1 rounded flex items-center justify-center hover:text-text-primary hover:bg-surface-container-highest transition-colors"
           >
             <X className="w-3.5 h-3.5" aria-hidden="true" />
           </button>
@@ -149,7 +149,7 @@ export function CatalogActiveChips({
             type="button"
             onClick={() => onToggleClub(club)}
             aria-label={`Quitar filtro ${club}`}
-            className="min-w-6 min-h-6 rounded flex items-center justify-center hover:text-text-primary hover:bg-surface-container-highest transition-colors"
+            className="min-w-10 min-h-10 -my-1.5 -mr-1 rounded flex items-center justify-center hover:text-text-primary hover:bg-surface-container-highest transition-colors"
           >
             <X className="w-3.5 h-3.5" aria-hidden="true" />
           </button>

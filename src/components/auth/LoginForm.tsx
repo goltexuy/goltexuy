@@ -142,7 +142,7 @@ export function LoginForm({
         <div className="flex justify-end">
           <Link
             href="/recuperar-contrasena"
-            className="text-xs font-semibold text-primary-container hover:underline focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none rounded"
+            className="min-h-10 inline-flex items-center px-1 text-xs font-semibold text-primary-container hover:underline focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none rounded"
           >
             ¿Olvidaste tu contraseña?
           </Link>

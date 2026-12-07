@@ -53,7 +53,7 @@ export function PasswordField({
           onClick={() => setVisible((prev) => !prev)}
           aria-pressed={visible}
           aria-describedby={warningId}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary-container hover:text-text-primary transition-colors py-1 px-2 rounded-md focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none cursor-pointer"
+          className="min-h-10 inline-flex items-center gap-1.5 text-xs font-semibold text-primary-container hover:text-text-primary transition-colors py-1.5 px-2.5 rounded-md focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none cursor-pointer"
         >
           {visible ? (
             <>

@@ -516,7 +516,7 @@ export function SorteoRegistrationCard({
               aria-invalid={fieldErrors.nombre ? 'true' : 'false'}
               aria-describedby={fieldErrors.nombre ? nombreErrId : undefined}
               placeholder="Ej. Martín"
-              className="w-full min-h-12 px-3.5 rounded-xl bg-pitch-deep border border-border-subtle text-base text-text-primary placeholder:text-text-muted focus:outline-none focus-visible:outline-2 focus-visible:outline-primary-container focus:border-primary-container"
+              className="w-full min-h-12 px-3.5 rounded-xl bg-pitch-deep border border-border-subtle text-base text-text-primary placeholder:text-text-secondary/75 focus:outline-none focus-visible:outline-2 focus-visible:outline-primary-container focus:border-primary-container"
             />
             {fieldErrors.nombre && (
               <p
@@ -563,7 +563,7 @@ export function SorteoRegistrationCard({
               aria-invalid={fieldErrors.email ? 'true' : 'false'}
               aria-describedby={fieldErrors.email ? emailErrId : undefined}
               placeholder="tu@email.com"
-              className="w-full min-h-12 px-3.5 rounded-xl bg-pitch-deep border border-border-subtle text-base text-text-primary placeholder:text-text-muted focus:outline-none focus-visible:outline-2 focus-visible:outline-primary-container focus:border-primary-container"
+              className="w-full min-h-12 px-3.5 rounded-xl bg-pitch-deep border border-border-subtle text-base text-text-primary placeholder:text-text-secondary/75 focus:outline-none focus-visible:outline-2 focus-visible:outline-primary-container focus:border-primary-container"
             />
             {emailSuggestion && !emailSuggestionDismissed && (
               <div className="mt-1.5 text-xs text-text-secondary space-y-1">
@@ -578,7 +578,7 @@ export function SorteoRegistrationCard({
                       const err = validateField('email', emailSuggestion);
                       setFieldErrors((prev) => ({ ...prev, email: err || undefined }));
                     }}
-                    className="text-primary-container underline font-semibold cursor-pointer"
+                    className="min-h-10 inline-flex items-center text-primary-container underline font-semibold cursor-pointer"
                   >
                     {emailSuggestion}
                   </button>
@@ -590,7 +590,7 @@ export function SorteoRegistrationCard({
                     setEmailSuggestionDismissed(true);
                     setEmailSuggestion(null);
                   }}
-                  className="text-text-muted hover:text-text-secondary underline cursor-pointer"
+                  className="min-h-10 inline-flex items-center text-text-secondary hover:text-text-primary underline cursor-pointer"
                 >
                   No, está bien así
                 </button>
@@ -614,7 +614,7 @@ export function SorteoRegistrationCard({
             >
               WhatsApp <span aria-hidden="true">*</span>
             </label>
-            <span id={whatsappHelpId} className="block text-[11px] text-text-muted mb-1">
+            <span id={whatsappHelpId} className="block text-[11px] text-text-secondary mb-1">
               Celular uruguayo (ej: 99 123 456)
             </span>
             <div className="flex">
@@ -653,7 +653,7 @@ export function SorteoRegistrationCard({
                     : whatsappHelpId
                 }
                 placeholder="99 123 456"
-                className="flex-1 min-w-0 min-h-12 px-3.5 rounded-r-xl bg-pitch-deep border border-border-subtle text-base text-text-primary placeholder:text-text-muted focus:outline-none focus-visible:outline-2 focus-visible:outline-primary-container focus:border-primary-container"
+                className="flex-1 min-w-0 min-h-12 px-3.5 rounded-r-xl bg-pitch-deep border border-border-subtle text-base text-text-primary placeholder:text-text-secondary/75 focus:outline-none focus-visible:outline-2 focus-visible:outline-primary-container focus:border-primary-container"
               />
             </div>
             {fieldErrors.whatsapp && (
@@ -673,7 +673,7 @@ export function SorteoRegistrationCard({
               className="block text-xs font-semibold text-text-secondary mb-1"
             >
               Equipo o camiseta favorita{' '}
-              <span className="font-normal text-text-muted">(opcional)</span>
+              <span className="font-normal text-text-secondary">(opcional)</span>
             </label>
             <input
               id={favoritoId}
@@ -685,7 +685,7 @@ export function SorteoRegistrationCard({
               value={favorito}
               onChange={(e) => setFavorito(e.target.value)}
               placeholder="Ej. Uruguay, Peñarol, Nacional, Real Madrid…"
-              className="w-full min-h-12 px-3.5 rounded-xl bg-pitch-deep border border-border-subtle text-base text-text-primary placeholder:text-text-muted focus:outline-none focus-visible:outline-2 focus-visible:outline-primary-container focus:border-primary-container"
+              className="w-full min-h-12 px-3.5 rounded-xl bg-pitch-deep border border-border-subtle text-base text-text-primary placeholder:text-text-secondary/75 focus:outline-none focus-visible:outline-2 focus-visible:outline-primary-container focus:border-primary-container"
             />
           </div>
 
@@ -705,7 +705,7 @@ export function SorteoRegistrationCard({
 
           <div className="space-y-2.5 pt-1">
             <div>
-              <label className="flex items-start gap-2.5 text-xs text-text-secondary cursor-pointer">
+              <label className="min-h-10 flex items-start gap-2.5 py-1.5 text-xs text-text-secondary cursor-pointer">
                 <input
                   ref={consentimientoRef}
                   type="checkbox"
@@ -743,7 +743,7 @@ export function SorteoRegistrationCard({
             </div>
 
             <div>
-              <label className="flex items-start gap-2.5 text-xs text-text-secondary cursor-pointer">
+              <label className="min-h-10 flex items-start gap-2.5 py-1.5 text-xs text-text-secondary cursor-pointer">
                 <input
                   ref={mayor18Ref}
                   type="checkbox"

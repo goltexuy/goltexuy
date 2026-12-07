@@ -250,13 +250,13 @@ export function AdminDashboard({
           <a
             href="/api/admin/subscribers?format=csv"
             download="suscriptores-club-goltex.csv"
-            className="px-4 py-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-text-secondary hover:text-text-primary text-[13px] font-semibold transition-colors inline-flex items-center gap-2 focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
+            className="min-h-10 px-4 py-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-text-secondary hover:text-text-primary text-[13px] font-semibold transition-colors inline-flex items-center gap-2 focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
           >
             Exportar suscriptores CSV
           </a>
           <Link
             href="/catalogo"
-            className="px-4 py-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-text-secondary hover:text-text-primary text-[13px] font-semibold transition-colors inline-flex items-center gap-2 focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
+            className="min-h-10 px-4 py-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-text-secondary hover:text-text-primary text-[13px] font-semibold transition-colors inline-flex items-center gap-2 focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
           >
             <ExternalLink className="w-4 h-4" aria-hidden="true" />
             Ver Tienda
@@ -332,7 +332,7 @@ export function AdminDashboard({
       {/* KPIs */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="bg-pitch-card border border-border-subtle rounded-xl p-4">
-          <div className="flex items-center justify-between text-text-muted text-[12px] font-medium">
+          <div className="flex items-center justify-between text-text-secondary text-[12px] font-medium">
             <span>Total en DB</span>
             <Package className="w-4 h-4 text-primary-container" aria-hidden="true" />
           </div>
@@ -344,7 +344,7 @@ export function AdminDashboard({
           </p>
         </div>
         <div className="bg-pitch-card border border-border-subtle rounded-xl p-4">
-          <div className="flex items-center justify-between text-text-muted text-[12px] font-medium">
+          <div className="flex items-center justify-between text-text-secondary text-[12px] font-medium">
             <span>Activos en Tienda</span>
             <CheckCircle2 className="w-4 h-4 text-emerald-400" aria-hidden="true" />
           </div>
@@ -354,7 +354,7 @@ export function AdminDashboard({
           <p className="text-[12px] text-text-secondary mt-0.5">Visibles en catálogo</p>
         </div>
         <div className="bg-pitch-card border border-border-subtle rounded-xl p-4">
-          <div className="flex items-center justify-between text-text-muted text-[12px] font-medium">
+          <div className="flex items-center justify-between text-text-secondary text-[12px] font-medium">
             <span>Sin Precio UYU</span>
             <Tag className="w-4 h-4 text-amber-400" aria-hidden="true" />
           </div>
@@ -364,7 +364,7 @@ export function AdminDashboard({
           <p className="text-[12px] text-text-secondary mt-0.5">Usan fallback en tienda</p>
         </div>
         <div className="bg-pitch-card border border-border-subtle rounded-xl p-4">
-          <div className="flex items-center justify-between text-text-muted text-[12px] font-medium">
+          <div className="flex items-center justify-between text-text-secondary text-[12px] font-medium">
             <span>Sin Imagen</span>
             <ImageOff className="w-4 h-4 text-rose-400" aria-hidden="true" />
           </div>
@@ -403,7 +403,7 @@ export function AdminDashboard({
           <label htmlFor="admin-products-search" className="sr-only">
             Buscar productos
           </label>
-          <Search className="w-4 h-4 text-text-muted absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
+          <Search className="w-4 h-4 text-text-secondary absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
           <input
             id="admin-products-search"
             name="q"
@@ -416,7 +416,7 @@ export function AdminDashboard({
               updateUrlParams({ q: val.trim() ? val : null });
             }}
             placeholder="Buscar por título, SKU, slug, equipo o marca…"
-            className="w-full bg-surface-container-lowest text-text-primary placeholder:text-text-muted text-[13px] pl-9 pr-4 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
+            className="w-full min-h-11 bg-surface-container-lowest text-text-primary placeholder:text-text-secondary/75 text-base sm:text-[13px] pl-9 pr-4 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
           />
         </div>
         <div className="flex flex-wrap items-center gap-2.5">
@@ -432,7 +432,7 @@ export function AdminDashboard({
               setCollectionFilter(val);
               updateUrlParams({ collection: val === 'todas' ? null : val });
             }}
-            className="bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
+            className="min-h-11 bg-surface-container-lowest text-text-primary text-base sm:text-[13px] px-3 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
           >
             {Object.entries(COLLECTION_LABELS).map(([val, label]) => (
               <option key={val} value={val}>
@@ -452,13 +452,13 @@ export function AdminDashboard({
               setStatusFilter(val);
               updateUrlParams({ status: val === 'all' ? null : val });
             }}
-            className="bg-surface-container-lowest text-text-primary text-[13px] px-3 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
+            className="min-h-11 bg-surface-container-lowest text-text-primary text-base sm:text-[13px] px-3 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
           >
             <option value="all">Todos los estados</option>
             <option value="active">Solo activos</option>
             <option value="inactive">Solo inactivos</option>
           </select>
-          <span className="text-[12px] text-text-muted px-2 tabular-nums">
+          <span className="text-[12px] text-text-secondary px-2 tabular-nums">
             {filtered.length} resultados
           </span>
         </div>
@@ -469,7 +469,7 @@ export function AdminDashboard({
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-border-subtle bg-surface-container-lowest/70 text-[11px] uppercase tracking-wider text-text-muted">
+              <tr className="border-b border-border-subtle bg-surface-container-lowest/70 text-[11px] uppercase tracking-wider text-text-secondary">
                 <th className="py-3 px-4">Producto</th>
                 <th className="py-3 px-4">Categoría / Equipo</th>
                 <th className="py-3 px-4">Precio UYU</th>
@@ -509,7 +509,7 @@ export function AdminDashboard({
                           >
                             {product.title}
                           </Link>
-                          <p className="text-[11px] text-text-muted font-mono truncate max-w-[280px]">
+                          <p className="text-[11px] text-text-secondary font-mono truncate max-w-[280px]">
                             {product.id} • /{product.slug}
                           </p>
                         </div>
@@ -520,14 +520,14 @@ export function AdminDashboard({
                         <span className="inline-flex items-center px-2 py-0.5 rounded bg-surface-container text-[11px] font-semibold uppercase text-text-secondary">
                           {product.collection || 'actual'}
                         </span>
-                        <span className="inline-flex items-center px-2 py-0.5 rounded bg-surface-container-lowest text-[11px] font-medium text-text-muted">
+                        <span className="inline-flex items-center px-2 py-0.5 rounded bg-surface-container-lowest text-[11px] font-medium text-text-secondary">
                           {product.product_type || 'camiseta'} • {product.sport || 'futbol'}
                         </span>
                       </div>
                       <p className="text-[12px] text-text-primary mt-1">
                         {product.team || '—'}{' '}
                         {product.season ? (
-                          <span className="text-text-muted">({product.season})</span>
+                          <span className="text-text-secondary">({product.season})</span>
                         ) : null}
                       </p>
                     </td>
@@ -543,17 +543,17 @@ export function AdminDashboard({
                       )}
                     </td>
                     <td className="py-3 px-4 text-[12px] text-text-secondary">
-                      {product.size || <span className="text-text-muted">—</span>}
+                      {product.size || <span className="text-text-secondary">—</span>}
                     </td>
                     <td className="py-3 px-4">
                       <button
                         type="button"
                         disabled={isBusy}
                         onClick={() => handleToggleActive(product)}
-                        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold transition-colors focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none ${
+                        className={`min-h-10 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-bold transition-colors focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none ${
                           product.active
                             ? 'bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25'
-                            : 'bg-zinc-700/40 text-zinc-400 hover:bg-zinc-700/60'
+                            : 'bg-zinc-700/50 text-zinc-200 hover:bg-zinc-700/70'
                         }`}
                       >
                         {product.active ? (
@@ -572,7 +572,7 @@ export function AdminDashboard({
                         <Link
                           href={`/admin/productos/${product.uid}`}
                           aria-label={`Editar ${product.title}`}
-                          className="p-2 rounded-lg bg-surface-container hover:bg-primary-container hover:text-on-primary-container text-text-secondary transition-colors focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
+                          className="w-10 h-10 flex items-center justify-center rounded-lg bg-surface-container hover:bg-primary-container hover:text-on-primary-container text-text-secondary transition-colors focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
                           title="Editar producto"
                         >
                           <Pencil className="w-4 h-4" aria-hidden="true" />
@@ -582,7 +582,7 @@ export function AdminDashboard({
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`Ver ${product.title} en tienda`}
-                          className="p-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-text-secondary hover:text-text-primary transition-colors focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
+                          className="w-10 h-10 flex items-center justify-center rounded-lg bg-surface-container hover:bg-surface-container-high text-text-secondary hover:text-text-primary transition-colors focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
                           title="Ver en tienda"
                         >
                           <ExternalLink className="w-4 h-4" aria-hidden="true" />
@@ -592,7 +592,7 @@ export function AdminDashboard({
                           disabled={isBusy}
                           onClick={() => setDeleteTarget(product)}
                           aria-label={`Eliminar ${product.title}`}
-                          className="p-2 rounded-lg bg-surface-container hover:bg-rose-600 text-text-secondary hover:text-white transition-colors focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
+                          className="w-10 h-10 flex items-center justify-center rounded-lg bg-surface-container hover:bg-rose-600 text-text-secondary hover:text-white transition-colors focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
                           title="Eliminar producto"
                         >
                           <Trash2 className="w-4 h-4" aria-hidden="true" />
@@ -605,7 +605,7 @@ export function AdminDashboard({
 
               {filtered.length === 0 && (
                 <tr>
-                  <td colSpan={6} className="py-12 text-center text-text-muted">
+                  <td colSpan={6} className="py-12 text-center text-text-secondary">
                     No se encontraron productos con los filtros actuales.
                   </td>
                 </tr>
@@ -623,7 +623,7 @@ export function AdminDashboard({
           aria-modal="true"
           aria-labelledby="delete-product-dialog-title"
         >
-          <div className="bg-pitch-card border border-border-subtle rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+          <div className="bg-pitch-card border border-border-subtle rounded-2xl max-w-md w-full max-h-[90dvh] overflow-y-auto p-6 space-y-4 shadow-2xl">
             <div className="flex items-start gap-3">
               <div className="p-2.5 rounded-xl bg-rose-500/15 text-rose-400">
                 <AlertTriangle className="w-5 h-5" aria-hidden="true" />
@@ -646,7 +646,7 @@ export function AdminDashboard({
               <button
                 type="button"
                 onClick={() => setDeleteTarget(null)}
-                className="px-4 py-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-text-secondary text-[13px] font-semibold focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
+                className="min-h-10 px-4 py-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-text-secondary text-[13px] font-semibold focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
               >
                 Cancelar
               </button>
@@ -654,7 +654,7 @@ export function AdminDashboard({
                 type="button"
                 disabled={busyUid === deleteTarget.uid}
                 onClick={handleConfirmDelete}
-                className="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-[13px] font-bold disabled:opacity-50 inline-flex items-center gap-1.5 focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
+                className="min-h-10 px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-[13px] font-bold disabled:opacity-50 inline-flex items-center gap-1.5 focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
               >
                 {busyUid === deleteTarget.uid && (
                   <Loader2 className="w-4 h-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />
