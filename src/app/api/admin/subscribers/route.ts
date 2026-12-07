@@ -3,11 +3,12 @@ import { requireAdminSession } from "@/lib/admin-auth";
 import { prisma } from "@/lib/prisma";
 
 function escapeCsvCell(value: string | null | undefined): string {
-  const str = value ?? "";
-  if (/[",\r\n]/.test(str)) {
-    return `"${str.replace(/"/g, '""')}"`;
+  const raw = value ?? "";
+  const safe = /^[=+\-@\t\r]/.test(raw) ? `'${raw}` : raw;
+  if (/[",\r\n]/.test(safe)) {
+    return `"${safe.replace(/"/g, '""')}"`;
   }
-  return str;
+  return safe;
 }
 
 export async function GET(request: Request) {
@@ -20,6 +21,7 @@ export async function GET(request: Request) {
 
     const subscribers = await prisma.subscriber.findMany({
       orderBy: { createdAt: "desc" },
+      take: 2000,
     });
 
     if (format === "csv") {

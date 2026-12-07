@@ -28,6 +28,13 @@ export async function POST(request: Request) {
       );
     }
 
+    if (file.size > 4 * 1024 * 1024) {
+      return NextResponse.json(
+        { error: "La imagen no puede superar los 4 MB." },
+        { status: 400 }
+      );
+    }
+
     const buffer = Buffer.from(await file.arrayBuffer());
     const image = await uploadAdminProductImage({
       productUid,

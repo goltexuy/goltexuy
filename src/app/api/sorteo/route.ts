@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import { checkRateLimit, getClientIp, rateLimitResponse } from '@/lib/rate-limit';
 import {
   EMAIL_REGEX,
   SORTEO_CONFIG,
@@ -61,6 +62,12 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  const ip = getClientIp(request);
+  const rl = checkRateLimit(`sorteo:${ip}`, 10, 60_000);
+  if (!rl.allowed) {
+    return rateLimitResponse(rl.retryAfterSeconds);
+  }
+
   try {
     if (isCampaignClosed()) {
       return NextResponse.json(
@@ -73,7 +80,21 @@ export async function POST(request: Request) {
       );
     }
 
-    const body = (await request.json()) as SorteoPayload;
+    let body: SorteoPayload | null = null;
+    try {
+      body = (await request.json()) as SorteoPayload;
+    } catch {
+      return NextResponse.json(
+        { ok: false, error: 'Solicitud JSON inválida.' },
+        { status: 400 }
+      );
+    }
+    if (!body || typeof body !== 'object') {
+      return NextResponse.json(
+        { ok: false, error: 'Solicitud JSON inválida.' },
+        { status: 400 }
+      );
+    }
 
     // Honeypot anti-bot
     if (typeof body.sitio_web === 'string' && body.sitio_web.trim().length > 0) {
@@ -127,23 +148,12 @@ export async function POST(request: Request) {
     });
 
     if (existing) {
-      const referralsCount = await prisma.giveawayEntry.count({
-        where: {
-          campaignSlug: SORTEO_CONFIG.campaignSlug,
-          referredByCode: existing.referralCode,
-        },
-      });
-      const extraChances = Math.min(referralsCount, SORTEO_CONFIG.maxExtraChances);
       return NextResponse.json(
         {
           ok: true,
           alreadyRegistered: true,
-          entry: {
-            nombre: existing.nombre,
-            referralCode: existing.referralCode,
-            extraChances,
-            totalChances: 1 + extraChances,
-          },
+          message:
+            'Ese email ya está anotado en el sorteo. Revisá tu WhatsApp o correo para ver tu link personal.',
         },
         { status: 200 }
       );

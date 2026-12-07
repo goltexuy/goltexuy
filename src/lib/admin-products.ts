@@ -408,8 +408,8 @@ export async function updateAdminProduct(
 
       for (const img of images) {
         if (img.id) {
-          await tx.productImage.update({
-            where: { id: img.id },
+          await tx.productImage.updateMany({
+            where: { id: img.id, productId: uid },
             data: {
               url: img.url,
               fileName: img.fileName ?? "",
@@ -507,6 +507,38 @@ export function revalidateCatalogPaths(slug?: string | null): void {
 }
 
 /** Validates, persists, and sets cover invariants for an uploaded product image. */
+const ALLOWED_UPLOAD_MIME_TYPES = new Set([
+  "image/jpeg",
+  "image/png",
+  "image/webp",
+  "image/avif",
+]);
+
+function hasValidImageMagicBytes(buffer: Buffer, mimeType: string): boolean {
+  if (buffer.length < 12) return false;
+  if (mimeType === "image/jpeg") {
+    return buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff;
+  }
+  if (mimeType === "image/png") {
+    return (
+      buffer[0] === 0x89 &&
+      buffer[1] === 0x50 &&
+      buffer[2] === 0x4e &&
+      buffer[3] === 0x47
+    );
+  }
+  if (mimeType === "image/webp") {
+    return (
+      buffer.subarray(0, 4).toString("ascii") === "RIFF" &&
+      buffer.subarray(8, 12).toString("ascii") === "WEBP"
+    );
+  }
+  if (mimeType === "image/avif") {
+    return buffer.subarray(4, 8).toString("ascii") === "ftyp";
+  }
+  return false;
+}
+
 export async function uploadAdminProductImage(params: {
   productUid: string;
   fileName: string;
@@ -515,11 +547,17 @@ export async function uploadAdminProductImage(params: {
   buffer: Buffer;
   isCover?: boolean;
 }): Promise<AdminProductImageDTO> {
-  if (!params.mimeType.startsWith("image/")) {
-    throw new AdminValidationError("El archivo debe ser una imagen válida.", 400);
+  if (!ALLOWED_UPLOAD_MIME_TYPES.has(params.mimeType)) {
+    throw new AdminValidationError(
+      "Formato no permitido. Usá JPG, PNG, WebP o AVIF.",
+      400
+    );
   }
-  if (params.sizeBytes > MAX_IMAGE_FILE_SIZE_BYTES) {
+  if (params.sizeBytes > MAX_IMAGE_FILE_SIZE_BYTES || params.buffer.length > MAX_IMAGE_FILE_SIZE_BYTES) {
     throw new AdminValidationError("La imagen no puede superar los 4 MB.", 400);
+  }
+  if (!hasValidImageMagicBytes(params.buffer, params.mimeType)) {
+    throw new AdminValidationError("El contenido del archivo no coincide con una imagen válida.", 400);
   }
   if (!params.productUid.trim()) {
     throw new AdminValidationError(

@@ -76,7 +76,7 @@ const SOCIAL_LINKS = [
   {
     label: 'WhatsApp',
     href: WHATSAPP_DIRECT_URL,
-    icon: '/iconos/whatapps.svg',
+    icon: '/iconos/whatsapp.svg',
     external: true,
   },
   {

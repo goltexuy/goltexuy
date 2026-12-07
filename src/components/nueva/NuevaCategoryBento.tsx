@@ -56,11 +56,11 @@ export function NuevaCategoryBento() {
                   Ver todo el catálogo
                   <span
                     aria-hidden="true"
-                    className="absolute bottom-0 left-0 w-full h-[1.5px] bg-primary-container origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100 motion-reduce:transition-none"
+                    className="absolute bottom-0 left-0 w-full h-[1.5px] bg-primary-container origin-left scale-x-0 transition-transform duration-200 ease-out hover-fine:group-hover:scale-x-100 motion-reduce:transition-none motion-reduce:transform-none"
                   />
                 </span>
                 <ArrowRight
-                  className="w-4 h-4 stroke-[2.5] transform group-hover:translate-x-2 transition-transform duration-300 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
+                  className="w-4 h-4 stroke-[2.5] transform hover-fine:group-hover:translate-x-2 transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:transform-none"
                   aria-hidden="true"
                 />
               </Link>

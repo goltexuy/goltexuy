@@ -9,11 +9,12 @@ import {
 } from '@/lib/sorteo';
 
 function escapeCsvCell(value: string | null | undefined): string {
-  const str = value ?? '';
-  if (/[",\r\n]/.test(str)) {
-    return `"${str.replace(/"/g, '""')}"`;
+  const raw = value ?? '';
+  const safe = /^[=+\-@\t\r]/.test(raw) ? `'${raw}` : raw;
+  if (/[",\r\n]/.test(safe)) {
+    return `"${safe.replace(/"/g, '""')}"`;
   }
-  return str;
+  return safe;
 }
 
 export async function GET(request: Request) {
@@ -27,6 +28,7 @@ export async function GET(request: Request) {
     const entries = await prisma.giveawayEntry.findMany({
       where: { campaignSlug: SORTEO_CONFIG.campaignSlug },
       orderBy: { createdAt: 'desc' },
+      take: 2000,
     });
 
     // Count referrals per referralCode

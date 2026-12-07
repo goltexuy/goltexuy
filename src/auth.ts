@@ -26,7 +26,6 @@ const authConfig: NextAuthConfig = {
           Google({
             clientId: googleClientId,
             clientSecret: googleClientSecret,
-            allowDangerousEmailAccountLinking: true,
           }),
         ]
       : []),
@@ -95,7 +94,7 @@ const authConfig: NextAuthConfig = {
         token.name = (session as { name: string }).name;
       }
 
-      if (token.id && !token.role) {
+      if (token.id) {
         const dbUser = await prisma.user.findUnique({
           where: { id: String(token.id) },
           select: { role: true },

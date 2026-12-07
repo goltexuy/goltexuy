@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { checkRateLimit, getClientIp, rateLimitResponse } from "@/lib/rate-limit";
 
 interface SubscriberPayload {
   nombre?: unknown;
@@ -13,8 +14,23 @@ interface SubscriberPayload {
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export async function POST(request: Request) {
+  const ip = getClientIp(request);
+  const rl = checkRateLimit(`subscribers:${ip}`, 10, 60_000);
+  if (!rl.allowed) {
+    return rateLimitResponse(rl.retryAfterSeconds);
+  }
+
+  let body: SubscriberPayload | null = null;
   try {
-    const body = (await request.json()) as SubscriberPayload;
+    body = (await request.json()) as SubscriberPayload;
+  } catch {
+    return NextResponse.json({ error: "Solicitud JSON inválida." }, { status: 400 });
+  }
+  if (!body || typeof body !== "object") {
+    return NextResponse.json({ error: "Solicitud JSON inválida." }, { status: 400 });
+  }
+
+  try {
 
     const nombre = typeof body.nombre === "string" ? body.nombre.trim() : "";
     const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
@@ -56,21 +72,21 @@ export async function POST(request: Request) {
       );
     }
 
+    const normalizedEmail = email.slice(0, 200);
+    const existing = await prisma.subscriber.findUnique({
+      where: { email: normalizedEmail },
+      select: { id: true },
+    });
+
+    if (existing) {
+      return NextResponse.json({ ok: true, alreadySubscribed: true }, { status: 200 });
+    }
+
     const now = new Date();
-    const subscriber = await prisma.subscriber.upsert({
-      where: { email },
-      update: {
+    const subscriber = await prisma.subscriber.create({
+      data: {
         nombre: nombre.slice(0, 160),
-        whatsapp,
-        favorito,
-        consentimiento: true,
-        consentAt: now,
-        origen,
-        unsubscribedAt: null,
-      },
-      create: {
-        nombre: nombre.slice(0, 160),
-        email: email.slice(0, 200),
+        email: normalizedEmail,
         whatsapp,
         favorito,
         consentimiento: true,

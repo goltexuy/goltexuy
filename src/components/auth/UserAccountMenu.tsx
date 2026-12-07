@@ -121,7 +121,7 @@ export function UserAccountMenu({ compact = false }: UserAccountMenuProps) {
           </span>
         )}
         <ChevronDown
-          className={`w-3.5 h-3.5 text-text-secondary transition-transform duration-150 ${
+          className={`w-3.5 h-3.5 text-text-secondary transition-transform duration-150 motion-reduce:transition-none ${
             open ? 'rotate-180' : ''
           }`}
           aria-hidden="true"
@@ -135,9 +135,9 @@ export function UserAccountMenu({ compact = false }: UserAccountMenuProps) {
             role="menu"
             aria-label="Opciones de cuenta"
             onKeyDown={handleMenuKeyDown}
-            initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
-            animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, scale: 1 }}
-            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
+            initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, transform: 'scale(0.96)' }}
+            animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, transform: 'scale(1)' }}
+            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, transform: 'scale(0.96)' }}
             transition={
               shouldReduceMotion
                 ? { duration: 0.15, ease: MOTION_EASE }

@@ -5,9 +5,9 @@ Guía operativa y contexto base del repositorio para agentes de código, especif
 ## 1. Stack Tecnológico y Dependencias Clave
 
 - **Manejador de paquetes:** `pnpm` (`pnpm-lock.yaml`, `pnpm-workspace.yaml`).
-- **Framework:** Next.js `16.4.6` (App Router, Turbopack, `output: 'standalone'`).
-- **UI / Lenguaje:** React `19.3.1`, TypeScript `5.9.3` (`strict: true`, alias `@/*` → `./src/*`).
-- **Estilos y Animación:** Tailwind CSS `v4` (`@tailwindcss/postcss`, tokens en `src/app/globals.css`), `motion` (`12.43.0`), `lucide-react`, `clsx`, `tailwind-merge`, `class-variance-authority`.
+- **Framework:** Next.js `16.5.0` (App Router, Turbopack, `output: 'standalone'`).
+- **UI / Lenguaje:** React `19.3.1`, TypeScript `6.0.3` (`strict: true`, alias `@/*` → `./src/*`).
+- **Estilos y Animación:** Tailwind CSS `v4` (`@tailwindcss/postcss`, tokens en `src/app/globals.css`), `motion` (`15.0.1`), `lucide-react`, `clsx`, `tailwind-merge`, `class-variance-authority`.
 - **Base de datos y ORM:** PostgreSQL (`pg`) + Prisma `7.10.1` (`@prisma/client`, `@prisma/adapter-pg`). El cliente generado reside en `src/generated/prisma/` (excluido de ediciones manuales).
 - **IA:** `@google/genai` (autocompletado de fichas en `src/app/api/admin/products/autofill/route.ts`).
 
@@ -16,11 +16,13 @@ Guía operativa y contexto base del repositorio para agentes de código, especif
 | Acción | Comando | Notas |
 | :--- | :--- | :--- |
 | Desarrollo | `pnpm dev` | Inicia `next dev`. Reiniciar si cambia `next.config.ts`. |
-| Build producción | `pnpm build` | Ejecuta `next build`. |
-| Typecheck | `npx tsc --noEmit --incremental false` | Usar `--incremental false` en Windows/sandbox para evitar `EPERM` sobre `tsconfig.tsbuildinfo`. |
-| Linter | `pnpm lint` (`eslint .`) | Usa `eslint.config.mjs` (`eslint-config-next` + reglas estrictas de React 19 como `react-hooks/set-state-in-effect`). |
-| Formateo | *No configurado* | No hay script de Prettier/Biome en `package.json`; respetar formato existente. |
-| Suite de pruebas | *No configurada* | No hay test runner (`vitest`, `jest`, `playwright`) instalado en `package.json`. |
+| Build producción | `pnpm build` | Ejecuta `next build`. **No correr mientras `pnpm dev` esté activo.** |
+| Typecheck | `pnpm typecheck` | Ejecuta `tsc --noEmit --incremental false` (evita `EPERM` en Windows). |
+| Linter | `pnpm lint` | Usa `eslint.config.mjs` (flat config + reglas estrictas de React 19). |
+| Tests unitarios | `pnpm test` | Ejecuta Vitest (`vitest run`). |
+| Tests E2E | `pnpm test:e2e` | Ejecuta Playwright (`playwright test`, `workers: 1` contra `pnpm start`). |
+| Gates completos | `pnpm test:gates` | Corre en secuencia `typecheck`, `test`, `lint` y `build`. |
+| Validar Prisma | `pnpm exec prisma validate` | Valida `prisma/schema.prisma` antes de generar/migrar. |
 
 ## 3. Estructura de Carpetas y Patrones de Arquitectura
 
@@ -35,7 +37,6 @@ public/
 src/
   app/                   # Rutas App Router (Server Components por defecto) y API Route Handlers
     page.tsx             # Home principal (renderiza HomeView)
-    nueva/page.tsx       # Home experimental / espejo modular (renderiza NuevaHomeView)
     catalogo/page.tsx    # Catálogo con filtros y búsqueda (?q=, ?comp=)
     producto/[slug]/     # Detalle de camiseta
     checkout/page.tsx    # Flujo de carrito, envío y coordinación WhatsApp
@@ -72,15 +73,20 @@ src/
 1. **Reglas de React 19 y ESLint:**
    - Prohibido llamar `setState` de forma síncrona dentro de `useEffect` (`react-hooks/set-state-in-effect`) o durante el render. Usar estado derivado (ej. `failedSrc === src`), `key` para reiniciar subárboles (`CatalogViewInner`), o `useSyncExternalStore` para lectura segura en cliente (`Header.tsx`).
 2. **Resiliencia de `next/image`:**
-   - `next.config.ts` define `images.localPatterns` (`/api/images/**`, `/db-uploads/**`, `/images/**`, `/logos/**`) y `remotePatterns` (`picsum.photos`, `lh3.googleusercontent.com`).
-   - Toda imagen de producto debe pasar por `JerseyImage` / `NuevaJerseyImage` usando `classifyImageSrc` de `src/lib/image-utils.ts` para evitar crashes síncronos con hosts no configurados.
+   - `next.config.ts` define `images.localPatterns` (`/api/images/**`, `/db-uploads/**`, `/images/**`, `/logos/**`, `/nuevas/**`, `/iconos/**`) y `remotePatterns` (`picsum.photos`, `lh3.googleusercontent.com`).
+   - Toda imagen de producto debe pasar por `JerseyImage` usando `classifyImageSrc` de `src/lib/image-utils.ts` para evitar crashes síncronos con hosts no configurados.
 3. **Fuente única de verdad de negocio (`src/lib/commerce.ts`):**
    - **Sin cupones ni cuotas automáticas:** Las promociones vigentes se consultan por WhatsApp.
    - **Medios de pago aceptados:** `Transferencia bancaria`, `Mercado Pago`, `Efectivo` (a coordinar según entrega).
    - **Flujo WhatsApp-first:** Primero se confirma stock y talle por WhatsApp (`+598 99 450 202`); recién después se coordina el pago.
-4. **Accesibilidad y Diseño:**
+4. **Accesibilidad, Motion y Diseño:**
    - Contraste WCAG AA (evitar `text-text-muted` para texto legible sobre superficies oscuras; preferir `text-text-secondary`).
-   - Áreas táctiles mínimas de `40x40px` (`min-h-10` / `w-10 h-10`), `prefers-reduced-motion` respetado, y `scroll-mt-[116px] sm:scroll-mt-[152px]` en secciones ancladas por el header fijo.
+   - Áreas táctiles mínimas de `40x40px` (`min-h-10` / `w-10 h-10`), `scroll-mt-[116px] sm:scroll-mt-[152px]` en secciones ancladas por el header fijo.
+   - Motion únicamente sobre `transform` y `opacity` (prohibido animar propiedades de layout), con soporte estricto de `prefers-reduced-motion` y efectos hover/tilt 3D restringidos a `(hover: hover) and (pointer: fine)` (`hover-fine:`).
+5. **Límites Intocables y Seguridad:**
+   - Prohibido editar archivos `.env*` reales o modificar migraciones ya aplicadas en `prisma/migrations/`.
+   - Prohibido exponer PII, secretos o trazas/errores internos de base de datos en respuestas HTTP de `src/app/api/`.
+   - Prohibido debilitar o eliminar aserciones en `e2e/` o deshabilitar reglas de ESLint / usar `any` para ocultar errores.
 
 ## Agent skills
 

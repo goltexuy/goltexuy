@@ -3,8 +3,15 @@ import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/prisma";
 import { validateNewPassword } from "@/lib/auth-validation";
+import { checkRateLimit, getClientIp, rateLimitResponse } from "@/lib/rate-limit";
 
 export async function POST(request: Request) {
+  const ip = getClientIp(request);
+  const rl = checkRateLimit(`reset-password:${ip}`, 10, 60_000);
+  if (!rl.allowed) {
+    return rateLimitResponse(rl.retryAfterSeconds);
+  }
+
   let body: { token?: string; password?: string } | null = null;
   try {
     body = (await request.json()) as { token?: string; password?: string };
@@ -27,31 +34,50 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: passwordError, field: "password" }, { status: 400 });
   }
 
-  const tokenHash = crypto.createHash("sha256").update(rawToken).digest("hex");
-  const resetToken = await prisma.passwordResetToken.findUnique({
-    where: { tokenHash },
-    select: { id: true, userId: true, expires: true, usedAt: true },
-  });
+  try {
+    const tokenHash = crypto.createHash("sha256").update(rawToken).digest("hex");
+    const resetToken = await prisma.passwordResetToken.findUnique({
+      where: { tokenHash },
+      select: { id: true, userId: true, expires: true, usedAt: true },
+    });
 
-  if (!resetToken || resetToken.usedAt || resetToken.expires < new Date()) {
+    if (!resetToken || resetToken.usedAt || resetToken.expires < new Date()) {
+      return NextResponse.json(
+        { error: "El enlace de recuperación expiró o ya fue utilizado. Solicitá uno nuevo." },
+        { status: 400 },
+      );
+    }
+
+    const passwordHash = await bcrypt.hash(password, 12);
+
+    const consumed = await prisma.$transaction(async (tx) => {
+      const updatedToken = await tx.passwordResetToken.updateMany({
+        where: { id: resetToken.id, usedAt: null },
+        data: { usedAt: new Date() },
+      });
+      if (updatedToken.count !== 1) {
+        return false;
+      }
+      await tx.user.update({
+        where: { id: resetToken.userId },
+        data: { passwordHash },
+      });
+      return true;
+    });
+
+    if (!consumed) {
+      return NextResponse.json(
+        { error: "El enlace de recuperación expiró o ya fue utilizado. Solicitá uno nuevo." },
+        { status: 400 },
+      );
+    }
+
+    return NextResponse.json({ ok: true });
+  } catch (err) {
+    console.error("[api/auth/reset-password] Error:", err);
     return NextResponse.json(
-      { error: "El enlace de recuperación expiró o ya fue utilizado. Solicitá uno nuevo." },
-      { status: 400 },
+      { error: "No pudimos restablecer la contraseña. Intentá nuevamente." },
+      { status: 500 },
     );
   }
-
-  const passwordHash = await bcrypt.hash(password, 12);
-
-  await prisma.$transaction([
-    prisma.user.update({
-      where: { id: resetToken.userId },
-      data: { passwordHash },
-    }),
-    prisma.passwordResetToken.update({
-      where: { id: resetToken.id },
-      data: { usedAt: new Date() },
-    }),
-  ]);
-
-  return NextResponse.json({ ok: true });
 }

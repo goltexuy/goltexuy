@@ -141,7 +141,7 @@ export function CartDrawer() {
                   className="min-h-10 px-1 text-xs font-semibold text-primary hover:text-primary-container transition-colors inline-flex items-center gap-1 shrink-0 group"
                 >
                   <span>Seguir comprando</span>
-                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform motion-reduce:transition-none motion-reduce:transform-none" aria-hidden="true" />
+                  <ArrowRight className="w-3.5 h-3.5 hover-fine:group-hover:translate-x-0.5 transition-transform motion-reduce:transition-none motion-reduce:transform-none" aria-hidden="true" />
                 </button>
               </div>
 
@@ -475,7 +475,7 @@ export function CartDrawer() {
                 >
                   <Lock className="w-5 h-5" aria-hidden="true" />
                   <span>Finalizar compra ahora</span>
-                  <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform motion-reduce:transition-none motion-reduce:transform-none" aria-hidden="true" />
+                  <ChevronRight className="w-5 h-5 hover-fine:group-hover:translate-x-1 transition-transform motion-reduce:transition-none motion-reduce:transform-none" aria-hidden="true" />
                 </button>
                 <button
                   type="button"

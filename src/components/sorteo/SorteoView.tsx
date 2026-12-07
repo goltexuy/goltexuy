@@ -198,7 +198,7 @@ export function SorteoView({
                           src={product.image}
                           alt={product.title}
                           sizes="(min-width: 1024px) 200px, 33vw"
-                          className="object-cover group-hover:scale-105 transition-transform duration-300 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                          className="object-cover hover-fine:group-hover:scale-[1.03] transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:transform-none"
                         />
                       </div>
                       <div className="p-2.5">

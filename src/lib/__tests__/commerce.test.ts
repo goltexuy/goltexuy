@@ -51,7 +51,7 @@ describe('commerce.ts — lógica WhatsApp-first y medios de pago', () => {
 
     expect(url.startsWith(`https://wa.me/${WHATSAPP_PHONE}?text=`)).toBe(true);
     const decoded = decodeURIComponent(url.split('?text=')[1]);
-    expect(decoded).toContain('Camiseta: Peñarol 2026 Titular');
+    expect(decoded).toContain('Producto: Peñarol 2026 Titular');
     expect(decoded).toContain('Talle: L');
     expect(decoded).toContain('Entrega: Interior');
   });

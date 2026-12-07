@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect, useRef, useSyncExternalStore } from 'react';
 import Link from 'next/link';
-import { motion, AnimatePresence } from 'motion/react';
 import { trackMetaInitiateCheckout, trackMetaPurchase } from '@/lib/meta-pixel';
 import {
   Flame,
@@ -533,8 +532,8 @@ export function CheckoutView() {
                     </div>
                     <div className="w-full h-2.5 bg-surface-container-lowest rounded-full overflow-hidden">
                       <div
-                        className="h-full bg-gradient-to-r from-primary-container to-surface-tint rounded-full transition-colors duration-250 ease-out"
-                        style={{ width: `${freeShippingProgress}%` }}
+                        className="h-full w-full origin-left bg-gradient-to-r from-primary-container to-surface-tint rounded-full transition-transform duration-250 ease-out motion-reduce:transition-none"
+                        style={{ transform: `scaleX(${Math.max(0, Math.min(1, freeShippingProgress / 100))})` }}
                       />
                     </div>
                   </div>
@@ -1488,7 +1487,7 @@ export function CheckoutView() {
                     >
                       <span>INICIAR CHECKOUT SEGURO</span>
                       <ArrowRight
-                        className="w-5 h-5 group-hover:translate-x-1 transition-transform motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
+                        className="w-5 h-5 hover-fine:group-hover:translate-x-1 transition-transform motion-reduce:transition-none motion-reduce:transform-none"
                         aria-hidden="true"
                       />
                     </button>

@@ -132,7 +132,7 @@ export function NuevaHeroStage({
               >
                 <span className="ds-trim-both">Ver catálogo</span>
                 <ArrowRight
-                  className="w-4 h-4 stroke-[2.5] transform group-hover:translate-x-1.5 transition-transform duration-200 motion-reduce:transform-none"
+                  className="w-4 h-4 stroke-[2.5] transform hover-fine:group-hover:translate-x-1.5 transition-transform duration-200 motion-reduce:transition-none motion-reduce:transform-none"
                   aria-hidden="true"
                 />
               </a>

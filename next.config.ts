@@ -1,4 +1,5 @@
 import type {NextConfig} from 'next';
+import { NUEVAS_REDIRECTS } from './src/lib/nuevas-redirects';
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
@@ -8,6 +9,7 @@ const nextConfig: NextConfig = {
   turbopack: {},
   // Allow access to remote image placeholder.
   images: {
+    formats: ['image/avif', 'image/webp'],
     dangerouslyAllowSVG: true,
     localPatterns: [
       {
@@ -53,6 +55,7 @@ const nextConfig: NextConfig = {
         destination: '/',
         permanent: true,
       },
+      ...NUEVAS_REDIRECTS,
     ];
   },
   webpack: (config, {dev}) => {

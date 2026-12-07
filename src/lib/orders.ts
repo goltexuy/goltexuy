@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import { OrderStatus, Prisma } from "@/generated/prisma/client";
 import { prisma } from "@/lib/prisma";
 import {
@@ -100,7 +101,7 @@ function toOrderDTO(row: {
 
 function generateOrderCode(): string {
   const year = new Date().getFullYear();
-  const suffix = Math.floor(1000 + Math.random() * 9000);
+  const suffix = crypto.randomBytes(3).toString("hex").toUpperCase();
   return `GLTX-${year}-${suffix}`;
 }
 
@@ -125,7 +126,7 @@ function validateOrderItems(rawItems: OrderItemInput[]): OrderItemInput[] {
     if (!Number.isInteger(quantity) || quantity < 1 || quantity > 99) {
       throw new OrderError(`Cantidad inválida en el producto "${name}".`, 400);
     }
-    if (!Number.isFinite(unitPriceUyu) || unitPriceUyu < 0) {
+    if (!Number.isFinite(unitPriceUyu) || unitPriceUyu < 0 || unitPriceUyu > 500_000) {
       throw new OrderError(`Precio inválido en el producto "${name}".`, 400);
     }
 
@@ -135,21 +136,69 @@ function validateOrderItems(rawItems: OrderItemInput[]): OrderItemInput[] {
       size: size.slice(0, 20),
       quantity,
       unitPriceUyu: Math.round(unitPriceUyu),
-      ...(item.customization ? { customization: item.customization } : {}),
+      ...(item.customization && typeof item.customization === "object"
+        ? {
+            customization: {
+              dorsalEnabled: Boolean(item.customization.dorsalEnabled),
+              playerName:
+                typeof item.customization.playerName === "string"
+                  ? item.customization.playerName.trim().slice(0, 32)
+                  : undefined,
+              playerNumber:
+                typeof item.customization.playerNumber === "string"
+                  ? item.customization.playerNumber.trim().slice(0, 8)
+                  : undefined,
+              copaPatch: Boolean(item.customization.copaPatch),
+            },
+          }
+        : {}),
     };
   });
 }
 
 export async function createOrderInquiry(input: CreateOrderInput): Promise<OrderDTO> {
-  if (!Array.isArray(input.items) || input.items.length === 0) {
-    throw new OrderError("La orden debe incluir al menos un producto.", 400);
+  if (!Array.isArray(input.items) || input.items.length === 0 || input.items.length > 50) {
+    throw new OrderError("La orden debe incluir entre 1 y 50 productos.", 400);
   }
-  if (!Number.isFinite(input.totalUyu) || input.totalUyu < 0) {
+  if (!Number.isFinite(input.totalUyu) || input.totalUyu < 0 || input.totalUyu > 2_147_483_647) {
     throw new OrderError("El total en UYU no es válido.", 400);
   }
 
   const sanitizedItems = validateOrderItems(input.items);
-  const orderCode = (input.orderCode?.trim() || generateOrderCode()).slice(0, 40);
+
+  // Verify unit prices against DB catalog where product records exist
+  const productIds = Array.from(new Set(sanitizedItems.map((i) => i.productId)));
+  const dbProducts = await prisma.product.findMany({
+    where: { id: { in: productIds } },
+    select: { id: true, price_uyu: true },
+  });
+  const dbPriceById = new Map<string, number>();
+  for (const p of dbProducts) {
+    if (typeof p.price_uyu === "number" && p.price_uyu > 0) {
+      dbPriceById.set(p.id, p.price_uyu);
+    }
+  }
+
+  const verifiedItems = sanitizedItems.map((item) => {
+    const dbPrice = dbPriceById.get(item.productId);
+    const extra =
+      (item.customization?.dorsalEnabled ? 450 : 0) +
+      (item.customization?.copaPatch ? 250 : 0);
+    return {
+      ...item,
+      unitPriceUyu: dbPrice !== undefined ? dbPrice + extra : item.unitPriceUyu,
+    };
+  });
+
+  const computedItemsSubtotal = verifiedItems.reduce(
+    (sum, item) => sum + item.unitPriceUyu * item.quantity,
+    0
+  );
+  const safeTotalUyu = Math.min(
+    2_147_483_647,
+    Math.max(computedItemsSubtotal, Math.round(input.totalUyu))
+  );
+  const orderCode = generateOrderCode();
 
   try {
     const created = await prisma.order.create({
@@ -162,13 +211,13 @@ export async function createOrderInquiry(input: CreateOrderInput): Promise<Order
         buyerPhone: (input.buyerPhone ?? "").trim().slice(0, 60),
         department: (input.department ?? "").trim().slice(0, 80),
         locality: (input.locality ?? "").trim().slice(0, 120),
-        address: (input.address ?? "").trim(),
+        address: (input.address ?? "").trim().slice(0, 500),
         docCi: (input.docCi ?? "").trim().slice(0, 40),
         shippingMethod: (input.shippingMethod ?? "").trim().slice(0, 60),
         paymentMethod: (input.paymentMethod ?? "").trim().slice(0, 60),
-        notes: (input.notes ?? "").trim(),
-        totalUyu: Math.round(input.totalUyu),
-        items: sanitizedItems as unknown as Prisma.InputJsonValue,
+        notes: (input.notes ?? "").trim().slice(0, 1000),
+        totalUyu: safeTotalUyu,
+        items: verifiedItems as unknown as Prisma.InputJsonValue,
         zernioVisitorId: input.zernioVisitorId?.trim().slice(0, 120) || null,
         zernioEventId: input.zernioEventId?.trim().slice(0, 120) || null,
       },

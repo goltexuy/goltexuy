@@ -1235,7 +1235,7 @@ export function AdminProductForm({
               5. Campos Avanzados (Feed Meta / Google / Envío)
             </span>
             <ChevronDown
-              className={`w-5 h-5 text-text-secondary transition-transform ${
+              className={`w-5 h-5 text-text-secondary transition-transform motion-reduce:transition-none ${
                 showAdvanced ? 'rotate-180' : ''
               }`}
               aria-hidden="true"

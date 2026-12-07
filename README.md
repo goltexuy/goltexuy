@@ -12,7 +12,7 @@ Construida con **Next.js 16 (App Router + Turbopack)**, **React 19**, **TypeScri
 - **Home (`/`)**: Hero interactivo con selector de camisetas destacadas, ticker de equipos, bento de categorías, catálogo destacado, comparador de versiones (`Match Pro` / `Fan Edition`), guía interactiva de talles, estudio de personalización y pruebas sociales.
 - **Catálogo (`/catalogo`)**: Búsqueda en tiempo real, filtros por competición, club, edición, talle y precio máximo, con vista en grilla y lista horizontal y **Skeleton Loaders** de carga.
 - **Detalle de producto (`/producto/[slug]`)**: Galería, selector de talle (`S`–`XXL`), personalización de dorsal con nombre/número (`+$450 UYU`) y parche de copa (`+$250 UYU`), y productos relacionados.
-- **Carrito lateral y Checkout (`/checkout`)**: Persistencia en `localStorage`, barra de progreso hacia envío gratis (`$8.290 UYU`), selección de departamento/localidad y agencia (DAC, Mirtrans, Correo Uruguayo, Pick-Up Pocitos), cupones de descuento y confirmación asistida por WhatsApp.
+- **Carrito lateral y Checkout (`/checkout`)**: Persistencia en `localStorage`, barra de progreso hacia envío gratis (`$8.290 UYU`), selección de departamento/localidad y agencia (DAC, Mirtrans, Correo Uruguayo, Pick-Up Pocitos) y confirmación asistida por WhatsApp (promociones vigentes a consultar por WhatsApp).
 - **Contacto (`/contacto`)**: Formulario validado con accesibilidad (`aria-invalid` / `aria-describedby`), acceso directo a WhatsApp/correo, copiado rápido y preguntas frecuentes.
 - **Panel de Administración (`/admin`)**: Gestión CRUD de productos, galería de imágenes, autocompletado asistido con Gemini (`autofill`) y panel de pedidos.
 
@@ -30,9 +30,6 @@ Construida con **Next.js 16 (App Router + Turbopack)**, **React 19**, **TypeScri
   - Alineación óptica en tipografía condensada (`text-box: trim-both / trim-start`, `text-wrap: balance / pretty`).
   - Región única `aria-live="polite"` para anuncios accesibles de validación y estado.
   - Precarga en segundo plano de `/api/products` despriorizada (`priority: 'low'`).
-
-### Cupones de prueba
-`GOLTEX10`, `CELESTE10` y `HINCHA` aplican un descuento de `$500 UYU` en el checkout.
 
 ---
 

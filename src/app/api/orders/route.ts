@@ -2,9 +2,16 @@ import { cookies } from "next/headers";
 import { after, NextResponse } from "next/server";
 import { auth } from "@/auth";
 import { createOrderInquiry, OrderError, type CreateOrderInput } from "@/lib/orders";
+import { checkRateLimit, getClientIp, rateLimitResponse } from "@/lib/rate-limit";
 import { sendZernioServerEvent } from "@/lib/zernio-server";
 
 export async function POST(request: Request) {
+  const ip = getClientIp(request);
+  const rl = checkRateLimit(`orders:${ip}`, 15, 60_000);
+  if (!rl.allowed) {
+    return rateLimitResponse(rl.retryAfterSeconds);
+  }
+
   let body: Partial<CreateOrderInput> | null = null;
   try {
     body = (await request.json()) as Partial<CreateOrderInput>;
@@ -21,7 +28,6 @@ export async function POST(request: Request) {
     const zidCookie = cookieStore.get("_zid")?.value ?? null;
 
     const order = await createOrderInquiry({
-      orderCode: body.orderCode,
       userId: session?.user?.id ?? null,
       buyerName: body.buyerName,
       buyerEmail: body.buyerEmail,
