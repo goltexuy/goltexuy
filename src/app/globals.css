@@ -48,23 +48,19 @@
   --color-sale-badge-strong: #be123c;
   --color-favorite-accent: #ff4d6d;
   --color-border-active: #3ba3de;
-  --color-border-subtle: #1e3550;
-  --color-celeste-glow: rgba(59, 163, 222, 0.14);
+  --color-border-subtle: rgba(245, 249, 255, 0.09);
+  --color-celeste-glow: rgba(59, 163, 222, 0.08);
   --color-mercado-pago: #009ee3;
-  --color-mercado-pago-surface: rgba(0, 158, 227, 0.15);
-  --color-status-valid: #22c55e;
-  --color-shimmer-border: rgba(59, 163, 222, 0.28);
-  --color-shimmer-border-strong: rgba(59, 163, 222, 0.62);
-  --color-shimmer-glow: rgba(59, 163, 222, 0.08);
-  --color-shimmer-glow-strong: rgba(59, 163, 222, 0.16);
-  --color-btn-highlight: rgba(255, 255, 255, 0.28);
-  --color-btn-highlight-hover: rgba(255, 255, 255, 0.36);
+  --color-mercado-pago-surface: rgba(0, 158, 227, 0.14);
+  --color-status-valid: #4cc38a;
+  --color-btn-highlight: rgba(255, 255, 255, 0.12);
+  --color-btn-highlight-hover: rgba(255, 255, 255, 0.18);
   --color-highlight-match-bg: #38b6ff;
   --color-highlight-match-fg: #00344f;
   --color-light-highlight-bg: #bae6fd;
   --color-light-highlight-fg: #081423;
-  --shadow-card-elevated: 0 14px 28px rgba(3, 15, 29, 0.35);
-  --drop-shadow-hero-cutout: 0 24px 36px rgba(3, 15, 29, 0.72);
+  --shadow-card-elevated: 0 1px 2px rgba(3, 15, 29, 0.2);
+  --drop-shadow-hero-cutout: 0 16px 28px rgba(3, 15, 29, 0.48);
 
   --ds-glass-border: rgba(255, 255, 255, 0.11);
   --ds-glass-highlight: rgba(255, 255, 255, 0.14);
@@ -117,7 +113,7 @@
   --font-space: var(--font-barlow-condensed), "Barlow Condensed", sans-serif;
   --font-brush: var(--font-barlow-condensed), "Barlow Condensed", sans-serif;
   --font-sans: var(--font-plus-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-mono: var(--font-plus-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
 }
 
 @layer base {
@@ -205,30 +201,6 @@
   font-family: var(--font-brush);
 }
 
-@keyframes pulse-glow {
-  0%,
-  100% {
-    opacity: 0.45;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.85;
-    transform: scale(1.08);
-  }
-}
-
-@keyframes badge-shimmer {
-  0%,
-  100% {
-    border-color: var(--color-shimmer-border);
-    opacity: 0.92;
-  }
-  50% {
-    border-color: var(--color-shimmer-border-strong);
-    opacity: 1;
-  }
-}
-
 @keyframes skeleton-pulse {
   0%,
   100% {
@@ -247,46 +219,25 @@
   }
 }
 
-.animate-pulse-glow {
-  opacity: 0.65;
-  @media (prefers-reduced-motion: no-preference) {
-    animation: pulse-glow 3.5s ease-in-out infinite;
-  }
-}
-
-.animate-badge-pulse {
-  @media (prefers-reduced-motion: no-preference) {
-    animation: badge-shimmer 2.8s ease-in-out infinite;
-  }
-}
-
 .btn-shop-glow {
   transition:
     background-color var(--duration-fast) var(--ease-out),
-    box-shadow var(--duration-base) var(--ease-out);
-  box-shadow:
-    inset 0 1px 0 var(--color-btn-highlight),
-    0 12px 26px -12px var(--ds-glass-shadow);
+    color var(--duration-fast) var(--ease-out);
+  box-shadow: inset 0 1px 0 var(--color-btn-highlight);
 
   @media (prefers-reduced-motion: no-preference) {
     transition:
-      transform 160ms var(--ease-out),
-      box-shadow var(--duration-base) var(--ease-out),
-      background-color var(--duration-fast) var(--ease-out);
+      transform 140ms var(--ease-out),
+      background-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out);
   }
 }
 .btn-shop-glow:hover {
-  box-shadow:
-    inset 0 1px 0 var(--color-btn-highlight-hover),
-    0 16px 32px -12px var(--ds-glass-shadow);
-  background-color: var(--color-surface-tint);
-  @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
-    transform: translateY(-1px);
-  }
+  background-color: var(--color-primary);
 }
 .btn-shop-glow:active {
   @media (prefers-reduced-motion: no-preference) {
-    transform: scale(0.97) translateY(-1px);
+    transform: scale(0.98);
     transition-duration: 90ms;
   }
 }
@@ -295,33 +246,24 @@
   transition:
     background-color var(--duration-fast) var(--ease-out),
     border-color var(--duration-fast) var(--ease-out),
-    color var(--duration-fast) var(--ease-out),
-    box-shadow var(--duration-base) var(--ease-out);
-  box-shadow: inset 0 1px 0 var(--ds-glass-highlight);
+    color var(--duration-fast) var(--ease-out);
 
   @media (prefers-reduced-motion: no-preference) {
     transition:
-      transform 160ms var(--ease-out),
-      box-shadow var(--duration-base) var(--ease-out),
+      transform 140ms var(--ease-out),
       background-color var(--duration-fast) var(--ease-out),
       border-color var(--duration-fast) var(--ease-out),
       color var(--duration-fast) var(--ease-out);
   }
 }
 .btn-explore-glow:hover {
-  box-shadow:
-    inset 0 1px 0 var(--ds-glass-highlight),
-    0 12px 24px -12px var(--ds-glass-shadow);
   background-color: var(--color-pitch-card-hover);
   border-color: var(--color-primary-container);
   color: var(--color-primary);
-  @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
-    transform: translateY(-1px);
-  }
 }
 .btn-explore-glow:active {
   @media (prefers-reduced-motion: no-preference) {
-    transform: scale(0.97) translateY(-1px);
+    transform: scale(0.98);
     transition-duration: 90ms;
   }
 }
@@ -487,11 +429,11 @@
 
 :root,
 .ds-theme-shell {
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
-  --duration-fast: 180ms;
-  --duration-base: 240ms;
+  --duration-fast: 160ms;
+  --duration-base: 220ms;
   background-color: var(--color-background);
   color: var(--color-on-surface);
   accent-color: var(--color-primary-container);
@@ -571,23 +513,22 @@ html[data-theme="light"],
 /* Shared card surface & anchor offset for fixed header */
 .ds-card-surface {
   background-color: var(--color-pitch-card);
-  border: 1px solid color-mix(in srgb, var(--color-border-subtle) 65%, transparent);
-  box-shadow: 0 10px 26px -14px var(--ds-glass-shadow);
-  transition: border-color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out);
+  border: 1px solid var(--color-border-subtle);
+  transition: border-color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out);
 }
 
 .ds-card-surface:hover {
   background-color: var(--color-pitch-card-hover);
-  border-color: color-mix(in srgb, var(--color-primary-container) 45%, transparent);
+  border-color: color-mix(in srgb, var(--color-primary-container) 35%, transparent);
 }
 
 .ds-anchor-offset {
-  scroll-margin-top: 116px;
+  scroll-margin-top: 112px;
 }
 
 @media (min-width: 640px) {
   .ds-anchor-offset {
-    scroll-margin-top: 152px;
+    scroll-margin-top: 144px;
   }
 }
 
@@ -609,11 +550,11 @@ html[data-theme="light"],
 /* Pure CSS Scroll-Driven Reading Progress Bar (progressive enhancement, 0 JS) */
 .ds-scroll-progress {
   position: fixed;
-  top: 68px;
+  top: 64px;
   left: 0;
   right: 0;
   z-index: 40;
-  height: 2.5px;
+  height: 2px;
   background-color: var(--color-primary-container);
   transform-origin: 0 50%;
   transform: scaleX(0);

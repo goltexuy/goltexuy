@@ -18,17 +18,17 @@ export function NuevaRecentlyViewedSection({
 
   return (
     <section
-      className="w-full bg-pitch-deep py-12 border-t border-border-subtle/40 scroll-mt-[116px] sm:scroll-mt-[152px]"
+      className="w-full bg-pitch-deep py-16 border-t border-border-subtle scroll-mt-[112px] sm:scroll-mt-[144px]"
       id="vistos-recientemente"
     >
-      <div className="max-w-[1360px] mx-auto px-5">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-text-primary leading-none text-balance">
+            <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-text-primary leading-tight text-balance">
               Vistos recientemente
             </h2>
-            <p className="text-[14px] text-text-secondary mt-1.5 text-pretty">
-              Retomá donde dejaste: los últimos productos que exploraste.
+            <p className="text-sm text-text-secondary mt-1.5 text-pretty">
+              Los últimos productos que exploraste
             </p>
           </div>
 
@@ -36,9 +36,9 @@ export function NuevaRecentlyViewedSection({
             <button
               type="button"
               onClick={clearRecentlyViewed}
-              className="min-h-10 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-surface-container hover:bg-surface-container-high text-text-secondary hover:text-favorite-accent text-[12px] font-semibold transition-colors self-start sm:self-auto"
+              className="min-h-10 inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-surface-container border border-border-subtle hover:bg-surface-container-high text-text-secondary hover:text-favorite-accent text-xs font-medium transition-colors self-start sm:self-auto"
             >
-              <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
+              <Trash2 className="w-4 h-4 stroke-[1.5]" aria-hidden="true" />
               <span>Limpiar historial</span>
             </button>
           )}
@@ -51,26 +51,26 @@ export function NuevaRecentlyViewedSection({
             ))}
           </div>
         ) : (
-          <div className="bg-pitch-card border border-border-subtle/60 rounded-2xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <div className="flex items-center gap-3.5">
-              <div className="w-11 h-11 rounded-xl bg-surface-container flex items-center justify-center text-primary-container shrink-0">
-                <History className="w-5 h-5" aria-hidden="true" />
+          <div className="bg-pitch-card border border-border-subtle rounded-xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="flex items-center gap-4">
+              <div className="w-10 h-10 rounded-lg bg-surface-container border border-border-subtle flex items-center justify-center text-text-secondary shrink-0">
+                <History className="w-[18px] h-[18px] stroke-[1.5]" aria-hidden="true" />
               </div>
               <div>
-                <p className="font-display text-base text-text-primary font-bold leading-tight">
+                <p className="font-display text-base text-text-primary font-medium leading-tight">
                   Todavía no exploraste ningún producto
                 </p>
                 <p className="text-[13px] text-text-secondary mt-0.5 text-pretty">
-                  Hacé clic en cualquier modelo para guardarlo automáticamente en tu historial.
+                  Hacé clic en cualquier modelo para guardarlo en tu historial
                 </p>
               </div>
             </div>
             <Link
               href="/catalogo"
-              className="min-h-11 inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-primary-container hover:bg-surface-tint text-pitch-deep font-display text-sm font-bold transition-colors shrink-0"
+              className="min-h-10 inline-flex items-center gap-2 px-5 py-2 rounded-lg bg-primary-container hover:bg-primary text-pitch-deep text-sm font-medium transition-colors shrink-0"
             >
               <span>Explorar catálogo</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              <ArrowRight className="w-4 h-4 stroke-[1.5]" aria-hidden="true" />
             </Link>
           </div>
         )}

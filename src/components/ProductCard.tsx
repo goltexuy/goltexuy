@@ -7,7 +7,6 @@ import {
   Product,
   JerseySize,
   formatUYU,
-  formatUYUShort,
 } from '@/lib/catalog';
 import { useStore } from '@/context/StoreContext';
 import { JerseyImage } from './JerseyImage';
@@ -72,15 +71,15 @@ export function ProductCard({
 
   if (variant === 'catalog' && viewMode === 'list') {
     return (
-      <article className="bg-pitch-card border border-border-subtle/50 rounded-2xl overflow-hidden flex flex-col sm:flex-row group transition-colors duration-200 hover:bg-pitch-card-hover hover:border-primary-container/40 shadow-lg">
+      <article className="bg-pitch-card border border-border-subtle rounded-xl overflow-hidden flex flex-col sm:flex-row group transition-colors duration-150 hover:bg-pitch-card-hover hover:border-primary-container/40">
         <Link
           href={`/producto/${product.slug}`}
           onClick={() => recordRecentlyViewed(product.id)}
-          className="relative w-full sm:w-52 aspect-square sm:aspect-auto sm:h-60 bg-gradient-to-b from-surface-container-high/40 to-pitch-card flex items-center justify-center p-4 shrink-0 overflow-hidden"
+          className="relative w-full sm:w-52 aspect-square sm:aspect-auto sm:h-60 bg-surface-container-low flex items-center justify-center p-4 shrink-0 overflow-hidden"
         >
           {product.badge && (
             <span
-              className={`absolute top-3 left-3 z-10 px-2.5 py-1 rounded-md text-[11px] font-bold tracking-wide shadow ${badgeClass}`}
+              className={`absolute top-3 left-3 z-10 px-2 py-0.5 rounded text-[11px] font-medium ${badgeClass}`}
             >
               {product.badge.text}
             </span>
@@ -102,7 +101,7 @@ export function ProductCard({
               <Link
                 href={`/producto/${product.slug}`}
                 onClick={() => recordRecentlyViewed(product.id)}
-                className="font-display text-[24px] text-text-primary leading-tight hover:text-primary-container transition-colors mt-0.5 block text-balance font-semibold"
+                className="font-display text-2xl text-text-primary leading-tight hover:text-primary-container transition-colors mt-0.5 block text-balance font-medium"
               >
                 {product.name}
               </Link>
@@ -131,17 +130,17 @@ export function ProductCard({
           <div className="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-border-subtle/40">
             <div>
               <div className="flex items-baseline gap-2.5">
-                <span className="font-display text-[26px] text-primary-container font-bold tabular-nums">
-                  {formatUYUShort(product.priceUYU)} UYU
+                <span className="font-mono text-xl text-text-primary font-medium tabular-nums">
+                  {formatUYU(product.priceUYU)}
                 </span>
                 {product.originalPriceUYU && (
-                  <span className="text-[13px] text-text-secondary/80 line-through tabular-nums">
-                    {formatUYUShort(product.originalPriceUYU)} UYU
+                  <span className="font-mono text-xs text-text-muted line-through tabular-nums">
+                    {formatUYU(product.originalPriceUYU)}
                   </span>
                 )}
               </div>
-              <p className="text-[12px] text-text-secondary flex items-center gap-1">
-                <CreditCard className="w-3.5 h-3.5 text-primary-container" aria-hidden="true" />
+              <p className="text-xs text-text-secondary flex items-center gap-1.5 mt-1">
+                <CreditCard className="w-4 h-4 stroke-[1.5] text-text-muted" aria-hidden="true" />
                 Transferencia, Mercado Pago o Efectivo · Stock por WhatsApp
               </p>
             </div>
@@ -156,7 +155,7 @@ export function ProductCard({
                       type="button"
                       aria-pressed={active}
                       onClick={() => setSizeSelection({ productId: product.id, size: sz })}
-                      className={`min-w-10 min-h-10 px-2.5 py-2 rounded-lg text-[12px] font-bold transition-colors ${
+                      className={`min-w-10 min-h-10 px-2.5 py-2 rounded-lg text-xs font-mono font-medium transition-colors ${
                         active
                           ? 'bg-primary-container text-pitch-deep'
                           : 'bg-surface-container text-text-secondary hover:text-text-primary hover:bg-surface-container-high'
@@ -170,16 +169,16 @@ export function ProductCard({
               <button
                 type="button"
                 onClick={handleQuickAdd}
-                className="min-h-10 px-4 py-2 rounded-xl bg-primary-container hover:bg-surface-tint text-pitch-deep font-display text-[17px] font-bold tracking-wide flex items-center gap-1.5 transition-colors shadow whitespace-nowrap shrink-0 ds-press"
+                className="min-h-10 px-4 py-2 rounded-lg bg-primary-container hover:bg-primary text-pitch-deep text-sm font-medium flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 ds-press"
               >
                 {justAdded ? (
                   <>
-                    <Check className="w-4 h-4" aria-hidden="true" />
+                    <Check className="w-4 h-4 stroke-[1.5]" aria-hidden="true" />
                     <span>Agregada</span>
                   </>
                 ) : (
                   <>
-                    <ShoppingBag className="w-4 h-4" aria-hidden="true" />
+                    <ShoppingBag className="w-4 h-4 stroke-[1.5]" aria-hidden="true" />
                     <span>Comprar</span>
                   </>
                 )}
@@ -189,9 +188,9 @@ export function ProductCard({
                 onClick={() => recordRecentlyViewed(product.id)}
                 aria-label={`Ver detalles de ${product.shortName}`}
                 title="Ver detalles"
-                className="w-10 h-10 rounded-xl bg-surface-container-high hover:bg-surface-container-highest text-text-secondary hover:text-text-primary flex items-center justify-center transition-colors shrink-0"
+                className="w-10 h-10 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-text-secondary hover:text-text-primary flex items-center justify-center transition-colors shrink-0"
               >
-                <Eye className="w-5 h-5" aria-hidden="true" />
+                <Eye className="w-4 h-4 stroke-[1.5]" aria-hidden="true" />
               </Link>
             </div>
           </div>
@@ -202,19 +201,19 @@ export function ProductCard({
 
   if (variant === 'catalog') {
     return (
-      <article className="bg-pitch-card border border-border-subtle/50 rounded-2xl overflow-hidden flex flex-col group transition-colors duration-200 hover:border-primary-container/40 hover:bg-pitch-card-hover shadow-lg">
+      <article className="bg-pitch-card border border-border-subtle rounded-xl overflow-hidden flex flex-col group transition-colors duration-150 hover:border-primary-container/40 hover:bg-pitch-card-hover">
         {/* Image Vessel */}
         <div className="relative w-full aspect-[4/5] bg-surface-container-low/70 flex items-center justify-center p-4 overflow-hidden">
           <div className="absolute top-3 left-3 flex flex-col gap-1 z-10">
             {product.badge && (
               <span
-                className={`px-2.5 py-1 rounded-md text-[11px] font-bold tracking-wide shadow ${badgeClass}`}
+                className={`px-2 py-0.5 rounded text-[11px] font-medium ${badgeClass}`}
               >
                 {product.badge.text}
               </span>
             )}
             {product.secondaryBadge && (
-              <span className="bg-sale-badge-strong text-white text-[10px] px-2.5 py-0.5 rounded-md font-bold tracking-wide shadow">
+              <span className="bg-sale-badge-strong text-white text-[11px] px-2 py-0.5 rounded font-medium">
                 {product.secondaryBadge}
               </span>
             )}
@@ -230,17 +229,17 @@ export function ProductCard({
                 : `Guardar ${product.shortName} en favoritos`
             }
             aria-pressed={isFav}
-            className={`absolute top-3 right-3 w-10 h-10 rounded-full bg-pitch-deep/85 border border-border-subtle/60 hover:bg-pitch-deep flex items-center justify-center backdrop-blur-md transition-colors z-10 ${
+            className={`absolute top-3 right-3 w-10 h-10 rounded-lg bg-pitch-deep/85 border border-border-subtle hover:bg-pitch-deep flex items-center justify-center transition-colors z-10 ${
               isFav ? 'text-favorite-accent' : 'text-text-secondary hover:text-favorite-accent'
             }`}
           >
-            <Heart className={`w-4 h-4 ${isFav ? 'fill-favorite-accent' : ''}`} aria-hidden="true" />
+            <Heart className={`w-4 h-4 stroke-[1.5] ${isFav ? 'fill-favorite-accent' : ''}`} aria-hidden="true" />
           </button>
 
           <Link
             href={`/producto/${product.slug}`}
             onClick={() => recordRecentlyViewed(product.id)}
-            className="w-full h-full flex items-center justify-center hover-fine:group-hover:scale-[1.03] transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:transform-none"
+            className="w-full h-full flex items-center justify-center"
           >
             <JerseyImage
               src={product.image}
@@ -255,13 +254,13 @@ export function ProductCard({
         <div className="p-4 flex flex-col flex-1 justify-between gap-3">
           <div>
             <span
-              className={`text-[13px] font-medium block ${
-                product.badge?.variant === 'gold' ? 'text-gold-edition' : 'text-primary-container'
+              className={`text-xs font-medium block ${
+                product.badge?.variant === 'gold' ? 'text-gold-edition' : 'text-text-secondary'
               }`}
             >
               {product.leagueLabel}
             </span>
-            <h2 className="font-display text-[20px] text-text-primary leading-tight hover:text-primary-container transition-colors mt-0.5 line-clamp-2 font-semibold text-balance">
+            <h2 className="font-display text-xl text-text-primary leading-tight hover:text-primary-container transition-colors mt-0.5 line-clamp-2 font-medium text-balance">
               <Link href={`/producto/${product.slug}`} onClick={() => recordRecentlyViewed(product.id)}>
                 {product.name}
               </Link>
@@ -280,26 +279,26 @@ export function ProductCard({
                   }`}
                 />
               ))}
-              <span className="text-[13px] text-text-secondary ml-1 tabular-nums">
+              <span className="font-mono text-xs text-text-secondary ml-1 tabular-nums">
                 ({product.reviewCount})
               </span>
             </div>
           </div>
 
-          <div className="pt-2 border-t border-border-subtle/40 space-y-2.5">
+          <div className="pt-2.5 border-t border-border-subtle space-y-2.5">
             <div>
               <div className="flex items-baseline gap-2">
-                <span className="font-display text-[24px] text-primary-container font-bold tabular-nums">
-                  {formatUYUShort(product.priceUYU)} UYU
+                <span className="font-mono text-lg text-text-primary font-medium tabular-nums">
+                  {formatUYU(product.priceUYU)}
                 </span>
                 {product.originalPriceUYU && (
-                  <span className="text-[13px] text-text-secondary/80 line-through tabular-nums">
-                    {formatUYUShort(product.originalPriceUYU)} UYU
+                  <span className="font-mono text-xs text-text-muted line-through tabular-nums">
+                    {formatUYU(product.originalPriceUYU)}
                   </span>
                 )}
               </div>
-              <p className="text-[13px] text-text-secondary flex items-center gap-1 mt-0.5">
-                <CreditCard className="w-3.5 h-3.5 text-primary-container" aria-hidden="true" />
+              <p className="text-xs text-text-secondary flex items-center gap-1.5 mt-0.5">
+                <CreditCard className="w-4 h-4 stroke-[1.5] text-text-muted" aria-hidden="true" />
                 Transferencia, Mercado Pago o Efectivo
               </p>
             </div>
@@ -313,7 +312,7 @@ export function ProductCard({
                     type="button"
                     aria-pressed={active}
                     onClick={() => setSizeSelection({ productId: product.id, size: sz })}
-                    className={`flex-1 min-w-10 min-h-10 px-1.5 py-2 rounded-lg text-[13px] font-semibold transition-colors ${
+                    className={`flex-1 min-w-10 min-h-10 px-1.5 py-2 rounded-lg text-xs font-mono font-medium transition-colors ${
                       active
                         ? 'bg-primary-container text-pitch-deep'
                         : 'bg-surface-container text-text-secondary hover:bg-surface-container-high hover:text-text-primary'
@@ -329,20 +328,20 @@ export function ProductCard({
               <button
                 type="button"
                 onClick={handleQuickAdd}
-                className={`flex-1 min-h-11 py-2 rounded-xl font-display text-[18px] font-bold tracking-wide flex items-center justify-center gap-1.5 transition-colors shadow ds-press ${
+                className={`flex-1 min-h-10 py-2 rounded-lg text-sm font-medium flex items-center justify-center gap-2 transition-colors ds-press ${
                   justAdded
-                    ? 'bg-surface-tint text-pitch-deep'
-                    : 'bg-primary-container hover:bg-surface-tint text-pitch-deep'
+                    ? 'bg-primary text-pitch-deep'
+                    : 'bg-primary-container hover:bg-primary text-pitch-deep'
                 }`}
               >
                 {justAdded ? (
                   <>
-                    <Check className="w-4 h-4" aria-hidden="true" />
+                    <Check className="w-4 h-4 stroke-[1.5]" aria-hidden="true" />
                     <span>Agregada</span>
                   </>
                 ) : (
                   <>
-                    <ShoppingBag className="w-4 h-4" aria-hidden="true" />
+                    <ShoppingBag className="w-4 h-4 stroke-[1.5]" aria-hidden="true" />
                     <span>Comprar</span>
                   </>
                 )}
@@ -352,9 +351,9 @@ export function ProductCard({
                 onClick={() => recordRecentlyViewed(product.id)}
                 aria-label={`Ver detalles de ${product.shortName}`}
                 title="Ver detalles"
-                className="w-11 h-11 rounded-xl bg-surface-container-high hover:bg-surface-container-highest text-text-secondary hover:text-text-primary flex items-center justify-center transition-colors shrink-0"
+                className="w-10 h-10 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-text-secondary hover:text-text-primary flex items-center justify-center transition-colors shrink-0"
               >
-                <Eye className="w-5 h-5" aria-hidden="true" />
+                <Eye className="w-4 h-4 stroke-[1.5]" aria-hidden="true" />
               </Link>
             </div>
           </div>
@@ -365,11 +364,11 @@ export function ProductCard({
 
   // Default Home Showcase Card
   return (
-    <article className="group flex flex-col bg-pitch-card border border-border-subtle/50 rounded-2xl overflow-hidden shadow-lg transition-[transform,background-color,border-color] duration-200 ease-out hover:border-primary-container/40 hover:bg-pitch-card-hover hover-fine:hover:-translate-y-1 motion-reduce:transform-none">
+    <article className="group flex flex-col bg-pitch-card border border-border-subtle rounded-xl overflow-hidden transition-colors duration-150 hover:border-primary-container/40 hover:bg-pitch-card-hover">
       <div className="relative w-full aspect-[4/5] bg-surface-container-low overflow-hidden flex items-center justify-center p-4">
         {product.badge && (
           <span
-            className={`absolute top-3 left-3 z-10 px-2.5 py-1 rounded-md text-[11px] font-bold shadow ${badgeClass}`}
+            className={`absolute top-3 left-3 z-10 px-2 py-0.5 rounded text-[11px] font-medium ${badgeClass}`}
           >
             {product.badge.text}
           </span>
@@ -384,11 +383,11 @@ export function ProductCard({
               : `Guardar ${product.shortName} en favoritos`
           }
           aria-pressed={isFav}
-          className={`absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-pitch-deep/85 border border-border-subtle/60 flex items-center justify-center backdrop-blur-md transition-colors ${
+          className={`absolute top-3 right-3 z-10 w-10 h-10 rounded-lg bg-pitch-deep/85 border border-border-subtle flex items-center justify-center transition-colors ${
             isFav ? 'text-favorite-accent' : 'text-text-secondary hover:text-favorite-accent'
           }`}
         >
-          <Heart className={`w-4 h-4 ${isFav ? 'fill-favorite-accent' : ''}`} aria-hidden="true" />
+          <Heart className={`w-4 h-4 stroke-[1.5] ${isFav ? 'fill-favorite-accent' : ''}`} aria-hidden="true" />
         </button>
 
         <Link
@@ -400,7 +399,7 @@ export function ProductCard({
             src={product.image}
             alt={product.shortName}
             fallbackTitle={product.shortName}
-            className="w-full h-full object-contain rounded-lg hover-fine:group-hover:scale-[1.03] transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:transform-none"
+            className="w-full h-full object-contain rounded-lg"
           />
         </Link>
       </div>
@@ -409,38 +408,38 @@ export function ProductCard({
         <div>
           <div className="flex items-center justify-between gap-2 mb-1">
             <p
-              className={`text-[12px] font-medium truncate ${
+              className={`text-xs font-medium truncate ${
                 product.badge?.variant === 'gold' ? 'text-gold-edition' : 'text-text-secondary'
               }`}
             >
               {product.club}
             </p>
             {product.edition && (
-              <span className="text-[11px] font-medium text-text-secondary shrink-0">
+              <span className="text-[11px] font-mono text-text-muted shrink-0">
                 {product.edition}
               </span>
             )}
           </div>
           <Link href={`/producto/${product.slug}`} onClick={() => recordRecentlyViewed(product.id)}>
-            <h3 className="font-display text-[21px] leading-snug text-text-primary group-hover:text-primary-container transition-colors line-clamp-2 font-semibold text-balance">
+            <h3 className="font-display text-xl leading-snug text-text-primary group-hover:text-primary-container transition-colors line-clamp-2 font-medium text-balance">
               {product.shortName}
             </h3>
           </Link>
         </div>
 
-        <div className="pt-2.5 border-t border-border-subtle/40 space-y-2.5">
+        <div className="pt-2.5 border-t border-border-subtle space-y-2.5">
           <div>
             <div className="flex items-baseline justify-between gap-2">
-              <span className="font-display text-[24px] font-bold text-primary-container tabular-nums">
+              <span className="font-mono text-lg font-medium text-text-primary tabular-nums">
                 {formatUYU(product.priceUYU)}
               </span>
               {product.originalPriceUYU && (
-                <span className="text-[12px] text-text-secondary/80 line-through tabular-nums">
+                <span className="font-mono text-xs text-text-muted line-through tabular-nums">
                   {formatUYU(product.originalPriceUYU)}
                 </span>
               )}
             </div>
-            <p className="text-[12px] text-text-secondary">
+            <p className="text-xs text-text-secondary mt-0.5">
               Transferencia, Mercado Pago o Efectivo · Stock por WhatsApp
             </p>
           </div>
@@ -454,7 +453,7 @@ export function ProductCard({
                   type="button"
                   aria-pressed={active}
                   onClick={() => setSizeSelection({ productId: product.id, size: sz })}
-                  className={`flex-1 min-w-10 min-h-10 px-1.5 py-2 rounded-lg text-[12px] font-semibold transition-colors ${
+                  className={`flex-1 min-w-10 min-h-10 px-1.5 py-2 rounded-lg text-xs font-mono font-medium transition-colors ${
                     active
                       ? 'bg-primary-container text-pitch-deep'
                       : 'bg-surface-container text-text-secondary hover:bg-surface-container-high hover:text-text-primary'
@@ -469,20 +468,20 @@ export function ProductCard({
           <button
             type="button"
             onClick={handleQuickAdd}
-            className={`w-full min-h-11 flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl font-display text-[17px] font-bold tracking-wide whitespace-nowrap transition-colors shadow-sm ds-press ${
+            className={`w-full min-h-10 flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ds-press ${
               justAdded
                 ? 'bg-primary-container text-pitch-deep'
-                : 'bg-surface-container-high text-primary-container hover:bg-primary-container hover:text-pitch-deep'
+                : 'bg-surface-container-high text-text-primary hover:bg-primary-container hover:text-pitch-deep'
             }`}
           >
             {justAdded ? (
               <>
-                <Check className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <Check className="w-4 h-4 stroke-[1.5] shrink-0" aria-hidden="true" />
                 <span>Agregada</span>
               </>
             ) : (
               <>
-                <ShoppingBag className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <ShoppingBag className="w-4 h-4 stroke-[1.5] shrink-0" aria-hidden="true" />
                 <span>Agregar</span>
               </>
             )}

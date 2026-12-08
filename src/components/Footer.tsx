@@ -106,49 +106,49 @@ export function Footer() {
   const { theme } = useTheme();
 
   return (
-    <footer className="w-full bg-pitch-deep mt-16 border-t border-border-subtle/50">
+    <footer className="w-full bg-pitch-deep mt-16 border-t border-border-subtle">
       {/* Pre-Footer Guarantees Strip */}
-      <div className="w-full bg-surface-container-low py-6 px-5 border-b border-border-subtle/40">
-        <div className="max-w-[1360px] mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
-          <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center shrink-0">
-              <Truck className="w-6 h-6 text-primary-container" aria-hidden="true" />
+      <div className="w-full bg-surface-container-low py-6 px-6 border-b border-border-subtle">
+        <div className="max-w-[1360px] mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
+          <div className="flex items-start gap-4">
+            <div className="w-10 h-10 rounded-lg bg-surface-container border border-border-subtle flex items-center justify-center shrink-0">
+              <Truck className="w-[18px] h-[18px] stroke-[1.5] text-text-secondary" aria-hidden="true" />
             </div>
             <div className="min-w-0">
-              <p className="font-display text-[20px] uppercase text-text-primary font-semibold leading-tight">
+              <p className="text-sm text-text-primary font-medium leading-snug">
                 Montevideo e Interior
               </p>
-              <p className="text-[13px] text-text-secondary leading-snug">
-                Retiro o cadetería en Montevideo; envíos a los 19 departamentos por{' '}
-                {LOGISTICS_AGENCIES.join(', ')}.
+              <p className="text-[13px] text-text-secondary leading-snug mt-1">
+                Retiro o cadetería en Montevideo y envíos a los 19 departamentos por{' '}
+                {LOGISTICS_AGENCIES.join(', ')}
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center shrink-0">
-              <CreditCard className="w-6 h-6 text-primary-container" aria-hidden="true" />
+          <div className="flex items-start gap-4">
+            <div className="w-10 h-10 rounded-lg bg-surface-container border border-border-subtle flex items-center justify-center shrink-0">
+              <CreditCard className="w-[18px] h-[18px] stroke-[1.5] text-text-secondary" aria-hidden="true" />
             </div>
             <div className="min-w-0">
-              <p className="font-display text-[20px] uppercase text-text-primary font-semibold leading-tight">
-                Medios de Pago Flexibles
+              <p className="text-sm text-text-primary font-medium leading-snug">
+                Medios de pago flexibles
               </p>
-              <p className="text-[13px] text-text-secondary leading-snug">
-                {PAYMENT_TRUST_LABELS.join(', ')}.
+              <p className="text-[13px] text-text-secondary leading-snug mt-1">
+                {PAYMENT_TRUST_LABELS.join(', ')}
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center shrink-0">
-              <ShieldCheck className="w-6 h-6 text-primary-container" aria-hidden="true" />
+          <div className="flex items-start gap-4">
+            <div className="w-10 h-10 rounded-lg bg-surface-container border border-border-subtle flex items-center justify-center shrink-0">
+              <ShieldCheck className="w-[18px] h-[18px] stroke-[1.5] text-text-secondary" aria-hidden="true" />
             </div>
             <div className="min-w-0">
-              <p className="font-display text-[20px] uppercase text-text-primary font-semibold leading-tight">
+              <p className="text-sm text-text-primary font-medium leading-snug">
                 Confirmación por WhatsApp
               </p>
-              <p className="text-[13px] text-text-secondary leading-snug">
-                Primero confirmamos stock, talle y promociones vigentes; luego coordinamos el pago y envío.
+              <p className="text-[13px] text-text-secondary leading-snug mt-1">
+                Confirmamos stock, talle y promociones antes de coordinar pago y envío
               </p>
             </div>
           </div>
@@ -236,7 +236,7 @@ export function Footer() {
           >
             {FOOTER_COLUMNS.map((column) => (
               <div key={column.title}>
-                <h3 className="text-sm font-semibold text-text-primary">
+                <h3 className="text-sm font-medium text-text-primary">
                   {column.title}
                 </h3>
                 <ul className="mt-4 space-y-2.5 text-sm">

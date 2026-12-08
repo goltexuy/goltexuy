@@ -15,20 +15,6 @@ const SIZE_TABS: { id: SizeTab; label: string }[] = [
   { id: 'basquet', label: 'Básquet' },
 ];
 
-const SHORTS_PLACEHOLDER_SPECS = [
-  { size: 'S', waist: 'Pendiente', length: 'Pendiente' },
-  { size: 'M', waist: 'Pendiente', length: 'Pendiente' },
-  { size: 'L', waist: 'Pendiente', length: 'Pendiente' },
-  { size: 'XL', waist: 'Pendiente', length: 'Pendiente' },
-] as const;
-
-const BASQUET_PLACEHOLDER_SPECS = [
-  { size: 'S', width: 'Pendiente', length: 'Pendiente' },
-  { size: 'M', width: 'Pendiente', length: 'Pendiente' },
-  { size: 'L', width: 'Pendiente', length: 'Pendiente' },
-  { size: 'XL', width: 'Pendiente', length: 'Pendiente' },
-] as const;
-
 const HEIGHT_METERS_FORMATTER = new Intl.NumberFormat('es-UY', {
   minimumFractionDigits: 2,
   maximumFractionDigits: 2,
@@ -43,23 +29,23 @@ export function NuevaSizeGuide() {
 
   return (
     <section
-      className="w-full bg-background py-14 border-t border-border-subtle/40 scroll-mt-[116px] sm:scroll-mt-[152px]"
+      className="w-full bg-background py-16 border-t border-border-subtle scroll-mt-[112px] sm:scroll-mt-[144px]"
       id="guia-talles"
     >
-      <div className="max-w-[1360px] mx-auto px-5">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-8 items-start">
           {/* Interactive Height Slider */}
-          <div className="p-6 sm:p-8 rounded-2xl bg-pitch-card border border-border-subtle/70 shadow-xl space-y-6">
-            <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-xl bg-surface-container flex items-center justify-center text-primary-container shrink-0">
-                <Ruler className="w-5 h-5" aria-hidden="true" />
+          <div className="p-6 rounded-xl bg-pitch-card border border-border-subtle space-y-6">
+            <div className="flex items-start gap-3">
+              <div className="w-10 h-10 rounded-lg bg-surface-container border border-border-subtle flex items-center justify-center text-text-secondary shrink-0">
+                <Ruler className="w-[18px] h-[18px] stroke-[1.5]" aria-hidden="true" />
               </div>
               <div>
-                <h2 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-text-primary leading-none text-balance">
-                  ¿Qué talle te va?
+                <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-text-primary leading-tight text-balance">
+                  Guía de talles
                 </h2>
                 <p className="text-[13px] text-text-secondary mt-1">
-                  Mové la barra hasta tu altura. Si estás entre dos, pedí el más grande.
+                  Mové la barra hasta tu altura. Si estás entre dos, pedí el más grande
                 </p>
               </div>
             </div>
@@ -100,10 +86,10 @@ export function NuevaSizeGuide() {
                         tabRefs.current[nextIdx]?.focus();
                       }
                     }}
-                    className={`min-h-10 px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-colors ${
+                    className={`min-h-10 px-3.5 py-2 rounded-lg text-xs font-medium whitespace-nowrap border transition-colors ${
                       isActive
-                        ? 'bg-primary-container text-pitch-deep'
-                        : 'bg-surface-container text-text-secondary hover:text-text-primary'
+                        ? 'bg-surface-container-high text-text-primary border-primary-container'
+                        : 'bg-surface-container text-text-secondary border-border-subtle hover:text-text-primary'
                     }`}
                   >
                     {tab.label}
@@ -126,7 +112,7 @@ export function NuevaSizeGuide() {
                 >
                   Tu altura:
                 </label>
-                <span className="font-display text-2xl font-bold text-primary-container tabular-nums">
+                <span className="font-mono text-xl font-medium text-primary-container tabular-nums">
                   {heightMetersLabel} m
                 </span>
               </div>
@@ -153,23 +139,23 @@ export function NuevaSizeGuide() {
             <div
               role="status"
               aria-live="polite"
-              className="p-4 rounded-xl bg-surface-container border border-primary-container/40 flex items-center gap-4"
+              className="p-4 rounded-lg bg-surface-container border border-primary-container/50 flex items-center gap-4"
             >
-              <div className="w-14 h-14 rounded-xl bg-primary-container text-pitch-deep font-display text-2xl font-bold flex items-center justify-center shrink-0">
+              <div className="w-12 h-12 rounded-lg bg-primary-container text-pitch-deep font-mono text-xl font-medium flex items-center justify-center shrink-0">
                 {size}
               </div>
               <div className="min-w-0">
-                <p className="font-display text-lg font-bold text-text-primary leading-tight">
+                <p className="font-display text-lg font-medium text-text-primary leading-tight">
                   Te va el {size}
                 </p>
                 <p className="text-[13px] text-text-secondary mt-0.5 text-pretty">
-                  Si preferís un calce más holgado o estás entre dos talles, pedí <strong className="text-text-primary">{nextSize}</strong>.
+                  Si preferís un calce más holgado o estás entre dos talles, pedí <strong className="text-text-primary font-medium">{nextSize}</strong>
                 </p>
               </div>
             </div>
 
             <p className="text-[13px] text-text-secondary leading-relaxed text-pretty">
-              Por encargo conseguimos todos los talles.
+              Por encargo conseguimos todos los talles
             </p>
           </div>
 
@@ -186,18 +172,18 @@ export function NuevaSizeGuide() {
                 return (
                   <div
                     key={row.size}
-                    className={`p-5 rounded-2xl border transition-colors ${
+                    className={`p-5 rounded-xl border transition-colors ${
                       isMatched
-                        ? 'bg-surface-container border-primary-container shadow-lg'
-                        : 'bg-surface-container-low border-border-subtle/50'
+                        ? 'bg-surface-container border-primary-container'
+                        : 'bg-surface-container-low border-border-subtle'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2 mb-3">
-                      <span className="font-display text-xl font-bold tracking-tight text-text-primary leading-none">
+                      <span className="font-display text-xl font-medium tracking-tight text-text-primary leading-none">
                         Talle {row.size}
                       </span>
                       <span
-                        className={`px-2.5 py-1 rounded-md text-[11px] font-semibold tabular-nums ${
+                        className={`px-2 py-0.5 rounded font-mono text-[11px] font-medium tabular-nums ${
                           isMatched
                             ? 'bg-primary-container text-pitch-deep'
                             : 'bg-surface-container text-text-secondary'
@@ -209,13 +195,13 @@ export function NuevaSizeGuide() {
                     <dl className="space-y-1.5 text-[13px]">
                       <div className="flex items-center justify-between gap-2">
                         <dt className="text-text-secondary">Ancho (axila a axila)</dt>
-                        <dd className="font-semibold text-text-primary tabular-nums">
+                        <dd className="font-mono font-medium text-text-primary tabular-nums">
                           {row.widthCm}
                         </dd>
                       </div>
                       <div className="flex items-center justify-between gap-2">
                         <dt className="text-text-secondary">Largo</dt>
-                        <dd className="font-semibold text-text-primary tabular-nums">
+                        <dd className="font-mono font-medium text-text-primary tabular-nums">
                           {row.lengthCm}
                         </dd>
                       </div>
@@ -231,33 +217,14 @@ export function NuevaSizeGuide() {
               id="size-panel-shorts"
               role="tabpanel"
               aria-labelledby="size-tab-shorts"
-              className="grid grid-cols-1 sm:grid-cols-2 gap-4"
+              className="p-6 rounded-xl border bg-surface-container-low border-border-subtle space-y-2"
             >
-              {SHORTS_PLACEHOLDER_SPECS.map((row) => (
-                <div
-                  key={row.size}
-                  className="p-5 rounded-2xl border bg-surface-container-low border-border-subtle/50"
-                >
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="font-display text-xl font-bold tracking-tight text-text-primary leading-none">
-                      Talle {row.size}
-                    </span>
-                    <span className="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-surface-container text-text-secondary">
-                      Shorts
-                    </span>
-                  </div>
-                  <dl className="space-y-1.5 text-[13px]">
-                    <div className="flex items-center justify-between gap-2">
-                      <dt className="text-text-secondary">Cintura</dt>
-                      <dd className="font-semibold text-text-primary tabular-nums">{row.waist}</dd>
-                    </div>
-                    <div className="flex items-center justify-between gap-2">
-                      <dt className="text-text-secondary">Largo</dt>
-                      <dd className="font-semibold text-text-primary tabular-nums">{row.length}</dd>
-                    </div>
-                  </dl>
-                </div>
-              ))}
+              <h3 className="font-display text-xl font-medium text-text-primary">
+                Medidas de shorts por modelo
+              </h3>
+              <p className="text-sm text-text-secondary leading-relaxed text-pretty">
+                La cintura y el largo varían según la versión (fútbol o básquet). Antes de pagar te pasamos las medidas exactas por WhatsApp del modelo que elijas.
+              </p>
             </div>
           )}
 
@@ -266,33 +233,14 @@ export function NuevaSizeGuide() {
               id="size-panel-basquet"
               role="tabpanel"
               aria-labelledby="size-tab-basquet"
-              className="grid grid-cols-1 sm:grid-cols-2 gap-4"
+              className="p-6 rounded-xl border bg-surface-container-low border-border-subtle space-y-2"
             >
-              {BASQUET_PLACEHOLDER_SPECS.map((row) => (
-                <div
-                  key={row.size}
-                  className="p-5 rounded-2xl border bg-surface-container-low border-border-subtle/50"
-                >
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="font-display text-xl font-bold tracking-tight text-text-primary leading-none">
-                      Talle {row.size}
-                    </span>
-                    <span className="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-surface-container text-text-secondary">
-                      Calce más largo y holgado
-                    </span>
-                  </div>
-                  <dl className="space-y-1.5 text-[13px]">
-                    <div className="flex items-center justify-between gap-2">
-                      <dt className="text-text-secondary">Ancho</dt>
-                      <dd className="font-semibold text-text-primary tabular-nums">{row.width}</dd>
-                    </div>
-                    <div className="flex items-center justify-between gap-2">
-                      <dt className="text-text-secondary">Largo</dt>
-                      <dd className="font-semibold text-text-primary tabular-nums">{row.length}</dd>
-                    </div>
-                  </dl>
-                </div>
-              ))}
+              <h3 className="font-display text-xl font-medium text-text-primary">
+                Calce de camisetas de básquet
+              </h3>
+              <p className="text-sm text-text-secondary leading-relaxed text-pretty">
+                Las musculosas y camisetas de básquet tienen un calce más largo y holgado que las de fútbol. Te pasamos ancho y largo reales por WhatsApp antes de confirmar.
+              </p>
             </div>
           )}
         </div>

@@ -10,10 +10,10 @@ const GOOGLE_REVIEWS_URL = '#TODO-google-reviews';
 
 export function NuevaReviewsSection() {
   return (
-    <section className="w-full bg-background py-14 border-t border-border-subtle/30">
-      <div className="max-w-[1360px] mx-auto px-5">
+    <section className="w-full bg-background py-16 border-t border-border-subtle">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-          <h2 className="font-display text-3xl sm:text-4xl font-bold uppercase tracking-tight text-text-primary leading-none text-balance">
+          <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-text-primary leading-tight text-balance">
             Lo que dicen nuestros clientes
           </h2>
           {GOOGLE_REVIEWS_URL.startsWith('http') && (
@@ -21,10 +21,10 @@ export function NuevaReviewsSection() {
               href={GOOGLE_REVIEWS_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="min-h-10 font-display text-sm text-primary-container hover:text-surface-tint transition-colors inline-flex items-center gap-1.5 font-bold"
+              className="min-h-10 text-sm text-primary-container hover:text-primary transition-colors inline-flex items-center gap-1.5 font-medium"
             >
               <span>Ver todas en Google</span>
-              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+              <ArrowUpRight className="w-4 h-4 stroke-[1.5]" aria-hidden="true" />
             </a>
           )}
         </div>
@@ -34,7 +34,7 @@ export function NuevaReviewsSection() {
           {HOME_REVIEWS.map((rev, idx) => (
             <div
               key={rev.id}
-              className={`p-6 rounded-2xl bg-surface-container border border-border-subtle/50 flex flex-col justify-between ${idx === 0 ? 'md:col-span-2' : ''}`}
+              className={`p-6 rounded-xl bg-surface-container border border-border-subtle flex flex-col justify-between ${idx === 0 ? 'md:col-span-2' : ''}`}
             >
               <div>
                 <div
@@ -54,7 +54,7 @@ export function NuevaReviewsSection() {
                   &ldquo;{rev.comment}&rdquo;
                 </p>
               </div>
-              <div className="flex items-center gap-3 pt-4 border-t border-border-subtle/40">
+              <div className="flex items-center gap-3 pt-4 border-t border-border-subtle">
                 <div className="w-10 h-10 rounded-full bg-surface-container-high overflow-hidden shrink-0">
                   <JerseyImage
                     src={rev.avatar || ''}
@@ -65,10 +65,10 @@ export function NuevaReviewsSection() {
                   />
                 </div>
                 <div>
-                  <p className="font-display text-sm text-text-primary font-bold leading-none">
+                  <p className="text-sm text-text-primary font-medium leading-none">
                     {rev.author}
                   </p>
-                  <p className="text-[12px] text-text-secondary mt-1">
+                  <p className="text-xs text-text-secondary mt-1">
                     {rev.location}
                   </p>
                 </div>

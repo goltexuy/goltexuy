@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import React, { Suspense } from 'react';
 import {
   Barlow_Condensed,
+  JetBrains_Mono,
   Plus_Jakarta_Sans,
 } from 'next/font/google';
 import './globals.css';
@@ -18,14 +19,20 @@ import { ZernioTracker } from '@/components/ZernioTracker';
 
 const barlowCondensed = Barlow_Condensed({
   subsets: ['latin'],
-  weight: ['400', '600', '700', '800'],
+  weight: ['400', '500', '600'],
   variable: '--font-barlow-condensed',
 });
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+  weight: ['400', '500', '600'],
   variable: '--font-plus-jakarta',
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  variable: '--font-jetbrains-mono',
 });
 
 export const metadata: Metadata = {
@@ -95,7 +102,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="es"
       data-theme="dark"
       suppressHydrationWarning
-      className={`dark ${barlowCondensed.variable} ${plusJakartaSans.variable}`}
+      className={`dark ${barlowCondensed.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
     >
       <head>
         <meta name="color-scheme" content="dark light" />
@@ -115,11 +122,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Suspense fallback={null}>
                 <ScrollToTop />
               </Suspense>
-              <Suspense fallback={<div className="h-[68px] bg-background border-b border-border-subtle" />}>
+              <Suspense fallback={<div className="h-16 bg-background border-b border-border-subtle" />}>
                 <Header />
               </Suspense>
               <div className="ds-scroll-progress" aria-hidden="true" />
-              <main id="main-content" className="w-full pt-[68px] bg-background flex-1">{children}</main>
+              <main id="main-content" className="w-full pt-16 bg-background flex-1">{children}</main>
               <Footer />
               <StoreOverlays />
               <MobileBottomNav />

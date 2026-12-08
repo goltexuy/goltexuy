@@ -103,17 +103,17 @@ function NuevaFeaturedCatalogInner({
 
   return (
     <section
-      className="w-full bg-pitch-deep py-14 scroll-mt-[116px] sm:scroll-mt-[152px]"
+      className="w-full bg-pitch-deep py-16 scroll-mt-[112px] sm:scroll-mt-[144px]"
       id="destacados"
     >
-      <div className="max-w-[1360px] mx-auto px-5">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-7">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
           <div>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold uppercase tracking-tight text-text-primary leading-none text-balance">
-              Elegí la tuya
+            <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-text-primary leading-tight text-balance">
+              Catálogo destacado
             </h2>
-            <p className="text-[14px] text-text-secondary mt-2 text-pretty tabular-nums">
-              {products.length} productos entre camisetas, shorts y conjuntos.
+            <p className="text-sm text-text-secondary mt-2 text-pretty tabular-nums">
+              {products.length} productos entre camisetas, shorts y conjuntos
             </p>
           </div>
 
@@ -122,7 +122,7 @@ function NuevaFeaturedCatalogInner({
               Buscar producto por equipo, jugador o prenda
             </label>
             <Search
-              className="w-4 h-4 text-text-secondary absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+              className="w-4 h-4 stroke-[1.5] text-text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
               aria-hidden="true"
             />
             <input
@@ -132,8 +132,8 @@ function NuevaFeaturedCatalogInner({
               autoComplete="off"
               value={query}
               onChange={(e) => handleQueryChange(e.target.value)}
-              placeholder="Buscá Peñarol, Valverde, short, básquet…"
-              className="w-full min-h-11 bg-surface-container text-text-primary placeholder:text-text-secondary/80 text-base sm:text-[14px] pl-10 pr-10 py-2.5 rounded-xl border border-border-subtle/60"
+              placeholder="Buscar equipo, jugador o prenda"
+              className="w-full min-h-11 bg-surface-container text-text-primary placeholder:text-text-muted text-base sm:text-sm pl-10 pr-10 py-2.5 rounded-lg border border-border-subtle"
             />
             {query && (
               <button
@@ -161,10 +161,10 @@ function NuevaFeaturedCatalogInner({
                 type="button"
                 aria-pressed={active}
                 onClick={() => handleTabChange(tab.id)}
-                className={`relative min-h-10 px-4 py-2 rounded-xl text-[13px] font-semibold whitespace-nowrap shrink-0 transition-colors duration-200 ease-out ${
+                className={`relative min-h-10 px-4 py-2 rounded-lg text-[13px] font-medium whitespace-nowrap shrink-0 border transition-colors duration-150 ease-out ${
                   active
-                    ? 'bg-primary-container text-pitch-deep'
-                    : 'bg-surface-container text-text-secondary hover:text-text-primary hover:bg-surface-container-high'
+                    ? 'bg-surface-container-high text-text-primary border-primary-container'
+                    : 'bg-surface-container text-text-secondary border-border-subtle hover:text-text-primary hover:bg-surface-container-high'
                 }`}
               >
                 <span className="relative z-10">{tab.label}</span>
@@ -186,12 +186,12 @@ function NuevaFeaturedCatalogInner({
             ))}
           </div>
         ) : (
-          <div className="rounded-2xl bg-surface-container border border-border-subtle/60 p-8 text-center flex flex-col items-center gap-3">
-            <p className="font-display text-xl font-bold text-text-primary text-balance">
+          <div className="rounded-xl bg-surface-container border border-border-subtle p-8 text-center flex flex-col items-center gap-3">
+            <p className="font-display text-xl font-medium text-text-primary text-balance">
               No encontramos camisetas con ese filtro
             </p>
-            <p className="text-[14px] text-text-secondary max-w-md text-pretty">
-              Probá limpiando la búsqueda o explorando todas las categorías del catálogo.
+            <p className="text-sm text-text-secondary max-w-md text-pretty">
+              Probá limpiando la búsqueda o explorando todas las categorías del catálogo
             </p>
             <button
               type="button"
@@ -200,7 +200,7 @@ function NuevaFeaturedCatalogInner({
                 setQuery('');
                 syncUrlParams('todos', '');
               }}
-              className="min-h-11 px-6 py-2.5 rounded-xl bg-primary-container text-pitch-deep font-display text-sm font-bold hover:bg-surface-tint transition-colors"
+              className="min-h-10 px-5 py-2 rounded-lg bg-primary-container text-pitch-deep text-sm font-medium hover:bg-primary transition-colors"
             >
               Limpiar filtros
             </button>
@@ -210,10 +210,10 @@ function NuevaFeaturedCatalogInner({
         <div className="mt-8 text-center">
           <Link
             href="/catalogo"
-            className="min-h-12 inline-flex items-center gap-2 px-7 py-3 rounded-xl bg-surface-container hover:bg-surface-container-high text-primary-container font-display text-base font-bold transition-colors tabular-nums"
+            className="min-h-11 inline-flex items-center gap-2 px-6 py-2.5 rounded-lg bg-surface-container border border-border-subtle hover:border-primary-container/50 hover:bg-surface-container-high text-text-primary text-sm font-medium transition-colors tabular-nums"
           >
             <span>Ver las {products.length} camisetas</span>
-            <ArrowRight className="w-5 h-5" aria-hidden="true" />
+            <ArrowRight className="w-4 h-4 stroke-[1.5]" aria-hidden="true" />
           </Link>
         </div>
       </div>

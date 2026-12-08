@@ -10,15 +10,15 @@ export function NuevaFaqSection() {
   return (
     <section
       id="preguntas"
-      className="w-full bg-pitch-deep py-14 border-t border-border-subtle/40 scroll-mt-[116px] sm:scroll-mt-[152px]"
+      className="w-full bg-pitch-deep py-16 border-t border-border-subtle scroll-mt-[112px] sm:scroll-mt-[144px]"
     >
-      <div className="max-w-[1360px] mx-auto px-5 space-y-8">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12 space-y-8">
         <div>
-          <h2 className="font-display text-3xl sm:text-4xl font-bold uppercase tracking-tight text-text-primary leading-none text-balance">
+          <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-text-primary leading-tight text-balance">
             Preguntas frecuentes
           </h2>
-          <p className="text-[14px] text-text-secondary mt-2 text-pretty">
-            Respuestas claras sobre calidad, versiones, envíos y medios de pago.
+          <p className="text-sm text-text-secondary mt-2 text-pretty">
+            Respuestas claras sobre calidad, versiones, envíos y medios de pago
           </p>
         </div>
 
@@ -29,7 +29,7 @@ export function NuevaFaqSection() {
             return (
               <div
                 key={faq.question}
-                className="rounded-2xl bg-pitch-card border border-border-subtle/60 overflow-hidden"
+                className="rounded-xl bg-pitch-card border border-border-subtle overflow-hidden"
               >
                 <button
                   type="button"
@@ -38,11 +38,11 @@ export function NuevaFaqSection() {
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
                   className="w-full min-h-14 p-5 text-left flex items-center justify-between gap-4 hover:bg-pitch-card-hover transition-colors"
                 >
-                  <span className="font-display text-[20px] font-bold text-text-primary leading-snug">
+                  <span className="font-display text-lg sm:text-xl font-medium text-text-primary leading-snug">
                     {faq.question}
                   </span>
                   <ChevronDown
-                    className={`w-5 h-5 text-primary-container shrink-0 transition-transform duration-200 motion-reduce:transition-none ${
+                    className={`w-4 h-4 stroke-[1.5] text-text-secondary shrink-0 transition-transform duration-150 motion-reduce:transition-none ${
                       isOpen ? 'rotate-180' : ''
                     }`}
                     aria-hidden="true"
@@ -51,7 +51,7 @@ export function NuevaFaqSection() {
                 {isOpen && (
                   <div
                     id={panelId}
-                    className="px-5 pb-5 text-[14px] text-text-secondary leading-relaxed border-t border-border-subtle/40 pt-3 text-pretty"
+                    className="px-5 pb-5 text-sm text-text-secondary leading-relaxed border-t border-border-subtle pt-3 text-pretty"
                   >
                     {faq.answer}
                   </div>

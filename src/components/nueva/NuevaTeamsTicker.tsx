@@ -25,13 +25,13 @@ function TickerCardContent({ product }: { product: Product }) {
         />
       </div>
       <div className="min-w-0 pr-2">
-        <p className="text-[11px] font-semibold text-primary-container truncate">
+        <p className="text-xs font-medium text-text-secondary truncate">
           {product.club}
         </p>
-        <p className="font-display text-sm font-bold text-text-primary truncate leading-tight">
+        <p className="font-display text-sm font-medium text-text-primary truncate leading-tight">
           {product.shortName}
         </p>
-        <p className="text-[12px] font-semibold text-text-secondary tabular-nums">
+        <p className="font-mono text-xs font-medium text-text-secondary tabular-nums">
           {formatUYU(product.priceUYU)}
         </p>
       </div>
@@ -58,10 +58,10 @@ export function NuevaTeamsTicker({ products }: NuevaTeamsTickerProps) {
   return (
     <section
       aria-label="Lo más pedido esta semana"
-      className="bg-surface-container-lowest border-y border-border-subtle/50 pt-3 pb-3.5 select-none"
+      className="bg-surface-container-lowest border-y border-border-subtle pt-3 pb-4 select-none"
     >
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-5 lg:px-14 mb-2 flex items-center justify-between gap-3">
-        <p className="font-display text-xs sm:text-sm font-bold uppercase tracking-wider text-primary-container">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12 mb-2 flex items-center justify-between gap-3">
+        <p className="text-sm font-medium text-text-secondary">
           Lo más pedido esta semana
         </p>
         <button
@@ -69,16 +69,16 @@ export function NuevaTeamsTicker({ products }: NuevaTeamsTickerProps) {
           onClick={() => setIsPaused((p) => !p)}
           aria-pressed={isPaused}
           aria-label={isPaused ? 'Reanudar carrusel de productos' : 'Pausar carrusel de productos'}
-          className="min-h-10 px-3 py-1.5 rounded-lg bg-pitch-card border border-border-subtle/60 hover:border-primary-container/60 text-xs font-semibold text-text-secondary hover:text-text-primary inline-flex items-center gap-1.5 transition-colors"
+          className="min-h-10 px-3 py-1.5 rounded-lg bg-pitch-card border border-border-subtle hover:border-primary-container/60 text-xs font-medium text-text-secondary hover:text-text-primary inline-flex items-center gap-1.5 transition-colors"
         >
           {isPaused ? (
             <>
-              <Play className="w-3.5 h-3.5" aria-hidden="true" />
+              <Play className="w-4 h-4 stroke-[1.5]" aria-hidden="true" />
               <span>Reanudar</span>
             </>
           ) : (
             <>
-              <Pause className="w-3.5 h-3.5" aria-hidden="true" />
+              <Pause className="w-4 h-4 stroke-[1.5]" aria-hidden="true" />
               <span>Pausar</span>
             </>
           )}
