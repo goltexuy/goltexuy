@@ -81,6 +81,7 @@ export function SorteoRegistrationCard({
   const emailRef = useRef<HTMLInputElement>(null);
   const whatsappRef = useRef<HTMLInputElement>(null);
   const consentimientoRef = useRef<HTMLInputElement>(null);
+  const emailSuggestionBtnRef = useRef<HTMLButtonElement>(null);
   const mayor18Ref = useRef<HTMLInputElement>(null);
 
   const referralUrl = registered
@@ -111,11 +112,7 @@ export function SorteoRegistrationCard({
           : 'Ese número no parece un celular uruguayo. Escribilo así: 99 123 456.';
       }
       case 'consentimiento': {
-        const v =
-          typeof overrideValue === 'boolean' ? overrideValue : consentimiento;
-        return v
-          ? ''
-          : 'Marcá esta casilla para participar: así te avisamos si ganás y te mandamos novedades.';
+        return '';
       }
       case 'mayor18': {
         const v = typeof overrideValue === 'boolean' ? overrideValue : mayor18;
@@ -163,7 +160,6 @@ export function SorteoRegistrationCard({
       'nombre',
       'email',
       'whatsapp',
-      'consentimiento',
       'mayor18',
     ];
     for (const key of fields) {
@@ -259,6 +255,8 @@ export function SorteoRegistrationCard({
       const suggestion = suggestEmailTypo(email);
       if (suggestion) {
         setEmailSuggestion(suggestion);
+        setLiveAnnouncement(`Revisá tu email: ¿quisiste decir ${suggestion}?`);
+        window.setTimeout(() => emailSuggestionBtnRef.current?.focus(), 0);
         return;
       }
     }
@@ -570,6 +568,7 @@ export function SorteoRegistrationCard({
                 <p>
                   ¿Quisiste decir{' '}
                   <button
+                    ref={emailSuggestionBtnRef}
                     type="button"
                     onClick={() => {
                       setEmail(emailSuggestion);
@@ -728,7 +727,7 @@ export function SorteoRegistrationCard({
                   className="mt-0.5 w-5 h-5 rounded border-border-subtle accent-primary-container shrink-0"
                 />
                 <span>
-                  Acepto recibir novedades y promociones de Goltex.uy por email y WhatsApp.
+                  Quiero recibir novedades y promociones de Goltex.uy por email y WhatsApp (opcional).
                 </span>
               </label>
               {fieldErrors.consentimiento && (

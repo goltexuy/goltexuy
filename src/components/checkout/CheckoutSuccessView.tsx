@@ -21,8 +21,12 @@ export interface ConfirmedOrderSnapshot {
 
 export function CheckoutSuccessView({
   confirmedOrder,
+  onWhatsAppHandoff,
+  onEditOrder,
 }: {
   confirmedOrder: ConfirmedOrderSnapshot;
+  onWhatsAppHandoff?: () => void;
+  onEditOrder?: () => void;
 }) {
   const shouldReduceMotion = useReducedMotion();
   const firstName = confirmedOrder.buyerName.trim().split(' ')[0] || 'Crack';
@@ -97,11 +101,21 @@ export function CheckoutSuccessView({
           href={confirmedOrder.whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
+          onClick={() => onWhatsAppHandoff?.()}
           className="min-h-12 px-6 py-3 rounded-xl bg-primary-container hover:bg-surface-tint text-pitch-deep font-display text-[20px] font-bold transition-colors flex items-center justify-center text-center gap-2 shadow-lg"
         >
           <MessageCircle className="w-5 h-5" aria-hidden="true" />
           Confirmar Stock y Pagar por WhatsApp
         </a>
+        {onEditOrder && (
+          <button
+            type="button"
+            onClick={onEditOrder}
+            className="min-h-12 px-6 py-3 rounded-xl bg-surface-container hover:bg-surface-container-high text-text-primary font-display text-[20px] font-bold transition-colors"
+          >
+            Editar pedido
+          </button>
+        )}
         <Link
           href="/catalogo"
           className="min-h-12 px-6 py-3 rounded-xl bg-surface-container hover:bg-surface-container-high text-text-primary font-display text-[20px] font-bold transition-colors flex items-center gap-2"

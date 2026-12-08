@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import { trackMetaViewContent } from '@/lib/meta-pixel';
 import {
   ChevronRight,
@@ -16,11 +16,11 @@ import {
   Star,
   CreditCard,
   Ruler,
-  Flame,
   Minus,
   Plus,
   ShoppingBag,
-  Zap,
+  MessageCircle,
+  Paintbrush,
   Truck,
   Rocket,
   ChevronDown,
@@ -30,13 +30,13 @@ import {
 } from 'lucide-react';
 import {
   Product,
-  PLAYER_PRESETS,
   PRODUCT_REVIEWS,
   JerseySize,
   ReviewItem,
+  URUGUAY_DEPARTMENTS,
   formatUYU,
-  getInstallmentUYU,
 } from '@/lib/catalog';
+import { WHATSAPP_PHONE } from '@/lib/commerce';
 import { useStore, DORSAL_PRICE, PATCH_PRICE } from '@/context/StoreContext';
 import { JerseyImage } from './JerseyImage';
 
@@ -47,7 +47,6 @@ export function ProductDetailView({
   product: Product;
   products?: Product[];
 }) {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const {
     products: storeProducts,
@@ -74,8 +73,11 @@ export function ProductDetailView({
   );
   const [selectedSize, setSelectedSize] = useState<JerseySize>(product.defaultSize);
   const [quantity, setQuantity] = useState(1);
+  const [dorsalEnabled, setDorsalEnabled] = useState(Boolean(urlName || urlNumber));
+  const [playerName, setPlayerName] = useState((urlName ?? '').toUpperCase().slice(0, 14));
+  const [playerNumber, setPlayerNumber] = useState((urlNumber ?? '').replace(/\D/g, '').slice(0, 2));
+  const [copaPatch, setCopaPatch] = useState(false);
 
-  const [shippingInput, setShippingInput] = useState('');
   const [shippingComputedDept, setShippingComputedDept] = useState<string | null>(null);
   const [openAccordion, setOpenAccordion] = useState<'tech' | 'care' | 'policy' | null>('tech');
   const [sizeModalOpen, setSizeModalOpen] = useState(false);
@@ -93,6 +95,10 @@ export function ProductDetailView({
     setActiveImageIdx(0);
     setSelectedSize(product.defaultSize);
     setSelectedVersion(product.edition === 'Versión Hincha' ? 'Versión Hincha' : 'Versión Jugador');
+    setDorsalEnabled(false);
+    setPlayerName('');
+    setPlayerNumber('');
+    setCopaPatch(false);
   }
 
   useEffect(() => {
@@ -110,10 +116,13 @@ export function ProductDetailView({
         : fanPrice
       : product.priceUYU;
 
-  const totalPrice = baseUnitPrice * quantity;
+  const customExtra = product.supportsCustomization
+    ? (dorsalEnabled ? DORSAL_PRICE : 0) + (copaPatch ? PATCH_PRICE : 0)
+    : 0;
+  const totalPrice = (baseUnitPrice + customExtra) * quantity;
   const savings = product.originalPriceUYU
     ? Math.max(0, product.originalPriceUYU - baseUnitPrice)
-    : 500;
+    : 0;
 
   useEffect(() => {
     if (!sizeModalOpen && !reviewModalOpen) return;
@@ -168,29 +177,46 @@ export function ProductDetailView({
     })
     .slice(0, 4);
 
-  const handleAddToCart = (goToCheckout = false) => {
+  const resolvedVersion =
+    product.edition === 'Retro Histórica' ? 'Retro Histórica' : selectedVersion;
+
+  const handleAddToCart = () => {
+    const cleanName = playerName.trim().toUpperCase();
+    const cleanNumber = playerNumber.trim();
+    const hasCustom =
+      product.supportsCustomization &&
+      ((dorsalEnabled && (cleanName.length > 0 || cleanNumber.length > 0)) || copaPatch);
+
     addToCart({
       productId: product.id,
       size: selectedSize,
-      version: product.edition === 'Retro Histórica' ? 'Retro Histórica' : selectedVersion,
+      version: resolvedVersion,
       unitBasePrice: baseUnitPrice,
-      customization: undefined,
+      customization: hasCustom
+        ? {
+            dorsalEnabled: dorsalEnabled && (cleanName.length > 0 || cleanNumber.length > 0),
+            playerName: cleanName,
+            playerNumber: cleanNumber,
+            copaPatch,
+          }
+        : undefined,
       quantity,
-      openDrawer: !goToCheckout,
+      openDrawer: true,
     });
-
-    if (goToCheckout) {
-      router.push('/checkout');
-    }
   };
 
-  const handleShippingCalc = (e: React.FormEvent) => {
-    e.preventDefault();
-    const val = shippingInput.trim();
-    if (!val) return;
-    setShippingComputedDept(val.toUpperCase());
-    showToast(`Envío DAC disponible a ${val.toUpperCase()} en 24-48 hs`);
-  };
+  const whatsappInquiryText = [
+    `Hola Goltex.uy! Quiero pedir fotos reales y confirmar stock de:`,
+    `- ${formattedProductTitle} (${resolvedVersion})`,
+    `- Talle: ${selectedSize}`,
+    dorsalEnabled && (playerName.trim() || playerNumber.trim())
+      ? `- Estampado: ${playerName.trim().toUpperCase()} #${playerNumber.trim()}`
+      : null,
+    copaPatch ? `- Con Parche Copa` : null,
+  ]
+    .filter(Boolean)
+    .join('\n');
+  const whatsappInquiryUrl = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(whatsappInquiryText)}`;
 
   const handleReviewSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -241,7 +267,7 @@ export function ProductDetailView({
           <div className="flex items-center gap-2 text-primary-container bg-surface-container-low px-3 py-1 rounded">
             <BadgeCheck className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span className="text-xs text-primary font-semibold">
-              Stock inmediato en depósito Pocitos, MVD
+              Confirmamos stock real y fotos por WhatsApp
             </span>
           </div>
         </div>
@@ -259,9 +285,11 @@ export function ProductDetailView({
                   <BadgeCheck className="w-3.5 h-3.5" aria-hidden="true" />
                   {product.badge?.text ?? product.edition}
                 </span>
-                <span className="bg-surface-container-highest/95 text-text-primary text-xs font-semibold px-2.5 py-1 rounded">
-                  TEMPORADA 2024 / 2025
-                </span>
+                {productSeason && (
+                  <span className="bg-surface-container-highest/95 text-text-primary text-xs font-semibold px-2.5 py-1 rounded">
+                    {productSeason}
+                  </span>
+                )}
                 {product.secondaryBadge && (
                   <span className="bg-sale-badge text-text-primary text-xs font-bold px-2.5 py-1 rounded shadow-sm">
                     {product.secondaryBadge}
@@ -589,15 +617,90 @@ export function ProductDetailView({
                   })}
                 </div>
 
-                <div className="flex items-center gap-2 text-sale-badge text-[13px] pt-1">
-                  <Flame className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <span>
-                    ¡Atención! Quedan{' '}
-                    <strong>{product.stockRemaining ?? 4} unidades</strong> disponibles en talle{' '}
-                    {selectedSize} para envío inmediato.
-                  </span>
-                </div>
+                {typeof product.stockRemaining === 'number' && product.stockRemaining > 0 ? (
+                  <p className="text-xs text-text-secondary pt-1 font-medium">
+                    Quedan <strong className="text-text-primary">{product.stockRemaining} unidades</strong> registradas en talle {selectedSize} (confirmamos antes de pagar).
+                  </p>
+                ) : (
+                  <p className="text-xs text-text-secondary pt-1 font-medium">
+                    Confirmamos disponibilidad real en talle {selectedSize} por WhatsApp antes de pagar.
+                  </p>
+                )}
               </div>
+
+              {/* 3. Optional Dorsal & Patch Customization */}
+              {product.supportsCustomization && (
+                <div className="p-4 rounded-xl bg-surface-container-low border border-border-subtle/50 space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-semibold text-text-primary flex items-center gap-1.5">
+                      <Paintbrush className="w-3.5 h-3.5 text-primary-container" aria-hidden="true" />
+                      3. Personalización opcional
+                    </span>
+                    <span className="text-xs text-text-secondary">
+                      Dorsal +{formatUYU(DORSAL_PRICE)} · Parche +{formatUYU(PATCH_PRICE)}
+                    </span>
+                  </div>
+
+                  <div className="flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setDorsalEnabled((prev) => !prev)}
+                      className={`min-h-10 px-3 py-2 rounded-lg text-xs font-semibold border transition-colors ${
+                        dorsalEnabled
+                          ? 'bg-primary-container/15 border-primary-container text-primary-container'
+                          : 'bg-surface-container border-border-subtle text-text-secondary hover:text-text-primary'
+                      }`}
+                    >
+                      {dorsalEnabled ? '✓ Dorsal personalizado' : '+ Agregar nombre y número'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setCopaPatch((prev) => !prev)}
+                      className={`min-h-10 px-3 py-2 rounded-lg text-xs font-semibold border transition-colors ${
+                        copaPatch
+                          ? 'bg-primary-container/15 border-primary-container text-primary-container'
+                          : 'bg-surface-container border-border-subtle text-text-secondary hover:text-text-primary'
+                      }`}
+                    >
+                      {copaPatch ? '✓ Parche Copa incluido' : `+ Parche Copa (+${formatUYU(PATCH_PRICE)})`}
+                    </button>
+                  </div>
+
+                  {dorsalEnabled && (
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+                      <div className="sm:col-span-2">
+                        <label htmlFor="pdp-player-name" className="block text-xs text-text-secondary mb-1">
+                          Nombre en espalda
+                        </label>
+                        <input
+                          id="pdp-player-name"
+                          type="text"
+                          maxLength={14}
+                          value={playerName}
+                          onChange={(e) => setPlayerName(e.target.value.toUpperCase())}
+                          placeholder="Ej: VALVERDE"
+                          className="w-full min-h-10 bg-surface-container text-text-primary text-sm px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-container uppercase"
+                        />
+                      </div>
+                      <div>
+                        <label htmlFor="pdp-player-number" className="block text-xs text-text-secondary mb-1">
+                          Número
+                        </label>
+                        <input
+                          id="pdp-player-number"
+                          type="text"
+                          inputMode="numeric"
+                          maxLength={2}
+                          value={playerNumber}
+                          onChange={(e) => setPlayerNumber(e.target.value.replace(/\D/g, ''))}
+                          placeholder="Ej: 15"
+                          className="w-full min-h-10 bg-surface-container text-text-primary text-sm px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-container font-mono"
+                        />
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
 
               {/* 4. Quantity & Action Buttons */}
               <div className="space-y-3">
@@ -626,22 +729,23 @@ export function ProductDetailView({
 
                   <button
                     type="button"
-                    onClick={() => handleAddToCart(false)}
-                    className="flex-1 min-h-12 bg-primary-container hover:bg-primary-fixed text-on-primary-container py-3 px-4 rounded-lg font-display text-[18px] sm:text-[20px] flex items-center justify-center gap-2 shadow-xl transition-colors font-extrabold tabular-nums ds-press"
+                    onClick={handleAddToCart}
+                    className="flex-1 min-h-12 bg-primary-container hover:bg-primary-fixed text-on-primary-container py-3 px-4 rounded-lg font-display text-[18px] sm:text-[20px] flex items-center justify-center gap-2 shadow-xl transition-colors font-bold tabular-nums ds-press"
                   >
                     <ShoppingBag className="w-5 h-5 shrink-0" aria-hidden="true" />
                     <span>AGREGAR AL CARRITO • {formatUYU(totalPrice)}</span>
                   </button>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => handleAddToCart(true)}
-                  className="w-full min-h-12 bg-surface-container hover:bg-surface-container-high text-primary py-3 px-4 rounded-lg font-display text-[17px] sm:text-[19px] font-bold flex items-center justify-center gap-2 transition-colors ds-press"
+                <a
+                  href={whatsappInquiryUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full min-h-12 bg-surface-container hover:bg-surface-container-high border border-border-subtle text-primary py-3 px-4 rounded-lg font-display text-[17px] sm:text-[19px] font-bold flex items-center justify-center gap-2 transition-colors ds-press"
                 >
-                  <Zap className="w-5 h-5 shrink-0" aria-hidden="true" />
-                  <span>COMPRAR Y COORDINAR POR WHATSAPP</span>
-                </button>
+                  <MessageCircle className="w-5 h-5 shrink-0" aria-hidden="true" />
+                  <span>PEDIR FOTO REAL O CONSULTAR TALLE POR WHATSAPP</span>
+                </a>
               </div>
             </form>
 
@@ -651,27 +755,31 @@ export function ProductDetailView({
                 <Truck className="w-5 h-5 text-primary-container" aria-hidden="true" />
                 <span>Calculador de Envíos en Uruguay</span>
               </div>
-              <form onSubmit={handleShippingCalc} className="flex gap-2">
-                <label htmlFor="product-shipping-dept" className="sr-only">
-                  Departamento o ciudad de destino
+              <div className="space-y-2">
+                <label htmlFor="product-shipping-dept" className="block text-xs font-medium text-text-secondary">
+                  Elegí tu departamento
                 </label>
-                <input
+                <select
                   id="product-shipping-dept"
                   name="shippingDept"
-                  type="text"
-                  autoComplete="off"
-                  value={shippingInput}
-                  onChange={(e) => setShippingInput(e.target.value)}
-                  placeholder="Ingresá tu departamento o ciudad (ej. Salto, Maldonado…)"
-                  className="flex-1 min-w-0 min-h-10 bg-surface-container-lowest text-text-primary placeholder:text-text-secondary/80 text-base sm:text-[13px] px-3 py-2 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
-                />
-                <button
-                  type="submit"
-                  className="min-h-10 bg-surface-container-high hover:bg-pitch-card-hover text-text-primary text-xs font-semibold px-4 py-2 rounded transition-colors"
+                  value={shippingComputedDept ?? ''}
+                  onChange={(e) => {
+                    const deptName = e.target.value;
+                    setShippingComputedDept(deptName || null);
+                    if (deptName) {
+                      showToast(`Envío DAC disponible a ${deptName} en 24-48 hs`);
+                    }
+                  }}
+                  className="w-full min-h-11 bg-surface-container-lowest text-text-primary text-base sm:text-[13px] px-3 py-2 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
                 >
-                  Calcular
-                </button>
-              </form>
+                  <option value="">Seleccioná tu departamento (19 en todo el país)…</option>
+                  {URUGUAY_DEPARTMENTS.map((dept) => (
+                    <option key={dept.id} value={dept.name}>
+                      {dept.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
 
               <div className="space-y-2 pt-1 text-[13px] text-text-secondary">
                 {shippingComputedDept ? (
@@ -1157,11 +1265,11 @@ export function ProductDetailView({
         </div>
         <button
           type="button"
-          onClick={() => handleAddToCart(true)}
-          className="min-h-11 px-5 py-2.5 rounded-xl bg-primary-container hover:bg-surface-tint text-pitch-deep font-display text-[18px] font-extrabold uppercase tracking-wide flex items-center gap-2 shrink-0 shadow-lg"
+          onClick={handleAddToCart}
+          className="min-h-11 px-5 py-2.5 rounded-xl bg-primary-container hover:bg-surface-tint text-pitch-deep font-display text-[18px] font-bold uppercase tracking-wide flex items-center gap-2 shrink-0 shadow-lg"
         >
           <ShoppingBag className="w-4 h-4" aria-hidden="true" />
-          <span>Comprar</span>
+          <span>Agregar</span>
         </button>
       </div>
     </div>

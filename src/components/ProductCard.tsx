@@ -204,19 +204,18 @@ export function ProductCard({
       <article className="bg-pitch-card border border-border-subtle rounded-xl overflow-hidden flex flex-col group transition-colors duration-150 hover:border-primary-container/40 hover:bg-pitch-card-hover">
         {/* Image Vessel */}
         <div className="relative w-full aspect-[4/5] bg-surface-container-low/70 flex items-center justify-center p-4 overflow-hidden">
-          <div className="absolute top-3 left-3 flex flex-col gap-1 z-10">
-            {product.badge && (
+          <div className="absolute top-3 left-3 z-10">
+            {product.secondaryBadge ? (
+              <span className="bg-sale-badge-strong text-white text-xs px-2 py-0.5 rounded font-medium">
+                {product.secondaryBadge}
+              </span>
+            ) : product.badge ? (
               <span
-                className={`px-2 py-0.5 rounded text-[11px] font-medium ${badgeClass}`}
+                className={`px-2 py-0.5 rounded text-xs font-medium ${badgeClass}`}
               >
                 {product.badge.text}
               </span>
-            )}
-            {product.secondaryBadge && (
-              <span className="bg-sale-badge-strong text-white text-[11px] px-2 py-0.5 rounded font-medium">
-                {product.secondaryBadge}
-              </span>
-            )}
+            ) : null}
           </div>
 
           <button
@@ -297,10 +296,6 @@ export function ProductCard({
                   </span>
                 )}
               </div>
-              <p className="text-xs text-text-secondary flex items-center gap-1.5 mt-0.5">
-                <CreditCard className="w-4 h-4 stroke-[1.5] text-text-muted" aria-hidden="true" />
-                Transferencia, Mercado Pago o Efectivo
-              </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Talle">
@@ -324,14 +319,14 @@ export function ProductCard({
               })}
             </div>
 
-            <div className="flex items-center gap-2 pt-0.5">
+            <div className="pt-0.5">
               <button
                 type="button"
                 onClick={handleQuickAdd}
-                className={`flex-1 min-h-10 py-2 rounded-lg text-sm font-medium flex items-center justify-center gap-2 transition-colors ds-press ${
+                className={`w-full min-h-11 py-2 rounded-lg text-sm font-semibold flex items-center justify-center gap-2 transition-colors ds-press ${
                   justAdded
-                    ? 'bg-primary text-pitch-deep'
-                    : 'bg-primary-container hover:bg-primary text-pitch-deep'
+                    ? 'bg-primary text-on-primary-container'
+                    : 'bg-primary-container hover:bg-primary text-on-primary-container'
                 }`}
               >
                 {justAdded ? (
@@ -346,15 +341,6 @@ export function ProductCard({
                   </>
                 )}
               </button>
-              <Link
-                href={`/producto/${product.slug}`}
-                onClick={() => recordRecentlyViewed(product.id)}
-                aria-label={`Ver detalles de ${product.shortName}`}
-                title="Ver detalles"
-                className="w-10 h-10 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-text-secondary hover:text-text-primary flex items-center justify-center transition-colors shrink-0"
-              >
-                <Eye className="w-4 h-4 stroke-[1.5]" aria-hidden="true" />
-              </Link>
             </div>
           </div>
         </div>

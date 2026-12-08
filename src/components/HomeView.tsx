@@ -13,7 +13,6 @@ import { NuevaSizeGuide } from './nueva/NuevaSizeGuide';
 import { NuevaRecentlyViewedSection } from './nueva/NuevaRecentlyViewedSection';
 import { NuevaReviewsSection } from './nueva/NuevaReviewsSection';
 import { NuevaFaqSection } from './nueva/NuevaFaqSection';
-import { HomeSorteoModal } from './sorteo/HomeSorteoModal';
 
 export function HomeView({
   products: productsProp,
@@ -88,7 +87,6 @@ export function HomeView({
       <div className="ds-deferred-section">
         <NuevaFaqSection />
       </div>
-      <HomeSorteoModal sorteoCount={sorteoCount} sorteoClosed={sorteoClosed} />
     </div>
   );
 }

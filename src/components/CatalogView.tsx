@@ -49,7 +49,7 @@ function mapLegacyCompRedirect(comp: string | null): string | null {
 export function CatalogView({ products: productsProp }: { products?: Product[] } = {}) {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { products: storeProducts, showToast } = useStore();
+  const { products: storeProducts } = useStore();
   const products = productsProp ?? storeProducts;
 
   const legacyComp = searchParams.get('comp');
@@ -121,7 +121,6 @@ export function CatalogView({ products: productsProp }: { products?: Product[] }
       initialSortBy={initialSortBy}
       initialViewMode={initialViewMode}
       initialVisibleLimit={initialVisibleLimit}
-      showToast={showToast}
     />
   );
 }
@@ -140,7 +139,6 @@ function CatalogViewInner({
   initialSortBy,
   initialViewMode,
   initialVisibleLimit,
-  showToast,
 }: {
   products: Product[];
   initialQuery: string;
@@ -155,7 +153,6 @@ function CatalogViewInner({
   initialSortBy: SortOption;
   initialViewMode: 'grid' | 'list';
   initialVisibleLimit: number;
-  showToast: (msg: string) => void;
 }) {
   const maxCatalogPrice = useMemo(
     () => Math.max(4500, ...products.map((p) => p.priceUYU)),
@@ -549,9 +546,6 @@ function CatalogViewInner({
               setOnlyImmediate(checked);
               syncUrlParams({ inmediato: checked });
             }}
-            onQuickHelp={() =>
-              showToast('Escribinos por WhatsApp al +598 92 864 559 y te conseguimos tu modelo')
-            }
             onClearAll={clearAllFilters}
             isMobileOpen={isMobileFiltersOpen}
             onCloseMobile={() => setIsMobileFiltersOpen(false)}

@@ -70,20 +70,20 @@ export function NuevaHeroStage({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Left Column: Copy & Actions */}
           <div className="lg:col-span-5 flex flex-col justify-center min-w-0">
-            <h1 className="ds-trim-start font-display text-4xl sm:text-6xl xl:text-[64px] font-semibold tracking-tight mb-4 sm:mb-6 leading-[1.04] text-balance break-words min-w-0">
-              <span className="block text-text-primary">Camisetas de fútbol y básquet</span>
-              <span className="block text-primary-container">con fotos reales en Uruguay</span>
+            <h1 className="ds-trim-start font-display text-4xl sm:text-6xl xl:text-[64px] font-semibold tracking-tight mb-4 sm:mb-6 leading-[1.08] text-balance break-words min-w-0">
+              <span className="block text-text-primary">Estrená tu camiseta</span>
+              <span className="block text-primary-container">sin comprar a ciegas</span>
             </h1>
 
-            <p className="text-text-secondary text-base sm:text-lg font-normal max-w-md mb-6 sm:mb-8 leading-relaxed text-pretty">
-              Stock confirmado por WhatsApp, talles del S al XXL y envíos a los 19 departamentos
+            <p className="text-text-secondary text-base sm:text-lg font-normal max-w-prose mb-6 sm:mb-8 leading-relaxed text-pretty">
+              No nos transfieras todavía: primero ves fotos reales y confirmás tu talle por WhatsApp. Envíos a los 19 departamentos.
             </p>
 
-            {/* Primary CTA + Quiet WhatsApp Link */}
+            {/* Primary CTA + Transitional WhatsApp Link */}
             <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-6">
               <a
                 href="#destacados"
-                className="btn-shop-glow group w-full sm:w-auto min-h-12 inline-flex items-center justify-center gap-2 bg-primary-container text-on-primary font-medium text-sm px-6 py-3 rounded-lg whitespace-nowrap"
+                className="btn-shop-glow group w-full sm:w-auto min-h-12 inline-flex items-center justify-center gap-2 bg-primary-container text-on-primary-container font-semibold text-sm px-6 py-3 rounded-lg whitespace-nowrap"
               >
                 <span className="ds-trim-both">Ver catálogo</span>
                 <ArrowRight
@@ -95,9 +95,9 @@ export function NuevaHeroStage({
                 href={WHATSAPP_HERO_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-10 inline-flex items-center justify-center text-sm font-medium text-text-secondary hover:text-primary transition-colors whitespace-nowrap"
+                className="min-h-10 inline-flex items-center justify-center text-sm font-medium text-primary underline underline-offset-4 hover:text-primary-container transition-colors whitespace-nowrap"
               >
-                Consultar por WhatsApp
+                Pedir foto real por WhatsApp
               </a>
             </div>
 

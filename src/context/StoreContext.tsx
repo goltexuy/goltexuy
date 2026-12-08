@@ -64,6 +64,8 @@ interface StoreContextValue {
   moveSavedToCart: (cartItemId: string) => void;
   updateCartItemCustomization: (cartItemId: string, customization: CartCustomization) => void;
   clearCart: () => void;
+  lastRemovedItem: CartItem | null;
+  undoRemoveCartItem: () => void;
   toggleFavorite: (productId: string) => void;
   recordRecentlyViewed: (productId: string) => void;
   clearRecentlyViewed: () => void;
@@ -99,6 +101,7 @@ export function StoreProvider({
   const [department, setDepartment] = useState('montevideo');
   const [locality, setLocality] = useState('Pocitos, Parque Batlle, Buceo');
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [lastRemovedItem, setLastRemovedItem] = useState<CartItem | null>(null);
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
@@ -197,9 +200,13 @@ export function StoreProvider({
 
   useEffect(() => {
     if (!toastMessage) return;
-    const t = window.setTimeout(() => setToastMessage(null), 2800);
+    const duration = lastRemovedItem ? 5000 : 2800;
+    const t = window.setTimeout(() => {
+      setToastMessage(null);
+      setLastRemovedItem(null);
+    }, duration);
     return () => window.clearTimeout(t);
-  }, [toastMessage]);
+  }, [toastMessage, lastRemovedItem]);
 
   const addToCart = useCallback(
     ({
@@ -246,11 +253,27 @@ export function StoreProvider({
 
   const removeCartItem = useCallback(
     (cartItemId: string) => {
-      setCartItems((prev) => prev.filter((item) => item.cartItemId !== cartItemId));
+      setCartItems((prev) => {
+        const target = prev.find((item) => item.cartItemId === cartItemId) ?? null;
+        if (target) setLastRemovedItem(target);
+        return prev.filter((item) => item.cartItemId !== cartItemId);
+      });
       showToast('Prenda eliminada del carrito');
     },
     [showToast]
   );
+
+  const undoRemoveCartItem = useCallback(() => {
+    if (!lastRemovedItem) return;
+    const itemToRestore = lastRemovedItem;
+    setLastRemovedItem(null);
+    setCartItems((prev) =>
+      prev.some((x) => x.cartItemId === itemToRestore.cartItemId)
+        ? prev
+        : [...prev, itemToRestore]
+    );
+    showToast(`${itemToRestore.name} restaurada al carrito`);
+  }, [lastRemovedItem, showToast]);
 
   const saveForLater = useCallback(
     (cartItemId: string) => {
@@ -386,6 +409,8 @@ export function StoreProvider({
         moveSavedToCart,
         updateCartItemCustomization,
         clearCart,
+        lastRemovedItem,
+        undoRemoveCartItem,
         toggleFavorite,
         recordRecentlyViewed,
         clearRecentlyViewed,

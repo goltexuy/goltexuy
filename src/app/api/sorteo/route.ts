@@ -124,10 +124,6 @@ export async function POST(request: Request) {
       errors.whatsapp =
         'Ese número no parece un celular uruguayo. Escribilo así: 99 123 456.';
     }
-    if (!consentimiento) {
-      errors.consentimiento =
-        'Marcá esta casilla para participar: así te avisamos si ganás y te mandamos novedades.';
-    }
     if (!mayor18) {
       errors.mayor18 =
         'Marcá esta casilla para participar: el sorteo es solo para mayores de 18 años.';
@@ -210,7 +206,7 @@ export async function POST(request: Request) {
           utmCampaign,
           utmContent,
           mayor18: true,
-          consentimiento: true,
+          consentimiento,
           consentAt: now,
         },
         select: {
@@ -224,7 +220,7 @@ export async function POST(request: Request) {
         select: { id: true },
       });
 
-      if (!existingSubscriber) {
+      if (!existingSubscriber && consentimiento) {
         await tx.subscriber.create({
           data: {
             nombre: nombre.slice(0, 160),

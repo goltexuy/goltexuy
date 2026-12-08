@@ -296,9 +296,10 @@ export function CartDrawer() {
                             <div className="flex items-center bg-surface-container-lowest rounded-lg p-0.5">
                               <button
                                 type="button"
+                                disabled={item.quantity <= 1}
                                 onClick={() => updateQuantity(item.cartItemId, -1)}
                                 aria-label="Restar"
-                                className="min-w-11 min-h-11 flex items-center justify-center text-text-secondary hover:text-primary-container hover:bg-surface-container-high rounded transition-colors"
+                                className="min-w-11 min-h-11 flex items-center justify-center text-text-secondary hover:text-primary-container hover:bg-surface-container-high disabled:opacity-35 disabled:cursor-not-allowed rounded transition-colors"
                               >
                                 <Minus className="w-3.5 h-3.5" aria-hidden="true" />
                               </button>
@@ -479,11 +480,10 @@ export function CartDrawer() {
                 </button>
                 <button
                   type="button"
-                  onClick={goToCheckout}
+                  onClick={() => setIsCartOpen(false)}
                   className="w-full min-h-10 py-2.5 px-4 bg-surface-container hover:bg-surface-container-high text-text-secondary hover:text-text-primary text-xs font-semibold rounded-lg transition-colors flex items-center justify-center gap-1.5"
                 >
-                  <ShoppingCart className="w-4 h-4" aria-hidden="true" />
-                  <span>Ver Carrito Detallado Completo</span>
+                  <span>Seguir viendo camisetas</span>
                 </button>
               </div>
 
@@ -491,7 +491,7 @@ export function CartDrawer() {
               <div className="pt-1 space-y-1.5 text-center">
                 <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] font-semibold text-text-secondary">
                   <span className="flex items-center gap-1">
-                    <Shield className="w-3 h-3 text-primary-container" aria-hidden="true" /> Compra 100% Cifrada
+                    <Shield className="w-3 h-3 text-primary-container" aria-hidden="true" /> Stock confirmado por WhatsApp
                   </span>
                   <span>•</span>
                   <span className="flex items-center gap-1">

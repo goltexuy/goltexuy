@@ -4,8 +4,6 @@ import React, { useState, useEffect, useRef, useSyncExternalStore } from 'react'
 import Link from 'next/link';
 import { trackMetaInitiateCheckout, trackMetaPurchase } from '@/lib/meta-pixel';
 import {
-  Flame,
-  Timer,
   BadgeCheck,
   Trash2,
   Paintbrush,
@@ -119,7 +117,6 @@ export function CheckoutView() {
     getServerCheckoutStepSnapshot
   );
   const [confirmClearCart, setConfirmClearCart] = useState(false);
-  const [secondsLeft, setSecondsLeft] = useState(9 * 60 + 39);
 
   // Inline customization editor modal state
   const [editingItem, setEditingItem] = useState<CartItem | null>(null);
@@ -171,18 +168,6 @@ export function CheckoutView() {
     });
   }, [cartItems, totalItemCount, grandTotal]);
 
-  // Stock countdown timer
-  useEffect(() => {
-    const id = window.setInterval(() => {
-      setSecondsLeft((prev) => (prev > 0 ? prev - 1 : 0));
-    }, 1000);
-    return () => window.clearInterval(id);
-  }, []);
-
-  const mins = Math.floor(secondsLeft / 60);
-  const secs = secondsLeft % 60;
-  const formattedTimer = `${mins < 10 ? '0' : ''}${mins}:${secs < 10 ? '0' : ''}${secs}`;
-
   const cartProductIds = new Set(cartItems.map((item) => item.productId));
   const upsellProducts = products
     .filter((p) => !cartProductIds.has(p.id) && p.image !== '/images/jersey-placeholder.svg')
@@ -222,16 +207,14 @@ export function CheckoutView() {
     if (!fullName.trim()) {
       nextErrors.fullName = 'Ingresá tu nombre y apellido completo.';
     }
-    if (!docCi.trim()) {
-      nextErrors.docCi = 'Ingresá tu Cédula de Identidad para factura/DAC.';
-    }
     if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       nextErrors.email = 'Ingresá un correo electrónico válido.';
     }
-    if (!phone.trim()) {
-      nextErrors.phone = 'Ingresá tu celular o WhatsApp de contacto.';
+    const phoneDigits = phone.replace(/\D/g, '');
+    if (!phone.trim() || phoneDigits.length < 8) {
+      nextErrors.phone = 'Ingresá un celular o WhatsApp válido (mínimo 8 dígitos).';
     }
-    if (!address.trim()) {
+    if (shippingMethod !== 'pickup' && !address.trim()) {
       nextErrors.address = 'Ingresá la dirección de entrega o sucursal de retiro.';
     }
 
@@ -353,7 +336,6 @@ export function CheckoutView() {
       // No interrumpir el handoff a WhatsApp si falla el registro en segundo plano.
     });
 
-    clearCart();
     goToStep(4);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -419,8 +401,8 @@ export function CheckoutView() {
             </h1>
             <p className="text-[15px] text-text-secondary">
               {step === 4
-                ? 'Tu manto sagrado ya está en preparación en nuestro centro logístico de Montevideo.'
-                : 'Revisá tus mantos sagrados antes de confirmar el despacho a cualquier punto del país.'}
+                ? 'Tu pedido ya quedó registrado. Confirmamos stock y fotos reales por WhatsApp para coordinar el envío.'
+                : 'Revisá tus camisetas antes de confirmar el despacho a cualquier punto del país.'}
             </p>
           </div>
 
@@ -477,33 +459,34 @@ export function CheckoutView() {
       {/* Main Checkout Grid Section */}
       <section className={`w-full py-8 sm:py-10 px-4 sm:px-5 ${step === 1 && cartItems.length > 0 ? 'pb-28 lg:pb-10' : ''}`}>
         {step === 4 && confirmedOrder ? (
-          <CheckoutSuccessView confirmedOrder={confirmedOrder} />
+          <CheckoutSuccessView
+            confirmedOrder={confirmedOrder}
+            onWhatsAppHandoff={clearCart}
+            onEditOrder={() => {
+              setConfirmedOrder(null);
+              goToStep(1);
+            }}
+          />
         ) : (
           <div className="max-w-[1360px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* LEFT COLUMN: 65% Cart / Shipping / Payment (8 Cols) */}
             <div className="lg:col-span-8 space-y-6">
               {step === 1 && (
                 <>
-                  {/* Stock Countdown Banner */}
-                  <div className="bg-surface-container-low p-4 rounded-xl flex flex-wrap items-center justify-between gap-3 sm:gap-4 shadow-md border border-border-subtle/40">
+                  {/* Honest WhatsApp-first Confirmation Banner */}
+                  <div className="bg-surface-container-low p-4 rounded-xl flex flex-wrap items-center justify-between gap-3 sm:gap-4 border border-border-subtle/40">
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-10 h-10 rounded-lg bg-sale-badge/15 text-sale-badge flex items-center justify-center shrink-0">
-                        <Flame className="w-6 h-6" aria-hidden="true" />
+                      <div className="w-10 h-10 rounded-lg bg-primary-container/15 text-primary-container flex items-center justify-center shrink-0">
+                        <MessageCircle className="w-5 h-5" aria-hidden="true" />
                       </div>
                       <div>
                         <p className="font-display text-[20px] uppercase text-text-primary tracking-wide font-semibold leading-tight">
-                          ¡Alta Demanda Nacional!
+                          Confirmación real antes de pagar
                         </p>
                         <p className="text-[13px] text-text-secondary">
-                          Tenés tus mantos sagrados reservados durante los próximos:
+                          Primero confirmamos stock y talle por WhatsApp con fotos reales; recién después coordinás el pago.
                         </p>
                       </div>
-                    </div>
-                    <div className="bg-surface-container-lowest px-4 py-1.5 rounded-lg flex items-center gap-1.5 shrink-0">
-                      <Timer className="w-4 h-4 text-primary-container" aria-hidden="true" />
-                      <span className="font-mono text-[22px] font-bold text-primary-container tracking-widest tabular-nums">
-                        {formattedTimer}
-                      </span>
                     </div>
                   </div>
 
@@ -858,6 +841,10 @@ export function CheckoutView() {
                             setDepartment(nextId);
                             const found = URUGUAY_DEPARTMENTS.find((d) => d.id === nextId);
                             if (found) setLocality(found.defaultLocality);
+                            if (nextId !== 'montevideo' && shippingMethod === 'pickup') {
+                              setShippingMethod('dac');
+                              showToast('Pick-Up en Montevideo aplica solo en Montevideo; seleccionamos envío DAC');
+                            }
                           }}
                           className="w-full min-h-11 bg-surface-container-low text-text-primary text-base sm:text-[13px] px-4 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-container"
                         >
@@ -895,21 +882,28 @@ export function CheckoutView() {
                         const isFreeByThreshold =
                           remainingForFreeShipping === 0 && method.price > 0;
                         const active = shippingMethod === mId;
+                        const pickupDisabled = mId === 'pickup' && department !== 'montevideo';
                         return (
                           <label
                             key={mId}
-                            className={`flex items-center justify-between p-4 rounded-lg cursor-pointer transition-colors border ${active
-                                ? 'bg-surface-container border-primary-container/60'
-                                : 'bg-surface-container-low hover:bg-surface-container border-transparent'
-                              }`}
+                            className={`flex items-center justify-between p-4 rounded-lg transition-colors border ${
+                              pickupDisabled
+                                ? 'bg-surface-container-low/50 border-transparent opacity-50 cursor-not-allowed'
+                                : active
+                                  ? 'bg-surface-container border-primary-container/60 cursor-pointer'
+                                  : 'bg-surface-container-low hover:bg-surface-container border-transparent cursor-pointer'
+                            }`}
                           >
                             <div className="flex items-center gap-3">
                               <input
                                 type="radio"
                                 name="shipping-method"
+                                disabled={pickupDisabled}
                                 checked={active}
-                                onChange={() => setShippingMethod(mId)}
-                                className="accent-primary-container w-4 h-4 cursor-pointer"
+                                onChange={() => {
+                                  if (!pickupDisabled) setShippingMethod(mId);
+                                }}
+                                className="accent-primary-container w-4 h-4 cursor-pointer disabled:cursor-not-allowed"
                               />
                               <div>
                                 <div className="flex flex-wrap items-center gap-2">
@@ -957,7 +951,7 @@ export function CheckoutView() {
                           Accesorios y complementos
                         </span>
                         <h3 className="font-display text-[22px] uppercase text-text-primary font-semibold">
-                          Completá tu Armadura Celeste antes de Pagar
+                          Completá tu pedido antes de confirmar
                         </h3>
                       </div>
                       <span className="text-xs text-text-secondary font-medium">
@@ -1084,7 +1078,7 @@ export function CheckoutView() {
                         htmlFor="checkout-doc-ci"
                         className="block text-xs font-semibold text-text-secondary mb-1"
                       >
-                        Cédula de Identidad (para factura/DAC) *
+                        Cédula de Identidad (opcional, solo si pedís factura/DAC)
                       </label>
                       <input
                         ref={docCiRef}
@@ -1094,7 +1088,6 @@ export function CheckoutView() {
                         inputMode="numeric"
                         autoComplete="off"
                         spellCheck={false}
-                        required
                         value={docCi}
                         onChange={(e) => {
                           setDocCi(e.target.value);
@@ -1190,7 +1183,14 @@ export function CheckoutView() {
                         name="department"
                         autoComplete="address-level1"
                         value={department}
-                        onChange={(e) => setDepartment(e.target.value)}
+                        onChange={(e) => {
+                          const nextId = e.target.value;
+                          setDepartment(nextId);
+                          if (nextId !== 'montevideo' && shippingMethod === 'pickup') {
+                            setShippingMethod('dac');
+                            showToast('Pick-Up en Montevideo aplica solo en Montevideo; seleccionamos envío DAC');
+                          }
+                        }}
                         className="w-full min-h-11 bg-surface-container-low text-text-primary text-base sm:text-[14px] px-4 py-2.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-container"
                       >
                         {URUGUAY_DEPARTMENTS.map((dept) => (
@@ -1224,7 +1224,9 @@ export function CheckoutView() {
                       htmlFor="checkout-address"
                       className="block text-xs font-semibold text-text-secondary mb-1"
                     >
-                      Dirección de Entrega o Sucursal de Retiro *
+                      {shippingMethod === 'pickup'
+                        ? 'Referencia para retiro en Montevideo (opcional)'
+                        : 'Dirección de Entrega o Sucursal de Retiro *'}
                     </label>
                     <input
                       ref={addressRef}
@@ -1232,7 +1234,7 @@ export function CheckoutView() {
                       name="address"
                       type="text"
                       autoComplete="street-address"
-                      required
+                      required={shippingMethod !== 'pickup'}
                       value={address}
                       onChange={(e) => {
                         setAddress(e.target.value);

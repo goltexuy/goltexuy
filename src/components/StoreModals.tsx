@@ -21,6 +21,8 @@ export function StoreModals() {
     isAccountOpen,
     setIsAccountOpen,
     toastMessage,
+    lastRemovedItem,
+    undoRemoveCartItem,
   } = useStore();
 
   const shouldReduceMotion = useReducedMotion();
@@ -57,7 +59,16 @@ export function StoreModals() {
             className="fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] sm:bottom-5 left-4 right-4 sm:left-auto sm:right-5 z-[60] sm:max-w-sm bg-pitch-card border border-primary-container/50 text-text-primary px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5"
           >
             <CheckCircle2 className="w-5 h-5 text-primary-container shrink-0" aria-hidden="true" />
-            <span className="text-[13px] font-medium">{toastMessage}</span>
+            <span className="text-[13px] font-medium flex-1">{toastMessage}</span>
+            {lastRemovedItem && (
+              <button
+                type="button"
+                onClick={undoRemoveCartItem}
+                className="min-h-9 px-2.5 py-1 rounded-md bg-primary-container text-on-primary-container text-xs font-semibold hover:bg-primary transition-colors shrink-0"
+              >
+                Deshacer
+              </button>
+            )}
           </motion.div>
         )}
       </AnimatePresence>

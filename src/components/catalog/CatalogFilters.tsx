@@ -20,6 +20,7 @@ import {
   SportId,
   formatUYUShort,
 } from '@/lib/catalog';
+import { WHATSAPP_PHONE } from '@/lib/commerce';
 import {
   COLLECTION_OPTIONS,
   EDITION_OPTIONS,
@@ -52,7 +53,6 @@ interface CatalogFiltersProps {
   onToggleEdition: (edition: EditionType) => void;
   onlyImmediate: boolean;
   onToggleOnlyImmediate: (checked: boolean) => void;
-  onQuickHelp: () => void;
   onClearAll: () => void;
   isMobileOpen: boolean;
   onCloseMobile: () => void;
@@ -82,7 +82,6 @@ function FilterStackContent({
   onToggleEdition,
   onlyImmediate,
   onToggleOnlyImmediate,
-  onQuickHelp,
 }: Omit<CatalogFiltersProps, 'isMobileOpen' | 'onCloseMobile' | 'onClearAll'>) {
   return (
     <div className="flex flex-col gap-4">
@@ -379,9 +378,12 @@ function FilterStackContent({
       </div>
 
       {/* Quick Help Card */}
-      <button
-        type="button"
-        onClick={onQuickHelp}
+      <a
+        href={`https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(
+          'Hola Goltex.uy! Estoy buscando una camiseta específica del catálogo.'
+        )}`}
+        target="_blank"
+        rel="noopener noreferrer"
         className="bg-surface-container-low border border-border-subtle/40 hover:bg-surface-container p-4 rounded-xl flex items-center gap-3 text-left transition-colors"
       >
         <Headphones className="w-8 h-8 text-primary-container shrink-0" aria-hidden="true" />
@@ -393,7 +395,7 @@ function FilterStackContent({
             Escribinos por WhatsApp y conseguimos el modelo que te falta.
           </p>
         </div>
-      </button>
+      </a>
     </div>
   );
 }
