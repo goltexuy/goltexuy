@@ -5,16 +5,16 @@ import { CONTACT_EMAIL, LOGISTICS_AGENCIES } from '@/lib/commerce';
 import { SORTEO_CONFIG } from '@/lib/sorteo';
 
 export const metadata: Metadata = {
-  title: 'Bases del sorteo | Goltex.uy',
+  title: 'Bases del sorteo Reyes 2027 | Goltex.uy',
   description:
-    'Bases y condiciones del sorteo de una camiseta deportiva a elección de Goltex.uy con envío gratis a todo Uruguay.',
+    'Bases y condiciones del sorteo de Reyes 2027 por una camiseta deportiva a elección de Goltex.uy con envío gratis a todo Uruguay.',
   alternates: {
     canonical: '/sorteo/bases',
   },
   openGraph: {
-    title: 'Bases del sorteo | Goltex.uy',
+    title: 'Bases del sorteo Reyes 2027 | Goltex.uy',
     description:
-      'Bases y condiciones del sorteo de una camiseta deportiva a elección de Goltex.uy.',
+      'Bases y condiciones del sorteo de Reyes 2027 por una camiseta deportiva a elección de Goltex.uy.',
     url: 'https://goltexuy.vercel.app/sorteo/bases',
     siteName: 'Goltex.uy',
     locale: 'es_UY',
@@ -40,7 +40,7 @@ export default function SorteoBasesPage() {
           Bases del sorteo
         </h1>
         <p className="text-sm text-text-secondary">
-          Bases y condiciones aplicables al sorteo oficial de{' '}
+          Bases y condiciones aplicables al sorteo oficial de Reyes 2027 de{' '}
           <Link href="/" className="text-primary-container hover:underline">
             https://goltexuy.vercel.app/
           </Link>

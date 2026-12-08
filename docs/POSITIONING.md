@@ -72,3 +72,53 @@ En lugar de reseñas placeholder (`#TODO-google-reviews` en `NuevaReviewsSection
 1. **Elegir Versión Jugador sin clavarse:** comparar cm de axila a axila contra una remera propia por WhatsApp y subir un talle cuando corresponde.
 2. **Ver escudo y dorsal antes de transferir:** recibir foto/video real del producto en mano antes de hacer la transferencia o pagar por Mercado Pago.
 3. **Regalo con fecha límite:** confirmar disponibilidad inmediata del talle y recibir el seguimiento de DAC/Mirtrans apenas sale el paquete (o retirar en Montevideo).
+
+---
+
+## Campaña Sorteo Reyes 2027 (`/sorteo` + Carrusel IG/FB)
+
+### One-Liner (Reyes 2027)
+> "En Reyes 2027 sorteamos 1 camiseta a elección con envío gratis a todo Uruguay: te anotás en 30 segundos y sumás hasta 10 chances con tu link personal."
+
+### Brand Script (SB7) — Campaña Sorteo
+1. **Character (Héroe):** Hincha o fanático uruguayo que quiere arrancar Reyes 2027 (6 de enero) estrenando una camiseta de Fútbol, Básquet o Retro sin gastar un peso ni caer en sorteos con trampa.
+2. **Problem (3 niveles + Villain):**
+   - **Villain:** Los sorteos de relleno en redes sociales (etiquetar 5 amigos, seguir 10 cuentas, o cobrarte el envío si ganás).
+   - **External:** Anotarse rápido en el sorteo y recibir la camiseta en cualquier departamento sin costo.
+   - **Internal:** Desconfianza (*"¿será real o solo quieren mis datos para spam?"*).
+   - **Philosophical:** Ganarte una camiseta para Reyes tendría que ser simple, gratis de verdad y transparente.
+3. **Guide (Empathy + Authority):**
+   - **Empathy:** *"Sabemos que en redes está lleno de sorteos con mil vueltas donde nunca sabés quién ganó."*
+   - **Authority:** Bases públicas (`/sorteo/bases`), envío 100% gratis a los 19 departamentos (DAC, Mirtrans o Correo Uruguayo), sin obligación de compra y aviso explícito de que nunca pedimos pagos ni tarjetas.
+4. **Plan (3 pasos):**
+   1. **Anotate en 30 segundos** (Nombre, WhatsApp y Email, sin vueltas ni compras).
+   2. **Recibí tu link personal** al instante en pantalla.
+   3. **Compartilo y sumá hasta +10 chances** antes del **5/01/2027** (sorteamos el **6/01 — Reyes**).
+5. **Call to Action:**
+   - **Directo:** `Participar gratis`
+   - **Viral (post-registro):** `Compartir por WhatsApp (+1 chance)`
+   - **Transicional:** `Ver bases del sorteo` (pre-registro) / `Ver todo el catálogo` (post-registro)
+6. **Failure Stakes:** Dejar pasar Reyes 2027 sin anotarte o quedarte con 1 sola chance cuando compartiendo tu link multiplicás tus probabilidades.
+7. **Success Transformation:** Arrancar el 6 de enero de 2027 eligiendo la camiseta de Fútbol, Básquet o Retro que quieras y recibirla gratis en tu casa en cualquier punto de Uruguay.
+
+### Key Messages (`Before → After` para `/sorteo` y Carrusel)
+| Superficie | Mensaje aprobado | Estado |
+|---|---|---|
+| **Hero `/sorteo` H1** | `Estrená camiseta gratis este Reyes 2027` *(combinado con subtítulo anti-vueltas)* | approved (Fase 3) |
+| **Hero `/sorteo` Subtítulo** | `Elegís 1 camiseta de Fútbol, Básquet o Retro y te la enviamos sin costo a cualquier punto de Uruguay. Sin compras ni vueltas: te anotás en 30 segundos.` | approved (Fase 3) |
+| **CTA Directo** | `Participar gratis` | approved (Fase 3) |
+| **CTA Viral Post-Registro** | `Compartir por WhatsApp (+1 chance)` | approved (Fase 3) |
+
+### Sticky Rewrites (`made-to-stick` — Reyes 2027)
+- **Commander's Intent (1 cosa memorable):** Mirá nuestro catálogo desde cualquier lugar de Uruguay, elegí la camiseta que quieras para **Reyes (6/01/2027)** y sumá hasta **+10 chances** después de registrarte.
+- **Gancho Carrusel IG/FB (5 Slides):**
+  1. **Slide 1 (Portada):** *"SORTEO REYES 6/01/2027 — Elegí tu camiseta desde cualquier lugar de Uruguay."* + *"1 camiseta a elección de nuestro catálogo + envío gratis."*
+  2. **Slide 2 (Catálogo / Concreto):** *"Fútbol, Básquet o Retro (Jugador, Hincha o Retro). Entrá a la web, mirá el catálogo y elegí cuál querés ganar."*
+  3. **Slide 3 (Cobertura real):** *"Montevideo o Interior: si ganás, te la enviamos sin costo por DAC, Mirtrans o Correo Uruguayo."*
+  4. **Slide 4 (Ventaja post-registro):** *"Te anotás en 30 segundos y ahí mismo recibís tu link personal: sumás +1 chance por cada amigo que se registre (hasta 10)."*
+  5. **Slide 5 (Cierre real):** *"Inscripciones hasta el 5/01/2027 · Sorteamos en Reyes (6/01) en @goltex.uy. Tocá el link y anotate gratis."*
+- **Reescrituras Concretas (`/sorteo`):**
+  - *H1:* `Estrená camiseta gratis este Reyes (6/01/2027)`
+  - *Subtítulo:* `Mirá nuestro catálogo desde cualquier lugar de Uruguay, elegí la tuya (Fútbol, Básquet o Retro) y recibila sin costo. Sin vueltas: te anotás en 30 segundos.`
+  - *Bloque Calidad:* `Escudo bordado o termoaplicado en relieve, talles S a XXL — antes de enviártela te mostramos fotos reales de tu camiseta.`
+  - *Bloque Ventaja Post-Registro:* `¿Querés multiplicar tus probabilidades? Apenas te registrás recibís tu link personal para sumar +1 chance por cada amigo que se sume (hasta 10 extra).`

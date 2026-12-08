@@ -1,35 +1,24 @@
-# Metrics — Goltex.uy
+# Metrics
 
 ## Funnel
+Campaña **Sorteo Reyes 2027** (`Carrusel IG/FB → /sorteo → Registro → Link Personal → Referidos → Venta WhatsApp`):
 
-| Stage | Surface / Source | Current Mechanism | Evidence / Baseline | Status |
+| Stage | Surface / Action | Baseline | Target | Bottleneck / Notes |
 |---|---|---|---|---|
-| 1. Discovery | Instagram `@goltex.uy` (Reels, Posts, Stories) & Meta Ads | Link en bio → `goltexuy.vercel.app` o `wa.me/c/59892864559` | `@futbolenlapieluy1` (90d): 78.026 cuentas, 7.095 visitas perfil, 477 toques link, 188 DMs. `@goltex.uy` (10d): 12.309 cuentas, 950 visitas, 85 toques link, 10 DMs. | Active |
-| 2. Landing | `/` (Home) o `/sorteo` | Meta Pixel `PageView` + Zernio | `HomeSorteoModal` bloquea entrada en `/`; sin `@vercel/analytics` ni GA4. | Blocked artery |
-| 3. Browse | `/catalogo` | Filtros por colección/talle/precio | Card de ayuda WhatsApp solo muestra toast; guía de talles saca del catálogo. | Blocked artery |
-| 4. Consideration | `/producto/[slug]` | Meta Pixel `ViewContent` + `AddToCart` | Personalización `+$450`/`+$250` rota (`customization: undefined`); botón WhatsApp va a `/checkout`; tabla de talles en conflicto con `commerce.ts`. | Blocked artery |
-| 5. Checkout Handoff | `CartDrawer` → `/checkout` | Meta Pixel `InitiateCheckout` → `Purchase` + `POST /api/orders` | Paso 2 exige 5 campos (CI y dirección incluso en Pick-Up); `clearCart()` corre **antes** de que el usuario abra WhatsApp en Paso 4. | Critical drop-off |
-| 6. Conversion (Real) | WhatsApp `+598 92 864 559` | Confirmación de stock, foto/video real y coordinación de pago (Transferencia, Mercado Pago, Prex/Abitab, Efectivo) | Conversión real ocurre fuera de la web; hoy se pierde tracking cuando el usuario abandona entre Paso 2 y Paso 4. | OMTM target |
-
-## Stage & One Metric That Matters
-
-- **Etapa actual:** Tráfico inicial/medio con fricción de conversión alta (CRO Score inicial: **2.8 / 10**).
-- **One Metric That Matters (OMTM):** **Tasa de clic/handoff efectivo a WhatsApp con intención de compra** (desde `/producto/[slug]`, `/checkout` o consulta directa) + **Tasa de registro completado en `/sorteo`**.
-- **Métricas de guardia (Guardrail):**
-  - No incrementar consultas vacías sin talle/modelo (el mensaje prellenado debe incluir producto, talle y versión).
-  - Mantener `0` errores de hidratación / envío silencioso en formularios (`/checkout`, `/sorteo`).
-- **Brecha de instrumentación:** Instalar `@vercel/analytics` (o disparar eventos explícitos `WhatsAppClick` / `OrderHandoff` antes de limpiar estado) para medir caída por paso.
+| 1. Adquisición (Impresión → Clic) | Carrusel Instagram / Facebook (Orgánico + Meta Ads) | Sin datos (lanzamiento) | CTR > 1.5% en Ads | Depende de gancho visual + promesa clara en slide 1 |
+| 2. Aterrizaje → Registro | Visita a `/sorteo` → Submit válido en `POST /api/sorteo` | Sin datos (lanzamiento) | 25%–40% de visitantes registrados | Arteria principal: fugas a `/producto/[slug]`, fechas viejas y objeciones de spam |
+| 3. Activación viral | Registro confirmado → Clic en *"Compartir por WhatsApp"* o *"Copiar link"* | Sin datos | > 35% de registrados comparten | Medir eventos de clic en compartir / copiar link |
+| 4. Factor viral ($K$) | Referidos válidos (`?ref=...`) / Total registrados directos | Sin datos | $K \ge 0.4$ (promedio +0.4 referidos por participante, tope 10) | Validar unicidad por WhatsApp/Email |
+| 5. Monetización post-sorteo | Leads que inician consulta o compra por WhatsApp | Sin datos | Por definir en Fase 6 y 8 | Se define oferta para no-ganadores en Fase 6 |
 
 ## Baselines & Targets
-
-*Score `high-perf-browser` (Fase 6): **3 / 10** (sin instrumentación RUM/CrUX en producción; cuello de TTFB por `force-dynamic`, imágenes `/api/images/[id]` en `unoptimized` y bundle inicial con `HomeSorteoModal` + `motion/react`).*
-
-| Métrica / Presupuesto | Target (P75 / Budget) | Estado actual en código | Método de medición recomendado |
-|---|---|---|---|
-| **LCP** (Largest Contentful Paint) | `<= 2.5 s` | **Sin medición RUM.** Hero tiene `priority` (`NuevaHeroStage.tsx:238`), pero `/api/images/[id]` está `unoptimized` (`image-utils.ts:25`) y `HomeSorteoModal` bloquea primera vista. | `@vercel/speed-insights` (RUM p75) + CrUX + Lighthouse Mobile |
-| **INP** (Interaction to Next Paint) | `<= 200 ms` | **Sin medición RUM.** `motion/react` (`StoreContext.tsx:4`, `Header.tsx:18`) y `HomeSorteoModal` (`HomeView.tsx:16`) cargan en bundle inicial. | `@vercel/speed-insights` (RUM p75) + Chrome DevTools Performance |
-| **CLS** (Cumulative Layout Shift) | `<= 0.1` | **Sin medición RUM.** `JerseyImage` fija `width={800} height={800}`, tarjetas usan `aspect-[4/5]` y hero reserva `min-h` (`NuevaHeroStage.tsx:214`). | `@vercel/speed-insights` (RUM p75) + Lighthouse |
-| **TTFB** (Time to First Byte) | `<= 800 ms` | **Sin medición RUM / Riesgo alto.** `/`, `/catalogo` y `/producto/[slug]` usan `force-dynamic`, ejecutando Prisma SSR en cada request y doble query en PDP. | `@vercel/speed-insights` + Vercel Logs / `curl -w "%{time_starttransfer}"` |
-| **Font Payload** (3 familias `next/font`) | `<= 200 KB` | Self-hosted vía `next/font/google` (`layout.tsx:20-36`). Pendiente sumar peso `700` real (variable `Plus Jakarta Sans`). | Lighthouse / DevTools Network (`Font` filter) |
-| **Cache-Control `/api/images/[id]`** | `max-age=31536000, immutable` + `ETag` | **Parcial.** Emite `public, max-age=31536000, immutable` en binarios (`route.ts:29`), pero sin `ETag`/`304` ni caché en redirects `307`. | `curl -I /api/images/<id>` + Vercel Edge Cache status |
-| **Cache-Control estáticos (`/public`)** | `max-age >= 86400` + `stale-while-revalidate` | **No configurado** en `next.config.ts:51-81` (solo headers de seguridad; sin `vercel.json`). | `curl -I /logos/01_Circular/circular_celeste_blanco.webp` |
+- **Fecha de campaña:** Lanzamiento diciembre 2026 → Cierre **5 de enero de 2027 (23:59 UY)** → Sorteo **6 de enero de 2027 (Reyes)**.
+- **Métricas guardarraíl (Guardrails):**
+  - Tasa de error/rechazo de formulario (evitar fricción en `normalizeUyWhatsapp` o `suggestEmailTypo`).
+  - Proporción de registros con `consentimiento = true` (para poder nutrir por WhatsApp/Email post-sorteo).
+  - Tasa de referidos invalidados/duplicados (mantener integridad del sorteo).
+- **Retención y LTV (Fase 8 `one-page-marketing`):**
+  - **Tasa de conversión Lead → Compra post-sorteo:** objetivo $\ge 5\%$ de los leads con `consentimiento = true` durante la ventana del 6 al 9 de enero de 2027.
+  - **Ticket promedio objetivo (AOV) con incentivo:** $\ge \$3.000$ UYU (protegido por el umbral del descuento 5%/10%/15%).
+  - **Tasa de reseñas reales recopiladas post-entrega:** $\ge 30\%$ de los compradores de enero 2027 (para alimentar prueba social verificable en la siguiente campaña).
+  - **Recompra / Referido a 60 días:** $\ge 15\%$ de compradores que vuelven por segunda camiseta o refieren a un compañero de equipo.

@@ -1,62 +1,49 @@
-# Website — Goltex.uy
+# Website
 
 ## Sitemap
-- `/` — Home (Hero, Categorías, Catálogo destacado, Guía de talles, Consulta rápida WhatsApp, Reseñas, FAQ)
-- `/catalogo` — Catálogo filtrable y buscable
-- `/producto/[slug]` — Ficha de producto (PDP)
+- `/` — Home principal (`HomeView`)
+- `/catalogo` — Catálogo con filtros y búsqueda (`CatalogView`)
+- `/producto/[slug]` — Detalle de camiseta
 - `/checkout` — Carrito y handoff a WhatsApp
-- `/sorteo` — Landing de sorteo oficial (`sorteo-goltex-2026`) y `/sorteo/bases`
-- `/contacto` — Canal directo WhatsApp/correo, constructor de consulta y FAQ
-- `/cuenta`, `/login`, `/registro`, `/recuperar-contrasena`, `/restablecer-contrasena` — Cuenta y pedidos
-- `/condiciones`, `/privacidad` — Legales
+- `/contacto` — Canal directo WhatsApp/email y FAQ
+- `/sorteo` — **Landing principal de campaña Reyes 2027** (`SorteoView` + `SorteoRegistrationCard`)
+- `/sorteo/bases` — Bases legales y condiciones del sorteo
 
 ## Page Briefs
-### / (home)
-- Purpose & primary conversion action (ONE action): Orientar al visitante hacia una camiseta de su interés y llevarlo a `/catalogo` o `/producto/[slug]` (sin modal bloqueante al entrar).
-- Message (from POSITIONING.md): Pendiente de Fase 5 (`storybrand-messaging`).
-- CTA (direct + transitional): Directo: `Ver catálogo` (`#destacados` / `/catalogo`); Transicional: `Consultar por WhatsApp` (`+598 92 864 559`).
-- Copy blocks: Hero, Bento categorías, Catálogo destacado, Guía de talles, Cómo comprar por WhatsApp, Reseñas, FAQ.
-
-### /catalogo
-- Purpose & primary conversion action (ONE action): Filtrar por equipo/talle/colección y abrir `/producto/[slug]`.
-
-### /producto/[slug]
-- Purpose & primary conversion action (ONE action): Elegir versión, talle y personalización opcional y `Agregar al carrito` (secundario honesto: `Pedir foto/video real por WhatsApp`).
-
-### /checkout
-- Purpose & primary conversion action (ONE action): Confirmar pedido y abrir WhatsApp `+598 92 864 559` con el resumen completo.
-
-### /sorteo
-- Purpose & primary conversion action (ONE action): Completar el registro gratuito y obtener link de referidos.
+### /sorteo (Campaña Reyes 2027)
+- **Purpose & primary conversion action:** Capturar registros válidos (`Nombre + WhatsApp + Email + Mayor 18`) para el sorteo de Reyes 2027 y lograr que cada participante comparta su **link personal** para sumar hasta +10 chances extra.
+- **Message (from POSITIONING.md):** *"Estrená camiseta gratis este Reyes (6/01/2027). Mirá nuestro catálogo desde cualquier lugar de Uruguay, elegí la tuya y sumá hasta +10 chances después de registrarte."*
+- **CTA (direct + transitional):**
+  - Directo: *"Participar gratis"* (envío de formulario).
+  - Post-registro (viral): *"Compartir por WhatsApp (+1 chance)"* / *"Copiar mi link personal"*.
+  - Transicional (post-registro o cierre): *"Ver todo el catálogo"* (`/catalogo`).
+- **Copy blocks:**
+  - *Hero:* `Estrená camiseta gratis este Reyes (6/01/2027)` + `Mirá nuestro catálogo desde cualquier lugar de Uruguay, elegí la tuya (Fútbol, Básquet o Retro) y recibila sin costo.`
+  - *Ventaja post-registro:* `Apenas te registrás recibís tu link personal: por cada amigo que se sume con tu link ganás +1 chance extra (hasta 10).`
 
 ## Conversion Elements
 | Objection (Big 5) | Counter | Placement | Status |
 |---|---|---|---|
-| **Trust:** *"¿Son de Uruguay? ¿Son tailandesas? ¿Me pasás video?"* | Mostrar origen Uruguay, transparencia de calidad (tailandesa 1:1 / versión jugador/hincha) y botón directo para pedir video/foto real por WhatsApp antes de pagar; reemplazar `#TODO-google-reviews` con prueba social verificable. | Hero `/`, PDP arriba del pliegue, Checkout | pending (EXP-004) |
-| **Price:** *"¿Precio? ¿Puedo señar hasta que cobre el sueldo/aguinaldo?"* | Mostrar precio en UYU + costo de personalización inline (`+$450` / `+$250`) y aclarar opción de seña/reserva y Mercado Pago. | PDP junto al precio y selector de versión, Checkout | pending (EXP-002, EXP-004) |
-| **Fit:** *"¿Soy M o L? ¿Medidas en cm? ¿Talles niño/XXL? ¿Sin dorsal? ¿Si queda chica?"* | Unificar tabla de talles (`commerce.ts` vs `ProductDetailView.tsx`), sumar `XXL`/`Kids` en cm, mostrar guía inline en PDP y `/catalogo`, y aclarar política de cambio de talle y opción sin dorsal. | PDP selector de talle, `/catalogo` filtros, `/#guia-talles` | pending (EXP-004, EXP-005) |
-| **Timing:** *"La quiero para mañana para regalo. ¿Cuánto sale y demora el envío?"* | Mostrar costo real (`DAC`, `Correo`, `Pick-Up`) y plazo real en el calculador de PDP y Checkout, diferenciando *Entrega inmediata* vs *Por encargo*. | PDP calculador de envío, Checkout Paso 1 | pending (EXP-004) |
-| **Effort:** *"¿Transferencia del 100% y lo envías? ¿Aceptan Mercado Pago / Abitab / Prex?"* | Explicar explícitamente: *"Primero confirmamos stock y foto real por WhatsApp; recién después pagás (Transferencia, Mercado Pago, Prex/Abitab o Efectivo)"*. | PDP bajo CTAs, CartDrawer, Checkout | pending (EXP-001) |
+| **Trust (Spam / Privacidad)** | "Solo usamos tu WhatsApp y email para avisarte si ganás (y enviarte novedades si marcás la casilla). Participar es gratis y sin obligación de compra." | Debajo del botón *"Participar gratis"* en `SorteoRegistrationCard` | pending (EXP-001) |
+| **Trust (Calidad y veracidad)** | Transparencia directa ("No son camisetas oficiales ni licenciadas: son prendas de excelente calidad") + 3 compromisos reales (envío gratis 19 deptos por DAC/Mirtrans/Correo Uruguayo, sin obligación de compra, nunca pedimos pagos ni tarjeta) + enlace a `/sorteo/bases`. Sin reseñas ni fotos de entregas inventadas. | Debajo del formulario / sección de prueba en `SorteoView` | pending (EXP-002) |
+| **Trust (Conteo real)** | `baseParticipantsCount: 0`; mostrar conteo real exacto solo cuando haya >= 15 inscriptos (antes mostrar *"Sumate al sorteo de Reyes 2027"*). | Header de `SorteoRegistrationCard` | pending (EXP-002) |
+| **Commitment (Micro-compromiso)** | Destacar el campo *"¿Qué camiseta o equipo querés ganar?"* para que el visitante elija su premio antes de completar contacto. | Formulario de `SorteoRegistrationCard` | pending (Fase 5) |
+| **Effort (Cómo compartir)** | Botón directo *"Compartir por WhatsApp"* con mensaje pre-armado + barra visual `0 / 10` chances. | Pantalla post-registro de `SorteoRegistrationCard` | implemented (refinar copy en Fase 7) |
+| **Timing (Urgencia real)** | Contador regresivo real hacia el cierre de **Reyes 2027** (5 de enero de 2027 a las 23:59, sorteo 6 de enero de 2027). | Barra superior de `SorteoView` y header de `SorteoRegistrationCard` | pending (actualizar `src/lib/sorteo.ts`) |
 
 ## Audit Findings
-| Issue | Severity (0-4) | Fix | Owner | Priority | Status |
-|---|---|---|---|---|---|
-| `HomeSorteoModal` bloquea `/` en la primera visita compitiendo con el Hero (`HomeSorteoModal.tsx:67-71`) | 4 | Reemplazar auto-apertura bloqueante por banner/trigger no intrusivo | Frontend | P0 | pending (EXP-003) |
-| `/checkout` exige 5 campos (CI y dirección incluso en Pick-Up) y borra carrito (`clearCart()`) antes de abrir WhatsApp (`CheckoutView.tsx:217-261, 356`) | 4 | Colapsar a flujo liviano WhatsApp-first y mantener carrito hasta confirmar handoff a `wa.me` | Frontend | P0 | pending (EXP-001) |
-| `/producto/[slug]` promete personalización (`+$450`/`+$250`) pero omite el Paso 3 y hardcodea `customization: undefined` (`ProductDetailView.tsx:177, 426`) | 4 | Implementar selector real de dorsal/parche en PDP y permitir editarlo en Checkout | Frontend | P0 | pending (EXP-002) |
-| Botón `COMPRAR Y COORDINAR POR WHATSAPP` en PDP redirige a `/checkout` en vez de WhatsApp (`ProductDetailView.tsx:183, 637`) | 3 | Alinear copia o abrir WhatsApp directo con consulta del producto/talle | Frontend | P1 | pending (EXP-002) |
-| Tabla de medidas (cm) en PDP (`ProductDetailView.tsx:1010-1014`) contradice a `SIZE_GUIDE_SPECS` (`commerce.ts:206-239`) | 3 | Unificar fuente única de verdad en `commerce.ts` incluyendo `XXL` y `Kids` | Frontend | P1 | pending (EXP-004) |
-| `CatalogFilters` ayuda WhatsApp solo muestra toast (`CatalogView.tsx:552`) y guía de medidas redirige fuera del catálogo (`CatalogFilters.tsx:308`) | 3 | Convertir en enlace real `wa.me/59892864559` y abrir modal de talles dentro de `/catalogo` | Frontend | P1 | pending (EXP-005) |
-| `CartDrawer` tiene dos botones redundantes (`goToCheckout`), cross-sell promete descuento inexistente y `isGiftWrap` no viaja a WhatsApp (`CartDrawer.tsx:342, 392, 470-487`) | 3 | Dejar 1 CTA principal, corregir copy de cross-sell y pasar `isGiftWrap` al resumen | Frontend | P1 | pending (EXP-001) |
-| `/sorteo` exige `consentimiento` marketing obligatorio y `suggestEmailTypo` bloquea submit en silencio (`SorteoRegistrationCard.tsx:113, 258`) | 3 | Hacer opcional el opt-in comercial y permitir envío tras advertencia no bloqueante | Frontend | P1 | pending (EXP-006) |
-| `NuevaReviewsSection` tiene `#TODO-google-reviews` y reseñas hardcodeadas (`NuevaReviewsSection.tsx:9, 32`) | 2 | Reemplazar con reseñas reales verificables y enlace real o quitar link roto | Contenido/FE | P2 | pending (EXP-004) |
+| Issue | Severity (0-4) | Fix | Status |
+|---|---|---|---|
+| Fechas en `src/lib/sorteo.ts` apuntan a dic 2026 (`sorteo-goltex-2026`) en lugar de Reyes 2027 | 4 (Blocker) | Actualizar `campaignSlug`, `closeAtIso` (`2027-01-05T23:59:00-03:00`), `closeLabel` y `drawDateLabel` (6 de enero de 2027) | pending (EXP-002) |
+| Enlaces salientes en `featuredProducts` (`/producto/[slug]`) y `Ver todo el catálogo →` sacan tráfico frío antes del registro | 3 (High) | Convertir tarjetas de muestra en vista previa sin navegación saliente antes de registrarse (o mover enlace al catálogo a la pantalla post-registro) | pending (EXP-001) |
+| En mobile (`< lg`), el formulario queda debajo de las tarjetas de muestra | 2 (Medium) | Priorizar visibilidad del formulario o CTA inmediato arriba del pliegue en mobile | pending (EXP-001) |
+| `baseParticipantsCount: 119` suma un número base fijo no verificado | 2 (Medium) | Mostrar solo registros reales de DB o ocultar el contador hasta alcanzar un número real significativo | pending (EXP-002) |
+| Faltan reseñas reales / prueba de entregas junto al formulario | 2 (Medium) | Incorporar bloque breve de prueba social verificada en `/sorteo` | pending (Fase 5 / EXP-002) |
 
 ## Lead Capture
-- `/sorteo` (`sorteo-goltex-2026`): Registro gratuito con link de referidos (`+1` chance por amigo, hasta `10` extras). Requiere remover opt-in obligatorio y bloqueo silencioso de email (EXP-006) y evitar fuga a `/producto/[slug]` antes de enviar el formulario.
-
-## Performance & Delivery
-
-- **Estrategia de renderizado:** `/`, `/catalogo` y `/producto/[slug]` operan con `export const dynamic = 'force-dynamic'`, ejecutando consultas Prisma en cada request. `productPublicSelect` (`src/lib/products.ts:39-71`) evita N+1 y excluye `ProductImage.data`, pero la ausencia de ISR/caché eleva TTFB y duplica `getProductBySlugFromDB` en PDP (`generateMetadata` + página).
-- **Imágenes y LCP:** `/api/images/[id]` emite `Cache-Control: public, max-age=31536000, immutable` (`route.ts:29`) sin `ETag`/`304`, y `classifyImageSrc` (`src/lib/image-utils.ts:25`) marca esas rutas como `unoptimized`, impidiendo conversión AVIF/WebP y resizing responsivo.
-- **Bundle cliente y scripts:** `CartDrawer` y `StoreModals` usan `next/dynamic` (`StoreOverlays.tsx`), pero `HomeSorteoModal` (`HomeView.tsx:16`) y `motion/react` (`StoreContext.tsx:4`, `Header.tsx:18`) cargan en el bundle inicial. `MetaPixelTracker` y `ZernioTracker` usan `strategy="afterInteractive"`.
-- **Observabilidad:** Sin `@vercel/speed-insights` ni `@vercel/analytics` en `package.json`; pendiente instrumentar RUM para medir LCP, INP, CLS y TTFB reales.
+- **Mecanismo activo:** Sorteo viral Reyes 2027 (`Nombre`, `Email`, `WhatsApp`, `Equipo/camiseta favorita` opcional, `Consentimiento` opcional, `Mayor 18` obligatorio) + código de referido único (`?ref=CODIGO`, máx. 10 chances extra).
+- **Diseño pantalla post-registro (Fase 7 `contagious`):**
+  - Encabezado personalizado con `favorito` (si fue ingresado) y progreso claro `X de 11 chances posibles` para Reyes (`6/01/2027`).
+  - Tip disparador encima del CTA: *"Tip rápido: mandalo al grupo del fútbol 5, básquet o amigos para sumar chances en 1 minuto."*
+  - Botón principal *"Compartir por WhatsApp (+1 chance)"* con mensaje cercano uruguayo (`buildSorteoWhatsAppShareUrl`) + botón *"Copiar link"* para IG Stories/DM + enlace transicional a `/catalogo`.
+- **Fase 2 (`scorecard-marketing`):** Omitida por diseño (el sorteo cumple el rol de captura de leads).

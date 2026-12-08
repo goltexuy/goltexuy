@@ -330,9 +330,15 @@ export function SorteoRegistrationCard({
           )}
 
           <p className="text-xs font-medium text-text-secondary text-center pt-1 border-t border-border-subtle/60">
-            Ya se anotaron{' '}
-            <strong className="text-text-primary font-mono">{participantCount}</strong>{' '}
-            {participantCount === 1 ? 'persona' : 'personas'}
+            {participantCount >= SORTEO_CONFIG.minVisibleParticipantsCount ? (
+              <>
+                Ya se anotaron{' '}
+                <strong className="text-text-primary font-mono">{participantCount}</strong>{' '}
+                {participantCount === 1 ? 'persona' : 'personas'}
+              </>
+            ) : (
+              'Sumate al sorteo de Reyes 2027 · Sin obligación de compra'
+            )}
           </p>
         </div>
       )}
@@ -371,10 +377,10 @@ export function SorteoRegistrationCard({
             <p className="text-sm text-text-secondary">
               Tenés{' '}
               <strong className="text-text-primary">
-                {registered.totalChances}{' '}
-                {registered.totalChances === 1 ? 'chance' : 'chances'}
+                {registered.totalChances} de {1 + SORTEO_CONFIG.maxExtraChances} chances posibles
               </strong>{' '}
               para el sorteo del {SORTEO_CONFIG.drawShortLabel}.
+              {favorito.trim() ? ` Ya participás por tu camiseta de ${favorito.trim()}.` : ''}
             </p>
           </div>
 
@@ -430,10 +436,14 @@ export function SorteoRegistrationCard({
                 className="min-h-12 px-4 rounded-xl bg-surface-container-high hover:bg-surface-container-highest border border-border-subtle text-xs font-bold text-text-primary inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
               >
                 <Copy className="w-4 h-4" aria-hidden="true" />
-                {copiedLink ? '¡Copiado!' : 'Copiar'}
+                {copiedLink ? '¡Copiado!' : 'Copiar mi link'}
               </button>
             </div>
           </div>
+
+          <p className="text-xs text-text-secondary text-center">
+            Tip rápido: mandalo al grupo del fútbol 5, básquet o amigos para sumar chances en 1 minuto.
+          </p>
 
           <div className="grid grid-cols-1 gap-2">
             <a
@@ -443,7 +453,7 @@ export function SorteoRegistrationCard({
               className="w-full min-h-12 rounded-xl bg-status-valid hover:opacity-90 text-white font-bold text-sm flex items-center justify-center gap-2 transition-opacity"
             >
               <Share2 className="w-4 h-4" aria-hidden="true" />
-              Compartir por WhatsApp y sumar chances
+              Compartir por WhatsApp (+1 chance)
             </a>
             <Link
               href="/catalogo"
@@ -671,7 +681,7 @@ export function SorteoRegistrationCard({
               htmlFor={favoritoId}
               className="block text-xs font-semibold text-text-secondary mb-1"
             >
-              Equipo o camiseta favorita{' '}
+              ¿Qué camiseta o equipo te gustaría ganar?{' '}
               <span className="font-normal text-text-secondary">(opcional)</span>
             </label>
             <input
@@ -797,11 +807,11 @@ export function SorteoRegistrationCard({
                 <span>Anotándote…</span>
               </>
             ) : (
-              'Quiero participar gratis'
+              'Participar gratis'
             )}
           </button>
-          <p className="text-[11px] text-center text-text-secondary">
-            Sin obligación de compra.
+          <p className="text-[11px] text-center text-text-secondary leading-relaxed">
+            Sin obligación de compra. Solo usamos tu WhatsApp y email para avisarte si ganás.
           </p>
         </form>
       )}

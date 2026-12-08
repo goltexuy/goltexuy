@@ -1,16 +1,17 @@
 export const SORTEO_CONFIG = {
-  campaignSlug: 'sorteo-goltex-2026',
+  campaignSlug: 'sorteo-reyes-2027',
   instagramHandle: '@goltex.uy',
   instagramUrl: 'https://www.instagram.com/goltex.uy',
   siteUrl: 'https://goltexuy.vercel.app',
   closeAtIso:
-    process.env.NEXT_PUBLIC_SORTEO_CLOSE_AT || '2026-12-20T23:59:00-03:00',
-  closeLabel: '20 de diciembre de 2026 a las 23:59',
-  closeShortLabel: '20/12 a las 23:59',
-  drawDateLabel: 'lunes 21 de diciembre de 2026',
-  drawShortLabel: '21/12',
+    process.env.NEXT_PUBLIC_SORTEO_CLOSE_AT || '2027-01-05T23:59:00-03:00',
+  closeLabel: '5 de enero de 2027 a las 23:59',
+  closeShortLabel: '5/01 a las 23:59',
+  drawDateLabel: 'miércoles 6 de enero de 2027 (Reyes)',
+  drawShortLabel: '6/01 (Reyes)',
   maxExtraChances: 10,
-  baseParticipantsCount: 119,
+  baseParticipantsCount: 0,
+  minVisibleParticipantsCount: 15,
   prizeValueLabel: 'más de $2.500 UYU',
 } as const;
 
@@ -111,8 +112,8 @@ export function isSorteoClosed(): boolean {
 
 export function buildSorteoWhatsAppShareUrl(referralUrl: string): string {
   const text = [
-    '¡Mirá este sorteo de Goltex.uy! Regalan una camiseta deportiva a elección con envío gratis a todo Uruguay.',
-    'Anotate gratis con mi link y participamos los dos:',
+    'Mirá este sorteo de Goltex.uy para Reyes (6/01): elegís la camiseta que quieras (Fútbol, Básquet o Retro) y te la mandan gratis a todo Uruguay.',
+    'Te anotás en 30 seg sin etiquetar a nadie. Anotate con mi link y participamos los dos:',
     referralUrl,
   ].join('\n');
   return `https://wa.me/?text=${encodeURIComponent(text)}`;

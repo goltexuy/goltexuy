@@ -148,79 +148,35 @@ export function SorteoView({
         </div>
       </div>
 
-      {/* Hero Split */}
+      {/* Hero Split (Mobile: Header -> Form -> Sample; Desktop: Left Header+Sample, Right Form) */}
       <section className="max-w-[1160px] mx-auto px-4 sm:px-6 pt-8 sm:pt-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-          {/* Left Column: Offer & Showcase */}
-          <div className="lg:col-span-7 space-y-6">
-            <div className="space-y-3">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-container/15 border border-primary-container/35 text-primary-container text-xs font-bold uppercase tracking-wider">
-                <Trophy className="w-3.5 h-3.5" aria-hidden="true" />
-                Sorteo oficial Goltex.uy
-              </div>
-              <h1 className="font-display text-4xl sm:text-5xl lg:text-[54px] font-bold uppercase tracking-tight leading-[1.02] text-text-primary text-balance">
-                ¿Querés estrenar camiseta nueva{' '}
-                <span className="text-primary-container">gratis</span>?
-              </h1>
-              <p className="text-base sm:text-lg text-text-secondary leading-relaxed max-w-2xl text-pretty">
-                Sorteamos{' '}
-                <strong className="text-text-primary">
-                  1 camiseta deportiva a elección
-                </strong>{' '}
-                de nuestro catálogo (Fútbol, Básquet o Retro) y te la enviamos{' '}
-                <strong className="text-text-primary">sin costo</strong> a cualquier
-                punto de Uruguay.
-              </p>
+          {/* Header */}
+          <div className="lg:col-span-7 lg:row-start-1 space-y-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-container/15 border border-primary-container/35 text-primary-container text-xs font-bold uppercase tracking-wider">
+              <Trophy className="w-3.5 h-3.5" aria-hidden="true" />
+              Sorteo Reyes 2027 · Goltex.uy
             </div>
-
-            {featuredProducts.length > 0 && (
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <h2 className="font-display text-xl sm:text-2xl font-bold uppercase text-text-primary">
-                    Algunas camisetas que podés elegir
-                  </h2>
-                  <Link
-                    href="/catalogo"
-                    className="min-h-10 inline-flex items-center text-xs sm:text-sm font-semibold text-primary-container hover:underline shrink-0"
-                  >
-                    Ver todo el catálogo →
-                  </Link>
-                </div>
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                  {featuredProducts.map((product) => (
-                    <Link
-                      key={product.id}
-                      href={`/producto/${product.slug}`}
-                      className="group rounded-xl bg-surface-container border border-border-subtle overflow-hidden hover:border-primary-container/60 transition-colors"
-                    >
-                      <div className="relative aspect-[4/5] bg-pitch-deep overflow-hidden">
-                        <JerseyImage
-                          src={product.image}
-                          alt={product.title}
-                          sizes="(min-width: 1024px) 200px, 33vw"
-                          className="object-cover hover-fine:group-hover:scale-[1.03] transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:transform-none"
-                        />
-                      </div>
-                      <div className="p-2.5">
-                        <p className="text-xs font-bold text-text-primary line-clamp-1">
-                          {product.team || product.title}
-                        </p>
-                        <p className="text-[11px] text-text-secondary line-clamp-1 tabular-nums">
-                          ${priceFormatter.format(product.priceUYU)} UYU
-                        </p>
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            )}
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-[54px] font-bold uppercase tracking-tight leading-[1.02] text-text-primary text-balance">
+              Estrená camiseta{' '}
+              <span className="text-primary-container">gratis</span> este Reyes (6/01)
+            </h1>
+            <p className="text-base sm:text-lg text-text-secondary leading-relaxed max-w-2xl text-pretty">
+              Mirá nuestro catálogo desde cualquier lugar de Uruguay, elegí{' '}
+              <strong className="text-text-primary">
+                1 camiseta a elección (Fútbol, Básquet o Retro)
+              </strong>{' '}
+              y recibila{' '}
+              <strong className="text-text-primary">sin costo</strong>. Sin vueltas: te
+              anotás en 30 segundos y después podés sumar hasta +10 chances.
+            </p>
           </div>
 
-          {/* Right Column: Registration Card */}
+          {/* Registration Card (2nd on mobile, Right Column on desktop) */}
           <div
             id="participar"
             ref={formSectionRef}
-            className="lg:col-span-5 scroll-mt-[116px] sm:scroll-mt-[152px]"
+            className="lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:row-span-2 scroll-mt-[116px] sm:scroll-mt-[152px]"
           >
             <SorteoRegistrationCard
               initialCount={initialCount}
@@ -230,6 +186,50 @@ export function SorteoView({
               idPrefix="sorteo-page"
             />
           </div>
+
+          {/* Sample Jerseys (no outgoing links before registration to avoid funnel leaks) */}
+          {featuredProducts.length > 0 && (
+            <div className="lg:col-span-7 lg:row-start-2 space-y-3">
+              <div className="flex items-center justify-between">
+                <h2 className="font-display text-xl sm:text-2xl font-bold uppercase text-text-primary">
+                  Algunas camisetas que podés elegir
+                </h2>
+                {hasRegistered && (
+                  <Link
+                    href="/catalogo"
+                    className="min-h-10 inline-flex items-center text-xs sm:text-sm font-semibold text-primary-container hover:underline shrink-0"
+                  >
+                    Ver todo el catálogo →
+                  </Link>
+                )}
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                {featuredProducts.map((product) => (
+                  <div
+                    key={product.id}
+                    className="rounded-xl bg-surface-container border border-border-subtle overflow-hidden"
+                  >
+                    <div className="relative aspect-[4/5] bg-pitch-deep overflow-hidden">
+                      <JerseyImage
+                        src={product.image}
+                        alt={product.title}
+                        sizes="(min-width: 1024px) 200px, 33vw"
+                        className="object-cover"
+                      />
+                    </div>
+                    <div className="p-2.5">
+                      <p className="text-xs font-bold text-text-primary line-clamp-1">
+                        {product.team || product.title}
+                      </p>
+                      <p className="text-[11px] text-text-secondary line-clamp-1 tabular-nums">
+                        ${priceFormatter.format(product.priceUYU)} UYU
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
@@ -253,11 +253,11 @@ export function SorteoView({
           <div className="rounded-2xl bg-surface-container border border-border-subtle p-5 space-y-2">
             <Sparkles className="w-6 h-6 text-primary-container" aria-hidden="true" />
             <h3 className="font-display text-xl font-bold uppercase text-text-primary">
-              Calidad verificada
+              Calidad transparente
             </h3>
             <p className="text-sm text-text-secondary leading-relaxed">
-              Versiones Jugador, Fan o Retro con fotos reales, escudos bordados/termosellados
-              y talles desde S hasta XXL (o Kids).
+              Versiones Jugador, Hincha o Retro (no oficiales) con escudo bordado o
+              termoaplicado en relieve y talles S a XXL. Te mostramos fotos reales antes de enviar.
             </p>
           </div>
 
