@@ -175,6 +175,17 @@
   textarea {
     scroll-margin-bottom: 5rem;
   }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
 }
 
 .font-display {
@@ -186,7 +197,7 @@
 .font-condensed {
   font-family: var(--font-condensed);
   letter-spacing: 0.04em;
-  line-height: 0.88;
+  line-height: 1.1;
   overflow-wrap: break-word;
   min-width: 0;
 }

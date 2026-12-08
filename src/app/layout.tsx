@@ -19,19 +19,22 @@ import { ZernioTracker } from '@/components/ZernioTracker';
 
 const barlowCondensed = Barlow_Condensed({
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
+  weight: ['500', '600', '700'],
+  display: 'swap',
   variable: '--font-barlow-condensed',
 });
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
+  weight: ['400', '500', '600', '700'],
+  display: 'swap',
   variable: '--font-plus-jakarta',
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
-  weight: ['400', '500'],
+  weight: ['400', '500', '600'],
+  display: 'swap',
   variable: '--font-jetbrains-mono',
 });
 

@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 import { getPublicProductImage } from "@/lib/admin-products";
 import { PLACEHOLDER_IMAGE_SRC } from "@/lib/image-utils";
@@ -21,12 +22,25 @@ export async function GET(
         result.mimeType && !result.mimeType.toLowerCase().includes("svg")
           ? result.mimeType
           : "application/octet-stream";
-      return new NextResponse(Buffer.from(result.data), {
+      const buf = Buffer.from(result.data);
+      const etag = `"${createHash("sha256").update(buf).digest("hex").slice(0, 16)}"`;
+      const cacheControl = "public, max-age=31536000, immutable";
+      if (request.headers.get("if-none-match") === etag) {
+        return new NextResponse(null, {
+          status: 304,
+          headers: {
+            ETag: etag,
+            "Cache-Control": cacheControl,
+          },
+        });
+      }
+      return new NextResponse(buf, {
         headers: {
           "Content-Type": safeMime,
           "X-Content-Type-Options": "nosniff",
           "Content-Security-Policy": "default-src 'none'; sandbox",
-          "Cache-Control": "public, max-age=31536000, immutable",
+          "Cache-Control": cacheControl,
+          ETag: etag,
         },
       });
     }

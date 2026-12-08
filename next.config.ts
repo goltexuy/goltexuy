@@ -69,6 +69,15 @@ const nextConfig: NextConfig = {
 
     return [
       {
+        source: '/(logos|images|iconos|nuevas)/:path*',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=86400, stale-while-revalidate=604800',
+          },
+        ],
+      },
+      {
         source: '/((?!api/images/|db-uploads/).*)',
         headers: [
           { key: 'X-Frame-Options', value: 'DENY' },

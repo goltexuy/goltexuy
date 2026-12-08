@@ -66,6 +66,7 @@ export function JerseyImage({
       height={800}
       sizes={sizes}
       priority={priority}
+      fetchPriority={priority ? 'high' : undefined}
       unoptimized={unoptimized}
       referrerPolicy="no-referrer"
       onError={() => setFailedSrc(src)}

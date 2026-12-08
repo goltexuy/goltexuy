@@ -1,3 +1,4 @@
+import { cache } from "react";
 import type { Prisma } from "@/generated/prisma/client";
 import type {
   CollectionId,
@@ -474,15 +475,15 @@ export async function getAllProducts(options: {
 /**
  * Fetches a single product by its `slug` (or `null` if not found).
  */
-export async function getProductBySlugFromDB(
-  slug: string
-): Promise<ProductDTO | null> {
-  const row = await prisma.product.findFirst({
-    where: { slug, active: true },
-    select: productPublicSelect,
-  });
-  return row ? mapPrismaProductToDTO(row) : null;
-}
+export const getProductBySlugFromDB = cache(
+  async (slug: string): Promise<ProductDTO | null> => {
+    const row = await prisma.product.findFirst({
+      where: { slug, active: true },
+      select: productPublicSelect,
+    });
+    return row ? mapPrismaProductToDTO(row) : null;
+  }
+);
 
 /**
  * Fetches active products filtered by DB `collection` (`selecciones`, `clubes-uy`, `clubes-int`, `retro`, `actual`).
