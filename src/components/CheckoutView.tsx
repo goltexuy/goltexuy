@@ -380,24 +380,33 @@ export function CheckoutView() {
               <span aria-hidden="true">/</span>
               <span className="text-primary-container">Bolsa de Compras</span>
             </nav>
-            <h1 className="font-display text-[38px] sm:text-[48px] leading-none text-text-primary tracking-wide uppercase font-bold">
-              {step === 4 ? (
-                <>
-                  PEDIDO <span className="text-primary-container">CONFIRMADO</span>
-                </>
-              ) : step === 3 ? (
-                <>
-                  PAGO <span className="text-primary-container">SEGURO</span>
-                </>
-              ) : step === 2 ? (
-                <>
-                  DATOS DE <span className="text-primary-container">ENVÍO</span>
-                </>
-              ) : (
-                <>
-                  CARRITO DE <span className="text-primary-container">COMPRAS</span>
-                </>
-              )}
+            <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-primary pt-1">
+              <span className="px-2 py-0.5 rounded bg-surface-container border border-border-subtle text-primary-container font-semibold">
+                WhatsApp-first · Sin pago adelantado
+              </span>
+            </p>
+            <h1 className="font-display text-[38px] sm:text-[50px] leading-[1.02] text-text-primary tracking-tight uppercase font-bold">
+              <span className="ds-hero-line-wrap">
+                <span className="ds-hero-line" style={{ '--line-delay': '60ms' } as React.CSSProperties}>
+                  {step === 4 ? (
+                    <>
+                      PEDIDO <span className="text-primary-container">CONFIRMADO</span>
+                    </>
+                  ) : step === 3 ? (
+                    <>
+                      PAGO <span className="text-primary-container">SEGURO</span>
+                    </>
+                  ) : step === 2 ? (
+                    <>
+                      DATOS DE <span className="text-primary-container">ENVÍO</span>
+                    </>
+                  ) : (
+                    <>
+                      CARRITO DE <span className="text-primary-container">COMPRAS</span>
+                    </>
+                  )}
+                </span>
+              </span>
             </h1>
             <p className="text-[15px] text-text-secondary">
               {step === 4

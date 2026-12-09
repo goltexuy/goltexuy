@@ -390,12 +390,20 @@ function CatalogViewInner({
           {/* Headline Block + Stat Bar */}
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 pt-1">
             <div>
-              <h1 className="font-display text-[32px] sm:text-[48px] font-bold uppercase text-text-primary tracking-tight leading-none text-balance break-words min-w-0">
-                Catálogo
+              <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-primary mb-2">
+                <span className="px-2 py-0.5 rounded bg-surface-container border border-border-subtle text-primary-container font-semibold">
+                  Clubes, selecciones y retro · 1:1
+                </span>
+              </p>
+              <h1 className="font-display text-[36px] sm:text-[54px] font-bold uppercase text-text-primary tracking-tight leading-[0.98] text-balance break-words min-w-0">
+                <span className="ds-hero-line-wrap">
+                  <span className="ds-hero-line" style={{ '--line-delay': '60ms' } as React.CSSProperties}>
+                    Catálogo
+                  </span>
+                </span>
               </h1>
-              <p className="text-[14px] sm:text-[15px] text-text-secondary mt-1.5 text-pretty tabular-nums">
-                {products.length} productos disponibles con envío a todo el país (Montevideo y
-                19 departamentos).
+              <p className="text-[14px] sm:text-[15px] text-text-secondary mt-2 text-pretty tabular-nums">
+                {products.length} modelos disponibles · Stock inmediato o por encargo con envío a los 19 departamentos.
               </p>
             </div>
 
@@ -510,8 +518,9 @@ function CatalogViewInner({
         onOpenMobileFilters={() => setIsMobileFiltersOpen(true)}
       />
 
-      {/* Main Two-Column Catalog Area */}
-      <section className="w-full max-w-[1360px] mx-auto px-5 py-8">
+      {/* Main Two-Column Catalog Area (Alternating Contrast Surface) */}
+      <div className="ds-alt-surface w-full">
+        <section className="w-full max-w-[1360px] mx-auto px-5 py-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <CatalogFilters
             products={products}
@@ -629,7 +638,8 @@ function CatalogViewInner({
             )}
           </div>
         </div>
-      </section>
+        </section>
+      </div>
 
       {/* Local Guarantees & Payment Trust Bar */}
       <section className="w-full bg-surface-container-low py-10 px-5 mt-8">

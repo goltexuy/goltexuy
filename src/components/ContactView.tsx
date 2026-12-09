@@ -130,17 +130,27 @@ export function ContactView() {
             <span className="text-primary-container">Contacto</span>
           </nav>
 
-          <h1 className="font-display text-[42px] sm:text-[54px] font-extrabold text-text-primary leading-[1.04] tracking-tight text-balance">
-            Hablá directo con Goltex.uy
+          <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-primary">
+            <span className="px-2 py-0.5 rounded bg-surface-container border border-border-subtle text-primary-container font-semibold">
+              Atención directa · Uruguay
+            </span>
+          </p>
+          <h1 className="font-display text-[40px] sm:text-[56px] font-extrabold text-text-primary leading-[1.02] tracking-tight text-balance">
+            <span className="ds-hero-line-wrap">
+              <span className="ds-hero-line" style={{ '--line-delay': '60ms' } as React.CSSProperties}>
+                Hablá directo con Goltex.uy
+              </span>
+            </span>
           </h1>
           <p className="text-[15px] sm:text-[16px] text-text-secondary max-w-2xl leading-relaxed text-pretty">
-            Confirmamos stock y talles reales por WhatsApp antes de pagar.
+            Confirmamos stock, fotos reales y talles por WhatsApp antes de que transfieras.
           </p>
         </div>
       </section>
 
       {/* Main Content */}
-      <section className="w-full max-w-[1360px] mx-auto px-5 py-12 space-y-14">
+      <div className="ds-alt-surface w-full">
+        <section className="w-full max-w-[1360px] mx-auto px-5 py-12 space-y-14">
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-8 items-start">
           {/* Left Column: Direct Channels & Logistics Info */}
           <div className="space-y-4">
@@ -482,7 +492,8 @@ export function ContactView() {
             })}
           </div>
         </div>
-      </section>
+        </section>
+      </div>
     </div>
   );
 }
