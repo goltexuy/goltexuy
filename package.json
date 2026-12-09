@@ -14,7 +14,8 @@
     "clean": "next clean",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "test:gates": "pnpm typecheck && pnpm test && pnpm lint && pnpm build"
+    "test:gates": "pnpm typecheck && pnpm test && pnpm lint && pnpm build",
+    "export:migracion": "tsx scripts/export-migration.ts"
   },
   "dependencies": {
     "@auth/prisma-adapter": "^2.11.3",
