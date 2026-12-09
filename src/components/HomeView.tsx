@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 import { Product } from '@/lib/catalog';
 import { isPlaceholderImage } from '@/lib/image-utils';
 import { useStore } from '@/context/StoreContext';
@@ -10,7 +10,6 @@ import { NuevaTeamsTicker } from './nueva/NuevaTeamsTicker';
 import { NuevaCategoryBento } from './nueva/NuevaCategoryBento';
 import { NuevaFeaturedCatalog } from './nueva/NuevaFeaturedCatalog';
 import { NuevaWhatsAppOrderSection } from './nueva/NuevaWhatsAppOrderSection';
-import { NuevaSizeGuide } from './nueva/NuevaSizeGuide';
 import { NuevaRecentlyViewedSection } from './nueva/NuevaRecentlyViewedSection';
 import { NuevaReviewsSection } from './nueva/NuevaReviewsSection';
 import { NuevaFaqSection } from './nueva/NuevaFaqSection';
@@ -69,14 +68,13 @@ export function HomeView({
       />
       <NuevaTrustStrip />
       <NuevaTeamsTicker products={products} />
-      <NuevaCategoryBento />
       <div className="ds-alt-surface">
         <NuevaFeaturedCatalog
           products={products}
           featuredProducts={featuredProducts}
         />
       </div>
-      <NuevaSizeGuide />
+      <NuevaCategoryBento />
       <div className="ds-deferred-section ds-alt-surface">
         <NuevaWhatsAppOrderSection />
       </div>
