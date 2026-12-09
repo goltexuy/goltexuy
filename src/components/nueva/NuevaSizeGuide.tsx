@@ -3,6 +3,7 @@
 import React, { useRef, useState } from 'react';
 import { Ruler } from 'lucide-react';
 import {
+  JERSEY_VERSIONS,
   SIZE_GUIDE_SPECS,
   getRecommendedSizeByHeight,
 } from '@/lib/commerce';
@@ -32,7 +33,52 @@ export function NuevaSizeGuide() {
       className="w-full bg-background py-16 border-t border-border-subtle scroll-mt-[112px] sm:scroll-mt-[144px]"
       id="guia-talles"
     >
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12 space-y-10">
+        {/* Versiones y personalización */}
+        <div className="space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-text-primary leading-tight text-balance">
+                Elegí tu versión y talle sin dudas
+              </h2>
+              <p className="text-sm text-text-secondary mt-1.5 text-pretty">
+                Todas son calidad 1:1. Podés sumar nombre y número (+$ 450) o parche (+$ 250).
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {JERSEY_VERSIONS.map((v) => (
+              <div
+                key={v.id}
+                className="p-5 rounded-xl bg-pitch-card border border-border-subtle flex flex-col justify-between gap-3"
+              >
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-[11px] uppercase tracking-wider text-primary-container font-semibold">
+                      {v.subtitle}
+                    </span>
+                    <span className="font-mono text-xs font-semibold text-text-primary tabular-nums">
+                      {v.priceHint}
+                    </span>
+                  </div>
+                  <h3 className="font-display text-xl font-bold text-text-primary">
+                    {v.title}
+                  </h3>
+                  <p className="text-[13px] text-text-secondary leading-relaxed text-pretty">
+                    {v.description}
+                  </p>
+                </div>
+                {v.tip && (
+                  <p className="text-xs text-primary font-medium pt-2 border-t border-border-subtle">
+                    {v.tip}
+                  </p>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-8 items-start">
           {/* Interactive Height Slider */}
           <div className="p-6 rounded-xl bg-pitch-card border border-border-subtle space-y-6">
@@ -243,7 +289,7 @@ export function NuevaSizeGuide() {
               </p>
             </div>
           )}
-        </div>
+      </div>
       </div>
     </section>
   );

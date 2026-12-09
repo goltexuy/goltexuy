@@ -5,6 +5,7 @@ import { Product } from '@/lib/catalog';
 import { isPlaceholderImage } from '@/lib/image-utils';
 import { useStore } from '@/context/StoreContext';
 import { NuevaHeroStage } from './nueva/NuevaHeroStage';
+import { NuevaTrustStrip } from './nueva/NuevaTrustStrip';
 import { NuevaTeamsTicker } from './nueva/NuevaTeamsTicker';
 import { NuevaCategoryBento } from './nueva/NuevaCategoryBento';
 import { NuevaFeaturedCatalog } from './nueva/NuevaFeaturedCatalog';
@@ -66,14 +67,17 @@ export function HomeView({
         sorteoCount={sorteoCount}
         sorteoClosed={sorteoClosed}
       />
+      <NuevaTrustStrip />
       <NuevaTeamsTicker products={products} />
       <NuevaCategoryBento />
-      <NuevaFeaturedCatalog
-        products={products}
-        featuredProducts={featuredProducts}
-      />
+      <div className="ds-alt-surface">
+        <NuevaFeaturedCatalog
+          products={products}
+          featuredProducts={featuredProducts}
+        />
+      </div>
       <NuevaSizeGuide />
-      <div className="ds-deferred-section">
+      <div className="ds-deferred-section ds-alt-surface">
         <NuevaWhatsAppOrderSection />
       </div>
       <div className="ds-deferred-section">
@@ -81,7 +85,7 @@ export function HomeView({
           recentlyViewedProducts={recentlyViewedProducts}
         />
       </div>
-      <div className="ds-deferred-section">
+      <div className="ds-deferred-section ds-alt-surface">
         <NuevaReviewsSection />
       </div>
       <div className="ds-deferred-section">

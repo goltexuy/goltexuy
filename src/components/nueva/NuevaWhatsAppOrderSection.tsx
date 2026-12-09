@@ -41,7 +41,7 @@ export function NuevaWhatsAppOrderSection() {
 
   return (
     <section
-      className="w-full bg-surface-container-lowest py-16 border-t border-border-subtle scroll-mt-[112px] sm:scroll-mt-[144px]"
+      className="w-full bg-background py-16 border-t border-border-subtle scroll-mt-[112px] sm:scroll-mt-[144px]"
       id="como-comprar"
     >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12">
@@ -49,11 +49,11 @@ export function NuevaWhatsAppOrderSection() {
           {/* Left: 3-Step Flow */}
           <div className="space-y-6">
             <div>
-              <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-text-primary leading-tight text-balance">
-                Cómo comprar
+              <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-text-primary leading-tight text-balance">
+                Cómo comprar o encargar un modelo
               </h2>
               <p className="text-sm sm:text-base text-text-secondary mt-2 max-w-xl text-pretty">
-                Hablás directo con nosotros, confirmamos stock y talle, y recién ahí coordinás el pago
+                Conseguimos prácticamente cualquier camiseta actual o retro de clubes y selecciones. Hablás directo con nosotros, ves fotos reales y recién ahí coordinás el pago.
               </p>
             </div>
 

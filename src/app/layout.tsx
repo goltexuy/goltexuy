@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 import React, { Suspense } from 'react';
 import {
-  Barlow_Condensed,
   JetBrains_Mono,
   Plus_Jakarta_Sans,
+  Syne,
 } from 'next/font/google';
 import './globals.css';
 import { StoreProvider } from '@/context/StoreContext';
@@ -17,11 +17,11 @@ import { ScrollToTop } from '@/components/ScrollToTop';
 import { MetaPixelTracker } from '@/components/MetaPixelTracker';
 import { ZernioTracker } from '@/components/ZernioTracker';
 
-const barlowCondensed = Barlow_Condensed({
+const syne = Syne({
   subsets: ['latin'],
-  weight: ['500', '600', '700'],
+  weight: ['600', '700', '800'],
   display: 'swap',
-  variable: '--font-barlow-condensed',
+  variable: '--font-syne',
 });
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -105,7 +105,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="es"
       data-theme="dark"
       suppressHydrationWarning
-      className={`dark ${barlowCondensed.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
+      className={`dark ${syne.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
     >
       <head>
         <meta name="color-scheme" content="dark light" />

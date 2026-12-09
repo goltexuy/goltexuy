@@ -108,10 +108,10 @@
   --light-scrollbar-thumb: #647c96;
   --light-scrollbar-track: #eaf0f8;
 
-  --font-display: var(--font-barlow-condensed), "Barlow Condensed", sans-serif;
-  --font-condensed: var(--font-barlow-condensed), "Barlow Condensed", sans-serif;
-  --font-space: var(--font-barlow-condensed), "Barlow Condensed", sans-serif;
-  --font-brush: var(--font-barlow-condensed), "Barlow Condensed", sans-serif;
+  --font-display: var(--font-syne), "Syne", sans-serif;
+  --font-condensed: var(--font-syne), "Syne", sans-serif;
+  --font-space: var(--font-syne), "Syne", sans-serif;
+  --font-brush: var(--font-syne), "Syne", sans-serif;
   --font-sans: var(--font-plus-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
 }
@@ -669,4 +669,88 @@ html[data-theme="light"],
 
 .ds-field-error {
   display: none;
+}
+
+/* ==========================================================================
+   Alternating Editorial Chapters & Hero Line Reveal Animations
+   ========================================================================== */
+html[data-theme="dark"] .ds-alt-surface {
+  color-scheme: light;
+  --color-background: var(--light-background);
+  --color-pitch-deep: var(--light-pitch-deep);
+  --color-pitch-card: var(--light-pitch-card);
+  --color-pitch-card-hover: var(--light-pitch-card-hover);
+  --color-surface: var(--light-surface);
+  --color-surface-dim: var(--light-surface-dim);
+  --color-surface-bright: var(--light-surface-bright);
+  --color-surface-container-lowest: var(--light-surface-container-lowest);
+  --color-surface-container-low: var(--light-surface-container-low);
+  --color-surface-container: var(--light-surface-container);
+  --color-surface-container-high: var(--light-surface-container-high);
+  --color-surface-container-highest: var(--light-surface-container-highest);
+  --color-surface-variant: var(--light-surface-variant);
+  --color-surface-tint: var(--light-surface-tint);
+  --color-primary: var(--light-primary);
+  --color-on-primary: var(--light-on-primary);
+  --color-primary-container: var(--light-primary-container);
+  --color-on-primary-container: var(--light-on-primary-container);
+  --color-text-primary: var(--light-text-primary);
+  --color-text-secondary: var(--light-text-secondary);
+  --color-text-muted: var(--light-text-muted);
+  --color-on-surface: var(--light-on-surface);
+  --color-on-surface-variant: var(--light-on-surface-variant);
+  --color-on-background: var(--light-on-background);
+  --color-border-active: var(--light-border-active);
+  --color-border-subtle: var(--light-border-subtle);
+  background-color: var(--color-background);
+  color: var(--color-on-surface);
+}
+
+html[data-theme="light"] .ds-alt-surface {
+  color-scheme: dark;
+  --color-background: #081423;
+  --color-pitch-deep: #070e18;
+  --color-pitch-card: #0f1f33;
+  --color-pitch-card-hover: #142842;
+  --color-surface: #081423;
+  --color-surface-container-lowest: #030f1d;
+  --color-surface-container-low: #101c2b;
+  --color-surface-container: #152030;
+  --color-surface-container-high: #1f2b3a;
+  --color-surface-container-highest: #2a3546;
+  --color-primary: #8ac7eb;
+  --color-on-primary: #002e47;
+  --color-primary-container: #3ba3de;
+  --color-on-primary-container: #031926;
+  --color-text-primary: #f5f9ff;
+  --color-text-secondary: #9bb2cb;
+  --color-text-muted: #7b93ad;
+  --color-on-surface: #d7e3f8;
+  --color-on-background: #d7e3f8;
+  --color-border-subtle: rgba(245, 249, 255, 0.09);
+  background-color: var(--color-background);
+  color: var(--color-on-surface);
+}
+
+.ds-hero-line-wrap {
+  display: block;
+  overflow: hidden;
+}
+
+.ds-hero-line {
+  display: block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ds-hero-line {
+    transform: translate3d(0, 105%, 0);
+    animation: ds-line-up 680ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: var(--line-delay, 0ms);
+  }
+}
+
+@keyframes ds-line-up {
+  to {
+    transform: translate3d(0, 0, 0);
+  }
 }

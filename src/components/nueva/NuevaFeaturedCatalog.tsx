@@ -103,17 +103,17 @@ function NuevaFeaturedCatalogInner({
 
   return (
     <section
-      className="w-full bg-pitch-deep py-16 scroll-mt-[112px] sm:scroll-mt-[144px]"
+      className="w-full bg-background py-16 border-b border-border-subtle scroll-mt-[112px] sm:scroll-mt-[144px]"
       id="destacados"
     >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
           <div>
-            <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-text-primary leading-tight text-balance">
+            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-text-primary leading-tight text-balance">
               Catálogo destacado
             </h2>
             <p className="text-sm text-text-secondary mt-2 text-pretty tabular-nums">
-              {products.length} productos entre camisetas, shorts y conjuntos
+              {products.length} modelos de clubes y selecciones · Stock inmediato o por encargo
             </p>
           </div>
 
@@ -178,7 +178,9 @@ function NuevaFeaturedCatalogInner({
             {visibleProducts.map((product, idx) => (
               <div
                 key={product.id}
-                className="ds-stagger-item"
+                className={`ds-stagger-item ${
+                  idx === 0 && visibleProducts.length >= 4 ? 'sm:col-span-2' : ''
+                }`}
                 style={{ '--stagger-idx': idx } as React.CSSProperties}
               >
                 <ProductCard product={product} variant="home" />
