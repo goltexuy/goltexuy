@@ -117,6 +117,7 @@ export function CheckoutView() {
     getServerCheckoutStepSnapshot
   );
   const [confirmClearCart, setConfirmClearCart] = useState(false);
+  const [isSubmittingOrder, setIsSubmittingOrder] = useState(false);
 
   // Inline customization editor modal state
   const [editingItem, setEditingItem] = useState<CartItem | null>(null);
@@ -243,7 +244,8 @@ export function CheckoutView() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleConfirmOrder = () => {
+  const handleConfirmOrder = async () => {
+    if (isSubmittingOrder) return;
     if (cartItems.length === 0) {
       showToast('Tu carrito está vacío');
       return;
@@ -253,91 +255,116 @@ export function CheckoutView() {
       showToast('Completá tu nombre, email y celular para continuar');
       return;
     }
-    const year = new Date().getFullYear();
-    const randomCode = `GLTX-${year}-${Math.floor(1000 + Math.random() * 9000)}`;
+
     const paymentLabel = PAYMENT_METHODS[paymentMethod].label;
     const methodLabel = SHIPPING_METHODS[shippingMethod].label;
-    const itemsSummary = cartItems.map((item) => {
-      const customText = item.customization?.dorsalEnabled
-        ? ` (Dorsal: ${item.customization.playerName} #${item.customization.playerNumber})`
-        : '';
-      return `${item.quantity}x ${item.name} - Talle ${item.size}${customText}`;
-    });
-    const whatsappUrl = buildWhatsAppOrderUrl({
-      orderCode: randomCode,
-      buyerName: fullName,
-      departmentName: selectedDeptObj.name,
-      locality,
-      shippingLabel: methodLabel,
-      paymentLabel,
-      itemsSummary,
-      totalUYU: grandTotal,
-    });
 
-    setConfirmedOrder({
-      orderCode: randomCode,
-      total: grandTotal,
-      itemsCount: totalItemCount,
-      paymentLabel,
-      deptName: selectedDeptObj.name,
-      methodLabel,
-      buyerName: fullName,
-      buyerEmail: email,
-      whatsappUrl,
-    });
+    setIsSubmittingOrder(true);
+    try {
+      const res = await fetch('/api/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          buyerName: fullName,
+          buyerEmail: email,
+          buyerPhone: phone,
+          department: selectedDeptObj.name,
+          locality,
+          address,
+          docCi,
+          shippingMethod: methodLabel,
+          paymentMethod: paymentLabel,
+          notes: orderNotes,
+          totalUyu: grandTotal,
+          items: cartItems.map((item) => ({
+            productId: item.productId,
+            name: item.name,
+            size: item.size,
+            quantity: item.quantity,
+            unitPriceUyu: item.unitBasePrice,
+            customization: item.customization,
+          })),
+        }),
+      });
 
-    // Identifica al comprador y registra el evento Lead en el navegador con el mismo eventId que el servidor.
-    identifyZernioUser({
-      email: email.trim(),
-      phone: phone.trim(),
-      name: fullName.trim(),
-    });
-    const leadEventId = trackZernioEvent('Lead', {
-      eventId: `lead_${randomCode}`,
-      value: grandTotal,
-      currency: 'UYU',
-      orderId: randomCode,
-    });
-    trackMetaPurchase({
-      orderCode: randomCode,
-      contentIds: cartItems.map((i) => i.productId),
-      numItems: totalItemCount,
-      valueUyu: grandTotal,
-    });
+      const data = (await res.json().catch(() => null)) as {
+        order?: { orderCode?: string; totalUyu?: number };
+        error?: string;
+      } | null;
 
-    // Registra la orden en Prisma en estado inicial "Consulta" (INQUIRY) sin bloquear el flujo WhatsApp.
-    void fetch('/api/orders', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        orderCode: randomCode,
+      if (!res.ok || !data?.order?.orderCode) {
+        showToast(
+          data?.error ||
+            'No pudimos registrar tu pedido en el servidor. Intentá nuevamente en unos segundos.'
+        );
+        return;
+      }
+
+      const authoritativeCode = data.order.orderCode;
+      const authoritativeTotal =
+        typeof data.order.totalUyu === 'number' ? data.order.totalUyu : grandTotal;
+
+      const itemsSummary = cartItems.map((item) => {
+        const parts: string[] = [];
+        if (item.customization?.dorsalEnabled) {
+          parts.push(`Dorsal: ${item.customization.playerName} #${item.customization.playerNumber}`);
+        }
+        if (item.customization?.copaPatch) {
+          parts.push('Parche');
+        }
+        const customText = parts.length > 0 ? ` (${parts.join(' + ')})` : '';
+        return `${item.quantity}x ${item.name} - Talle ${item.size}${customText}`;
+      });
+
+      const whatsappUrl = buildWhatsAppOrderUrl({
+        orderCode: authoritativeCode,
+        buyerName: fullName,
+        departmentName: selectedDeptObj.name,
+        locality,
+        shippingLabel: methodLabel,
+        paymentLabel,
+        itemsSummary,
+        totalUYU: authoritativeTotal,
+      });
+
+      setConfirmedOrder({
+        orderCode: authoritativeCode,
+        total: authoritativeTotal,
+        itemsCount: totalItemCount,
+        paymentLabel,
+        deptName: selectedDeptObj.name,
+        methodLabel,
         buyerName: fullName,
         buyerEmail: email,
-        buyerPhone: phone,
-        department: selectedDeptObj.name,
-        locality,
-        address,
-        docCi,
-        shippingMethod: methodLabel,
-        paymentMethod: paymentLabel,
-        notes: orderNotes,
-        totalUyu: grandTotal,
-        zernioEventId: leadEventId,
-        items: cartItems.map((item) => ({
-          productId: item.productId,
-          name: item.name,
-          size: item.size,
-          quantity: item.quantity,
-          unitPriceUyu: item.unitBasePrice,
-          customization: item.customization,
-        })),
-      }),
-    }).catch(() => {
-      // No interrumpir el handoff a WhatsApp si falla el registro en segundo plano.
-    });
+        whatsappUrl,
+      });
 
-    goToStep(4);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+      // Identifica al comprador y registra el evento Lead en el navegador con el mismo eventId que el servidor.
+      identifyZernioUser({
+        email: email.trim(),
+        phone: phone.trim(),
+        name: fullName.trim(),
+      });
+      trackZernioEvent('Lead', {
+        eventId: `lead_${authoritativeCode}`,
+        value: authoritativeTotal,
+        currency: 'UYU',
+        orderId: authoritativeCode,
+      });
+      trackMetaPurchase({
+        orderCode: authoritativeCode,
+        contentIds: cartItems.map((i) => i.productId),
+        numItems: totalItemCount,
+        valueUyu: authoritativeTotal,
+      });
+
+      goToStep(4);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch {
+      showToast('Error de conexión al registrar tu pedido. Revisá tu red e intentá de nuevo.');
+    } finally {
+      setIsSubmittingOrder(false);
+    }
   };
 
   const handleOneClickMercadoPago = () => {
@@ -747,7 +774,7 @@ export function CheckoutView() {
                                 clearCart();
                                 setConfirmClearCart(false);
                               }}
-                              className="min-h-10 px-3.5 py-1.5 rounded bg-sale-badge text-white text-xs font-bold hover:opacity-90 transition-opacity"
+                              className="min-h-10 px-3.5 py-1.5 rounded bg-sale-badge-strong text-white text-xs font-bold hover:opacity-90 transition-opacity"
                             >
                               Sí, vaciar
                             </button>
@@ -1399,10 +1426,15 @@ export function CheckoutView() {
                     <button
                       type="button"
                       onClick={handleConfirmOrder}
-                      className="w-full sm:w-auto min-h-12 px-6 sm:px-8 py-3.5 rounded-lg bg-primary-container hover:bg-surface-tint text-pitch-deep font-display text-[19px] sm:text-[22px] font-bold flex items-center justify-center gap-2 transition-colors shadow-lg shadow-primary-container/25"
+                      disabled={isSubmittingOrder}
+                      className="w-full sm:w-auto min-h-12 px-6 sm:px-8 py-3.5 rounded-lg bg-primary-container hover:bg-surface-tint disabled:opacity-60 disabled:cursor-not-allowed text-pitch-deep font-display text-[19px] sm:text-[22px] font-bold flex items-center justify-center gap-2 transition-colors shadow-lg shadow-primary-container/25"
                     >
                       <Lock className="w-5 h-5 shrink-0" aria-hidden="true" />
-                      <span>Confirmar Pedido ({formatUYUShort(grandTotal)} UYU)</span>
+                      <span>
+                        {isSubmittingOrder
+                          ? 'Confirmando pedido...'
+                          : `Confirmar Pedido (${formatUYUShort(grandTotal)} UYU)`}
+                      </span>
                     </button>
                   </div>
                 </div>

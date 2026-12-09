@@ -82,7 +82,7 @@
   --light-surface-tint: #0369a1;
   --light-primary: #0369a1;
   --light-on-primary: #f5f9ff;
-  --light-primary-container: #0284c7;
+  --light-primary-container: #0369a1;
   --light-on-primary-container: #f5f9ff;
   --light-primary-fixed: #e0f2fe;
   --light-primary-fixed-dim: #7dd3fc;
@@ -92,7 +92,7 @@
   --light-on-secondary-container: #1e3550;
   --light-text-primary: #081423;
   --light-text-secondary: #47607c;
-  --light-text-muted: #647c96;
+  --light-text-muted: #4b637e;
   --light-on-surface: #1e3550;
   --light-on-surface-variant: #47607c;
   --light-on-background: #1e3550;

@@ -12,6 +12,7 @@ import { NuevaFeaturedCatalog } from './nueva/NuevaFeaturedCatalog';
 import { NuevaWhatsAppOrderSection } from './nueva/NuevaWhatsAppOrderSection';
 import { NuevaRecentlyViewedSection } from './nueva/NuevaRecentlyViewedSection';
 import { NuevaReviewsSection } from './nueva/NuevaReviewsSection';
+import { NuevaSizeGuide } from './nueva/NuevaSizeGuide';
 import { NuevaFaqSection } from './nueva/NuevaFaqSection';
 
 export function HomeView({
@@ -87,6 +88,9 @@ export function HomeView({
         <NuevaReviewsSection />
       </div>
       <div className="ds-deferred-section">
+        <NuevaSizeGuide />
+      </div>
+      <div className="ds-deferred-section ds-alt-surface">
         <NuevaFaqSection />
       </div>
     </div>

@@ -1,5 +1,11 @@
 import crypto from "node:crypto";
 import { OrderStatus, Prisma } from "@/generated/prisma/client";
+import {
+  DORSAL_PRICE,
+  FREE_SHIPPING_THRESHOLD,
+  PATCH_PRICE,
+  SHIPPING_METHODS,
+} from "@/lib/cart";
 import { prisma } from "@/lib/prisma";
 import {
   ALLOWED_ORDER_TRANSITIONS,
@@ -197,8 +203,8 @@ export async function createOrderInquiry(input: CreateOrderInput): Promise<Order
       );
     }
     const extra =
-      (item.customization?.dorsalEnabled ? 450 : 0) +
-      (item.customization?.copaPatch ? 250 : 0);
+      (item.customization?.dorsalEnabled ? DORSAL_PRICE : 0) +
+      (item.customization?.copaPatch ? PATCH_PRICE : 0);
     return {
       ...item,
       unitPriceUyu: dbPrice + extra,
@@ -209,7 +215,18 @@ export async function createOrderInquiry(input: CreateOrderInput): Promise<Order
     (sum, item) => sum + item.unitPriceUyu * item.quantity,
     0
   );
-  const safeTotalUyu = Math.min(2_147_483_647, Math.max(0, Math.round(computedItemsSubtotal)));
+  const rawShipping = (input.shippingMethod ?? "").trim();
+  const matchedShipping = Object.values(SHIPPING_METHODS).find(
+    (m) => m.id === rawShipping || m.label === rawShipping
+  );
+  const shippingFeeUyu =
+    computedItemsSubtotal >= FREE_SHIPPING_THRESHOLD
+      ? 0
+      : (matchedShipping?.price ?? 0);
+  const safeTotalUyu = Math.min(
+    2_147_483_647,
+    Math.max(0, Math.round(computedItemsSubtotal + shippingFeeUyu))
+  );
   const orderCode = generateOrderCode();
 
   try {

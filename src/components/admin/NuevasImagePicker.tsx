@@ -2,6 +2,7 @@
 
 import React, { useId, useMemo, useState } from 'react';
 import { Check, FolderOpen, Plus, Search, X } from 'lucide-react';
+import { JerseyImage } from '@/components/JerseyImage';
 import type { NuevasImageAsset } from '@/lib/admin-nuevas';
 
 interface NuevasImagePickerProps {
@@ -92,13 +93,11 @@ export function NuevasImagePicker({
                 }`}
               >
                 <div className="relative w-full aspect-square bg-surface-container-low p-2 flex items-center justify-center overflow-hidden">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <JerseyImage
                     src={asset.url}
                     alt={asset.fileName}
-                    width={200}
-                    height={200}
-                    loading="lazy"
+                    sizes="200px"
+                    compact
                     className="w-full h-full object-contain rounded"
                   />
                   <span

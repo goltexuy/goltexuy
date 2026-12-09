@@ -291,7 +291,7 @@ export function ProductDetailView({
                   </span>
                 )}
                 {product.secondaryBadge && (
-                  <span className="bg-sale-badge text-text-primary text-xs font-bold px-2.5 py-1 rounded shadow-sm">
+                  <span className="bg-sale-badge-strong text-white text-xs font-bold px-2.5 py-1 rounded shadow-sm">
                     {product.secondaryBadge}
                   </span>
                 )}

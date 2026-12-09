@@ -198,6 +198,7 @@ export function SorteoRegistrationCard({
         ok?: boolean;
         closed?: boolean;
         alreadyRegistered?: boolean;
+        message?: string;
         error?: string;
         errors?: Partial<Record<FieldName, string>>;
         entry?: {
@@ -238,6 +239,12 @@ export function SorteoRegistrationCard({
           `Inscripción confirmada para ${data.entry.nombre}. Tenés ${data.entry.totalChances} chances.`
         );
         onRegistered?.();
+      } else {
+        const msg =
+          data.message ||
+          'Ese email ya está anotado en este sorteo. Revisá tu inscripción o probá con otro correo.';
+        setFormAlert(msg);
+        setLiveAnnouncement(msg);
       }
     } catch {
       const msg =
@@ -450,7 +457,7 @@ export function SorteoRegistrationCard({
               href={buildSorteoWhatsAppShareUrl(referralUrl)}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full min-h-12 rounded-xl bg-status-valid hover:opacity-90 text-white font-bold text-sm flex items-center justify-center gap-2 transition-opacity"
+              className="w-full min-h-12 rounded-xl bg-status-valid hover:opacity-90 text-pitch-deep font-bold text-sm flex items-center justify-center gap-2 transition-opacity"
             >
               <Share2 className="w-4 h-4" aria-hidden="true" />
               Compartir por WhatsApp (+1 chance)
