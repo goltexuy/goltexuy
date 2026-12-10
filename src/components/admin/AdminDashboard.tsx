@@ -472,7 +472,7 @@ export function AdminDashboard({
               <tr className="border-b border-border-subtle bg-surface-container-lowest/70 text-[11px] uppercase tracking-wider text-text-secondary">
                 <th className="py-3 px-4">Producto</th>
                 <th className="py-3 px-4">Categoría / Equipo</th>
-                <th className="py-3 px-4">Precio UYU</th>
+                <th className="py-3 px-4">Precios</th>
                 <th className="py-3 px-4">Talles</th>
                 <th className="py-3 px-4">Estado</th>
                 <th className="py-3 px-4 text-right">Acciones</th>
@@ -532,15 +532,66 @@ export function AdminDashboard({
                       </p>
                     </td>
                     <td className="py-3 px-4 tabular-nums">
-                      {product.price_uyu ? (
-                        <span className="font-bold text-text-primary">
-                          {formatUYUShort(product.price_uyu)}
-                        </span>
-                      ) : (
-                        <span className="text-amber-400 text-[12px] font-medium">
-                          Sin precio
-                        </span>
-                      )}
+                      {(() => {
+                        const baseDigits = (product.price || '').replace(/[^\d]/g, '');
+                        const basePrice =
+                          product.price_uyu && product.price_uyu > 0
+                            ? product.price_uyu
+                            : baseDigits
+                              ? Number.parseInt(baseDigits, 10)
+                              : 0;
+                        const saleDigits = (product.sale_price || '').replace(/[^\d]/g, '');
+                        const salePriceNum = saleDigits
+                          ? Number.parseInt(saleDigits, 10)
+                          : 0;
+                        const hasActiveSale =
+                          basePrice > 0 && salePriceNum > 0 && salePriceNum < basePrice;
+                        const discountPct = hasActiveSale
+                          ? Math.round(((basePrice - salePriceNum) / basePrice) * 100)
+                          : 0;
+
+                        if (basePrice <= 0) {
+                          return (
+                            <span className="text-amber-400 text-[12px] font-medium">
+                              Sin precio
+                            </span>
+                          );
+                        }
+
+                        if (hasActiveSale) {
+                          return (
+                            <div className="space-y-0.5">
+                              <div className="flex items-center gap-1.5">
+                                <span className="font-bold text-primary-container">
+                                  {formatUYUShort(salePriceNum)}
+                                </span>
+                                <span className="px-1.5 py-0.5 rounded bg-sale-badge/20 text-sale-badge text-[10px] font-bold">
+                                  -{discountPct}%
+                                </span>
+                              </div>
+                              <div className="text-[11px] text-text-secondary">
+                                Publicado:{' '}
+                                <span className="line-through">
+                                  {formatUYUShort(basePrice)}
+                                </span>
+                              </div>
+                            </div>
+                          );
+                        }
+
+                        return (
+                          <div className="space-y-0.5">
+                            <span className="font-bold text-text-primary">
+                              {formatUYUShort(basePrice)}
+                            </span>
+                            {salePriceNum > 0 && (
+                              <div className="text-[11px] text-amber-300">
+                                Oferta inválida ({formatUYUShort(salePriceNum)})
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })()}
                     </td>
                     <td className="py-3 px-4 text-[12px] text-text-secondary">
                       {product.size || <span className="text-text-secondary">—</span>}

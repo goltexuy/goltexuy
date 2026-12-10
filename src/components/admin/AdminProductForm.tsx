@@ -66,6 +66,7 @@ export function AdminProductForm({
   );
   const [price, setPrice] = useState(initialProduct?.price ?? '');
   const [salePrice, setSalePrice] = useState(initialProduct?.sale_price ?? '');
+  const [discountPercentInput, setDiscountPercentInput] = useState('20');
   const [salePriceDate, setSalePriceDate] = useState(
     initialProduct?.sale_price_effective_date ?? ''
   );
@@ -790,6 +791,74 @@ export function AdminProductForm({
             />
           </div>
         </div>
+        {(() => {
+          const baseDigits = (priceUyu || price).replace(/[^\d]/g, '');
+          const baseNum = baseDigits ? Number.parseInt(baseDigits, 10) : 0;
+          const applyDiscount = (pct: number) => {
+            if (!Number.isFinite(pct) || pct <= 0 || pct >= 100 || baseNum <= 0) {
+              return;
+            }
+            const discounted = Math.round(baseNum * (1 - pct / 100));
+            setDiscountPercentInput(String(pct));
+            setSalePrice(`${discounted} UYU`);
+            setIsDirty(true);
+          };
+
+          return (
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              <span className="text-[12px] font-semibold text-text-secondary mr-1">
+                Calcular oferta automática:
+              </span>
+              {[10, 15, 20, 25, 30].map((pct) => (
+                <button
+                  key={pct}
+                  type="button"
+                  disabled={baseNum <= 0}
+                  onClick={() => applyDiscount(pct)}
+                  className="min-h-10 px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high disabled:opacity-40 text-primary-container text-[12px] font-mono font-bold border border-primary-container/30 transition-colors focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
+                >
+                  -{pct}%
+                </button>
+              ))}
+              <div className="flex items-center gap-1.5">
+                <label htmlFor="custom-discount-pct" className="sr-only">
+                  Porcentaje de descuento personalizado
+                </label>
+                <input
+                  id="custom-discount-pct"
+                  type="number"
+                  inputMode="numeric"
+                  min={1}
+                  max={99}
+                  value={discountPercentInput}
+                  onChange={(e) => setDiscountPercentInput(e.target.value)}
+                  className="w-20 min-h-10 bg-surface-container-lowest text-text-primary text-[13px] font-mono px-2.5 py-1.5 rounded-lg border border-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
+                />
+                <span className="text-[12px] text-text-secondary">%</span>
+                <button
+                  type="button"
+                  disabled={baseNum <= 0}
+                  onClick={() => applyDiscount(Number.parseFloat(discountPercentInput))}
+                  className="min-h-10 px-3 py-1.5 rounded-lg bg-primary-container hover:bg-primary text-pitch-deep disabled:opacity-40 text-[12px] font-bold transition-colors focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
+                >
+                  Aplicar %
+                </button>
+              </div>
+              {salePrice.trim() && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSalePrice('');
+                    setIsDirty(true);
+                  }}
+                  className="min-h-10 px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-text-secondary hover:text-text-primary text-[12px] font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
+                >
+                  Quitar oferta
+                </button>
+              )}
+            </div>
+          );
+        })()}
         {(() => {
           const baseDigits = (priceUyu || price).replace(/[^\d]/g, '');
           const baseNum = baseDigits ? Number.parseInt(baseDigits, 10) : 0;
