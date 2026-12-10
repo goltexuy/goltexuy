@@ -9,6 +9,13 @@ const CONFIGURED_IMAGE_HOSTS = new Set([
   'lh3.googleusercontent.com',
 ]);
 
+function isConfiguredImageHost(hostname: string): boolean {
+  return (
+    CONFIGURED_IMAGE_HOSTS.has(hostname) ||
+    hostname.endsWith('.public.blob.vercel-storage.com')
+  );
+}
+
 export function classifyImageSrc(src: string): {
   valid: boolean;
   unoptimized: boolean;
@@ -35,7 +42,7 @@ export function classifyImageSrc(src: string): {
     if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
       return { valid: false, unoptimized: false };
     }
-    const isConfiguredHost = CONFIGURED_IMAGE_HOSTS.has(parsed.hostname);
+    const isConfiguredHost = isConfiguredImageHost(parsed.hostname);
     return {
       valid: true,
       unoptimized: !isConfiguredHost || isSvg,

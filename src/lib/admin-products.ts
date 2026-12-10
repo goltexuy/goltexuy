@@ -1,5 +1,9 @@
 import { revalidatePath } from "next/cache";
 import { Prisma } from "@/generated/prisma/client";
+import {
+  deleteBlobByUrl,
+  uploadProductImageToBlob,
+} from "@/lib/blob-storage";
 import { prisma } from "@/lib/prisma";
 import { slugifyText } from "@/lib/text-utils";
 
@@ -566,63 +570,132 @@ export async function uploadAdminProductImage(params: {
     );
   }
 
-  const created = await prisma.$transaction(
-    async (tx) => {
-      const existingCount = await tx.productImage.count({
-        where: { productId: params.productUid },
-      });
+  const productExists = await prisma.product.findUnique({
+    where: { uid: params.productUid },
+    select: { uid: true },
+  });
+  if (!productExists) {
+    throw new AdminValidationError("Producto no encontrado.", 404);
+  }
 
-      const shouldBeCover = Boolean(params.isCover) || existingCount === 0;
-      if (shouldBeCover) {
-        await tx.productImage.updateMany({
+  const blobUrl = await uploadProductImageToBlob({
+    productUid: params.productUid,
+    fileName: params.fileName,
+    mimeType: params.mimeType,
+    buffer: params.buffer,
+  });
+
+  let created: {
+    id: string;
+    productId: string;
+    url: string;
+    fileName: string;
+    mimeType: string;
+    sizeBytes: number | null;
+    position: number;
+    isCover: boolean;
+    createdAt: Date;
+  };
+
+  try {
+    created = await prisma.$transaction(
+      async (tx) => {
+        const existingCount = await tx.productImage.count({
           where: { productId: params.productUid },
-          data: { isCover: false },
         });
-      }
 
-      const tempUrl = `/api/images/pending-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
-      const img = await tx.productImage.create({
-        data: {
-          productId: params.productUid,
-          url: tempUrl,
-          fileName: params.fileName,
-          mimeType: params.mimeType,
-          sizeBytes: params.sizeBytes,
-          data: new Uint8Array(params.buffer),
-          position: existingCount,
-          isCover: shouldBeCover,
-        },
-        select: { id: true },
-      });
+        const shouldBeCover = Boolean(params.isCover) || existingCount === 0;
+        if (shouldBeCover) {
+          await tx.productImage.updateMany({
+            where: { productId: params.productUid },
+            data: { isCover: false },
+          });
+        }
 
-      const finalUrl = `/api/images/${img.id}?v=${params.sizeBytes}`;
-      const updatedImg = await tx.productImage.update({
-        where: { id: img.id },
-        data: { url: finalUrl },
-        select: {
-          id: true,
-          productId: true,
-          url: true,
-          fileName: true,
-          mimeType: true,
-          sizeBytes: true,
-          position: true,
-          isCover: true,
-          createdAt: true,
-        },
-      });
+        if (blobUrl) {
+          const createdBlobImg = await tx.productImage.create({
+            data: {
+              productId: params.productUid,
+              url: blobUrl,
+              fileName: params.fileName,
+              mimeType: params.mimeType,
+              sizeBytes: params.sizeBytes,
+              data: null,
+              position: existingCount,
+              isCover: shouldBeCover,
+            },
+            select: {
+              id: true,
+              productId: true,
+              url: true,
+              fileName: true,
+              mimeType: true,
+              sizeBytes: true,
+              position: true,
+              isCover: true,
+              createdAt: true,
+            },
+          });
 
-      if (shouldBeCover) {
-        await tx.product.update({
-          where: { uid: params.productUid },
-          data: { image_link: finalUrl },
+          if (shouldBeCover) {
+            await tx.product.update({
+              where: { uid: params.productUid },
+              data: { image_link: blobUrl },
+            });
+          }
+
+          return createdBlobImg;
+        }
+
+        const tempUrl = `/api/images/pending-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+        const img = await tx.productImage.create({
+          data: {
+            productId: params.productUid,
+            url: tempUrl,
+            fileName: params.fileName,
+            mimeType: params.mimeType,
+            sizeBytes: params.sizeBytes,
+            data: new Uint8Array(params.buffer),
+            position: existingCount,
+            isCover: shouldBeCover,
+          },
+          select: { id: true },
         });
-      }
 
-      return updatedImg;
-    },
-    { maxWait: 15_000, timeout: 30_000 }
-  );
+        const finalUrl = `/api/images/${img.id}?v=${params.sizeBytes}`;
+        const updatedImg = await tx.productImage.update({
+          where: { id: img.id },
+          data: { url: finalUrl },
+          select: {
+            id: true,
+            productId: true,
+            url: true,
+            fileName: true,
+            mimeType: true,
+            sizeBytes: true,
+            position: true,
+            isCover: true,
+            createdAt: true,
+          },
+        });
+
+        if (shouldBeCover) {
+          await tx.product.update({
+            where: { uid: params.productUid },
+            data: { image_link: finalUrl },
+          });
+        }
+
+        return updatedImg;
+      },
+      { maxWait: 15_000, timeout: 30_000 }
+    );
+  } catch (err) {
+    if (blobUrl) {
+      await deleteBlobByUrl(blobUrl);
+    }
+    throw err;
+  }
 
   revalidateCatalogPaths();
 
