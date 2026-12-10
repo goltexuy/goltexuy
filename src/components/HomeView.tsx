@@ -11,7 +11,6 @@ import { NuevaCategoryBento } from './nueva/NuevaCategoryBento';
 import { NuevaFeaturedCatalog } from './nueva/NuevaFeaturedCatalog';
 import { NuevaWhatsAppOrderSection } from './nueva/NuevaWhatsAppOrderSection';
 import { NuevaRecentlyViewedSection } from './nueva/NuevaRecentlyViewedSection';
-import { NuevaReviewsSection } from './nueva/NuevaReviewsSection';
 import { NuevaSizeGuide } from './nueva/NuevaSizeGuide';
 import { NuevaFaqSection } from './nueva/NuevaFaqSection';
 
@@ -76,20 +75,6 @@ export function HomeView({
         />
       </div>
       <NuevaCategoryBento />
-      <div className="ds-deferred-section ds-alt-surface">
-        <NuevaWhatsAppOrderSection />
-      </div>
-      <div className="ds-deferred-section">
-        <NuevaRecentlyViewedSection
-          recentlyViewedProducts={recentlyViewedProducts}
-        />
-      </div>
-      <div className="ds-deferred-section ds-alt-surface">
-        <NuevaReviewsSection />
-      </div>
-      <div className="ds-deferred-section">
-        <NuevaSizeGuide />
-      </div>
       <div className="ds-deferred-section ds-alt-surface">
         <NuevaFaqSection />
       </div>
