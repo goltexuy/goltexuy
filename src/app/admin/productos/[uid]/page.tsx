@@ -27,7 +27,7 @@ export default async function AdminEditProductPage({
     notFound();
   }
 
-  const nuevasImages = getPublicNuevasImages();
+  const nuevasImages = await getPublicNuevasImages();
 
   return (
     <AdminProductForm

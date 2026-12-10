@@ -4,7 +4,7 @@ import { AdminProductForm } from '@/components/admin/AdminProductForm';
 
 export const dynamic = 'force-dynamic';
 
-export default function AdminNewProductPage() {
-  const nuevasImages = getPublicNuevasImages();
+export default async function AdminNewProductPage() {
+  const nuevasImages = await getPublicNuevasImages();
   return <AdminProductForm mode="create" availableNuevasImages={nuevasImages} />;
 }

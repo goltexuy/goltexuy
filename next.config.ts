@@ -16,6 +16,9 @@ const nextConfig: NextConfig = {
         pathname: '/api/images/**',
       },
       {
+        pathname: '/api/blob/**',
+      },
+      {
         pathname: '/db-uploads/**',
       },
       {

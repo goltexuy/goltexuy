@@ -12,7 +12,8 @@ const CONFIGURED_IMAGE_HOSTS = new Set([
 function isConfiguredImageHost(hostname: string): boolean {
   return (
     CONFIGURED_IMAGE_HOSTS.has(hostname) ||
-    hostname.endsWith('.public.blob.vercel-storage.com')
+    hostname.endsWith('.public.blob.vercel-storage.com') ||
+    hostname.endsWith('.private.blob.vercel-storage.com')
   );
 }
 
@@ -29,7 +30,9 @@ export function classifyImageSrc(src: string): {
     return {
       valid: true,
       unoptimized:
-        trimmed.startsWith('/api/images/') || isSvg,
+        trimmed.startsWith('/api/images/') ||
+        trimmed.startsWith('/api/blob/') ||
+        isSvg,
     };
   }
 

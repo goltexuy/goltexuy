@@ -1,5 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
+import {
+  getBlobReadWriteToken,
+  listNuevasBlobsFromVercel,
+} from "@/lib/blob-storage";
 
 export interface NuevasImageAsset {
   fileName: string;
@@ -32,7 +36,18 @@ function collectNuevasImages(
   }
 }
 
-export function getPublicNuevasImages(): NuevasImageAsset[] {
+export async function getPublicNuevasImages(): Promise<NuevasImageAsset[]> {
+  if (getBlobReadWriteToken()) {
+    try {
+      const blobAssets = await listNuevasBlobsFromVercel();
+      if (blobAssets.length > 0) {
+        return blobAssets;
+      }
+    } catch (err) {
+      console.error("[admin-nuevas] Error listando Vercel Blob:", err);
+    }
+  }
+
   const dir = path.join(process.cwd(), "public", "nuevas");
   try {
     const assets: NuevasImageAsset[] = [];

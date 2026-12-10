@@ -2,6 +2,7 @@ import { revalidatePath } from "next/cache";
 import { Prisma } from "@/generated/prisma/client";
 import {
   deleteBlobByUrl,
+  toBlobProxyUrl,
   uploadProductImageToBlob,
 } from "@/lib/blob-storage";
 import { prisma } from "@/lib/prisma";
@@ -251,7 +252,7 @@ function normalizeProductInput(input: AdminProductInput) {
     price: priceText,
     price_uyu: parsedPriceUyu,
     link: input.link?.trim() ?? "",
-    image_link: input.image_link?.trim() ?? "",
+    image_link: toBlobProxyUrl(input.image_link?.trim() ?? ""),
     brand: input.brand?.trim() ?? "",
     team: input.team?.trim() ?? "",
     season: input.season?.trim() ?? "",
@@ -297,7 +298,7 @@ function normalizeImages(images?: AdminProductImageInput[]): AdminProductImageIn
   const cleaned = images
     .map((img, idx) => ({
       id: img.id?.trim() || undefined,
-      url: (img.url ?? "").trim(),
+      url: toBlobProxyUrl((img.url ?? "").trim()),
       fileName: (img.fileName ?? "").trim(),
       mimeType: (img.mimeType ?? "").trim(),
       sizeBytes: typeof img.sizeBytes === "number" ? img.sizeBytes : null,
