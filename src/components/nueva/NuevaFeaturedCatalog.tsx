@@ -9,14 +9,16 @@ import { ProductCard } from '@/components/ProductCard';
 
 export type HomeFilterTab =
   | 'todos'
+  | 'ofertas'
   | 'la-celeste'
   | 'clubes-uy'
   | 'internacionales'
   | 'retro'
   | 'shorts-conjuntos';
 
-const FILTER_TABS: { id: HomeFilterTab; label: string }[] = [
+const BASE_FILTER_TABS: { id: HomeFilterTab; label: string }[] = [
   { id: 'todos', label: 'Todos' },
+  { id: 'ofertas', label: 'En oferta' },
   { id: 'la-celeste', label: 'La Celeste' },
   { id: 'clubes-uy', label: 'Clubes uruguayos' },
   { id: 'internacionales', label: 'Internacionales' },
@@ -33,10 +35,28 @@ function NuevaFeaturedCatalogInner({
   products,
   featuredProducts,
 }: NuevaFeaturedCatalogProps) {
+  const hasOffers = useMemo(
+    () =>
+      products.some(
+        (p) =>
+          typeof p.originalPriceUYU === 'number' &&
+          p.originalPriceUYU > p.priceUYU
+      ),
+    [products]
+  );
+
+  const availableTabs = useMemo(
+    () =>
+      hasOffers
+        ? BASE_FILTER_TABS
+        : BASE_FILTER_TABS.filter((t) => t.id !== 'ofertas'),
+    [hasOffers]
+  );
+
   const searchParams = useSearchParams();
   const [activeTab, setActiveTab] = useState<HomeFilterTab>(() => {
     const param = searchParams.get('tab');
-    return FILTER_TABS.some((t) => t.id === param) ? (param as HomeFilterTab) : 'todos';
+    return BASE_FILTER_TABS.some((t) => t.id === param) ? (param as HomeFilterTab) : 'todos';
   });
   const [query, setQuery] = useState(() => searchParams.get('q') ?? '');
 
@@ -82,9 +102,15 @@ function NuevaFeaturedCatalogInner({
     const byTab =
       activeTab === 'todos'
         ? base
-        : activeTab === 'shorts-conjuntos'
-          ? base.filter((p) => p.productType === 'short' || p.productType === 'conjunto')
-          : base.filter((p) => p.categoryTab === activeTab);
+        : activeTab === 'ofertas'
+          ? base.filter(
+              (p) =>
+                typeof p.originalPriceUYU === 'number' &&
+                p.originalPriceUYU > p.priceUYU
+            )
+          : activeTab === 'shorts-conjuntos'
+            ? base.filter((p) => p.productType === 'short' || p.productType === 'conjunto')
+            : base.filter((p) => p.categoryTab === activeTab);
 
     if (!trimmedQuery) {
       return byTab.slice(0, 8);
@@ -153,8 +179,9 @@ function NuevaFeaturedCatalogInner({
           aria-label="Filtrar camisetas por categoría"
           className="flex items-center gap-2 overflow-x-auto py-1 mb-8 no-scrollbar"
         >
-          {FILTER_TABS.map((tab) => {
+          {availableTabs.map((tab) => {
             const active = activeTab === tab.id;
+            const isOfferTab = tab.id === 'ofertas';
             return (
               <button
                 key={tab.id}
@@ -163,8 +190,12 @@ function NuevaFeaturedCatalogInner({
                 onClick={() => handleTabChange(tab.id)}
                 className={`relative min-h-10 px-4 py-2 rounded-lg text-[13px] font-medium whitespace-nowrap shrink-0 border transition-colors duration-150 ease-out ${
                   active
-                    ? 'bg-surface-container-high text-text-primary border-primary-container'
-                    : 'bg-surface-container text-text-secondary border-border-subtle hover:text-text-primary hover:bg-surface-container-high'
+                    ? isOfferTab
+                      ? 'bg-sale-badge-strong text-white border-sale-badge'
+                      : 'bg-surface-container-high text-text-primary border-primary-container'
+                    : isOfferTab
+                      ? 'bg-surface-container text-sale-badge border-sale-badge/35 hover:text-text-primary hover:bg-surface-container-high'
+                      : 'bg-surface-container text-text-secondary border-border-subtle hover:text-text-primary hover:bg-surface-container-high'
                 }`}
               >
                 <span className="relative z-10">{tab.label}</span>

@@ -109,9 +109,13 @@ export function ProductCard({
     timerRef.current = window.setTimeout(() => setJustAdded(false), 1200);
   };
 
+  const cardBorderClass = hasSale
+    ? 'border-sale-badge/35 hover:border-sale-badge/60'
+    : 'border-border-subtle hover:border-primary-container/40';
+
   if (variant === 'catalog' && viewMode === 'list') {
     return (
-      <article className="bg-pitch-card border border-border-subtle rounded-xl overflow-hidden flex flex-col sm:flex-row group transition-colors duration-150 hover:bg-pitch-card-hover hover:border-primary-container/40">
+      <article className={`bg-pitch-card border rounded-xl overflow-hidden flex flex-col sm:flex-row group transition-colors duration-150 hover:bg-pitch-card-hover ${cardBorderClass}`}>
         <Link
           href={`/producto/${product.slug}`}
           onClick={() => recordRecentlyViewed(product.id)}
@@ -128,7 +132,7 @@ export function ProductCard({
             src={product.image}
             alt={product.name}
             fallbackTitle={product.shortName}
-            className="w-full h-full object-contain rounded-lg"
+            className="w-full h-full object-contain rounded-lg transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover-fine:group-hover:scale-[1.03] motion-reduce:transform-none"
           />
         </Link>
 
@@ -232,11 +236,17 @@ export function ProductCard({
 
   if (variant === 'catalog') {
     return (
-      <article className="bg-pitch-card border border-border-subtle rounded-xl overflow-hidden flex flex-col group transition-colors duration-150 hover:border-primary-container/40 hover:bg-pitch-card-hover">
+      <article className={`bg-pitch-card border rounded-xl overflow-hidden flex flex-col group transition-colors duration-150 hover:bg-pitch-card-hover ${cardBorderClass}`}>
         {/* Image Vessel */}
         <div className="relative w-full aspect-[4/5] bg-surface-container-low/70 flex items-center justify-center p-4 overflow-hidden">
           <div className="absolute top-3 left-3 z-10">
-            {product.secondaryBadge ? (
+            {hasSale && product.badge ? (
+              <span
+                className={`px-2 py-0.5 rounded text-xs font-semibold ${badgeClass}`}
+              >
+                {product.badge.text}
+              </span>
+            ) : product.secondaryBadge ? (
               <span className="bg-sale-badge-strong text-white text-xs px-2 py-0.5 rounded font-medium">
                 {product.secondaryBadge}
               </span>
@@ -372,7 +382,7 @@ export function ProductCard({
 
   // Default Home Showcase Card
   return (
-    <article className="group flex flex-col bg-pitch-card border border-border-subtle rounded-xl overflow-hidden transition-colors duration-150 hover:border-primary-container/40 hover:bg-pitch-card-hover">
+    <article className={`group flex flex-col bg-pitch-card border rounded-xl overflow-hidden transition-colors duration-150 hover:bg-pitch-card-hover ${cardBorderClass}`}>
       <div className="relative w-full aspect-[4/5] bg-surface-container-low overflow-hidden flex items-center justify-center p-4">
         {product.badge && (
           <span
