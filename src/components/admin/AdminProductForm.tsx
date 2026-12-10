@@ -300,7 +300,7 @@ export function AdminProductForm({
 
     if (mode !== 'edit' || !initialProduct?.uid) {
       setErrorMsg(
-        'Primero guarda el producto para poder subir archivos binarios a PostgreSQL, o agrega una imagen por URL.'
+        'Primero guarda el producto para poder subir imágenes, o agrega una imagen por URL.'
       );
       return;
     }
@@ -327,7 +327,7 @@ export function AdminProductForm({
       if (uploaded.isCover || !imageLink.trim()) {
         setImageLink(uploaded.url);
       }
-      setSuccessMsg('Imagen subida y guardada en PostgreSQL.');
+      setSuccessMsg('Imagen subida y guardada.');
     } catch (err) {
       setErrorMsg(
         err instanceof Error ? err.message : 'Error al subir la imagen.'
@@ -790,6 +790,37 @@ export function AdminProductForm({
             />
           </div>
         </div>
+        {(() => {
+          const baseDigits = (priceUyu || price).replace(/[^\d]/g, '');
+          const baseNum = baseDigits ? Number.parseInt(baseDigits, 10) : 0;
+          const saleDigits = salePrice.replace(/[^\d]/g, '');
+          const saleNum = saleDigits ? Number.parseInt(saleDigits, 10) : 0;
+
+          if (saleNum > 0 && baseNum > 0 && saleNum < baseNum) {
+            const pct = Math.round(((baseNum - saleNum) / baseNum) * 100);
+            return (
+              <p className="text-[12px] text-primary-container bg-surface-container-lowest/70 border border-primary-container/30 rounded-lg px-3 py-2">
+                Vista previa en tienda: <span className="font-bold">OFERTA -{pct}%</span> · Se mostrará{' '}
+                <span className="font-mono font-bold">$ {saleNum.toLocaleString('es-UY')}</span> y tachado{' '}
+                <span className="font-mono line-through text-text-secondary">$ {baseNum.toLocaleString('es-UY')}</span>.
+              </p>
+            );
+          }
+
+          if (saleNum > 0 && baseNum > 0 && saleNum >= baseNum) {
+            return (
+              <p className="text-[12px] text-amber-300 bg-amber-950/30 border border-amber-500/30 rounded-lg px-3 py-2">
+                El precio de oferta ({saleNum}) debe ser menor al precio base ({baseNum}) para mostrarse como oferta en la tienda.
+              </p>
+            );
+          }
+
+          return (
+            <p className="text-[12px] text-text-secondary">
+              Si cargás un <span className="font-mono text-text-primary">sale_price</span> menor al precio base, la tienda mostrará automáticamente el badge de oferta y el precio anterior tachado.
+            </p>
+          );
+        })()}
       </section>
 
       {/* Section 3: Datos de Camiseta y Catálogo */}
@@ -1063,7 +1094,7 @@ export function AdminProductForm({
                 ) : (
                   <Upload className="w-4 h-4" aria-hidden="true" />
                 )}
-                <span>{uploading ? 'Subiendo…' : 'Subir archivo a PostgreSQL'}</span>
+                <span>{uploading ? 'Subiendo…' : 'Subir imagen'}</span>
                 <input
                   id="product-file-upload"
                   name="file"

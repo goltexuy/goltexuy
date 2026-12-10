@@ -46,6 +46,7 @@ const productPublicSelect = {
   availability: true,
   price: true,
   price_uyu: true,
+  sale_price: true,
   image_link: true,
   brand: true,
   team: true,
@@ -99,6 +100,13 @@ function parseSizes(raw: string): JerseySize[] {
   return parsed.length > 0 ? parsed : [...DEFAULT_SIZES];
 }
 
+function parseOptionalPriceNumber(raw: string): number | null {
+  const digits = raw.replace(/[^\d]/g, "");
+  if (!digits) return null;
+  const parsed = Number.parseInt(digits, 10);
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : null;
+}
+
 /**
  * Resolves numeric UYU price from `price_uyu`, falling back to `price` text or default.
  */
@@ -110,12 +118,9 @@ function parsePriceUYU(
     return { priceUYU: priceUyu, hasPrice: true };
   }
 
-  const digits = priceStr.replace(/[^\d]/g, "");
-  if (digits) {
-    const parsed = Number.parseInt(digits, 10);
-    if (Number.isFinite(parsed) && parsed > 0) {
-      return { priceUYU: parsed, hasPrice: true };
-    }
+  const parsed = parseOptionalPriceNumber(priceStr);
+  if (parsed !== null) {
+    return { priceUYU: parsed, hasPrice: true };
   }
 
   return { priceUYU: DEFAULT_FALLBACK_PRICE_UYU, hasPrice: false };
@@ -320,7 +325,22 @@ export function mapPrismaProductToDTO(
   row: PrismaProductWithImages
 ): ProductDTO {
   const sizes = parseSizes(row.size);
-  const { priceUYU, hasPrice } = parsePriceUYU(row.price_uyu, row.price);
+  const { priceUYU: basePriceUYU, hasPrice } = parsePriceUYU(
+    row.price_uyu,
+    row.price
+  );
+  const salePriceNum = parseOptionalPriceNumber(row.sale_price);
+  const hasActiveSale =
+    hasPrice &&
+    salePriceNum !== null &&
+    salePriceNum > 0 &&
+    salePriceNum < basePriceUYU;
+  const priceUYU = hasActiveSale ? salePriceNum : basePriceUYU;
+  const originalPriceUYU = hasActiveSale ? basePriceUYU : undefined;
+  const discountPercent = hasActiveSale
+    ? Math.round(((basePriceUYU - salePriceNum) / basePriceUYU) * 100)
+    : 0;
+
   const productType = normalizeProductType(row.product_type);
   const sport = normalizeSport(row.sport);
   const collection = normalizeCollection(row.collection, row.team);
@@ -332,15 +352,19 @@ export function mapPrismaProductToDTO(
   const edition = mapEdition(row.kit_version, row.style, collection);
   const { image, gallery } = resolveImages(row);
 
-  const badgeVariant: NonNullable<Product["badge"]>["variant"] =
-    edition === "Retro Histórica"
+  const badgeVariant: NonNullable<Product["badge"]>["variant"] = hasActiveSale
+    ? "sale"
+    : edition === "Retro Histórica"
       ? "gold"
       : edition === "Versión Jugador"
         ? "celeste"
         : "dark";
 
-  const badgeText =
-    edition === "Retro Histórica"
+  const badgeText = hasActiveSale
+    ? discountPercent > 0
+      ? `OFERTA -${discountPercent}%`
+      : "OFERTA"
+    : edition === "Retro Histórica"
       ? row.season
         ? `Retro ${row.season}`
         : "Retro"
@@ -369,6 +393,7 @@ export function mapPrismaProductToDTO(
         ? "Entrega Inmediata"
         : undefined,
     priceUYU,
+    originalPriceUYU,
     rating: 5,
     reviewCount: 0,
     sizes,

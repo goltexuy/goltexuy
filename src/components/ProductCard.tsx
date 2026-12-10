@@ -51,6 +51,46 @@ export function ProductCard({
   }, []);
 
   const badgeClass = getProductBadgeClass(product.badge?.variant);
+  const hasSale =
+    typeof product.originalPriceUYU === 'number' &&
+    product.originalPriceUYU > product.priceUYU;
+  const discountPct = hasSale
+    ? Math.round(
+        ((product.originalPriceUYU! - product.priceUYU) /
+          product.originalPriceUYU!) *
+          100
+      )
+    : 0;
+
+  const renderPriceRow = (priceSizeClass: string, justifyBetween = false) => (
+    <div
+      className={`flex items-baseline flex-wrap gap-2 ${
+        justifyBetween ? 'justify-between' : ''
+      }`}
+    >
+      <div className="flex items-baseline gap-2">
+        <span
+          className={`font-mono ${priceSizeClass} tabular-nums ${
+            hasSale
+              ? 'text-primary-container font-semibold'
+              : 'text-text-primary font-medium'
+          }`}
+        >
+          {formatUYU(product.priceUYU)}
+        </span>
+        {hasSale && product.originalPriceUYU && (
+          <span className="font-mono text-xs text-text-secondary line-through tabular-nums">
+            {formatUYU(product.originalPriceUYU)}
+          </span>
+        )}
+      </div>
+      {hasSale && discountPct > 0 && (
+        <span className="px-1.5 py-0.5 rounded bg-sale-badge/20 text-sale-badge font-mono text-[11px] font-semibold tabular-nums">
+          -{discountPct}%
+        </span>
+      )}
+    </div>
+  );
 
   const handleQuickAdd = () => {
     recordRecentlyViewed(product.id);
@@ -129,16 +169,7 @@ export function ProductCard({
 
           <div className="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-border-subtle/40">
             <div>
-              <div className="flex items-baseline gap-2.5">
-                <span className="font-mono text-xl text-text-primary font-medium tabular-nums">
-                  {formatUYU(product.priceUYU)}
-                </span>
-                {product.originalPriceUYU && (
-                  <span className="font-mono text-xs text-text-muted line-through tabular-nums">
-                    {formatUYU(product.originalPriceUYU)}
-                  </span>
-                )}
-              </div>
+              {renderPriceRow('text-xl')}
               <p className="text-xs text-text-secondary flex items-center gap-1.5 mt-1">
                 <CreditCard className="w-4 h-4 stroke-[1.5] text-text-muted" aria-hidden="true" />
                 Transferencia, Mercado Pago o Efectivo · Stock por WhatsApp
@@ -286,16 +317,7 @@ export function ProductCard({
 
           <div className="pt-2.5 border-t border-border-subtle space-y-2.5">
             <div>
-              <div className="flex items-baseline gap-2">
-                <span className="font-mono text-lg text-text-primary font-medium tabular-nums">
-                  {formatUYU(product.priceUYU)}
-                </span>
-                {product.originalPriceUYU && (
-                  <span className="font-mono text-xs text-text-muted line-through tabular-nums">
-                    {formatUYU(product.originalPriceUYU)}
-                  </span>
-                )}
-              </div>
+              {renderPriceRow('text-lg', true)}
             </div>
 
             <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Talle">
@@ -415,16 +437,7 @@ export function ProductCard({
 
         <div className="pt-2.5 border-t border-border-subtle space-y-2.5">
           <div>
-            <div className="flex items-baseline justify-between gap-2">
-              <span className="font-mono text-lg font-medium text-text-primary tabular-nums">
-                {formatUYU(product.priceUYU)}
-              </span>
-              {product.originalPriceUYU && (
-                <span className="font-mono text-xs text-text-muted line-through tabular-nums">
-                  {formatUYU(product.originalPriceUYU)}
-                </span>
-              )}
-            </div>
+            {renderPriceRow('text-lg', true)}
             <p className="text-xs text-text-secondary mt-0.5">
               Transferencia, Mercado Pago o Efectivo · Stock por WhatsApp
             </p>

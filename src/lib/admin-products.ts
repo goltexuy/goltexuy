@@ -397,11 +397,22 @@ export async function updateAdminProduct(
   const hasImagesPayload = Array.isArray(input.images);
   const images = normalizeImages(input.images);
 
+  let removedBlobUrls: string[] = [];
+
   const updated = await prisma.$transaction(async (tx) => {
     if (hasImagesPayload) {
       const keepIds = images
         .map((img) => img.id)
         .filter((id): id is string => Boolean(id));
+
+      const toDelete = await tx.productImage.findMany({
+        where: {
+          productId: uid,
+          ...(keepIds.length > 0 ? { id: { notIn: keepIds } } : {}),
+        },
+        select: { url: true },
+      });
+      removedBlobUrls = toDelete.map((img) => img.url);
 
       await tx.productImage.deleteMany({
         where: {
@@ -460,14 +471,25 @@ export async function updateAdminProduct(
     });
   }, { maxWait: 15_000, timeout: 30_000 });
 
+  if (removedBlobUrls.length > 0) {
+    await Promise.all(removedBlobUrls.map((url) => deleteBlobByUrl(url)));
+  }
+
   return serializeAdminProduct(updated);
 }
 
 export async function deleteAdminProduct(uid: string): Promise<{ slug: string | null }> {
+  const existingImages = await prisma.productImage.findMany({
+    where: { productId: uid },
+    select: { url: true },
+  });
   const deleted = await prisma.product.delete({
     where: { uid },
     select: { slug: true },
   });
+  if (existingImages.length > 0) {
+    await Promise.all(existingImages.map((img) => deleteBlobByUrl(img.url)));
+  }
   return deleted;
 }
 

@@ -38,8 +38,22 @@ export async function uploadProductImageToBlob(params: {
   return blob.url;
 }
 
-/** Best-effort deletion of a Vercel Blob URL when a DB transaction rolls back. */
+/** Checks whether a URL belongs to Vercel Blob public storage. */
+export function isVercelBlobUrl(url: string): boolean {
+  try {
+    const parsed = new URL(url);
+    return (
+      parsed.protocol === "https:" &&
+      parsed.hostname.endsWith(".public.blob.vercel-storage.com")
+    );
+  } catch {
+    return false;
+  }
+}
+
+/** Best-effort deletion of a Vercel Blob URL when a DB transaction rolls back or an image is removed. */
 export async function deleteBlobByUrl(url: string): Promise<void> {
+  if (!isVercelBlobUrl(url)) return;
   const token = getBlobReadWriteToken();
   if (!token) return;
   try {
