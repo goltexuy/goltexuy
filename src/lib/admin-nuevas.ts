@@ -8,21 +8,36 @@ export interface NuevasImageAsset {
 
 const IMAGE_EXTENSIONS = new Set([".webp", ".png", ".jpg", ".jpeg", ".avif"]);
 
+function collectNuevasImages(
+  baseDir: string,
+  currentDir: string,
+  relPrefix: string,
+  acc: NuevasImageAsset[]
+): void {
+  const entries = fs.readdirSync(currentDir, { withFileTypes: true });
+  for (const entry of entries) {
+    const fullPath = path.join(currentDir, entry.name);
+    const relPath = relPrefix ? `${relPrefix}/${entry.name}` : entry.name;
+    if (entry.isDirectory()) {
+      collectNuevasImages(baseDir, fullPath, relPath, acc);
+      continue;
+    }
+    if (!entry.isFile()) continue;
+    const ext = path.extname(entry.name).toLowerCase();
+    if (!IMAGE_EXTENSIONS.has(ext)) continue;
+    acc.push({
+      fileName: relPath,
+      url: `/nuevas/${relPath}`,
+    });
+  }
+}
+
 export function getPublicNuevasImages(): NuevasImageAsset[] {
   const dir = path.join(process.cwd(), "public", "nuevas");
   try {
-    const entries = fs.readdirSync(dir, { withFileTypes: true });
-    return entries
-      .filter((entry) => {
-        if (!entry.isFile()) return false;
-        const ext = path.extname(entry.name).toLowerCase();
-        return IMAGE_EXTENSIONS.has(ext);
-      })
-      .map((entry) => ({
-        fileName: entry.name,
-        url: `/nuevas/${entry.name}`,
-      }))
-      .sort((a, b) => a.fileName.localeCompare(b.fileName, "es"));
+    const assets: NuevasImageAsset[] = [];
+    collectNuevasImages(dir, dir, "", assets);
+    return assets.sort((a, b) => a.fileName.localeCompare(b.fileName, "es"));
   } catch {
     return [];
   }
