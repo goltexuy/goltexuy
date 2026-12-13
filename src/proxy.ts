@@ -1,5 +1,4 @@
 import { NextResponse } from 'next/server';
-import type { NextRequest } from 'next/server';
 
 /**
  * Generates a cryptographically secure nonce for CSP.
@@ -12,7 +11,7 @@ function generateNonce(): string {
   return Array.from(array, byte => byte.toString(16).padStart(2, '0')).join('');
 }
 
-export function middleware(request: NextRequest) {
+export function proxy() {
   const nonce = generateNonce();
   const response = NextResponse.next();
 
