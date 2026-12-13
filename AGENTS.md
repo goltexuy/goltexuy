@@ -9,7 +9,7 @@ Guía operativa y contexto base del repositorio para agentes de código, especif
 - **UI / Lenguaje:** React `19.3.1`, TypeScript `6.0.3` (`strict: true`, alias `@/*` → `./src/*`).
 - **Estilos y Animación:** Tailwind CSS `v4` (`@tailwindcss/postcss`, tokens en `src/app/globals.css`), `motion` (`15.0.1`), `lucide-react`, `clsx`, `tailwind-merge`, `class-variance-authority`.
 - **Base de datos y ORM:** PostgreSQL (`pg`) + Prisma `7.10.1` (`@prisma/client`, `@prisma/adapter-pg`). El cliente generado reside en `src/generated/prisma/` (excluido de ediciones manuales).
-- **IA:** `@google/genai` (autocompletado de fichas en `src/app/api/admin/products/autofill/route.ts`).
+- **IA y almacenamiento:** `@google/genai` (autocompletado de fichas en `src/app/api/admin/products/autofill/route.ts`), `next-auth` (`5.0.0-beta.32` + `@auth/prisma-adapter`) y `@vercel/blob` (`2.9.0`).
 
 ## 2. Comandos de Desarrollo, Compilación y Verificación
 
@@ -28,7 +28,8 @@ Guía operativa y contexto base del repositorio para agentes de código, especif
 
 ```text
 prisma/
-  schema.prisma          # Modelos Product y ProductImage (PostgreSQL)
+  schema.prisma          # Modelos: Product, ProductImage, Order, User, Account, Session,
+                         # VerificationToken, PasswordResetToken, Subscriber, GiveawayEntry
   seed.ts                # Carga inicial de catálogo
 public/
   logos/01_Circular/     # Emblemas circulares (.webp, 1600x1600)
@@ -41,8 +42,12 @@ src/
     producto/[slug]/     # Detalle de camiseta
     checkout/page.tsx    # Flujo de carrito, envío y coordinación WhatsApp
     contacto/page.tsx    # Canal directo WhatsApp/correo, formulario y FAQ
+    sorteo/              # Registro al sorteo y bases (/sorteo, /sorteo/bases)
+    cuenta/page.tsx      # Panel de cuenta del cliente autenticado
+    login/, registro/, recuperar-contrasena/, restablecer-contrasena/  # Flujo de autenticación
+    condiciones/, privacidad/  # Páginas legales
     admin/               # Gestión CRUD de productos e imágenes
-    api/                 # Endpoints REST (/api/admin/*, /api/images/[id])
+    api/                 # Endpoints REST (/api/products, /api/orders, /api/auth/*, /api/admin/*, /api/images/[id], /api/blob/[...path], /api/sorteo, /api/subscribers, /api/account)
   components/
     HomeView.tsx         # Orquestador de Home (compone módulos de components/nueva/)
     CatalogView.tsx      # Catálogo (usa patrón key={searchKey} en CatalogViewInner para URL sync)
@@ -54,10 +59,15 @@ src/
     CartDrawer.tsx       # Carrito lateral
     CheckoutView.tsx     # Checkout en 4 pasos con handoff a WhatsApp
     ContactView.tsx      # Vista cliente de /contacto
-    nueva/               # Secciones modulares compartidas entre HomeView y NuevaHomeView
-    admin/               # AdminDashboard y AdminProductForm
+    admin/               # AdminDashboard, AdminOrdersPanel, AdminProductForm, NuevasImagePicker
+    auth/                # Formularios de acceso, registro, recuperación y AccountDashboard
+    catalog/             # Filtros, chips activos, toolbar y paginación de catálogo
+    checkout/            # Modales y vista de éxito del checkout
+    nueva/               # Secciones modulares compartidas de Home
+    sorteo/              # SorteoView, SorteoRegistrationCard y HomeSorteoModal
   context/
     StoreContext.tsx     # Estado cliente persistido en localStorage ('goltex_uy_store_v1')
+    ThemeContext.tsx     # Estado de tema cliente
   lib/
     products.ts          # Consultas Prisma para productos activos
     catalog.ts           # Tipos (Product, JerseySize, CompetitionId), formato UYU y datos base
@@ -73,7 +83,7 @@ src/
 1. **Reglas de React 19 y ESLint:**
    - Prohibido llamar `setState` de forma síncrona dentro de `useEffect` (`react-hooks/set-state-in-effect`) o durante el render. Usar estado derivado (ej. `failedSrc === src`), `key` para reiniciar subárboles (`CatalogViewInner`), o `useSyncExternalStore` para lectura segura en cliente (`Header.tsx`).
 2. **Resiliencia de `next/image`:**
-   - `next.config.ts` define `images.localPatterns` (`/api/images/**`, `/db-uploads/**`, `/images/**`, `/logos/**`, `/nuevas/**`, `/iconos/**`) y `remotePatterns` (`picsum.photos`, `lh3.googleusercontent.com`).
+   - `next.config.ts` define `images.localPatterns` (`/api/images/**`, `/api/blob/**`, `/db-uploads/**`, `/images/**`, `/logos/**`, `/nuevas/**`, `/iconos/**`) y `remotePatterns` (`picsum.photos`, `lh3.googleusercontent.com`, `*.public.blob.vercel-storage.com`).
    - Toda imagen de producto debe pasar por `JerseyImage` usando `classifyImageSrc` de `src/lib/image-utils.ts` para evitar crashes síncronos con hosts no configurados.
 3. **Fuente única de verdad de negocio (`src/lib/commerce.ts`):**
    - **Sin cupones ni cuotas automáticas:** Las promociones vigentes se consultan por WhatsApp.

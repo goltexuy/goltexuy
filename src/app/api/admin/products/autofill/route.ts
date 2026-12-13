@@ -83,13 +83,46 @@ function buildDeterministicFields(body: AutofillRequest) {
   };
 }
 
+/**
+ * Sanitizes a string for safe inclusion in AI prompts.
+ * Removes control characters, limits length, and escapes special sequences.
+ */
+function sanitizeForPrompt(value: string, maxLen: number): string {
+  return value
+    .replace(/[\x00-\x1F\x7F]/g, '') // Remove control characters
+    .replace(/[\\"']/g, '\\$&') // Escape quotes and backslashes
+    .slice(0, maxLen);
+}
+
+function validateAndSanitizeInput(body: AutofillRequest): AutofillRequest {
+  const sanitized: AutofillRequest = {};
+  const fields: (keyof AutofillRequest)[] = [
+    'title', 'slug', 'team', 'season', 'brand', 'category', 'collection',
+    'kit_version', 'style', 'color', 'material', 'size', 'delivery_mode', 'description'
+  ];
+
+  for (const field of fields) {
+    const value = body[field];
+    if (typeof value === 'string') {
+      const maxLen = field === 'description' ? 300 : 160;
+      sanitized[field] = sanitizeForPrompt(value.trim(), maxLen);
+    }
+  }
+
+  return sanitized;
+}
+
 export async function POST(request: Request) {
   const denied = await requireAdminSession();
   if (denied) return denied;
   try {
-    const body = (await request.json()) as AutofillRequest;
-    const title = (body.title ?? "").trim();
-    const team = (body.team ?? "").trim();
+    const rawBody = (await request.json()) as AutofillRequest;
+
+    // Validate and sanitize all inputs before use
+    const body = validateAndSanitizeInput(rawBody);
+
+    const title = body.title ?? "";
+    const team = body.team ?? "";
 
     if (!title && !team) {
       return NextResponse.json(

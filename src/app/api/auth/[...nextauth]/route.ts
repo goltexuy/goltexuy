@@ -7,7 +7,8 @@ export const { GET } = handlers;
 export async function POST(request: NextRequest) {
   if (request.nextUrl.pathname.endsWith("/callback/credentials")) {
     const ip = getClientIp(request);
-    const rl = checkRateLimit(`auth-credentials:${ip}`, 10, 60_000);
+    // Stricter IP-based rate limit for credential attempts
+    const rl = checkRateLimit(`auth-credentials:${ip}`, 5, 15 * 60_000); // 5 per 15 min
     if (!rl.allowed) {
       return rateLimitResponse(rl.retryAfterSeconds);
     }

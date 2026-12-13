@@ -12,6 +12,16 @@ const googleClientSecret = process.env.AUTH_GOOGLE_SECRET ?? process.env.GOOGLE_
 
 export const isGoogleAuthConfigured = Boolean(googleClientId && googleClientSecret);
 
+// Constant-time comparison to prevent timing attacks
+function constantTimeEqual(a: string, b: string): boolean {
+  if (a.length !== b.length) return false;
+  let result = 0;
+  for (let i = 0; i < a.length; i++) {
+    result |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  }
+  return result === 0;
+}
+
 const authConfig: NextAuthConfig = {
   adapter: PrismaAdapter(prisma),
   session: {
@@ -45,8 +55,15 @@ const authConfig: NextAuthConfig = {
           return null;
         }
 
-        const emailRl = checkRateLimit(`auth-email:${email}`, 10, 60_000);
+        // IP-based rate limit (stricter)
+        // Note: We don't have access to request IP here directly in NextAuth authorize
+        // The IP rate limit is enforced in the route wrapper (src/app/api/auth/[...nextauth]/route.ts)
+
+        // Email-based rate limit
+        const emailRl = checkRateLimit(`auth-email:${email}`, 5, 15 * 60_000); // 5 per 15 min
         if (!emailRl.allowed) {
+          // Constant-time delay to prevent timing enumeration
+          await new Promise(resolve => setTimeout(resolve, 100));
           return null;
         }
 
@@ -54,12 +71,13 @@ const authConfig: NextAuthConfig = {
           where: { email },
         });
 
-        if (!user || !user.passwordHash) {
-          return null;
-        }
+        // Always perform hash comparison (constant-time) even if user not found
+        // to prevent timing-based email enumeration
+        const dummyHash = '$2a$12$dummyhashdummyhashdummyhashdummyhashdummyhashdummyhashdummy';
+        const targetHash = user?.passwordHash ?? dummyHash;
+        const isValid = await bcrypt.compare(password, targetHash);
 
-        const isValid = await bcrypt.compare(password, user.passwordHash);
-        if (!isValid) {
+        if (!user || !user.passwordHash || !isValid) {
           return null;
         }
 

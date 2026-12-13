@@ -14,6 +14,7 @@ import {
   type OrderDTO,
   type OrderItemInput,
 } from "@/lib/order-types";
+import { encryptField, decryptField } from "@/lib/encryption";
 
 export {
   ALLOWED_ORDER_TRANSITIONS,
@@ -85,11 +86,11 @@ function toOrderDTO(row: {
     allowedNextStatuses: ALLOWED_ORDER_TRANSITIONS[row.status],
     buyerName: row.buyerName,
     buyerEmail: row.buyerEmail,
-    buyerPhone: row.buyerPhone,
+    buyerPhone: decryptField(row.buyerPhone) ?? '',
     department: row.department,
     locality: row.locality,
-    address: row.address,
-    docCi: row.docCi,
+    address: decryptField(row.address) ?? '',
+    docCi: decryptField(row.docCi) ?? '',
     shippingMethod: row.shippingMethod,
     paymentMethod: row.paymentMethod,
     notes: row.notes,
@@ -237,11 +238,11 @@ export async function createOrderInquiry(input: CreateOrderInput): Promise<Order
         userId: input.userId?.trim() || null,
         buyerName: (input.buyerName ?? "").trim().slice(0, 160),
         buyerEmail: (input.buyerEmail ?? "").trim().slice(0, 200),
-        buyerPhone: (input.buyerPhone ?? "").trim().slice(0, 60),
+        buyerPhone: encryptField((input.buyerPhone ?? "").trim().slice(0, 60)) ?? undefined,
         department: (input.department ?? "").trim().slice(0, 80),
         locality: (input.locality ?? "").trim().slice(0, 120),
-        address: (input.address ?? "").trim().slice(0, 500),
-        docCi: (input.docCi ?? "").trim().slice(0, 40),
+        address: encryptField((input.address ?? "").trim().slice(0, 500)) ?? undefined,
+        docCi: encryptField((input.docCi ?? "").trim().slice(0, 40)) ?? undefined,
         shippingMethod: (input.shippingMethod ?? "").trim().slice(0, 60),
         paymentMethod: (input.paymentMethod ?? "").trim().slice(0, 60),
         notes: (input.notes ?? "").trim().slice(0, 1000),

@@ -34,6 +34,7 @@ export type GiveawayEntryMinAggregateOutputType = {
   referralCode: string | null
   referredByCode: string | null
   ipHash: string | null
+  uaHash: string | null
   utmSource: string | null
   utmMedium: string | null
   utmCampaign: string | null
@@ -55,6 +56,7 @@ export type GiveawayEntryMaxAggregateOutputType = {
   referralCode: string | null
   referredByCode: string | null
   ipHash: string | null
+  uaHash: string | null
   utmSource: string | null
   utmMedium: string | null
   utmCampaign: string | null
@@ -76,6 +78,7 @@ export type GiveawayEntryCountAggregateOutputType = {
   referralCode: number
   referredByCode: number
   ipHash: number
+  uaHash: number
   utmSource: number
   utmMedium: number
   utmCampaign: number
@@ -99,6 +102,7 @@ export type GiveawayEntryMinAggregateInputType = {
   referralCode?: true
   referredByCode?: true
   ipHash?: true
+  uaHash?: true
   utmSource?: true
   utmMedium?: true
   utmCampaign?: true
@@ -120,6 +124,7 @@ export type GiveawayEntryMaxAggregateInputType = {
   referralCode?: true
   referredByCode?: true
   ipHash?: true
+  uaHash?: true
   utmSource?: true
   utmMedium?: true
   utmCampaign?: true
@@ -141,6 +146,7 @@ export type GiveawayEntryCountAggregateInputType = {
   referralCode?: true
   referredByCode?: true
   ipHash?: true
+  uaHash?: true
   utmSource?: true
   utmMedium?: true
   utmCampaign?: true
@@ -235,6 +241,7 @@ export type GiveawayEntryGroupByOutputType = {
   referralCode: string
   referredByCode: string | null
   ipHash: string | null
+  uaHash: string | null
   utmSource: string | null
   utmMedium: string | null
   utmCampaign: string | null
@@ -277,6 +284,7 @@ export type GiveawayEntryWhereInput = {
   referralCode?: Prisma.StringFilter<"GiveawayEntry"> | string
   referredByCode?: Prisma.StringNullableFilter<"GiveawayEntry"> | string | null
   ipHash?: Prisma.StringNullableFilter<"GiveawayEntry"> | string | null
+  uaHash?: Prisma.StringNullableFilter<"GiveawayEntry"> | string | null
   utmSource?: Prisma.StringNullableFilter<"GiveawayEntry"> | string | null
   utmMedium?: Prisma.StringNullableFilter<"GiveawayEntry"> | string | null
   utmCampaign?: Prisma.StringNullableFilter<"GiveawayEntry"> | string | null
@@ -298,6 +306,7 @@ export type GiveawayEntryOrderByWithRelationInput = {
   referralCode?: Prisma.SortOrder
   referredByCode?: Prisma.SortOrderInput | Prisma.SortOrder
   ipHash?: Prisma.SortOrderInput | Prisma.SortOrder
+  uaHash?: Prisma.SortOrderInput | Prisma.SortOrder
   utmSource?: Prisma.SortOrderInput | Prisma.SortOrder
   utmMedium?: Prisma.SortOrderInput | Prisma.SortOrder
   utmCampaign?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -323,6 +332,7 @@ export type GiveawayEntryWhereUniqueInput = Prisma.AtLeast<{
   favorito?: Prisma.StringNullableFilter<"GiveawayEntry"> | string | null
   referredByCode?: Prisma.StringNullableFilter<"GiveawayEntry"> | string | null
   ipHash?: Prisma.StringNullableFilter<"GiveawayEntry"> | string | null
+  uaHash?: Prisma.StringNullableFilter<"GiveawayEntry"> | string | null
   utmSource?: Prisma.StringNullableFilter<"GiveawayEntry"> | string | null
   utmMedium?: Prisma.StringNullableFilter<"GiveawayEntry"> | string | null
   utmCampaign?: Prisma.StringNullableFilter<"GiveawayEntry"> | string | null
@@ -344,6 +354,7 @@ export type GiveawayEntryOrderByWithAggregationInput = {
   referralCode?: Prisma.SortOrder
   referredByCode?: Prisma.SortOrderInput | Prisma.SortOrder
   ipHash?: Prisma.SortOrderInput | Prisma.SortOrder
+  uaHash?: Prisma.SortOrderInput | Prisma.SortOrder
   utmSource?: Prisma.SortOrderInput | Prisma.SortOrder
   utmMedium?: Prisma.SortOrderInput | Prisma.SortOrder
   utmCampaign?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -371,6 +382,7 @@ export type GiveawayEntryScalarWhereWithAggregatesInput = {
   referralCode?: Prisma.StringWithAggregatesFilter<"GiveawayEntry"> | string
   referredByCode?: Prisma.StringNullableWithAggregatesFilter<"GiveawayEntry"> | string | null
   ipHash?: Prisma.StringNullableWithAggregatesFilter<"GiveawayEntry"> | string | null
+  uaHash?: Prisma.StringNullableWithAggregatesFilter<"GiveawayEntry"> | string | null
   utmSource?: Prisma.StringNullableWithAggregatesFilter<"GiveawayEntry"> | string | null
   utmMedium?: Prisma.StringNullableWithAggregatesFilter<"GiveawayEntry"> | string | null
   utmCampaign?: Prisma.StringNullableWithAggregatesFilter<"GiveawayEntry"> | string | null
@@ -392,6 +404,7 @@ export type GiveawayEntryCreateInput = {
   referralCode: string
   referredByCode?: string | null
   ipHash?: string | null
+  uaHash?: string | null
   utmSource?: string | null
   utmMedium?: string | null
   utmCampaign?: string | null
@@ -413,6 +426,7 @@ export type GiveawayEntryUncheckedCreateInput = {
   referralCode: string
   referredByCode?: string | null
   ipHash?: string | null
+  uaHash?: string | null
   utmSource?: string | null
   utmMedium?: string | null
   utmCampaign?: string | null
@@ -434,6 +448,7 @@ export type GiveawayEntryUpdateInput = {
   referralCode?: Prisma.StringFieldUpdateOperationsInput | string
   referredByCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ipHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  uaHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   utmSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   utmMedium?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   utmCampaign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -455,6 +470,7 @@ export type GiveawayEntryUncheckedUpdateInput = {
   referralCode?: Prisma.StringFieldUpdateOperationsInput | string
   referredByCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ipHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  uaHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   utmSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   utmMedium?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   utmCampaign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -476,6 +492,7 @@ export type GiveawayEntryCreateManyInput = {
   referralCode: string
   referredByCode?: string | null
   ipHash?: string | null
+  uaHash?: string | null
   utmSource?: string | null
   utmMedium?: string | null
   utmCampaign?: string | null
@@ -497,6 +514,7 @@ export type GiveawayEntryUpdateManyMutationInput = {
   referralCode?: Prisma.StringFieldUpdateOperationsInput | string
   referredByCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ipHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  uaHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   utmSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   utmMedium?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   utmCampaign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -518,6 +536,7 @@ export type GiveawayEntryUncheckedUpdateManyInput = {
   referralCode?: Prisma.StringFieldUpdateOperationsInput | string
   referredByCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ipHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  uaHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   utmSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   utmMedium?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   utmCampaign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -544,6 +563,7 @@ export type GiveawayEntryCountOrderByAggregateInput = {
   referralCode?: Prisma.SortOrder
   referredByCode?: Prisma.SortOrder
   ipHash?: Prisma.SortOrder
+  uaHash?: Prisma.SortOrder
   utmSource?: Prisma.SortOrder
   utmMedium?: Prisma.SortOrder
   utmCampaign?: Prisma.SortOrder
@@ -565,6 +585,7 @@ export type GiveawayEntryMaxOrderByAggregateInput = {
   referralCode?: Prisma.SortOrder
   referredByCode?: Prisma.SortOrder
   ipHash?: Prisma.SortOrder
+  uaHash?: Prisma.SortOrder
   utmSource?: Prisma.SortOrder
   utmMedium?: Prisma.SortOrder
   utmCampaign?: Prisma.SortOrder
@@ -586,6 +607,7 @@ export type GiveawayEntryMinOrderByAggregateInput = {
   referralCode?: Prisma.SortOrder
   referredByCode?: Prisma.SortOrder
   ipHash?: Prisma.SortOrder
+  uaHash?: Prisma.SortOrder
   utmSource?: Prisma.SortOrder
   utmMedium?: Prisma.SortOrder
   utmCampaign?: Prisma.SortOrder
@@ -609,6 +631,7 @@ export type GiveawayEntrySelect<ExtArgs extends runtime.Types.Extensions.Interna
   referralCode?: boolean
   referredByCode?: boolean
   ipHash?: boolean
+  uaHash?: boolean
   utmSource?: boolean
   utmMedium?: boolean
   utmCampaign?: boolean
@@ -630,6 +653,7 @@ export type GiveawayEntrySelectCreateManyAndReturn<ExtArgs extends runtime.Types
   referralCode?: boolean
   referredByCode?: boolean
   ipHash?: boolean
+  uaHash?: boolean
   utmSource?: boolean
   utmMedium?: boolean
   utmCampaign?: boolean
@@ -651,6 +675,7 @@ export type GiveawayEntrySelectUpdateManyAndReturn<ExtArgs extends runtime.Types
   referralCode?: boolean
   referredByCode?: boolean
   ipHash?: boolean
+  uaHash?: boolean
   utmSource?: boolean
   utmMedium?: boolean
   utmCampaign?: boolean
@@ -672,6 +697,7 @@ export type GiveawayEntrySelectScalar = {
   referralCode?: boolean
   referredByCode?: boolean
   ipHash?: boolean
+  uaHash?: boolean
   utmSource?: boolean
   utmMedium?: boolean
   utmCampaign?: boolean
@@ -683,7 +709,7 @@ export type GiveawayEntrySelectScalar = {
   updatedAt?: boolean
 }
 
-export type GiveawayEntryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "campaignSlug" | "nombre" | "email" | "whatsapp" | "favorito" | "referralCode" | "referredByCode" | "ipHash" | "utmSource" | "utmMedium" | "utmCampaign" | "utmContent" | "mayor18" | "consentimiento" | "consentAt" | "createdAt" | "updatedAt", ExtArgs["result"]["giveawayEntry"]>
+export type GiveawayEntryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "campaignSlug" | "nombre" | "email" | "whatsapp" | "favorito" | "referralCode" | "referredByCode" | "ipHash" | "uaHash" | "utmSource" | "utmMedium" | "utmCampaign" | "utmContent" | "mayor18" | "consentimiento" | "consentAt" | "createdAt" | "updatedAt", ExtArgs["result"]["giveawayEntry"]>
 
 export type $GiveawayEntryPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "GiveawayEntry"
@@ -698,6 +724,7 @@ export type $GiveawayEntryPayload<ExtArgs extends runtime.Types.Extensions.Inter
     referralCode: string
     referredByCode: string | null
     ipHash: string | null
+    uaHash: string | null
     utmSource: string | null
     utmMedium: string | null
     utmCampaign: string | null
@@ -1139,6 +1166,7 @@ export interface GiveawayEntryFieldRefs {
   readonly referralCode: Prisma.FieldRef<"GiveawayEntry", 'String'>
   readonly referredByCode: Prisma.FieldRef<"GiveawayEntry", 'String'>
   readonly ipHash: Prisma.FieldRef<"GiveawayEntry", 'String'>
+  readonly uaHash: Prisma.FieldRef<"GiveawayEntry", 'String'>
   readonly utmSource: Prisma.FieldRef<"GiveawayEntry", 'String'>
   readonly utmMedium: Prisma.FieldRef<"GiveawayEntry", 'String'>
   readonly utmCampaign: Prisma.FieldRef<"GiveawayEntry", 'String'>

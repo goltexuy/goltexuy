@@ -78,29 +78,51 @@ function levenshtein(a: string, b: string): number {
   return m[b.length][a.length];
 }
 
+/**
+ * Suggests a corrected email domain if the input domain is a close match to a known domain.
+ * Does NOT reveal whether a domain is valid or not — always returns a suggestion or null
+ * without differentiating between "known valid" and "unknown" domains.
+ * This prevents domain enumeration via the suggestion API.
+ */
 export function suggestEmailTypo(email: string): string | null {
   const normalized = email.trim().toLowerCase();
   const atIndex = normalized.lastIndexOf('@');
   if (atIndex < 1) return null;
   const domain = normalized.slice(atIndex + 1);
-  if (COMMON_EMAIL_DOMAINS.includes(domain) || KNOWN_VALID_DOMAINS.has(domain)) {
-    return null;
-  }
+
+  // Check if domain is already a known/common domain (exact match)
+  // We don't early-return here to avoid timing differences
+  const isKnownDomain = COMMON_EMAIL_DOMAINS.includes(domain) || KNOWN_VALID_DOMAINS.has(domain);
+
+  // Find closest match (constant-time over COMMON_EMAIL_DOMAINS)
+  let bestMatch: string | null = null;
+  let bestDistance = 3; // threshold + 1
   for (const candidate of COMMON_EMAIL_DOMAINS) {
-    if (levenshtein(domain, candidate) <= 2) {
-      return `${normalized.slice(0, atIndex + 1)}${candidate}`;
+    const dist = levenshtein(domain, candidate);
+    if (dist < bestDistance) {
+      bestDistance = dist;
+      bestMatch = candidate;
     }
+  }
+
+  // Only return suggestion if:
+  // 1. We found a close match (distance <= 2)
+  // 2. The input domain is NOT already a known domain (to avoid suggesting self)
+  if (bestMatch && bestDistance <= 2 && !isKnownDomain) {
+    return `${normalized.slice(0, atIndex + 1)}${bestMatch}`;
   }
   return null;
 }
 
+import crypto from 'node:crypto';
+
 const CODE_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 
 export function generateReferralCode(length = 8): string {
+  const bytes = crypto.randomBytes(length);
   let code = '';
   for (let i = 0; i < length; i += 1) {
-    const idx = Math.floor(Math.random() * CODE_ALPHABET.length);
-    code += CODE_ALPHABET[idx];
+    code += CODE_ALPHABET[bytes[i] % CODE_ALPHABET.length];
   }
   return code;
 }

@@ -202,6 +202,8 @@ model PasswordResetToken {
   tokenHash String    @unique
   expires   DateTime
   usedAt    DateTime?
+  ipHash    String?   @db.VarChar(64)
+  uaHash    String?   @db.VarChar(64)
   createdAt DateTime  @default(now())
   user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
 
@@ -236,6 +238,7 @@ model GiveawayEntry {
   referralCode   String   @unique @db.VarChar(24)
   referredByCode String?  @db.VarChar(24)
   ipHash         String?  @db.VarChar(64)
+  uaHash         String?  @db.VarChar(64)
   utmSource      String?  @db.VarChar(80)
   utmMedium      String?  @db.VarChar(80)
   utmCampaign    String?  @db.VarChar(80)

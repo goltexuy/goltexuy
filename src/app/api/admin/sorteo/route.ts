@@ -162,6 +162,7 @@ export async function POST(request: Request) {
     const now = new Date();
     const created: { nombre: string; email: string; referralCode: string }[] = [];
     const skipped: { input: string; reason: string }[] = [];
+    const seenWhatsApp = new Set<string>();
 
     for (const item of rawItems) {
       const handle = normalizeHandle(item.instagramHandle);
@@ -204,6 +205,14 @@ export async function POST(request: Request) {
         0,
         60
       );
+
+      // Deduplicate WhatsApp within the same batch
+      if (seenWhatsApp.has(whatsapp)) {
+        skipped.push({ input: nombre, reason: 'WhatsApp duplicado en el mismo lote.' });
+        continue;
+      }
+      seenWhatsApp.add(whatsapp);
+
       const favorito =
         typeof item.favorito === 'string' && item.favorito.trim()
           ? item.favorito.trim().slice(0, 160)

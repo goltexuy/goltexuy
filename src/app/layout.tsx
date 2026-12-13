@@ -16,6 +16,10 @@ import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { ScrollToTop } from '@/components/ScrollToTop';
 import { MetaPixelTracker } from '@/components/MetaPixelTracker';
 import { ZernioTracker } from '@/components/ZernioTracker';
+import { validateEnv } from '@/lib/env-validation';
+
+// Validate required environment variables at startup
+validateEnv();
 
 const syne = Syne({
   subsets: ['latin'],

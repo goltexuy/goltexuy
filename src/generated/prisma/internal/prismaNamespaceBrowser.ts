@@ -241,6 +241,8 @@ export const PasswordResetTokenScalarFieldEnum = {
   tokenHash: 'tokenHash',
   expires: 'expires',
   usedAt: 'usedAt',
+  ipHash: 'ipHash',
+  uaHash: 'uaHash',
   createdAt: 'createdAt'
 } as const
 
@@ -274,6 +276,7 @@ export const GiveawayEntryScalarFieldEnum = {
   referralCode: 'referralCode',
   referredByCode: 'referredByCode',
   ipHash: 'ipHash',
+  uaHash: 'uaHash',
   utmSource: 'utmSource',
   utmMedium: 'utmMedium',
   utmCampaign: 'utmCampaign',

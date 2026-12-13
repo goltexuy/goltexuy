@@ -10,7 +10,7 @@ const nextConfig: NextConfig = {
   // Allow access to remote image placeholder.
   images: {
     formats: ['image/avif', 'image/webp'],
-    dangerouslyAllowSVG: true,
+    dangerouslyAllowSVG: false, // Disabled for security; admin upload validates magic bytes
     localPatterns: [
       {
         pathname: '/api/images/**',
@@ -58,24 +58,6 @@ const nextConfig: NextConfig = {
   output: 'standalone',
   transpilePackages: ['motion'],
   async headers() {
-    const scriptSrc =
-      process.env.NODE_ENV === 'development'
-        ? "'self' 'unsafe-inline' 'unsafe-eval' https://edge.zernio-edge.com https://connect.facebook.net"
-        : "'self' 'unsafe-inline' https://edge.zernio-edge.com https://connect.facebook.net";
-
-    const csp = [
-      "default-src 'self'",
-      `script-src ${scriptSrc}`,
-      "style-src 'self' 'unsafe-inline'",
-      "img-src 'self' data: blob: https://picsum.photos https://lh3.googleusercontent.com https://*.public.blob.vercel-storage.com https://www.facebook.com",
-      "font-src 'self' data:",
-      "connect-src 'self' https://edge.zernio-edge.com https://zernio.com https://www.facebook.com https://connect.facebook.net",
-      "frame-ancestors 'none'",
-      "base-uri 'self'",
-      "form-action 'self'",
-      "object-src 'none'",
-    ].join('; ');
-
     return [
       {
         source: '/(logos|images|iconos|nuevas)/:path*',
@@ -86,13 +68,11 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      // API images endpoint gets nosniff but no CSP (served by middleware for other routes)
       {
-        source: '/((?!api/images/|db-uploads/).*)',
+        source: '/api/images/:path*',
         headers: [
-          { key: 'X-Frame-Options', value: 'DENY' },
           { key: 'X-Content-Type-Options', value: 'nosniff' },
-          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
-          { key: 'Content-Security-Policy', value: csp },
         ],
       },
     ];

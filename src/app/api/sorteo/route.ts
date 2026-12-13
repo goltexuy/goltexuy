@@ -32,9 +32,20 @@ function isCampaignClosed(): boolean {
 function hashClientIp(request: Request): string | null {
   const rawIp = getClientIp(request);
   if (!rawIp || rawIp === 'unknown') return null;
-  const salt = process.env.SORTEO_IP_SALT || process.env.AUTH_SECRET;
-  if (!salt) return null;
+  const salt = process.env.SORTEO_IP_SALT;
+  if (!salt) {
+    console.error('[sorteo] SORTEO_IP_SALT no configurado — ipHash no se guardará');
+    return null;
+  }
   return crypto.createHash('sha256').update(`${salt}:${rawIp}`).digest('hex');
+}
+
+function hashUserAgent(request: Request): string | null {
+  const ua = request.headers.get('user-agent');
+  if (!ua) return null;
+  const salt = process.env.SORTEO_IP_SALT;
+  if (!salt) return null;
+  return crypto.createHash('sha256').update(`${salt}:ua:${ua}`).digest('hex');
 }
 
 function cleanTracking(val: unknown, maxLen = 80): string | null {
@@ -157,6 +168,13 @@ export async function POST(request: Request) {
 
     // Validate referral code (must exist in same campaign and not share same WhatsApp)
     const rawRef = cleanTracking(body.ref, 24)?.toUpperCase() || null;
+
+    // Dedicated rate limit for referral validation (prevents enumeration)
+    const refRl = checkRateLimit(`sorteo-ref:${ip}:${rawRef || 'none'}`, 5, 60_000);
+    if (!refRl.allowed) {
+      return rateLimitResponse(refRl.retryAfterSeconds);
+    }
+
     let validReferredByCode: string | null = null;
     if (rawRef) {
       const referrer = await prisma.giveawayEntry.findUnique({
@@ -185,6 +203,7 @@ export async function POST(request: Request) {
 
     const now = new Date();
     const ipHash = hashClientIp(request);
+    const uaHash = hashUserAgent(request);
     const utmSource = cleanTracking(body.utm_source);
     const utmMedium = cleanTracking(body.utm_medium);
     const utmCampaign = cleanTracking(body.utm_campaign);
@@ -201,6 +220,7 @@ export async function POST(request: Request) {
           referralCode,
           referredByCode: validReferredByCode,
           ipHash,
+          uaHash,
           utmSource,
           utmMedium,
           utmCampaign,

@@ -4,6 +4,22 @@ import { prisma } from "@/lib/prisma";
 import { normalizeEmail, validateEmail } from "@/lib/auth-validation";
 import { checkRateLimit, getClientIp, rateLimitResponse } from "@/lib/rate-limit";
 
+function hashIp(request: Request): string | null {
+  const rawIp = getClientIp(request);
+  if (!rawIp || rawIp === 'unknown') return null;
+  const salt = process.env.AUTH_SECRET;
+  if (!salt) return null;
+  return crypto.createHash('sha256').update(`${salt}:ip:${rawIp}`).digest('hex');
+}
+
+function hashUserAgent(request: Request): string | null {
+  const ua = request.headers.get('user-agent');
+  if (!ua) return null;
+  const salt = process.env.AUTH_SECRET;
+  if (!salt) return null;
+  return crypto.createHash('sha256').update(`${salt}:ua:${ua}`).digest('hex');
+}
+
 export async function POST(request: Request) {
   const ip = getClientIp(request);
   const rl = checkRateLimit(`forgot-password:${ip}`, 5, 60_000);
@@ -36,11 +52,16 @@ export async function POST(request: Request) {
       const tokenHash = crypto.createHash("sha256").update(rawToken).digest("hex");
       const expires = new Date(Date.now() + 60 * 60 * 1000); // 1 hora
 
+      const ipHash = hashIp(request);
+      const uaHash = hashUserAgent(request);
+
       await prisma.passwordResetToken.create({
         data: {
           userId: user.id,
           tokenHash,
           expires,
+          ipHash,
+          uaHash,
         },
       });
 
