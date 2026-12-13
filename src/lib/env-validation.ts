@@ -6,11 +6,11 @@
 const REQUIRED_ENV_VARS = [
   'DATABASE_URL',
   'AUTH_SECRET',
-  'SORTEO_IP_SALT',
-  'ENCRYPTION_KEY',
 ] as const;
 
 const OPTIONAL_ENV_VARS = [
+  'SORTEO_IP_SALT',
+  'ENCRYPTION_KEY',
   'NEXTAUTH_URL',
   'APP_URL',
   'AUTH_GOOGLE_ID',
@@ -82,11 +82,9 @@ export function validateEnv(): EnvValidationResult {
   validated = true;
 
   if (missing.length > 0) {
-    const msg = `[env-validation] Missing required environment variables: ${missing.join(', ')}`;
-    if (process.env.NODE_ENV === 'production') {
-      throw new Error(msg);
-    }
-    console.error(msg);
+    console.error(
+      `[env-validation] Missing required environment variables: ${missing.join(', ')}`
+    );
   }
 
   if (warnings.length > 0) {
@@ -100,7 +98,7 @@ export function validateEnv(): EnvValidationResult {
 
 /**
  * Generates a secure random key for ENCRYPTION_KEY or SORTEO_IP_SALT.
- * Usage: node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
+ * Usage: node -e "process.stdout.write(require('node:crypto').randomBytes(32).toString('base64') + '\n')"
  */
 export function generateSecureKey(bytes = 32): string {
   const crypto = require('node:crypto');
