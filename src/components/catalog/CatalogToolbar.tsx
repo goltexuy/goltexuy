@@ -52,8 +52,8 @@ export function CatalogToolbar({
   onOpenMobileFilters,
 }: CatalogToolbarProps) {
   return (
-    <section className="w-full bg-pitch-deep sticky top-[68px] z-30 py-3 px-4 sm:px-5 shadow-md border-y border-border-subtle/40">
-      <div className="max-w-[1360px] mx-auto flex flex-wrap items-center justify-between gap-3 sm:gap-4">
+    <section className="w-full bg-pitch-deep sticky top-[68px] z-30 py-3 px-4 sm:px-6 lg:px-12 border-y border-border-subtle">
+      <div className="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-3 sm:gap-4">
         <CatalogActiveChips
           totalFiltered={totalFiltered}
           searchQuery={searchQuery}

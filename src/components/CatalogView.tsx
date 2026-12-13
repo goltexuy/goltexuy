@@ -8,13 +8,6 @@ import {
   Search,
   X,
   Flame,
-  Paintbrush,
-  Truck,
-  Mailbox,
-  Store,
-  Wallet,
-  Lock,
-  CreditCard,
   BadgeCheck,
   ArrowLeftRight,
 } from 'lucide-react';
@@ -372,66 +365,61 @@ function CatalogViewInner({
   return (
     <div className="flex flex-col w-full">
       {/* Top Dynamic Filter Banner & Breadcrumb Header */}
-      <section className="w-full bg-surface-container-lowest px-5 py-6">
-        <div className="max-w-[1360px] mx-auto flex flex-col gap-3">
+      <section className="w-full bg-surface-container-lowest py-8 lg:py-10">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12 flex flex-col gap-5">
           {/* Breadcrumb */}
           <nav
             aria-label="Breadcrumb"
-            className="flex items-center gap-2 text-[12px] font-semibold text-text-secondary"
+            className="flex items-center gap-2 text-xs font-medium text-text-secondary"
           >
             <Link href="/" className="hover:text-primary-container transition-colors flex items-center gap-1">
               <Home className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Inicio</span>
             </Link>
             <span aria-hidden="true">/</span>
-            <span className="text-primary-container">Catálogo de Camisetas</span>
+            <span className="text-primary">Catálogo de camisetas</span>
           </nav>
 
-          {/* Headline Block + Stat Bar */}
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 pt-1">
-            <div>
-              <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-primary mb-2">
-                <span className="px-2 py-0.5 rounded bg-surface-container border border-border-subtle text-primary-container font-semibold">
-                  Clubes, selecciones y retro · 1:1
-                </span>
-              </p>
-              <h1 className="font-display text-[36px] sm:text-[54px] font-bold uppercase text-text-primary tracking-tight leading-[0.98] text-balance break-words min-w-0">
+          {/* Headline Block + Stat Strip */}
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pt-1">
+            <div className="min-w-0">
+              <h1 className="font-display text-4xl sm:text-5xl lg:text-[64px] font-bold text-text-primary tracking-tight leading-[1.02] text-balance break-words min-w-0">
                 <span className="ds-hero-line-wrap">
                   <span className="ds-hero-line" style={{ '--line-delay': '60ms' } as React.CSSProperties}>
                     Catálogo
                   </span>
                 </span>
               </h1>
-              <p className="text-[14px] sm:text-[15px] text-text-secondary mt-2 text-pretty tabular-nums">
-                {products.length} modelos disponibles · Stock inmediato o por encargo con envío a los 19 departamentos.
+              <p className="text-base text-text-secondary mt-3 max-w-[54ch] text-pretty tabular-nums">
+                {products.length} modelos disponibles en stock inmediato o por encargo a los 19 departamentos.
               </p>
             </div>
 
-            {/* Mini Stat Bar */}
-            <div className="hidden sm:flex items-center gap-2 bg-surface-container-low p-2 rounded-lg self-start lg:self-auto shrink-0">
-              <div className="px-4 py-1.5 bg-pitch-card rounded text-center">
-                <div className="font-display text-[22px] font-bold text-primary-container tabular-nums">
-                  100%
-                </div>
-                <div className="text-[11px] font-semibold text-text-secondary">Garantizadas</div>
+            {/* Hairline Stat Strip (no card-inside-card) */}
+            <dl className="hidden sm:grid grid-cols-3 divide-x divide-border-subtle border-y border-border-subtle py-2.5 self-start lg:self-auto shrink-0">
+              <div className="pr-5">
+                <dt className="text-xs text-text-secondary">Cobertura</dt>
+                <dd className="font-display text-xl font-bold text-text-primary tabular-nums mt-0.5">
+                  19 departamentos
+                </dd>
               </div>
-              <div className="px-4 py-1.5 bg-pitch-card rounded text-center">
-                <div className="font-display text-[22px] font-bold text-gold-edition tabular-nums">
-                  19 DEPTOS
-                </div>
-                <div className="text-[11px] font-semibold text-text-secondary">Todo el país</div>
+              <div className="px-5">
+                <dt className="text-xs text-text-secondary">Despacho DAC</dt>
+                <dd className="font-display text-xl font-bold text-primary tabular-nums mt-0.5">
+                  24 horas
+                </dd>
               </div>
-              <div className="px-4 py-1.5 bg-pitch-card rounded text-center">
-                <div className="font-display text-[22px] font-bold text-primary tabular-nums">
-                  24 HS
-                </div>
-                <div className="text-[11px] font-semibold text-text-secondary">Despacho DAC</div>
+              <div className="pl-5">
+                <dt className="text-xs text-text-secondary">Compra segura</dt>
+                <dd className="font-display text-xl font-bold text-text-primary mt-0.5">
+                  Foto real previa
+                </dd>
               </div>
-            </div>
+            </dl>
           </div>
 
           {/* Advanced Search Bar Section */}
-          <div className="mt-2 bg-pitch-card p-4 rounded-xl shadow-lg shadow-pitch-deep/40">
+          <div className="mt-1 bg-surface-container border border-border-subtle p-3.5 sm:p-4 rounded-xl">
             <form
               onSubmit={(e) => e.preventDefault()}
               className="relative flex items-center w-full"
@@ -447,15 +435,15 @@ function CatalogViewInner({
                 autoComplete="off"
                 value={searchQuery}
                 onChange={(e) => handleSearchChange(e.target.value)}
-                placeholder="Buscar por equipo, jugador, dorsal, año o selección (ej. Forlán 2010, Peñarol 1891, Valverde)…"
-                className="w-full min-h-12 bg-surface-container-lowest text-text-primary placeholder:text-text-secondary/80 text-base sm:text-[14px] pl-12 pr-14 sm:pr-28 py-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
+                placeholder="Buscar por equipo, jugador, dorsal, año o selección (ej. Forlán 2010, Peñarol, Valverde)…"
+                className="w-full min-h-12 bg-surface-container-lowest border border-border-subtle text-text-primary placeholder:text-text-secondary/80 text-base sm:text-sm pl-12 pr-14 sm:pr-28 py-3 rounded-lg focus-visible:outline-2 focus-visible:outline-primary"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => handleSearchChange('')}
                   aria-label="Limpiar búsqueda"
-                  className="absolute right-2 min-h-10 px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-text-secondary hover:text-text-primary text-[11px] font-bold transition-colors flex items-center gap-1"
+                  className="absolute right-2 min-h-10 px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-text-secondary hover:text-text-primary text-xs font-medium transition-colors flex items-center gap-1 cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" aria-hidden="true" />
                   <span className="hidden sm:inline">Limpiar</span>
@@ -465,17 +453,18 @@ function CatalogViewInner({
 
             {/* Quick Trending Searches */}
             <div className="flex flex-nowrap sm:flex-wrap items-center gap-2 mt-3 pt-1 overflow-x-auto no-scrollbar">
-              <span className="text-xs font-semibold text-text-secondary flex items-center gap-1 shrink-0 whitespace-nowrap">
-                <Flame className="w-3.5 h-3.5 text-primary-container" aria-hidden="true" /> Búsquedas top:
+              <span className="text-xs font-medium text-text-secondary flex items-center gap-1.5 shrink-0 whitespace-nowrap">
+                <Flame className="w-3.5 h-3.5 text-primary-container" aria-hidden="true" />
+                <span>Búsquedas frecuentes</span>
               </span>
               {TRENDING_TAGS.map((tag) => (
                 <button
                   key={tag.label}
                   type="button"
                   onClick={() => handleSearchChange(tag.query)}
-                  className={`min-h-10 px-3 py-1.5 rounded-lg text-[11px] font-bold transition-colors shrink-0 whitespace-nowrap ${searchQuery.toLowerCase() === tag.query.toLowerCase()
-                      ? 'bg-primary-container text-pitch-deep'
-                      : 'bg-surface-container hover:bg-pitch-card-hover text-text-secondary hover:text-text-primary'
+                  className={`min-h-10 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors shrink-0 whitespace-nowrap cursor-pointer ${searchQuery.toLowerCase() === tag.query.toLowerCase()
+                      ? 'bg-primary-container text-on-primary-container font-semibold'
+                      : 'bg-pitch-card border border-border-subtle hover:border-primary-container/50 text-text-secondary hover:text-text-primary'
                     }`}
                 >
                   {tag.label}
@@ -520,7 +509,7 @@ function CatalogViewInner({
 
       {/* Main Two-Column Catalog Area (Alternating Contrast Surface) */}
       <div className="ds-alt-surface w-full">
-        <section className="w-full max-w-[1360px] mx-auto px-5 py-8">
+        <section className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12 py-10 lg:py-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <CatalogFilters
             products={products}
@@ -563,23 +552,20 @@ function CatalogViewInner({
           {/* RIGHT PRODUCT AREA */}
           <div className="lg:col-span-9 flex flex-col gap-8">
             {filteredProducts.length === 0 ? (
-              <div className="bg-pitch-card border border-border-subtle/50 rounded-2xl p-8 sm:p-12 text-center space-y-4">
-                <div className="w-14 h-14 rounded-full bg-surface-container mx-auto flex items-center justify-center text-primary-container">
-                  <Search className="w-6 h-6" aria-hidden="true" />
-                </div>
-                <h2 className="font-display text-[28px] sm:text-[30px] uppercase text-text-primary font-bold">
+              <div className="bg-pitch-card border border-border-subtle rounded-2xl p-8 sm:p-12 text-center space-y-4">
+                <h2 className="font-display text-3xl text-text-primary font-bold leading-tight">
                   No encontramos camisetas con esos filtros
                 </h2>
-                <p className="text-[14px] text-text-secondary max-w-md mx-auto">
+                <p className="text-base text-text-secondary max-w-md mx-auto text-pretty">
                   Probá limpiar la búsqueda o ampliar el rango de precios para ver todo nuestro
                   stock disponible en Uruguay.
                 </p>
                 <button
                   type="button"
                   onClick={clearAllFilters}
-                  className="min-h-11 px-6 py-2.5 rounded-xl bg-primary-container text-pitch-deep font-display text-[18px] uppercase font-bold hover:bg-surface-tint transition-colors"
+                  className="min-h-11 px-6 py-2.5 rounded-xl bg-primary-container text-on-primary-container text-sm font-semibold hover:bg-surface-tint transition-colors cursor-pointer"
                 >
-                  Restablecer Filtros
+                  Restablecer filtros
                 </button>
               </div>
             ) : (
@@ -641,78 +627,80 @@ function CatalogViewInner({
         </section>
       </div>
 
-      {/* Local Guarantees & Payment Trust Bar */}
-      <section className="w-full bg-surface-container-low py-10 px-5 mt-8">
-        <div className="max-w-[1360px] mx-auto flex flex-col gap-6">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-            <div>
-              <span className="text-xs text-primary-container font-semibold">
-                COMPROMISO GOLTEX URUGUAY
+      {/* Local Guarantees & Payment Trust Bar (Hairline Definition List) */}
+      <section className="w-full bg-surface-container-low border-t border-border-subtle py-16 lg:py-20">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12 flex flex-col gap-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-[44px] text-text-primary font-bold leading-[1.04] tracking-tight text-balance break-words min-w-0">
+              Llegamos a todo Uruguay
+            </h2>
+            <div className="flex flex-wrap items-center gap-5 text-text-secondary text-sm">
+              <span className="flex items-center gap-2">
+                <BadgeCheck className="w-4 h-4 text-primary-container" aria-hidden="true" />
+                <span>Prendas controladas</span>
               </span>
-              <h2 className="font-display text-[32px] uppercase text-text-primary font-bold leading-none mt-1">
-                Llegamos a cada rincón del fútbol uruguayo
-              </h2>
-            </div>
-            <div className="flex flex-wrap items-center gap-4 text-text-secondary text-[13px]">
-              <span className="flex items-center gap-1.5">
-                <BadgeCheck className="w-4 h-4 text-primary-container" aria-hidden="true" /> Prendas 100% Controladas
-              </span>
-              <span className="flex items-center gap-1.5">
-                <ArrowLeftRight className="w-4 h-4 text-primary-container" aria-hidden="true" /> Cambio Gratis en
-                Montevideo
+              <span className="flex items-center gap-2">
+                <ArrowLeftRight className="w-4 h-4 text-primary-container" aria-hidden="true" />
+                <span>Cambio gratis en Montevideo</span>
               </span>
             </div>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-            <div className="bg-pitch-card p-4 rounded-lg flex flex-col items-center justify-center text-center gap-1 hover:bg-surface-container-high transition-colors">
-              <Truck className="w-7 h-7 text-primary-container" aria-hidden="true" />
-              <span className="font-display text-[19px] uppercase text-text-primary font-semibold">
-                DAC &amp; Mirtrans
-              </span>
-              <span className="text-[11px] text-text-secondary">Interior 19 departamentos</span>
+          <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-6 border-t border-border-subtle pt-8">
+            <div className="border-b border-border-subtle/60 pb-5">
+              <dt className="font-display text-xl text-text-primary font-semibold">
+                DAC y Mirtrans
+              </dt>
+              <dd className="text-sm text-text-secondary mt-1">
+                Interior y los 19 departamentos.
+              </dd>
             </div>
 
-            <div className="bg-pitch-card p-4 rounded-lg flex flex-col items-center justify-center text-center gap-1 hover:bg-surface-container-high transition-colors">
-              <Mailbox className="w-7 h-7 text-primary-container" aria-hidden="true" />
-              <span className="font-display text-[19px] uppercase text-text-primary font-semibold">
+            <div className="border-b border-border-subtle/60 pb-5">
+              <dt className="font-display text-xl text-text-primary font-semibold">
                 Correo Uruguayo
-              </span>
-              <span className="text-[11px] text-text-secondary">Seguimiento al despachar</span>
+              </dt>
+              <dd className="text-sm text-text-secondary mt-1">
+                Número de seguimiento al despachar.
+              </dd>
             </div>
 
-            <div className="bg-pitch-card p-4 rounded-lg flex flex-col items-center justify-center text-center gap-1 hover:bg-surface-container-high transition-colors">
-              <Store className="w-7 h-7 text-gold-edition" aria-hidden="true" />
-              <span className="font-display text-[19px] uppercase text-text-primary font-semibold">
+            <div className="border-b border-border-subtle/60 pb-5">
+              <dt className="font-display text-xl text-text-primary font-semibold">
                 Montevideo
-              </span>
-              <span className="text-[11px] text-text-secondary">Retiro o cadetería a coordinar</span>
+              </dt>
+              <dd className="text-sm text-text-secondary mt-1">
+                Retiro o cadetería a coordinar.
+              </dd>
             </div>
 
-            <div className="bg-pitch-card p-4 rounded-lg flex flex-col items-center justify-center text-center gap-1 hover:bg-surface-container-high transition-colors">
-              <CreditCard className="w-7 h-7 text-primary" aria-hidden="true" />
-              <span className="font-display text-[19px] uppercase text-text-primary font-semibold">
-                Transferencia
-              </span>
-              <span className="text-[11px] text-text-secondary">Bancaria tras confirmar stock</span>
+            <div className="border-b border-border-subtle/60 pb-5 lg:border-b-0 lg:pb-0">
+              <dt className="font-display text-xl text-text-primary font-semibold">
+                Transferencia bancaria
+              </dt>
+              <dd className="text-sm text-text-secondary mt-1">
+                Datos compartidos tras confirmar stock.
+              </dd>
             </div>
 
-            <div className="bg-pitch-card p-4 rounded-lg flex flex-col items-center justify-center text-center gap-1 hover:bg-surface-container-high transition-colors">
-              <Lock className="w-7 h-7 text-primary-container" aria-hidden="true" />
-              <span className="font-display text-[19px] uppercase text-text-primary font-semibold">
+            <div className="border-b border-border-subtle/60 pb-5 sm:border-b-0 sm:pb-0">
+              <dt className="font-display text-xl text-text-primary font-semibold">
                 Mercado Pago
-              </span>
-              <span className="text-[11px] text-text-secondary">Link coordinado por WhatsApp</span>
+              </dt>
+              <dd className="text-sm text-text-secondary mt-1">
+                Link enviado por WhatsApp tras confirmar stock.
+              </dd>
             </div>
 
-            <div className="bg-pitch-card p-4 rounded-lg flex flex-col items-center justify-center text-center gap-1 hover:bg-surface-container-high transition-colors">
-              <Wallet className="w-7 h-7 text-gold-edition" aria-hidden="true" />
-              <span className="font-display text-[19px] uppercase text-text-primary font-semibold">
+            <div>
+              <dt className="font-display text-xl text-text-primary font-semibold">
                 Efectivo
-              </span>
-              <span className="text-[11px] text-text-secondary">A coordinar según entrega</span>
+              </dt>
+              <dd className="text-sm text-text-secondary mt-1">
+                A coordinar según modalidad de entrega.
+              </dd>
             </div>
-          </div>
+          </dl>
         </div>
       </section>
     </div>

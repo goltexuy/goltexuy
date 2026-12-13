@@ -70,28 +70,21 @@ export function NuevaHeroStage({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Left Column: Copy & Actions */}
           <div className="lg:col-span-5 flex flex-col justify-center min-w-0">
-            <p className="inline-flex items-center gap-2 font-mono text-[11px] sm:text-xs uppercase tracking-wider text-primary mb-4">
-              <span className="px-2.5 py-1 rounded bg-surface-container border border-border-subtle text-primary-container font-semibold">
-                Clubes, selecciones y retro · 1:1
-              </span>
-              <span className="text-text-secondary">Uruguay</span>
-            </p>
-
-            <h1 className="ds-trim-start font-display text-4xl sm:text-6xl xl:text-[62px] font-bold tracking-tight mb-4 sm:mb-6 leading-[1.02] text-balance break-words min-w-0">
+            <h1 className="ds-trim-start font-display text-4xl sm:text-6xl xl:text-[68px] font-bold tracking-tight text-text-primary mb-4 sm:mb-6 leading-[1.02] text-balance break-words min-w-0">
               <span className="ds-hero-line-wrap">
-                <span className="ds-hero-line text-text-primary" style={{ '--line-delay': '80ms' } as React.CSSProperties}>
+                <span className="ds-hero-line" style={{ '--line-delay': '80ms' } as React.CSSProperties}>
                   Estrená tu camiseta
                 </span>
               </span>
               <span className="ds-hero-line-wrap">
-                <span className="ds-hero-line text-primary-container" style={{ '--line-delay': '180ms' } as React.CSSProperties}>
+                <span className="ds-hero-line" style={{ '--line-delay': '180ms' } as React.CSSProperties}>
                   sin comprar a ciegas
                 </span>
               </span>
             </h1>
 
-            <p className="text-text-secondary text-base sm:text-lg font-normal max-w-prose mb-6 sm:mb-8 leading-relaxed text-pretty">
-              Fútbol, básquet, selecciones, shorts y modelos retro. No nos transfieras todavía: primero ves fotos reales, confirmás tu talle por WhatsApp y recién ahí coordinás el pago.
+            <p className="text-text-secondary text-base sm:text-lg font-normal max-w-[44ch] mb-6 sm:mb-8 leading-relaxed text-pretty">
+              Fotos reales y talle confirmado por WhatsApp antes de pagar.
             </p>
 
             {/* Primary CTA + Transitional WhatsApp Link */}
@@ -117,19 +110,19 @@ export function NuevaHeroStage({
             </div>
 
             {/* Catalog Summary */}
-            <div className="text-[13px] leading-snug font-mono tabular-nums">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm leading-snug tabular-nums text-text-secondary">
               {typeof immediateCount === 'number' && typeof totalCount === 'number' ? (
-                <p className="text-text-secondary">
-                  <span className="text-text-primary font-medium">{totalCount} productos</span> ·{' '}
-                  <span className="text-primary-container font-medium">
+                <>
+                  <span className="text-text-primary font-medium">{totalCount} modelos</span>
+                  <span className="text-primary font-medium">
                     {immediateCount} entrega inmediata
                   </span>
-                </p>
+                </>
               ) : (
-                <p className="text-text-secondary">
-                  <span className="text-primary-container font-medium">Stock confirmado por WhatsApp</span>{' '}
-                  · envíos a todo Uruguay
-                </p>
+                <>
+                  <span className="text-primary font-medium">Stock confirmado por WhatsApp</span>
+                  <span>Envíos a todo Uruguay</span>
+                </>
               )}
             </div>
           </div>

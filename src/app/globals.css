@@ -1,5 +1,5 @@
-/* Hallmark · built: the project · genre: atmospheric · redesign: restyle · theme: celeste-night · scope: storefront · hero: Stage (/) */
-/* Hallmark · pre-emit critique: P4 H5 E5 S4 R5 V4 · weakest: P, storefront restyled in place preserving layout; unified 3-font athletic hierarchy and token-only celeste-night surfaces */
+/* Hallmark · built: the project · genre: atmospheric · redesign: full · theme: celeste-night · scope: storefront · hero: Stage (/) */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R4 V5 · weakest: R, interactive stack and ticker kept for storefront discovery; removed eyebrow, icon-tiles, middle-dots, and carded FAQ */
 @import "tailwindcss";
 
 @custom-variant hover-fine (@media (hover: hover) and (pointer: fine));

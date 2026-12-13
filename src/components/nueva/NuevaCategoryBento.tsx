@@ -90,23 +90,20 @@ export function NuevaCategoryBento() {
 
   return (
     <section
-      className="w-full bg-pitch-deep py-16 lg:py-20 border-b border-border-subtle scroll-mt-[116px] sm:scroll-mt-[152px]"
+      className="w-full bg-pitch-deep py-20 lg:py-28 border-b border-border-subtle scroll-mt-[116px] sm:scroll-mt-[152px]"
       id="categorias"
     >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
           {/* Left Column */}
           <div className="lg:col-span-4 flex flex-col justify-between py-2 min-w-0">
             <div>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-text-primary leading-[1.06] font-display text-balance">
-                Selecciones, clubes
-                <span className="block text-primary-container mt-1">
-                  y ediciones retro
-                </span>
+              <h2 className="text-3xl sm:text-4xl lg:text-[48px] font-bold tracking-tight text-text-primary leading-[1.04] font-display text-balance break-words min-w-0">
+                Selecciones, clubes y ediciones retro
               </h2>
 
-              <p className="text-text-secondary text-sm sm:text-base mt-6 max-w-xs leading-relaxed text-pretty">
-                Elegí entre camisetas actuales, clásicos de época y conjuntos listos para salir a la cancha
+              <p className="text-text-secondary text-base mt-5 max-w-[38ch] leading-relaxed text-pretty">
+                Elegí entre camisetas actuales, clásicos de época y conjuntos listos para salir a la cancha.
               </p>
             </div>
 
@@ -185,7 +182,7 @@ export function NuevaCategoryBento() {
                           ? 'none'
                           : 'transform 460ms cubic-bezier(0.22, 1, 0.36, 1), opacity 380ms ease, border-color 200ms ease',
                       }}
-                      className={`group absolute inset-0 rounded-2xl overflow-hidden bg-pitch-card border border-border-subtle shadow-[0_24px_48px_rgba(3,15,29,0.45)] flex flex-col justify-between motion-reduce:transition-none ${
+                      className={`group absolute inset-0 rounded-2xl overflow-hidden bg-pitch-card border border-border-subtle shadow-[0_18px_36px_var(--ds-glass-shadow)] flex flex-col justify-between motion-reduce:transition-none ${
                         isTop
                           ? 'cursor-grab active:cursor-grabbing hover:border-primary-container/50'
                           : 'pointer-events-none'

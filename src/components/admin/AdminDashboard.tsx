@@ -16,7 +16,6 @@ import {
   Tag,
   AlertTriangle,
   ShoppingBag,
-  TrendingUp,
   Loader2,
 } from 'lucide-react';
 import type { AdminProductDTO } from '@/lib/admin-products';
@@ -189,23 +188,23 @@ export function AdminDashboard({
   };
 
   return (
-    <div className="max-w-[1360px] mx-auto px-5 py-8 space-y-6">
+    <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12 py-8 space-y-6">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border-subtle pb-6">
-        <div className="flex items-center gap-3.5">
+        <div className="flex items-center gap-3.5 min-w-0">
           <GoltexLogo
             variant="circular"
             surface="dark"
             sizes="48px"
-            className="w-12 h-12 ring-2 ring-primary-container/30"
+            className="w-12 h-12 ring-2 ring-primary-container/30 shrink-0"
           />
-          <div>
-            <p className="text-[11px] uppercase tracking-[0.2em] text-primary-container font-bold">
-              Panel de Administración • Prisma PostgreSQL
-            </p>
-            <h1 className="font-display text-3xl sm:text-4xl font-bold uppercase tracking-tight text-text-primary mt-1">
-              {activeTab === 'products' ? 'Gestión de Productos' : 'Gestión de Órdenes'}
+          <div className="min-w-0">
+            <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-text-primary break-words min-w-0">
+              {activeTab === 'products' ? 'Gestión de productos' : 'Gestión de órdenes'}
             </h1>
+            <p className="text-sm text-text-secondary mt-0.5">
+              Panel de administración y catálogo en PostgreSQL
+            </p>
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-3">
@@ -222,7 +221,7 @@ export function AdminDashboard({
                 setActiveTab('products');
                 updateUrlParams({ tab: null });
               }}
-              className={`min-h-10 px-3.5 py-1.5 rounded-md text-[13px] font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none ${
+              className={`min-h-10 px-3.5 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none ${
                 activeTab === 'products'
                   ? 'bg-primary-container text-on-primary-container'
                   : 'text-text-secondary hover:text-text-primary'
@@ -238,7 +237,7 @@ export function AdminDashboard({
                 setActiveTab('orders');
                 updateUrlParams({ tab: 'orders' });
               }}
-              className={`min-h-10 px-3.5 py-1.5 rounded-md text-[13px] font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none ${
+              className={`min-h-10 px-3.5 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none ${
                 activeTab === 'orders'
                   ? 'bg-primary-container text-on-primary-container'
                   : 'text-text-secondary hover:text-text-primary'
@@ -250,70 +249,60 @@ export function AdminDashboard({
           <a
             href="/api/admin/subscribers?format=csv"
             download="suscriptores-club-goltex.csv"
-            className="min-h-10 px-4 py-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-text-secondary hover:text-text-primary text-[13px] font-semibold transition-colors inline-flex items-center gap-2 focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
+            className="min-h-10 px-4 py-2 rounded-lg bg-surface-container border border-border-subtle hover:bg-surface-container-high text-text-secondary hover:text-text-primary text-xs font-medium transition-colors inline-flex items-center gap-2 focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
           >
             Exportar suscriptores CSV
           </a>
           <Link
             href="/catalogo"
-            className="min-h-10 px-4 py-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-text-secondary hover:text-text-primary text-[13px] font-semibold transition-colors inline-flex items-center gap-2 focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
+            className="min-h-10 px-4 py-2 rounded-lg bg-surface-container border border-border-subtle hover:bg-surface-container-high text-text-secondary hover:text-text-primary text-xs font-medium transition-colors inline-flex items-center gap-2 focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
           >
             <ExternalLink className="w-4 h-4" aria-hidden="true" />
-            Ver Tienda
+            Ver tienda
           </Link>
           <Link
             href="/admin/productos/nuevo"
-            className="min-h-11 px-5 py-2.5 rounded-lg bg-primary-container hover:bg-primary text-on-primary-container text-[13px] font-bold uppercase tracking-wider transition-colors inline-flex items-center gap-2 shadow focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
+            className="min-h-10 px-4 py-2 rounded-lg bg-primary-container hover:bg-primary text-on-primary-container text-xs font-semibold transition-colors inline-flex items-center gap-2 focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
           >
             <Plus className="w-4 h-4" aria-hidden="true" />
-            Nuevo Producto
+            Nuevo producto
           </Link>
           <UserAccountMenu compact />
         </div>
       </div>
 
-      {/* ArchitectUI-inspired Executive Summary Strip */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="bg-pitch-card border border-border-subtle rounded-xl p-4 flex items-center justify-between gap-3">
-          <div>
-            <p className="text-xs font-medium text-text-secondary">Órdenes registradas</p>
-            <p className="font-display text-3xl font-bold text-text-primary mt-1 tabular-nums">
-              {orderStats.total}
-            </p>
-            <p className="text-xs text-text-secondary mt-0.5">
-              {orderStats.pending} activas por coordinar
-            </p>
-          </div>
-          <div className="w-11 h-11 rounded-xl bg-primary-container/15 text-primary-container flex items-center justify-center shrink-0">
-            <ShoppingBag className="w-5 h-5" aria-hidden="true" />
-          </div>
+      {/* Executive Summary Strip (Hairline Definition List) */}
+      <dl className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-border-subtle border-b border-border-subtle pb-6">
+        <div className="py-3 sm:py-0 sm:pr-6">
+          <dt className="text-xs font-medium text-text-secondary">Órdenes registradas</dt>
+          <dd className="font-display text-3xl font-bold text-text-primary mt-1 tabular-nums">
+            {orderStats.total}
+          </dd>
+          <p className="text-xs text-text-secondary mt-0.5">
+            {orderStats.pending} activas por coordinar
+          </p>
         </div>
 
-        <div className="bg-pitch-card border border-border-subtle rounded-xl p-4 flex items-center justify-between gap-3">
-          <div>
-            <p className="text-xs font-medium text-text-secondary">Ingresos confirmados</p>
-            <p className="font-display text-3xl font-bold text-primary-container mt-1 tabular-nums">
-              $ {formatUYUShort(orderStats.confirmedRevenueUyu)}
-            </p>
-            <p className="text-xs text-text-secondary mt-0.5">
-              {orderStats.confirmedCount} pedidos confirmados
-            </p>
-          </div>
-          <div className="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
-            <TrendingUp className="w-5 h-5" aria-hidden="true" />
-          </div>
+        <div className="py-3 sm:py-0 sm:px-6">
+          <dt className="text-xs font-medium text-text-secondary">Ingresos confirmados</dt>
+          <dd className="font-display text-3xl font-bold text-primary-container mt-1 tabular-nums">
+            $ {formatUYUShort(orderStats.confirmedRevenueUyu)}
+          </dd>
+          <p className="text-xs text-text-secondary mt-0.5">
+            {orderStats.confirmedCount} pedidos confirmados
+          </p>
         </div>
 
-        <div className="bg-pitch-card border border-border-subtle rounded-xl p-4 flex flex-col justify-between gap-2">
+        <div className="py-3 sm:py-0 sm:pl-6 flex flex-col justify-between gap-2">
           <div className="flex items-center justify-between">
-            <p className="text-xs font-medium text-text-secondary">Tasa de confirmación</p>
-            <span className="font-display text-xl font-bold text-text-primary tabular-nums">
+            <dt className="text-xs font-medium text-text-secondary">Tasa de confirmación</dt>
+            <dd className="font-display text-xl font-bold text-text-primary tabular-nums">
               {orderStats.confirmedPct}%
-            </span>
+            </dd>
           </div>
-          <div className="w-full h-2.5 rounded-full bg-surface-container-lowest overflow-hidden">
+          <div className="w-full h-2 rounded-full bg-surface-container-lowest overflow-hidden">
             <div
-              className="h-full w-full origin-left rounded-full bg-gradient-to-r from-primary-container to-emerald-400 transition-transform duration-300 ease-out motion-reduce:transition-none"
+              className="h-full w-full origin-left rounded-full bg-primary-container transition-transform duration-300 ease-out motion-reduce:transition-none"
               style={{
                 transform: `scaleX(${Math.max(0, Math.min(100, orderStats.confirmedPct)) / 100})`,
               }}
@@ -323,7 +312,7 @@ export function AdminDashboard({
             Proporción de consultas convertidas en venta
           </p>
         </div>
-      </div>
+      </dl>
 
       {activeTab === 'orders' ? (
         <AdminOrdersPanel initialOrders={initialOrders} />

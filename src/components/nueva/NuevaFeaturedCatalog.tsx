@@ -129,17 +129,17 @@ function NuevaFeaturedCatalogInner({
 
   return (
     <section
-      className="w-full bg-background py-16 border-b border-border-subtle scroll-mt-[112px] sm:scroll-mt-[144px]"
+      className="w-full bg-background py-20 lg:py-28 border-b border-border-subtle scroll-mt-[112px] sm:scroll-mt-[144px]"
       id="destacados"
     >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
-          <div>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-text-primary leading-tight text-balance">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div className="min-w-0">
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-[48px] font-bold tracking-tight text-text-primary leading-[1.04] text-balance break-words min-w-0">
               Catálogo destacado
             </h2>
-            <p className="text-sm text-text-secondary mt-2 text-pretty tabular-nums">
-              {products.length} modelos de clubes y selecciones · Stock inmediato o por encargo
+            <p className="text-base text-text-secondary mt-3 text-pretty tabular-nums">
+              {products.length} modelos disponibles en stock inmediato o por encargo.
             </p>
           </div>
 
@@ -188,15 +188,15 @@ function NuevaFeaturedCatalogInner({
                 type="button"
                 aria-pressed={active}
                 onClick={() => handleTabChange(tab.id)}
-                className={`relative min-h-10 px-4 py-2 rounded-lg text-[13px] font-medium whitespace-nowrap shrink-0 border transition-colors duration-150 ease-out ${
-                  active
-                    ? isOfferTab
-                      ? 'bg-sale-badge-strong text-white border-sale-badge'
-                      : 'bg-surface-container-high text-text-primary border-primary-container'
-                    : isOfferTab
-                      ? 'bg-surface-container text-sale-badge border-sale-badge/35 hover:text-text-primary hover:bg-surface-container-high'
-                      : 'bg-surface-container text-text-secondary border-border-subtle hover:text-text-primary hover:bg-surface-container-high'
-                }`}
+                  className={`relative min-h-10 px-4 py-2 rounded-lg text-[13px] font-medium whitespace-nowrap shrink-0 border transition-colors duration-150 ease-out ${
+                    active
+                      ? isOfferTab
+                        ? 'bg-sale-badge-strong text-text-primary border-sale-badge'
+                        : 'bg-surface-container-high text-text-primary border-primary-container'
+                      : isOfferTab
+                        ? 'bg-surface-container text-sale-badge border-sale-badge/35 hover:text-text-primary hover:bg-surface-container-high'
+                        : 'bg-surface-container text-text-secondary border-border-subtle hover:text-text-primary hover:bg-surface-container-high'
+                  }`}
               >
                 <span className="relative z-10">{tab.label}</span>
               </button>

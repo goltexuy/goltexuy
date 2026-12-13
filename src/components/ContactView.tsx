@@ -116,33 +116,28 @@ export function ContactView() {
   return (
     <div className="w-full min-h-[100dvh] bg-background">
       {/* Header Banner */}
-      <section className="w-full bg-pitch-deep py-8 px-5 border-b border-border-subtle/40">
-        <div className="max-w-[1360px] mx-auto space-y-3">
+      <section className="w-full bg-pitch-deep py-8 lg:py-10 border-b border-border-subtle">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12 space-y-3">
           <nav
             aria-label="Breadcrumb"
-            className="flex items-center gap-2 text-[12px] font-semibold text-text-secondary"
+            className="flex items-center gap-2 text-xs font-medium text-text-secondary"
           >
             <Link href="/" className="hover:text-primary-container transition-colors flex items-center gap-1">
               <Home className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Inicio</span>
             </Link>
             <span aria-hidden="true">/</span>
-            <span className="text-primary-container">Contacto</span>
+            <span className="text-primary">Contacto</span>
           </nav>
 
-          <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-primary">
-            <span className="px-2 py-0.5 rounded bg-surface-container border border-border-subtle text-primary-container font-semibold">
-              Atención directa · Uruguay
-            </span>
-          </p>
-          <h1 className="font-display text-[40px] sm:text-[56px] font-extrabold text-text-primary leading-[1.02] tracking-tight text-balance">
+          <h1 className="font-display text-4xl sm:text-5xl lg:text-[64px] font-bold text-text-primary leading-[1.02] tracking-tight text-balance break-words min-w-0">
             <span className="ds-hero-line-wrap">
               <span className="ds-hero-line" style={{ '--line-delay': '60ms' } as React.CSSProperties}>
                 Hablá directo con Goltex.uy
               </span>
             </span>
           </h1>
-          <p className="text-[15px] sm:text-[16px] text-text-secondary max-w-2xl leading-relaxed text-pretty">
+          <p className="text-base text-text-secondary max-w-[54ch] leading-relaxed text-pretty">
             Confirmamos stock, fotos reales y talles por WhatsApp antes de que transfieras.
           </p>
         </div>
@@ -150,33 +145,29 @@ export function ContactView() {
 
       {/* Main Content */}
       <div className="ds-alt-surface w-full">
-        <section className="w-full max-w-[1360px] mx-auto px-5 py-12 space-y-14">
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-8 items-start">
-          {/* Left Column: Direct Channels & Logistics Info */}
-          <div className="space-y-4">
-            <div className="p-6 rounded-2xl bg-pitch-card border border-border-subtle/60 space-y-4">
-              <div className="flex items-center gap-3">
-                <div className="w-11 h-11 rounded-xl bg-primary-container text-pitch-deep flex items-center justify-center shrink-0">
-                  <MessageCircle className="w-5 h-5" aria-hidden="true" />
-                </div>
-                <div>
-                  <h2 className="font-display text-[24px] font-bold text-text-primary leading-none">
-                    WhatsApp
-                  </h2>
-                  <p className="text-[13px] text-text-secondary mt-1 tabular-nums">
-                    {WHATSAPP_DISPLAY}
-                  </p>
-                </div>
+        <section className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12 py-12 lg:py-16 space-y-16 lg:space-y-24">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-8 lg:gap-12 items-start">
+          {/* Left Column: Direct Channels & Logistics Info (Hairline Stack) */}
+          <div className="divide-y divide-border-subtle border-y border-border-subtle">
+            <div className="py-6 space-y-3">
+              <div className="flex items-center justify-between gap-3">
+                <h2 className="font-display text-2xl font-bold text-text-primary leading-none flex items-center gap-2.5">
+                  <MessageCircle className="w-5 h-5 text-primary-container shrink-0" aria-hidden="true" />
+                  <span>WhatsApp</span>
+                </h2>
+                <span className="text-sm text-text-secondary tabular-nums">
+                  {WHATSAPP_DISPLAY}
+                </span>
               </div>
-              <p className="text-[13px] text-text-secondary leading-relaxed text-pretty">
+              <p className="text-sm text-text-secondary leading-relaxed text-pretty">
                 Canal principal para confirmar stock y talle, pedir fotos reales, consultar promociones vigentes y coordinar el envío.
               </p>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-2 pt-1">
                 <a
                   href={`https://wa.me/${WHATSAPP_PHONE}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 min-h-11 px-4 py-2.5 rounded-xl bg-primary-container hover:bg-surface-tint text-pitch-deep font-display text-[17px] font-bold flex items-center justify-center gap-2 transition-colors"
+                  className="flex-1 min-h-11 px-4 py-2.5 rounded-xl bg-primary-container hover:bg-surface-tint text-on-primary-container font-semibold text-sm flex items-center justify-center gap-2 transition-colors"
                 >
                   <MessageCircle className="w-4 h-4" aria-hidden="true" />
                   <span>Abrir WhatsApp</span>
@@ -186,7 +177,7 @@ export function ContactView() {
                   onClick={() =>
                     void copyText(WHATSAPP_DISPLAY, 'whatsapp', 'Número de WhatsApp copiado')
                   }
-                  className="min-h-11 px-4 py-2.5 rounded-xl bg-surface-container hover:bg-surface-container-high text-text-primary text-[13px] font-semibold flex items-center justify-center gap-1.5 transition-colors"
+                  className="min-h-11 px-4 py-2.5 rounded-xl bg-surface-container border border-border-subtle hover:bg-surface-container-high text-text-primary text-sm font-medium flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                 >
                   {copiedField === 'whatsapp' ? (
                     <>
@@ -203,24 +194,20 @@ export function ContactView() {
               </div>
             </div>
 
-            <div className="p-6 rounded-2xl bg-pitch-card border border-border-subtle/60 space-y-4">
-              <div className="flex items-center gap-3">
-                <div className="w-11 h-11 rounded-xl bg-surface-container text-primary-container flex items-center justify-center shrink-0">
-                  <Mail className="w-5 h-5" aria-hidden="true" />
-                </div>
-                <div className="min-w-0">
-                  <h2 className="font-display text-[24px] font-bold text-text-primary leading-none">
-                    Correo Electrónico
-                  </h2>
-                  <p className="text-[13px] text-text-secondary mt-1 truncate">
-                    {CONTACT_EMAIL}
-                  </p>
-                </div>
+            <div className="py-6 space-y-3">
+              <div className="flex items-center justify-between gap-3">
+                <h2 className="font-display text-2xl font-bold text-text-primary leading-none flex items-center gap-2.5">
+                  <Mail className="w-5 h-5 text-primary-container shrink-0" aria-hidden="true" />
+                  <span>Correo electrónico</span>
+                </h2>
+                <span className="text-sm text-text-secondary truncate">
+                  {CONTACT_EMAIL}
+                </span>
               </div>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-2 pt-1">
                 <a
                   href={`mailto:${CONTACT_EMAIL}`}
-                  className="flex-1 min-h-11 px-4 py-2.5 rounded-xl bg-surface-container hover:bg-surface-container-high text-text-primary font-display text-[17px] font-bold flex items-center justify-center gap-2 transition-colors"
+                  className="flex-1 min-h-11 px-4 py-2.5 rounded-xl bg-surface-container border border-border-subtle hover:bg-surface-container-high text-text-primary font-semibold text-sm flex items-center justify-center gap-2 transition-colors"
                 >
                   <Mail className="w-4 h-4 text-primary-container" aria-hidden="true" />
                   <span>Escribir correo</span>
@@ -230,7 +217,7 @@ export function ContactView() {
                   onClick={() =>
                     void copyText(CONTACT_EMAIL, 'email', 'Correo electrónico copiado')
                   }
-                  className="min-h-11 px-4 py-2.5 rounded-xl bg-surface-container hover:bg-surface-container-high text-text-primary text-[13px] font-semibold flex items-center justify-center gap-1.5 transition-colors"
+                  className="min-h-11 px-4 py-2.5 rounded-xl bg-surface-container border border-border-subtle hover:bg-surface-container-high text-text-primary text-sm font-medium flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                 >
                   {copiedField === 'email' ? (
                     <>
@@ -247,29 +234,29 @@ export function ContactView() {
               </div>
             </div>
 
-            <div className="p-6 rounded-2xl bg-surface-container-low border border-border-subtle/50 space-y-3 text-[13px] text-text-secondary">
+            <dl className="py-6 space-y-4 text-sm text-text-secondary">
               <div className="flex items-start gap-3">
-                <Clock className="w-4 h-4 text-primary-container shrink-0 mt-0.5" aria-hidden="true" />
+                <Clock className="w-4 h-4 text-primary-container shrink-0 mt-1" aria-hidden="true" />
                 <div>
-                  <p className="font-semibold text-text-primary">Horario de atención</p>
-                  <p>Lunes a Sábados de 10:00 a 19:30 hs.</p>
+                  <dt className="font-semibold text-text-primary">Horario de atención</dt>
+                  <dd>Lunes a sábados de 10:00 a 19:30 hs.</dd>
                 </div>
               </div>
               <div className="flex items-start gap-3">
-                <MapPin className="w-4 h-4 text-primary-container shrink-0 mt-0.5" aria-hidden="true" />
+                <MapPin className="w-4 h-4 text-primary-container shrink-0 mt-1" aria-hidden="true" />
                 <div>
-                  <p className="font-semibold text-text-primary">Montevideo</p>
-                  <p>Entrega o retiro a coordinar; envíos por cadetería o agencia.</p>
+                  <dt className="font-semibold text-text-primary">Montevideo</dt>
+                  <dd>Entrega o retiro a coordinar; envíos por cadetería o agencia.</dd>
                 </div>
               </div>
               <div className="flex items-start gap-3">
-                <Truck className="w-4 h-4 text-primary-container shrink-0 mt-0.5" aria-hidden="true" />
+                <Truck className="w-4 h-4 text-primary-container shrink-0 mt-1" aria-hidden="true" />
                 <div>
-                  <p className="font-semibold text-text-primary">Interior (19 departamentos)</p>
-                  <p>DAC, Mirtrans y Correo Uruguayo con código de seguimiento al despachar.</p>
+                  <dt className="font-semibold text-text-primary">Interior (19 departamentos)</dt>
+                  <dd>DAC, Mirtrans y Correo Uruguayo con código de seguimiento al despachar.</dd>
                 </div>
               </div>
-            </div>
+            </dl>
           </div>
 
           {/* Right Column: Interactive Inquiry Builder */}
@@ -442,38 +429,35 @@ export function ContactView() {
           </form>
         </div>
 
-        {/* FAQ Accordion */}
-        <div className="space-y-6">
-          <div>
-            <h2 className="font-display text-[34px] sm:text-[42px] font-bold text-text-primary leading-none text-balance">
+        {/* FAQ Accordion (Split Hairline Rows) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start pt-4 border-t border-border-subtle">
+          <div className="lg:col-span-4 min-w-0">
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-[48px] font-bold text-text-primary leading-[1.04] tracking-tight text-balance break-words min-w-0">
               Preguntas frecuentes
             </h2>
-            <p className="text-[14px] text-text-secondary mt-2 text-pretty">
+            <p className="text-base text-text-secondary mt-3 max-w-[36ch] leading-relaxed text-pretty">
               Respuestas rápidas sobre stock, medios de pago, envíos y cambios.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="lg:col-span-8 min-w-0 divide-y divide-border-subtle border-y border-border-subtle">
             {CONTACT_FAQS.map((faq) => {
               const isOpen = openFaqId === faq.id;
               const panelId = `${faq.id}-panel`;
               return (
-                <div
-                  key={faq.id}
-                  className="rounded-2xl bg-pitch-card border border-border-subtle/60 overflow-hidden"
-                >
+                <div key={faq.id} className="py-1">
                   <button
                     type="button"
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => setOpenFaqId(isOpen ? '' : faq.id)}
-                    className="w-full min-h-14 p-5 text-left flex items-center justify-between gap-4 hover:bg-pitch-card-hover transition-colors"
+                    className="w-full min-h-14 py-4 text-left flex items-center justify-between gap-4 hover:text-primary transition-colors cursor-pointer"
                   >
-                    <span className="font-display text-[20px] font-bold text-text-primary leading-snug">
+                    <span className="font-display text-xl sm:text-2xl font-medium text-text-primary leading-snug">
                       {faq.question}
                     </span>
                     <ChevronDown
-                      className={`w-5 h-5 text-primary-container shrink-0 transition-transform duration-200 motion-reduce:transition-none ${
+                      className={`w-4 h-4 text-text-secondary shrink-0 transition-transform duration-150 motion-reduce:transition-none ${
                         isOpen ? 'rotate-180' : ''
                       }`}
                       aria-hidden="true"
@@ -482,7 +466,7 @@ export function ContactView() {
                   {isOpen && (
                     <div
                       id={panelId}
-                      className="px-5 pb-5 text-[14px] text-text-secondary leading-relaxed border-t border-border-subtle/40 pt-3 text-pretty"
+                      className="pb-5 pr-8 text-base text-text-secondary max-w-[65ch] leading-relaxed text-pretty"
                     >
                       {faq.answer}
                     </div>

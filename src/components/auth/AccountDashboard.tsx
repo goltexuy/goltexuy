@@ -4,7 +4,7 @@ import React, { useRef, useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { signOut, useSession } from 'next-auth/react';
-import { LogOut, Package, ShieldCheck, ShoppingBag, CheckCircle2, User as UserIcon, Loader2 } from 'lucide-react';
+import { LogOut, Package, ShieldCheck, User as UserIcon, Loader2 } from 'lucide-react';
 import { formatUYU } from '@/lib/catalog';
 import { useAccessibleFormValidation } from './useAccessibleFormValidation';
 
@@ -129,44 +129,44 @@ export function AccountDashboard({ initialProfile }: { initialProfile: AccountPr
   };
 
   return (
-    <div className="max-w-5xl mx-auto pt-28 pb-16 px-4 sm:px-6 space-y-8">
+    <div className="max-w-[1440px] mx-auto pt-24 pb-16 px-4 sm:px-6 lg:px-12 space-y-8">
       {/* Header de cuenta */}
-      <div className="bg-pitch-card border border-border-subtle rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="flex items-center gap-4">
+      <div className="border-b border-border-subtle pb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex items-center gap-4 min-w-0">
           {initialProfile.image ? (
             <Image
               src={initialProfile.image}
               alt={name || initialProfile.email}
               width={56}
               height={56}
-              className="w-14 h-14 rounded-full object-cover ring-2 ring-primary-container/40"
+              className="w-14 h-14 rounded-full object-cover ring-2 ring-primary-container/40 shrink-0"
             />
           ) : (
-            <div className="w-14 h-14 rounded-full bg-surface-container flex items-center justify-center ring-2 ring-primary-container/30 text-primary-container">
+            <div className="w-14 h-14 rounded-full bg-surface-container flex items-center justify-center ring-2 ring-primary-container/30 text-primary-container shrink-0">
               <UserIcon className="w-7 h-7" aria-hidden="true" />
             </div>
           )}
-          <div>
-            <div className="flex items-center gap-2 flex-wrap">
-              <h1 className="font-display text-3xl uppercase font-bold text-text-primary leading-none text-balance">
-                {name || 'Mi Cuenta'}
+          <div className="min-w-0">
+            <div className="flex items-center gap-2.5 flex-wrap">
+              <h1 className="font-display text-3xl sm:text-4xl font-bold text-text-primary leading-none text-balance break-words min-w-0">
+                {name || 'Mi cuenta'}
               </h1>
               {initialProfile.role === 'ADMIN' && (
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold uppercase bg-primary-container/15 text-primary-container border border-primary-container/30">
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary-container/15 text-primary-container border border-primary-container/30">
                   <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
                   Admin
                 </span>
               )}
             </div>
-            <p className="text-sm text-text-secondary mt-1">{initialProfile.email}</p>
+            <p className="text-sm text-text-secondary mt-1.5 truncate">{initialProfile.email}</p>
           </div>
         </div>
 
-        <div className="flex items-center gap-3 flex-wrap">
+        <div className="flex items-center gap-3 flex-wrap shrink-0">
           {initialProfile.role === 'ADMIN' && (
             <Link
               href="/admin"
-              className="min-h-11 px-4 py-2 rounded-xl bg-surface-container border border-border-subtle text-sm font-semibold text-text-primary hover:border-primary-container transition-colors inline-flex items-center gap-2 focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
+              className="min-h-10 px-4 py-2 rounded-xl bg-surface-container border border-border-subtle text-sm font-medium text-text-primary hover:border-primary-container transition-colors inline-flex items-center gap-2 focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
             >
               <ShieldCheck className="w-4 h-4 text-primary-container" aria-hidden="true" />
               Panel Admin
@@ -175,7 +175,7 @@ export function AccountDashboard({ initialProfile }: { initialProfile: AccountPr
           <button
             type="button"
             onClick={() => signOut({ callbackUrl: '/' })}
-            className="min-h-11 px-4 py-2 rounded-xl bg-surface-container border border-border-subtle text-sm font-semibold text-text-primary hover:border-sale-badge/60 hover:text-sale-badge transition-colors inline-flex items-center gap-2 cursor-pointer focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
+            className="min-h-10 px-4 py-2 rounded-xl bg-surface-container border border-border-subtle text-sm font-medium text-text-primary hover:border-sale-badge/60 hover:text-sale-badge transition-colors inline-flex items-center gap-2 cursor-pointer focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
           >
             <LogOut className="w-4 h-4" aria-hidden="true" />
             Cerrar sesión
@@ -183,46 +183,31 @@ export function AccountDashboard({ initialProfile }: { initialProfile: AccountPr
         </div>
       </div>
 
-      {/* KPI Summary Strip */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="bg-pitch-card border border-border-subtle rounded-xl p-4 flex items-center justify-between gap-3">
-          <div>
-            <p className="text-xs font-medium text-text-secondary">Pedidos registrados</p>
-            <p className="font-display text-3xl font-bold text-text-primary mt-1 tabular-nums">
-              {initialProfile.orders.length}
-            </p>
-          </div>
-          <div className="w-11 h-11 rounded-xl bg-primary-container/15 text-primary-container flex items-center justify-center shrink-0">
-            <ShoppingBag className="w-5 h-5" aria-hidden="true" />
-          </div>
+      {/* KPI Summary Strip (Hairline Definition List) */}
+      <dl className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-border-subtle border-b border-border-subtle pb-6">
+        <div className="py-3 sm:py-0 sm:pr-6">
+          <dt className="text-xs font-medium text-text-secondary">Pedidos registrados</dt>
+          <dd className="font-display text-3xl font-bold text-text-primary mt-1 tabular-nums">
+            {initialProfile.orders.length}
+          </dd>
         </div>
 
-        <div className="bg-pitch-card border border-border-subtle rounded-xl p-4 flex items-center justify-between gap-3">
-          <div>
-            <p className="text-xs font-medium text-text-secondary">Pedidos confirmados</p>
-            <p className="font-display text-3xl font-bold text-emerald-400 mt-1 tabular-nums">
-              {confirmedOrdersCount}
-            </p>
-          </div>
-          <div className="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
-            <CheckCircle2 className="w-5 h-5" aria-hidden="true" />
-          </div>
+        <div className="py-3 sm:py-0 sm:px-6">
+          <dt className="text-xs font-medium text-text-secondary">Pedidos confirmados</dt>
+          <dd className="font-display text-3xl font-bold text-status-valid mt-1 tabular-nums">
+            {confirmedOrdersCount}
+          </dd>
         </div>
 
-        <div className="bg-pitch-card border border-border-subtle rounded-xl p-4 flex items-center justify-between gap-3">
-          <div>
-            <p className="text-xs font-medium text-text-secondary">Compras confirmadas</p>
-            <p className="font-display text-3xl font-bold text-primary-container mt-1 tabular-nums">
-              {formatUYU(totalSpentUyu)}
-            </p>
-          </div>
-          <div className="w-11 h-11 rounded-xl bg-surface-container text-primary-container flex items-center justify-center shrink-0">
-            <Package className="w-5 h-5" aria-hidden="true" />
-          </div>
+        <div className="py-3 sm:py-0 sm:pl-6">
+          <dt className="text-xs font-medium text-text-secondary">Compras confirmadas</dt>
+          <dd className="font-display text-3xl font-bold text-primary-container mt-1 tabular-nums">
+            {formatUYU(totalSpentUyu)}
+          </dd>
         </div>
-      </div>
+      </dl>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Datos personales y envío */}
         <section
           aria-labelledby="account-profile-heading"
@@ -231,7 +216,7 @@ export function AccountDashboard({ initialProfile }: { initialProfile: AccountPr
           <div>
             <h2
               id="account-profile-heading"
-              className="font-display text-2xl uppercase font-bold text-text-primary"
+              className="font-display text-2xl font-bold text-text-primary"
             >
               Datos para envíos
             </h2>
@@ -268,7 +253,7 @@ export function AccountDashboard({ initialProfile }: { initialProfile: AccountPr
             <div className="ds-field-group flex flex-col gap-1.5">
               <label
                 htmlFor="account-name"
-                className="ds-field-label text-xs font-bold uppercase tracking-wider text-text-secondary"
+                className="ds-field-label text-xs font-medium text-text-secondary"
               >
                 Nombre completo <span aria-hidden="true" className="text-primary-container">*</span>
               </label>
@@ -295,7 +280,7 @@ export function AccountDashboard({ initialProfile }: { initialProfile: AccountPr
               <div className="flex flex-col gap-1.5">
                 <label
                   htmlFor="account-phone"
-                  className="text-xs font-bold uppercase tracking-wider text-text-secondary"
+                  className="text-xs font-medium text-text-secondary"
                 >
                   Celular / WhatsApp
                 </label>
@@ -314,7 +299,7 @@ export function AccountDashboard({ initialProfile }: { initialProfile: AccountPr
               <div className="flex flex-col gap-1.5">
                 <label
                   htmlFor="account-ci"
-                  className="text-xs font-bold uppercase tracking-wider text-text-secondary"
+                  className="text-xs font-medium text-text-secondary"
                 >
                   Cédula (para DAC / agencia)
                 </label>
@@ -336,7 +321,7 @@ export function AccountDashboard({ initialProfile }: { initialProfile: AccountPr
               <div className="flex flex-col gap-1.5">
                 <label
                   htmlFor="account-department"
-                  className="text-xs font-bold uppercase tracking-wider text-text-secondary"
+                  className="text-xs font-medium text-text-secondary"
                 >
                   Departamento
                 </label>
@@ -355,7 +340,7 @@ export function AccountDashboard({ initialProfile }: { initialProfile: AccountPr
               <div className="flex flex-col gap-1.5">
                 <label
                   htmlFor="account-locality"
-                  className="text-xs font-bold uppercase tracking-wider text-text-secondary"
+                  className="text-xs font-medium text-text-secondary"
                 >
                   Localidad / Barrio
                 </label>
@@ -375,7 +360,7 @@ export function AccountDashboard({ initialProfile }: { initialProfile: AccountPr
             <div className="flex flex-col gap-1.5">
               <label
                 htmlFor="account-address"
-                className="text-xs font-bold uppercase tracking-wider text-text-secondary"
+                className="text-xs font-medium text-text-secondary"
               >
                 Dirección habitual
               </label>
@@ -394,7 +379,7 @@ export function AccountDashboard({ initialProfile }: { initialProfile: AccountPr
             <button
               type="submit"
               disabled={isSaving}
-              className="w-full min-h-12 px-5 py-3 rounded-xl bg-primary-container text-pitch-deep font-display text-xl uppercase font-bold tracking-wide hover:bg-surface-tint transition-colors disabled:opacity-60 cursor-pointer inline-flex items-center justify-center gap-2 focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
+              className="w-full min-h-12 px-5 py-3 rounded-xl bg-primary-container text-on-primary-container text-sm font-semibold hover:bg-surface-tint transition-colors disabled:opacity-60 cursor-pointer inline-flex items-center justify-center gap-2 focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
             >
               {isSaving && (
                 <Loader2 className="w-5 h-5 animate-spin motion-reduce:animate-none" aria-hidden="true" />
@@ -413,7 +398,7 @@ export function AccountDashboard({ initialProfile }: { initialProfile: AccountPr
             <div>
               <h2
                 id="account-orders-heading"
-                className="font-display text-2xl uppercase font-bold text-text-primary scroll-mt-[116px] sm:scroll-mt-[152px]"
+                className="font-display text-2xl font-bold text-text-primary scroll-mt-[116px] sm:scroll-mt-[152px]"
               >
                 Mis pedidos
               </h2>
@@ -421,51 +406,55 @@ export function AccountDashboard({ initialProfile }: { initialProfile: AccountPr
                 Consultas y compras asociadas a tu cuenta.
               </p>
             </div>
-            <Package className="w-6 h-6 text-primary-container shrink-0" aria-hidden="true" />
+            <Package className="w-5 h-5 text-primary-container shrink-0" aria-hidden="true" />
           </div>
 
           {initialProfile.orders.length === 0 ? (
-            <div className="rounded-xl bg-surface-container-low border border-border-subtle p-6 text-center space-y-3">
+            <div className="border-t border-border-subtle pt-6 text-center space-y-3">
               <p className="text-sm text-text-secondary">
                 Todavía no registraste pedidos con esta cuenta.
               </p>
               <Link
                 href="/catalogo"
-                className="inline-flex items-center justify-center min-h-11 px-4 py-2 rounded-xl bg-primary-container text-pitch-deep font-display text-lg uppercase font-bold hover:bg-surface-tint transition-colors focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
+                className="inline-flex items-center justify-center min-h-10 px-5 py-2 rounded-xl bg-primary-container text-on-primary-container text-sm font-semibold hover:bg-surface-tint transition-colors focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
               >
                 Explorar catálogo
               </Link>
             </div>
           ) : (
-            <ul className="space-y-3">
+            <ul className="divide-y divide-border-subtle border-t border-border-subtle">
               {initialProfile.orders.map((order) => {
                 const badge = ORDER_STATUS_BADGES[order.status] ?? ORDER_STATUS_BADGES.INQUIRY;
                 return (
                   <li
                     key={order.id}
-                    className="rounded-xl bg-surface-container-low border border-border-subtle p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                    className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                   >
                     <div className="space-y-1">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="font-mono text-sm font-bold text-text-primary">
+                        <span className="font-mono text-sm font-semibold text-text-primary">
                           #{order.orderCode}
                         </span>
                         <span
-                          className={`text-[11px] font-bold uppercase px-2 py-0.5 rounded-full border ${badge.className}`}
+                          className={`text-xs font-medium px-2.5 py-0.5 rounded-full border ${badge.className}`}
                         >
                           {badge.label}
                         </span>
                       </div>
-                      <p className="text-xs text-text-secondary">
-                        {isClient
-                          ? new Intl.DateTimeFormat('es-UY', {
-                              day: '2-digit',
-                              month: 'short',
-                              year: 'numeric',
-                            }).format(new Date(order.createdAt))
-                          : order.createdAt.slice(0, 10)}{' '}
-                        • {order.itemsCount} {order.itemsCount === 1 ? 'camiseta' : 'camisetas'}
-                        {order.department ? ` • ${order.department}` : ''}
+                      <p className="text-xs text-text-secondary flex flex-wrap items-center gap-x-3 gap-y-0.5">
+                        <span>
+                          {isClient
+                            ? new Intl.DateTimeFormat('es-UY', {
+                                day: '2-digit',
+                                month: 'short',
+                                year: 'numeric',
+                              }).format(new Date(order.createdAt))
+                            : order.createdAt.slice(0, 10)}
+                        </span>
+                        <span>
+                          {order.itemsCount} {order.itemsCount === 1 ? 'camiseta' : 'camisetas'}
+                        </span>
+                        {order.department && <span>{order.department}</span>}
                       </p>
                     </div>
                     <div className="text-left sm:text-right">
