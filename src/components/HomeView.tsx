@@ -75,6 +75,7 @@ export function HomeView({
         />
       </div>
       <NuevaCategoryBento />
+      <NuevaSizeGuide />
       <div className="ds-deferred-section ds-alt-surface">
         <NuevaFaqSection />
       </div>

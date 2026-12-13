@@ -148,7 +148,7 @@ function NuevaFeaturedCatalogInner({
               Buscar producto por equipo, jugador o prenda
             </label>
             <Search
-              className="w-4 h-4 stroke-[1.5] text-text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+              className="w-4 h-4 stroke-[1.5] text-text-secondary absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
               aria-hidden="true"
             />
             <input
@@ -159,7 +159,7 @@ function NuevaFeaturedCatalogInner({
               value={query}
               onChange={(e) => handleQueryChange(e.target.value)}
               placeholder="Buscar equipo, jugador o prenda"
-              className="w-full min-h-11 bg-surface-container text-text-primary placeholder:text-text-muted text-base sm:text-sm pl-10 pr-10 py-2.5 rounded-lg border border-border-subtle"
+              className="w-full min-h-11 bg-surface-container text-text-primary placeholder:text-text-secondary/80 text-base sm:text-sm pl-10 pr-10 py-2.5 rounded-lg border border-border-subtle"
             />
             {query && (
               <button

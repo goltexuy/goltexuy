@@ -38,7 +38,7 @@ export function NuevaSizeGuide() {
         <div className="space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <div>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-text-primary leading-tight text-balance">
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-[48px] font-bold tracking-tight text-text-primary leading-[1.04] text-balance break-words min-w-0">
                 Elegí tu versión y talle sin dudas
               </h2>
               <p className="text-sm text-text-secondary mt-1.5 text-pretty">
@@ -55,7 +55,7 @@ export function NuevaSizeGuide() {
               >
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-[11px] uppercase tracking-wider text-primary-container font-semibold">
+                    <span className="text-xs font-medium text-primary">
                       {v.subtitle}
                     </span>
                     <span className="font-mono text-xs font-semibold text-text-primary tabular-nums">

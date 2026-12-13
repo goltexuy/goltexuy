@@ -175,7 +175,7 @@ export function ProductCard({
             <div>
               {renderPriceRow('text-xl')}
               <p className="text-xs text-text-secondary flex items-center gap-1.5 mt-1">
-                <CreditCard className="w-4 h-4 stroke-[1.5] text-text-muted" aria-hidden="true" />
+                <CreditCard className="w-4 h-4 stroke-[1.5] text-text-secondary" aria-hidden="true" />
                 Transferencia, Mercado Pago o Efectivo · Stock por WhatsApp
               </p>
             </div>
@@ -433,7 +433,7 @@ export function ProductCard({
               {product.club}
             </p>
             {product.edition && (
-              <span className="text-[11px] font-mono text-text-muted shrink-0">
+              <span className="text-xs font-medium text-text-secondary shrink-0">
                 {product.edition}
               </span>
             )}

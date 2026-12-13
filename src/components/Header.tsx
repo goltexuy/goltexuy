@@ -95,6 +95,7 @@ export function Header() {
 
   const isNavActive = (matchKey: string) => {
     if (matchKey === 'inicio') return pathname === '/';
+    if (matchKey === 'sorteo') return pathname === '/sorteo' || pathname.startsWith('/sorteo/');
     if (matchKey === 'contacto') return pathname === '/contacto';
     if (pathname !== '/catalogo') return false;
     if (matchKey === 'camiseta') return currentTipo === 'camiseta';
