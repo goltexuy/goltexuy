@@ -150,7 +150,10 @@ export function AdminProductForm({
 
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
-  const [autofilling, setAutofilling] = useState(false);
+  const [autofillScope, setAutofillScope] = useState<
+    'identification' | 'attributes' | 'advanced' | 'all' | null
+  >(null);
+  const autofilling = autofillScope !== null;
   const [isDirty, setIsDirty] = useState(false);
   const [overwriteAdvanced, setOverwriteAdvanced] = useState(false);
   const [fieldSources, setFieldSources] = useState<Record<string, 'ai' | 'rule'>>({});
@@ -339,23 +342,32 @@ export function AdminProductForm({
     }
   };
 
-  const handleAutofillAdvanced = async () => {
-    setAutofilling(true);
+  const handleAutofill = async (
+    scope: 'identification' | 'attributes' | 'advanced' | 'all'
+  ) => {
+    setAutofillScope(scope);
     setErrorMsg(null);
     setAutofillSummary(null);
-    setShowAdvanced(true);
+    if (scope === 'advanced' || scope === 'all') {
+      setShowAdvanced(true);
+    }
 
     try {
       const res = await fetch('/api/admin/products/autofill', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          scope,
+          id,
           title,
           slug: slug || slugify(title),
+          availability,
           team,
           season,
           brand,
           collection,
+          product_type: productType,
+          player_number: playerNumber,
           kit_version: kitVersion,
           style,
           color,
@@ -378,29 +390,60 @@ export function AdminProductForm({
       const applyField = (
         key: string,
         currentVal: string,
-        setter: React.Dispatch<React.SetStateAction<string>>
+        setter: React.Dispatch<React.SetStateAction<string>>,
+        allowPlaceholderReplace = false
       ) => {
         const nextVal = suggested[key];
         if (!nextVal) return;
-        if (overwriteAdvanced || !currentVal.trim()) {
-          setter(nextVal);
+        const isPlaceholder =
+          allowPlaceholderReplace &&
+          (currentVal === 'actual' || currentVal === 'A confirmar');
+        if (overwriteAdvanced || !currentVal.trim() || isPlaceholder) {
+          if (nextVal !== currentVal) {
+            setter(nextVal);
+            updatedCount += 1;
+          }
           if (sources[key]) appliedSources[key] = sources[key];
-          updatedCount += 1;
         }
       };
 
-      applyField('item_group_id', itemGroupId, setItemGroupId);
-      applyField('shipping_weight', shippingWeight, setShippingWeight);
-      applyField('sport', sport, setSport);
-      applyField('condition', condition, setCondition);
-      applyField('gender', gender, setGender);
-      applyField('age_group', ageGroup, setAgeGroup);
-      applyField('google_product_category', googleCategory, setGoogleCategory);
-      applyField('fb_product_category', fbCategory, setFbCategory);
-      applyField('link', link, setLink);
-      applyField('pattern', pattern, setPattern);
-      applyField('shipping', shipping, setShipping);
-      applyField('offer_disclaimer', offerDisclaimer, setOfferDisclaimer);
+      if (scope === 'identification' || scope === 'all') {
+        applyField('title', title, setTitle);
+        applyField('id', id, setId);
+        applyField('slug', slug, setSlug);
+        applyField('availability', availability, setAvailability, true);
+        applyField('delivery_mode', deliveryMode, setDeliveryMode, true);
+      }
+
+      if (scope === 'attributes' || scope === 'all') {
+        applyField('collection', collection, setCollection, true);
+        applyField('product_type', productType, setProductType, overwriteAdvanced);
+        applyField('team', team, setTeam);
+        applyField('season', season, setSeason);
+        applyField('brand', brand, setBrand);
+        applyField('player_number', playerNumber, setPlayerNumber);
+        applyField('kit_version', kitVersion, setKitVersion, true);
+        applyField('style', style, setStyle);
+        applyField('color', color, setColor);
+        applyField('material', material, setMaterial);
+        applyField('description', description, setDescription);
+        applyField('product_tags', tagsText, setTagsText);
+      }
+
+      if (scope === 'advanced' || scope === 'all') {
+        applyField('item_group_id', itemGroupId, setItemGroupId);
+        applyField('shipping_weight', shippingWeight, setShippingWeight);
+        applyField('sport', sport, setSport);
+        applyField('condition', condition, setCondition);
+        applyField('gender', gender, setGender);
+        applyField('age_group', ageGroup, setAgeGroup);
+        applyField('google_product_category', googleCategory, setGoogleCategory);
+        applyField('fb_product_category', fbCategory, setFbCategory);
+        applyField('link', link, setLink);
+        applyField('pattern', pattern, setPattern);
+        applyField('shipping', shipping, setShipping);
+        applyField('offer_disclaimer', offerDisclaimer, setOfferDisclaimer);
+      }
 
       if (updatedCount > 0) {
         setIsDirty(true);
@@ -416,7 +459,7 @@ export function AdminProductForm({
         err instanceof Error ? err.message : 'Error al autocompletar con IA.'
       );
     } finally {
-      setAutofilling(false);
+      setAutofillScope(null);
     }
   };
 
@@ -559,6 +602,21 @@ export function AdminProductForm({
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            disabled={autofilling}
+            onClick={() => handleAutofill('all')}
+            className="min-h-10 px-4 py-2.5 rounded-lg bg-surface-container hover:bg-primary-container hover:text-on-primary-container text-primary-container text-[13px] font-bold inline-flex items-center gap-2 transition-colors disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
+          >
+            {autofillScope === 'all' ? (
+              <Loader2 className="w-4 h-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />
+            ) : (
+              <Sparkles className="w-4 h-4" aria-hidden="true" />
+            )}
+            <span>
+              {autofillScope === 'all' ? 'Sugiriendo…' : 'Sugerir 1, 3 y 5 con IA'}
+            </span>
+          </button>
           {mode === 'edit' && slug && (
             <Link
               href={`/producto/${slug}`}
@@ -609,6 +667,15 @@ export function AdminProductForm({
           {successMsg}
         </div>
       )}
+      {autofillSummary && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="px-4 py-3 rounded-xl bg-primary-container/10 border border-primary-container/30 text-[13px] text-primary"
+        >
+          {autofillSummary}
+        </div>
+      )}
 
       {/* Section 1: Identificación y Estado */}
       <section className="bg-pitch-card border border-border-subtle rounded-xl p-5 space-y-4">
@@ -616,14 +683,29 @@ export function AdminProductForm({
           <h2 className="font-display text-xl font-bold uppercase text-text-primary">
             1. Identificación y Estado
           </h2>
-          <button
-            type="button"
-            onClick={handleAutoIdentifiers}
-            className="min-h-10 px-1 text-[12px] font-semibold text-primary-container hover:underline inline-flex items-center gap-1 rounded focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
-          >
-            <Wand2 className="w-3.5 h-3.5" aria-hidden="true" />
-            Autogenerar SKU y Slug
-          </button>
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              disabled={autofilling}
+              onClick={() => handleAutofill('identification')}
+              className="min-h-10 px-3 py-1.5 rounded-lg bg-surface-container hover:bg-primary-container hover:text-on-primary-container text-primary-container text-[12px] font-bold inline-flex items-center gap-1.5 transition-colors disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
+            >
+              {autofillScope === 'identification' ? (
+                <Loader2 className="w-3.5 h-3.5 animate-spin motion-reduce:animate-none" aria-hidden="true" />
+              ) : (
+                <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+              )}
+              <span>{autofillScope === 'identification' ? 'Sugiriendo…' : 'Sugerir con IA'}</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleAutoIdentifiers}
+              className="min-h-10 px-1 text-[12px] font-semibold text-primary-container hover:underline inline-flex items-center gap-1 rounded focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
+            >
+              <Wand2 className="w-3.5 h-3.5" aria-hidden="true" />
+              Autogenerar SKU y Slug
+            </button>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -894,9 +976,24 @@ export function AdminProductForm({
 
       {/* Section 3: Datos de Camiseta y Catálogo */}
       <section className="bg-pitch-card border border-border-subtle rounded-xl p-5 space-y-4">
-        <h2 className="font-display text-xl font-bold uppercase text-text-primary">
-          3. Datos de Camiseta y Atributos
-        </h2>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="font-display text-xl font-bold uppercase text-text-primary">
+            3. Datos de Camiseta y Atributos
+          </h2>
+          <button
+            type="button"
+            disabled={autofilling}
+            onClick={() => handleAutofill('attributes')}
+            className="min-h-10 px-3 py-1.5 rounded-lg bg-surface-container hover:bg-primary-container hover:text-on-primary-container text-primary-container text-[12px] font-bold inline-flex items-center gap-1.5 transition-colors disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
+          >
+            {autofillScope === 'attributes' ? (
+              <Loader2 className="w-3.5 h-3.5 animate-spin motion-reduce:animate-none" aria-hidden="true" />
+            ) : (
+              <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+            )}
+            <span>{autofillScope === 'attributes' ? 'Sugiriendo…' : 'Sugerir con IA'}</span>
+          </button>
+        </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           <div>
             <label htmlFor="product-collection" className="block text-[12px] font-semibold text-text-secondary mb-1">
@@ -1360,15 +1457,15 @@ export function AdminProductForm({
             <button
               type="button"
               disabled={autofilling}
-              onClick={handleAutofillAdvanced}
+              onClick={() => handleAutofill('advanced')}
               className="min-h-10 px-4 py-2 rounded-lg bg-surface-container hover:bg-primary-container hover:text-on-primary-container text-primary-container text-[12px] font-bold inline-flex items-center gap-1.5 transition-colors disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
             >
-              {autofilling ? (
+              {autofillScope === 'advanced' ? (
                 <Loader2 className="w-4 h-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />
               ) : (
                 <Sparkles className="w-4 h-4" aria-hidden="true" />
               )}
-              <span>{autofilling ? 'Generando…' : 'Autocompletar con IA'}</span>
+              <span>{autofillScope === 'advanced' ? 'Generando…' : 'Autocompletar con IA'}</span>
             </button>
           </div>
         </div>
