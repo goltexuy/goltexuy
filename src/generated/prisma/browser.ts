@@ -67,3 +67,8 @@ export type Subscriber = Prisma.SubscriberModel
  * 
  */
 export type GiveawayEntry = Prisma.GiveawayEntryModel
+/**
+ * Model CampaignPrompt
+ * 
+ */
+export type CampaignPrompt = Prisma.CampaignPromptModel

@@ -246,6 +246,12 @@ export function AdminDashboard({
               Órdenes ({initialOrders.length})
             </button>
           </div>
+          <Link
+            href="/admin/campanas"
+            className="min-h-10 px-4 py-2 rounded-lg bg-surface-container border border-border-subtle hover:bg-surface-container-high text-text-secondary hover:text-text-primary text-xs font-medium transition-colors inline-flex items-center gap-2 focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:outline-none"
+          >
+            Prompts de campañas
+          </Link>
           <a
             href="/api/admin/subscribers?format=csv"
             download="suscriptores-club-goltex.csv"

@@ -406,7 +406,8 @@ export const ModelName = {
   VerificationToken: 'VerificationToken',
   PasswordResetToken: 'PasswordResetToken',
   Subscriber: 'Subscriber',
-  GiveawayEntry: 'GiveawayEntry'
+  GiveawayEntry: 'GiveawayEntry',
+  CampaignPrompt: 'CampaignPrompt'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -422,7 +423,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "product" | "productImage" | "order" | "user" | "account" | "session" | "verificationToken" | "passwordResetToken" | "subscriber" | "giveawayEntry"
+    modelProps: "product" | "productImage" | "order" | "user" | "account" | "session" | "verificationToken" | "passwordResetToken" | "subscriber" | "giveawayEntry" | "campaignPrompt"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1166,6 +1167,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    CampaignPrompt: {
+      payload: Prisma.$CampaignPromptPayload<ExtArgs>
+      fields: Prisma.CampaignPromptFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CampaignPromptFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CampaignPromptPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CampaignPromptFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CampaignPromptPayload>
+        }
+        findFirst: {
+          args: Prisma.CampaignPromptFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CampaignPromptPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CampaignPromptFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CampaignPromptPayload>
+        }
+        findMany: {
+          args: Prisma.CampaignPromptFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CampaignPromptPayload>[]
+        }
+        create: {
+          args: Prisma.CampaignPromptCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CampaignPromptPayload>
+        }
+        createMany: {
+          args: Prisma.CampaignPromptCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CampaignPromptCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CampaignPromptPayload>[]
+        }
+        delete: {
+          args: Prisma.CampaignPromptDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CampaignPromptPayload>
+        }
+        update: {
+          args: Prisma.CampaignPromptUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CampaignPromptPayload>
+        }
+        deleteMany: {
+          args: Prisma.CampaignPromptDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CampaignPromptUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CampaignPromptUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CampaignPromptPayload>[]
+        }
+        upsert: {
+          args: Prisma.CampaignPromptUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CampaignPromptPayload>
+        }
+        aggregate: {
+          args: Prisma.CampaignPromptAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCampaignPrompt>
+        }
+        groupBy: {
+          args: Prisma.CampaignPromptGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CampaignPromptGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CampaignPromptCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CampaignPromptCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1415,6 +1490,23 @@ export const GiveawayEntryScalarFieldEnum = {
 } as const
 
 export type GiveawayEntryScalarFieldEnum = (typeof GiveawayEntryScalarFieldEnum)[keyof typeof GiveawayEntryScalarFieldEnum]
+
+
+export const CampaignPromptScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  category: 'category',
+  aspectRatio: 'aspectRatio',
+  platform: 'platform',
+  promptText: 'promptText',
+  negativeNotes: 'negativeNotes',
+  referenceImages: 'referenceImages',
+  active: 'active',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CampaignPromptScalarFieldEnum = (typeof CampaignPromptScalarFieldEnum)[keyof typeof CampaignPromptScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1742,6 +1834,7 @@ export type GlobalOmitConfig = {
   passwordResetToken?: Prisma.PasswordResetTokenOmit
   subscriber?: Prisma.SubscriberOmit
   giveawayEntry?: Prisma.GiveawayEntryOmit
+  campaignPrompt?: Prisma.CampaignPromptOmit
 }
 
 /* Types for Logging */

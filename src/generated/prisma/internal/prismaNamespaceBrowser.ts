@@ -60,7 +60,8 @@ export const ModelName = {
   VerificationToken: 'VerificationToken',
   PasswordResetToken: 'PasswordResetToken',
   Subscriber: 'Subscriber',
-  GiveawayEntry: 'GiveawayEntry'
+  GiveawayEntry: 'GiveawayEntry',
+  CampaignPrompt: 'CampaignPrompt'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -289,6 +290,23 @@ export const GiveawayEntryScalarFieldEnum = {
 } as const
 
 export type GiveawayEntryScalarFieldEnum = (typeof GiveawayEntryScalarFieldEnum)[keyof typeof GiveawayEntryScalarFieldEnum]
+
+
+export const CampaignPromptScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  category: 'category',
+  aspectRatio: 'aspectRatio',
+  platform: 'platform',
+  promptText: 'promptText',
+  negativeNotes: 'negativeNotes',
+  referenceImages: 'referenceImages',
+  active: 'active',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CampaignPromptScalarFieldEnum = (typeof CampaignPromptScalarFieldEnum)[keyof typeof CampaignPromptScalarFieldEnum]
 
 
 export const SortOrder = {

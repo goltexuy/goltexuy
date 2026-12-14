@@ -254,3 +254,21 @@ model GiveawayEntry {
   @@index([referredByCode])
   @@map("giveaway_entries")
 }
+
+model CampaignPrompt {
+  id              String   @id @default(cuid())
+  title           String   @db.VarChar(180)
+  category        String   @default("producto-3d") @db.VarChar(60)
+  aspectRatio     String   @default("4:5") @db.VarChar(20)
+  platform        String   @default("Instagram Post") @db.VarChar(80)
+  promptText      String   @db.Text
+  negativeNotes   String   @default("") @db.Text
+  referenceImages String[] @default([])
+  active          Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([category, active])
+  @@index([createdAt(sort: Desc)])
+  @@map("campaign_prompts")
+}
