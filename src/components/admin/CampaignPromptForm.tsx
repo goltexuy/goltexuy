@@ -16,7 +16,7 @@ import {
   CAMPAIGN_CATEGORIES,
   CAMPAIGN_PLATFORMS,
   DEFAULT_REFERENCE_GALLERY,
-} from '@/lib/campaign-prompts';
+} from '@/lib/campaign-prompt-types';
 import { GoltexLogo } from '@/components/GoltexLogo';
 import { UserAccountMenu } from '@/components/auth/UserAccountMenu';
 

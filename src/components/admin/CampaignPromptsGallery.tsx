@@ -14,7 +14,7 @@ import {
 import {
   CAMPAIGN_CATEGORIES,
   type CampaignPromptDTO,
-} from '@/lib/campaign-prompts';
+} from '@/lib/campaign-prompt-types';
 import { GoltexLogo } from '@/components/GoltexLogo';
 import { UserAccountMenu } from '@/components/auth/UserAccountMenu';
 
